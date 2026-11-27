@@ -163,6 +163,7 @@ docs/                evaluation, dataset card, licensing, upstream reports, note
 python3 test_rules_offline.py         # offline, fast; must pass
 python3 benchmark.py --strict         # networked; must show WRONG 0
 python3 pipeline/web_pairs.py eval    # networked; scores data/web_pairs.json
+python3 test_absent_trap.py           # networked; works Sefaria lacks must stay unlinked
 ```
 
 Every rule should be checked against the whole evaluation set, not just the case that

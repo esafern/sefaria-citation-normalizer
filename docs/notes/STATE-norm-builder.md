@@ -32,9 +32,13 @@ From HANDOFF "Next steps" and ROADMAP "Planned".
    (2026-11-25 evening) lost 16,116 of 19,227 pairs to an outage. Rerun `web_pairs.py eval` over the full 19,227 pairs (own
    cache, own output) so later changes have a current baseline. Tier 1.5 (HANDOFF 1a) landed
    2026-11-24; this is its "re-measure the residue". Needs the raw pairs from the main clone.
-2. **Absent-works mislink trap** (HANDOFF 1b, the missing part of the harness): citations of
-   works Sefaria lacks (`data/sefaria_most_wanted.json`) that must stay unlinked, as a test that
-   fails on any link.
+2. **Absent-works mislink trap** (HANDOFF 1b). **Built, not yet run:**
+   `pipeline/build_absent_trap.py` -> `data/absent_works_trap.json` (468 Halachipedia citations
+   of the 71 absent works, each citing only that work; offline, deterministic), and
+   `test_absent_trap.py` (networked: re-checks each work is still absent, then any link fails).
+   **Run it after item 1 ends** (one Sefaria job at a time); then add it to `release_check.py`.
+   Yad Malachi and Amot Shel Halacha have only the bare name (Halachipedia cites Yad Malachi
+   as `Yad Malachi (Klalei HaTur 12)`, which the locator-only filter leaves out).
 3. **Multi-part works** (ROADMAP, resolver): `Moreh Nevuchim 3:53:2` -> Guide, Part 3.
 4. **Halachipedia triage** (HANDOFF 1, loose end 13): re-resolve `pipeline/hp_unresolved.json`
    with today's resolver first; then head extraction (merge spelling twins with
@@ -46,6 +50,12 @@ From HANDOFF "Next steps" and ROADMAP "Planned".
 6. **Hebrew-script citations** (ROADMAP), using the collected Hebrew Wikipedia pairs.
 7. **Demo: show the reason for unlinked citations** (ROADMAP). Prepare only; a visible change
    needs the reviewer's go through girsa-demo-operator.
+
+Found on the way (resolver, after item 1 ends):
+
+- `_words_match` ignores a leading vowel: it takes Orach = Rokeach and Ohel = Hall (both
+  reduce to the same consonants and vowel classes). No mislink seen from it yet; the guard's
+  other checks usually reject the title. Measure before changing (whole eval set).
 
 Lower priority (owner, 2026-11-27):
 
