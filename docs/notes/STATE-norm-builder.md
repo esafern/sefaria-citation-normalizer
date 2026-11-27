@@ -24,7 +24,12 @@ norm-builder's merged yet._
 
 From HANDOFF "Next steps" and ROADMAP "Planned".
 
-1. **Re-measure on current code.** Rerun `web_pairs.py eval` over the full 19,227 pairs (own
+1. **Re-measure on current code. RUNNING** since 2026-11-27 (PID 39529, ~25 pairs/min, ~13 h),
+   fingerprint b938f50b68, in this worktree: `pipeline/web_pairs_raw/web_pairs_full.json` (copied
+   from the main clone), log `pipeline/web_pairs_raw/full_eval_b938f50b68.log`. Don't edit
+   `citenorm/rules.py`, `resolve.py` or `shared_dialect.py` until it ends. An outage only skips
+   pairs (never cached): rerun the same command to fill them in. The previous attempt
+   (2026-11-25 evening) lost 16,116 of 19,227 pairs to an outage. Rerun `web_pairs.py eval` over the full 19,227 pairs (own
    cache, own output) so later changes have a current baseline. Tier 1.5 (HANDOFF 1a) landed
    2026-11-24; this is its "re-measure the residue". Needs the raw pairs from the main clone.
 2. **Absent-works mislink trap** (HANDOFF 1b, the missing part of the harness): citations of
