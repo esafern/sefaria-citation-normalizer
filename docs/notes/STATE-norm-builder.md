@@ -40,10 +40,15 @@ From HANDOFF "Next steps" and ROADMAP "Planned".
    Yad Malachi and Amot Shel Halacha have only the bare name (Halachipedia cites Yad Malachi
    as `Yad Malachi (Klalei HaTur 12)`, which the locator-only filter leaves out).
 3. **Multi-part works** (ROADMAP, resolver): `Moreh Nevuchim 3:53:2` -> Guide, Part 3.
-4. **Halachipedia triage** (HANDOFF 1, loose end 13): re-resolve `pipeline/hp_unresolved.json`
-   with today's resolver first; then head extraction (merge spelling twins with
-   `pipeline/presence.py`), `pipeline/build_hp_triage.py`, and the review server and page in the
-   yad-malachi style.
+4. **Halachipedia triage** (HANDOFF 1, loose end 13). **Built, offline part:** a spreadsheet,
+   not a web page (owner, 2026-11-27). `pipeline/hp_triage.py` -> `pipeline/hp_triage.json`
+   (1,390 works with >= 3 citations from `work_frequency.json`; spelling twins merged; the
+   unresolved strings of all 640 pages; candidate titles from Sefaria's title list); top 200 =
+   65% of 38,195 citations. `pipeline/hp_review.py export|import|status` round-trips
+   `pipeline/hp_review.csv` into `data/hp_review_decisions.jsonl`. Test:
+   `test_hp_review_offline.py` (in CI). **Next:** the owner fills in the sheet (export is ready);
+   after item 1 ends, `pipeline/hp_reresolve.py` (networked, not written) marks the strings
+   today's resolver links, so the sheet can show what is still unresolved per work.
 5. **Bare tractate names that need a spelling correction** (`Kesubos`, `Mesechtas Berochos`,
    `Mesechtas Menochos`): measure what current code does; any change is a mislink-risk decision
    for the owner, not a guess.
@@ -53,9 +58,11 @@ From HANDOFF "Next steps" and ROADMAP "Planned".
 
 Found on the way (resolver, after item 1 ends):
 
-- `_words_match` ignores a leading vowel: it takes Orach = Rokeach and Ohel = Hall (both
-  reduce to the same consonants and vowel classes). No mislink seen from it yet; the guard's
-  other checks usually reject the title. Measure before changing (whole eval set).
+- `_words_match` is looser than it looks: Orach = Rokeach and Ohel = Hall (a leading vowel is
+  ignored), Tosfot = Tosefta and Rosh = Rash (kamatz a/o merged, e dropped), Piskei = Pitchei
+  (s and non-initial k both fold into the ch class). No mislink seen from it yet: live
+  verification and the guard's other checks usually catch it. Measure before changing (whole
+  eval set). The triage queue adds a closeness check (`hp_triage._twin_word`) instead.
 
 Lower priority (owner, 2026-11-27):
 

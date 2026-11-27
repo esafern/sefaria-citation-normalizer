@@ -35,6 +35,14 @@ As needed: `docs/EVALUATION.md`, `docs/API.md`, `docs/RELEASING.md` (tags and wh
   instructions, then hand off (LESSONS 18).
 - `~/work/rav-shvat-blog` (the private blog repo) is foreign: don't touch it.
 
+## What this project is
+
+A library, a CLI and a REST API, plus a tiny demo (girsa-demo-operator's to deploy). Prefer a
+command, a file or a spreadsheet to a web page. If a UI is ever needed, it matches Mishmeret's
+"Quiet" look (`~/work/mishmeret/mishmeret/board_server.py`, the reviewer's Board #28) with
+`~/work/sefer-digitization-pipeline/review_frontend/STYLE.md` part B's rules. Other projects'
+repos are read-only references; check which one is current before copying from it.
+
 ## Before committing
 
 - `python3 test_rules_offline.py`, `test_cache_offline.py`, `test_api_offline.py`,
