@@ -70,6 +70,11 @@ Sefaria-Project issue #4150 links to evidence files on that branch. Don't move o
   `docs/known_wrong.json`. Answer caches are now named by `citenorm.code_fingerprint()`.
   `known-good` is set once the sample eval at HEAD finishes.
 
+**2026-11-27 (norm-builder):** full rescore on current code (mangled WRONG 156 -> 104, 163 links
+lost to unlinked; `docs/EVALUATION.md`), the absent-works trap (0 of 468 linked; in
+`release_check.py`), and the Halachipedia triage as a spreadsheet (see below). Where things
+stand and what's next: `STATE-norm-builder.md`.
+
 **Waiting on the owner:**
 1. ~~Code license~~: **MIT**, decided 2026-11-25; LICENSE added, v0.1.0 tagged and released.
 2. ~~Default conventions~~: **ship `common`** (decided 2026-11-25). `strict` stays available.

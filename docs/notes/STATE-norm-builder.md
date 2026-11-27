@@ -1,78 +1,64 @@
 # State: norm-builder
 
-_Updated 2026-11-27. Branch `norm-builder` at main's 165f8dc plus this note; nothing of
-norm-builder's merged yet._
-
 ## Where things stand
 
-- Released: v0.1.0 (MIT, default conventions `common`, `strict` available). Dataset published
-  on Hugging Face, tagged `dataset-v1`.
-- Since 0.1.0, unreleased on main: `--explain` / `explain()`, `ResolverUnavailable` (outages
-  never cached), `python3 -m citenorm`, REST API v1 (`citenorm/api.py`, `docs/API.md`, built,
-  not deployed), Mishmeret's role guard.
-- Offline tests pass here: rules 108/108, cache 8/8, API PASS, demo PASS.
-- Accuracy (README, 1,588-pair web sample, 616 mangled): 257 correct, 157 coarser, 7 wrong
-  (none a resolver error), 177 unlinked. Benchmark: 97 correct, 3 coarser/finer, 0 wrong.
-- The full-run scores (`pipeline/web_pairs_raw/web_pairs_full_scored.json`, 19,227 pairs) were
-  made with 2026-11-24-evening code. `pipeline/web_pairs_raw/` and the caches are gitignored and
-  live only in the main clone, not in this worktree.
-- With the owner or other roles (not norm-builder's): demo deploy (girsa-demo-operator), Powered
-  by Sefaria form, replies to the 2026-11-25 emails, where to deploy the API, posting the #1016
-  comment / PR, Sefaria and Aruch HaShulchan outreach.
+_Updated 2026-11-27 evening. Branch `norm-builder`, ahead of `main` by this session's commits;
+nothing merged or pushed (norm-operator's)._
+
+- Released: v0.1.0 (MIT, conventions `common`). Dataset on Hugging Face (`dataset-v1`).
+- Unreleased on main since 0.1.0: `--explain`, `ResolverUnavailable`, `python3 -m citenorm`,
+  REST API v1 (not deployed), Mishmeret's role guard.
+- Offline tests all pass (rules 108, cache 8, API, demo, hp_review); CI runs them.
+- **Full rescore on current code done** (code b938f50b68, 19,227 pairs; numbers in
+  `docs/EVALUATION.md`): mangled WRONG 156 -> 104 vs the 2026-11-24 code; 163 links lost to
+  unlinked. Outputs in this worktree's `pipeline/web_pairs_raw/` (gitignored):
+  `web_pairs_full_scored.json` (+ `.meta.json`; its `commit` says f2182bd1, but the resolver files
+  are those of 165f8dc), the first pass `web_pairs_full_scored.first-pass.json`, the 11-24 baseline
+  `web_pairs_full_scored.2026-11-24-code.json`, the cache `resolve_cache_web_pairs_full.b938f50b68.json`.
+- **Absent-works trap passes:** 468 citations of 71 works, all still absent, 0 linked. In
+  `release_check.py` now (with `test_hp_review_offline.py` and `test_api_offline.py`).
+- **Halachipedia triage sheet ready:** `pipeline/hp_review.csv` (top 200 works, 65% of citations),
+  waiting on the owner to fill in; `python3 pipeline/hp_review.py import` takes it back.
+- With the owner or other roles (not norm-builder's): demo deploy, Powered by Sefaria form, email
+  replies, where to deploy the API, posting the #1016 comment / PR, outreach.
 
 ## Next work, in order
 
-From HANDOFF "Next steps" and ROADMAP "Planned".
+1. **Recover the 163 lost links safely** (resolver; measure against the b938f50b68 baseline, whole
+   set, WRONG must not rise). By kind: 35 Shulchan Arukh sections (`yora daiya 240.17`,
+   `SH"A Y"D 91:1`, `Shulhan Arukh O'h 101:2`), 29 Talmud dafim (`Yuma 87a`, `Kiddusin 30a`,
+   `Baba Mesia 59a`), 20 Mishneh Torah (`Hilchos Nazirus 3:13`), 16 Tanakh (`Yirmiya 50:4`,
+   `Vayika 11:42`), 11 Mishnah, 37 other; 15 Kaf HaChayim without a section are intended, but
+   `Kaf Hachayim OC 23:1` names OC and should link. Mostly real spelling variants the 2026-11-25
+   matcher rejects (u/o: Yuma; s/sh: Kiddusin; final -a/-ah). Keep Challah != Kallah,
+   Deot != Deut, Kilayim != Kelim. Same work: `_words_match`'s loose pairs (Orach = Rokeach,
+   Ohel = Hall, Tosfot = Tosefta, Rosh = Rash, Piskei = Pitchei).
+2. **Two scoring/resolver fixes from the rescore:**
+   - 10 `Tosfos X 9a` -> Tosafot on X now count WRONG (were label noise): `_layer_noise` uses the
+     stricter matcher, which no longer takes Tosfos for Tosafot. A scoring regression; our link is
+     right. Fix the eval, not the resolver.
+   - `Tosefta Kelim 5:7` -> *Tosefta Kelim Kamma* (Sefaria's alias picked Kamma; the writer meant
+     Metzia): a section the citation doesn't name. Same family as `_guessed_something`.
+3. **Sefaria HTTP 500 on some inputs:** `/api/name/Chizkuni, Bereshis 38:9` (and `Midrash Aggadah,
+   Bereshit 9:3`, `Yalkut Shimoni on Shemot 417:1`, ...) always answers 500; the resolver takes it
+   for an outage, so 10 pairs can never resolve. Fix: before raising `ResolverUnavailable`, probe a
+   known-good name; if that works, treat the candidate as not a reference. Also an upstream report
+   (`docs/upstream/`), owner's call when to send.
+4. **Multi-part works** (ROADMAP): `Moreh Nevuchim 3:53:2` -> Guide, Part 3.
+5. **Halachipedia triage, networked part:** `pipeline/hp_reresolve.py` (not written) marks the
+   strings today's resolver links, so the sheet shows what is still unresolved per work; then use
+   the owner's decisions (a work -> title map) to label citations.
+6. **Bare tractate names that need a spelling correction** (`Kesubos`, `Mesechtas Berochos`):
+   measure; a change is the owner's mislink-risk decision.
+7. **Hebrew-script citations** (ROADMAP), from the Hebrew Wikipedia pairs.
+8. **Demo: show the reason for unlinked citations** (ROADMAP). Prepare only; girsa-demo-operator.
 
-1. **Re-measure on current code. RUNNING** since 2026-11-27 (PID 39529, ~25 pairs/min, ~13 h),
-   fingerprint b938f50b68, in this worktree: `pipeline/web_pairs_raw/web_pairs_full.json` (copied
-   from the main clone), log `pipeline/web_pairs_raw/full_eval_b938f50b68.log`. Don't edit
-   `citenorm/rules.py`, `resolve.py` or `shared_dialect.py` until it ends. An outage only skips
-   pairs (never cached): rerun the same command to fill them in. The previous attempt
-   (2026-11-25 evening) lost 16,116 of 19,227 pairs to an outage. Rerun `web_pairs.py eval` over the full 19,227 pairs (own
-   cache, own output) so later changes have a current baseline. Tier 1.5 (HANDOFF 1a) landed
-   2026-11-24; this is its "re-measure the residue". Needs the raw pairs from the main clone.
-2. **Absent-works mislink trap** (HANDOFF 1b). **Built, not yet run:**
-   `pipeline/build_absent_trap.py` -> `data/absent_works_trap.json` (468 Halachipedia citations
-   of the 71 absent works, each citing only that work; offline, deterministic), and
-   `test_absent_trap.py` (networked: re-checks each work is still absent, then any link fails).
-   **Run it after item 1 ends** (one Sefaria job at a time); then add it to `release_check.py`.
-   Yad Malachi and Amot Shel Halacha have only the bare name (Halachipedia cites Yad Malachi
-   as `Yad Malachi (Klalei HaTur 12)`, which the locator-only filter leaves out).
-3. **Multi-part works** (ROADMAP, resolver): `Moreh Nevuchim 3:53:2` -> Guide, Part 3.
-4. **Halachipedia triage** (HANDOFF 1, loose end 13). **Built, offline part:** a spreadsheet,
-   not a web page (owner, 2026-11-27). `pipeline/hp_triage.py` -> `pipeline/hp_triage.json`
-   (1,390 works with >= 3 citations from `work_frequency.json`; spelling twins merged; the
-   unresolved strings of all 640 pages; candidate titles from Sefaria's title list); top 200 =
-   65% of 38,195 citations. `pipeline/hp_review.py export|import|status` round-trips
-   `pipeline/hp_review.csv` into `data/hp_review_decisions.jsonl`. Test:
-   `test_hp_review_offline.py` (in CI). **Next:** the owner fills in the sheet (export is ready);
-   after item 1 ends, `pipeline/hp_reresolve.py` (networked, not written) marks the strings
-   today's resolver links, so the sheet can show what is still unresolved per work.
-5. **Bare tractate names that need a spelling correction** (`Kesubos`, `Mesechtas Berochos`,
-   `Mesechtas Menochos`): measure what current code does; any change is a mislink-risk decision
-   for the owner, not a guess.
-6. **Hebrew-script citations** (ROADMAP), using the collected Hebrew Wikipedia pairs.
-7. **Demo: show the reason for unlinked citations** (ROADMAP). Prepare only; a visible change
-   needs the reviewer's go through girsa-demo-operator.
+Lower priority (owner, 2026-11-27): offline mode (`--offline`); cache commands.
 
-Found on the way (resolver, after item 1 ends):
+On hold (owner, 2026-11-27): batch CSV/TSV; running text and the API's `/v1/link-text`.
 
-- `_words_match` is looser than it looks: Orach = Rokeach and Ohel = Hall (a leading vowel is
-  ignored), Tosfot = Tosefta and Rosh = Rash (kamatz a/o merged, e dropped), Piskei = Pitchei
-  (s and non-initial k both fold into the ch class). No mislink seen from it yet: live
-  verification and the guard's other checks usually catch it. Measure before changing (whole
-  eval set). The triage queue adds a closeness check (`hp_triage._twin_word`) instead.
-
-Lower priority (owner, 2026-11-27):
-
-8. **Offline mode** (ROADMAP, command line): `--offline` answers from the cache only, no network.
-9. **Cache commands** (ROADMAP): `citenorm cache info` and `citenorm cache clear [pattern]`.
-
-On hold (owner, 2026-11-27):
-
-- **Batch CSV/TSV** (ROADMAP): resolve one column, write back `url`, `ref`, `status`.
-- **Running text** (ROADMAP) and the API's `/v1/link-text` that depends on it.
+Before a long networked run: keep the laptop awake for its lifetime
+(`caffeinate -i -s -w <pid>`, on AC). The first rescore lost 4.5 h to idle sleep.
 
 ## Not norm-builder's now
 

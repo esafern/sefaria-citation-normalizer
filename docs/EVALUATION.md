@@ -50,8 +50,22 @@ Benchmark (139): 97 correct, 1 coarser, 2 finer, **0 WRONG**, 39 unresolved.
 Full set: a full run (19,227 pairs) on the code of 2026-11-24 found 156 mangled WRONG; every
 one was reviewed, the resolver causes were fixed (the transliteration matcher, inferred Talmud
 sides and Shulchan Arukh sections, and others; see `docs/notes/HANDOFF.md`), and the remaining
-95 are conventions, label noise and Sefaria-side data errors. A full rerun on current code is
-the next measurement.
+95 are conventions, label noise and Sefaria-side data errors.
+
+**Full rerun on current code (2026-11-27, code b938f50b68, 19,227 pairs):**
+
+| | n | correct | coarser | finer | label noise | WRONG | unresolved |
+|---|---|---|---|---|---|---|---|
+| mangled | 7,240 | 2,688 | 1,680 | 11 | 241 | **104** | 2,516 |
+| clean | 11,977 | 8,082 | 3,425 | 18 | 246 | 183 | 23 |
+
+Against the 2026-11-24 code, mangled WRONG fell from 156 to 104; the price is 163 links (103
+correct, 60 coarser) now left unlinked, the intended trade. The 23 unresolved clean rows are
+deliberate abstentions on Sefaria's conventions (`Ber.`, `Hilchos Talmud Torah`, `Kaf HaChaim`
+without a section) plus a few misses (URL-style text, `Orah Hayyim 196:1`). 10 pairs can't be
+scored: Sefaria's `/api/name` answers HTTP 500 for some "Commentator, Hebrew-book chapter:verse"
+inputs (`Chizkuni, Bereshis 38:9`; `Chizkuni, Genesis 38:9` is fine), which the resolver takes
+for an outage.
 
 ## Running it
 

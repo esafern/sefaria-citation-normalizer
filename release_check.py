@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """The full check: decides whether HEAD may be tagged `known-good` (docs/RELEASING.md).
 
-  1. the offline suites: test_rules_offline.py, test_cache_offline.py, demo/test_demo_offline.py
+  1. the offline suites: test_rules_offline.py, test_cache_offline.py, demo/test_demo_offline.py,
+     test_hp_review_offline.py, test_api_offline.py
   2. benchmark.py --strict: 0 WRONG on the 139-citation benchmark (networked; cached per code version)
+     test_absent_trap.py: no link for any of 468 citations of works Sefaria lacks (networked; cached)
   3. the web sample (data/web_pairs.json) scored at HEAD's code: no mangled WRONG outside the
      reviewed list in docs/known_wrong.json, and no request errors.
      `python3 pipeline/web_pairs.py eval` produces it (hours on a cold cache, minutes on a warm one).
@@ -29,7 +31,8 @@ def run(*cmd):
 def main():
     ok_all = True
     for cmd in (["python3", "test_rules_offline.py"], ["python3", "test_cache_offline.py"],
-                ["python3", "demo/test_demo_offline.py"], ["python3", "benchmark.py", "--strict"]):
+                ["python3", "demo/test_demo_offline.py"], ["python3", "test_hp_review_offline.py"], ["python3", "test_api_offline.py"],
+                ["python3", "benchmark.py", "--strict"], ["python3", "test_absent_trap.py"]):
         ok, tail = run(*cmd)
         print(f"{'ok  ' if ok else 'FAIL'} {' '.join(cmd[1:]):32} {tail[:100]}")
         ok_all &= ok
