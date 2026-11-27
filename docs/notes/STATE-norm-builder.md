@@ -35,23 +35,27 @@ From HANDOFF "Next steps" and ROADMAP "Planned".
 2. **Absent-works mislink trap** (HANDOFF 1b, the missing part of the harness): citations of
    works Sefaria lacks (`data/sefaria_most_wanted.json`) that must stay unlinked, as a test that
    fails on any link.
-3. **Offline mode** (ROADMAP, command line): `--offline` answers from the cache only, no network.
-4. **Cache commands** (ROADMAP): `citenorm cache info` and `citenorm cache clear [pattern]`.
-5. **Batch CSV/TSV** (ROADMAP): resolve one column, write back `url`, `ref`, `status` (and
-   optionally the reason).
-6. **Multi-part works** (ROADMAP, resolver): `Moreh Nevuchim 3:53:2` -> Guide, Part 3.
-7. **Halachipedia triage** (HANDOFF 1, loose end 13): re-resolve `pipeline/hp_unresolved.json`
+3. **Multi-part works** (ROADMAP, resolver): `Moreh Nevuchim 3:53:2` -> Guide, Part 3.
+4. **Halachipedia triage** (HANDOFF 1, loose end 13): re-resolve `pipeline/hp_unresolved.json`
    with today's resolver first; then head extraction (merge spelling twins with
    `pipeline/presence.py`), `pipeline/build_hp_triage.py`, and the review server and page in the
    yad-malachi style.
-8. **Bare tractate names that need a spelling correction** (`Kesubos`, `Mesechtas Berochos`,
+5. **Bare tractate names that need a spelling correction** (`Kesubos`, `Mesechtas Berochos`,
    `Mesechtas Menochos`): measure what current code does; any change is a mislink-risk decision
    for the owner, not a guess.
-9. **Running text** (ROADMAP) and then the API's `/v1/link-text`: a detector (Sefaria's
-   `find-refs` spans, or our own) in front of the resolver.
-10. **Hebrew-script citations** (ROADMAP), using the collected Hebrew Wikipedia pairs.
-11. **Demo: show the reason for unlinked citations** (ROADMAP). Prepare only; a visible change
-    needs the reviewer's go through girsa-demo-operator.
+6. **Hebrew-script citations** (ROADMAP), using the collected Hebrew Wikipedia pairs.
+7. **Demo: show the reason for unlinked citations** (ROADMAP). Prepare only; a visible change
+   needs the reviewer's go through girsa-demo-operator.
+
+Lower priority (owner, 2026-11-27):
+
+8. **Offline mode** (ROADMAP, command line): `--offline` answers from the cache only, no network.
+9. **Cache commands** (ROADMAP): `citenorm cache info` and `citenorm cache clear [pattern]`.
+
+On hold (owner, 2026-11-27):
+
+- **Batch CSV/TSV** (ROADMAP): resolve one column, write back `url`, `ref`, `status`.
+- **Running text** (ROADMAP) and the API's `/v1/link-text` that depends on it.
 
 ## Not norm-builder's now
 
