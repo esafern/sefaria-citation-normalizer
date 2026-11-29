@@ -40,7 +40,7 @@ by its title in `/api/name` today, so not every one shows the 500; the ones abov
 
 The Torah's parasha nodes have depth 1 (their address is the aliyah), so `Noach 6` is aliyah 6. But the
 `:9` in `Genesis, Noach 6:9` is silently dropped, and a writer citing chapter and verse after the
-parasha name is sent to a different passage. (Writers do cite that way: our test data, mined from
+parasha name is sent to a different passage. (Writers do cite that way: my test data, mined from
 Mi Yodeya, has `Chizkuni, Bereshis 38:9`, `Midrash Aggadah, Bereshit 9:3`, `Chizkuni, Vayikra 15:13`.)
 
 **Cause:** the alternate-structure branch of
@@ -91,7 +91,7 @@ parasha name as chapter and verse of its book (`Chizkuni, Bereshit 38:9` = Chizk
 be a separate, larger change; the TODO above that branch ("handle commentator on alt structure") may be
 the same thought.
 
-**Why it matters to API users:** a client can't tell this 500 from an outage. Our citation
+**Why it matters to API users:** a client can't tell this 500 from an outage. My citation
 normalizer (https://github.com/esafern/sefaria-citation-normalizer) treats a 5xx as "Sefaria is
 unavailable, try later", so these citations are retried forever and never resolve; and the depth-1
 case returns a confident wrong answer that no client can detect.
