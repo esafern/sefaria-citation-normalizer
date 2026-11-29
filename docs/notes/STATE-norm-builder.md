@@ -46,6 +46,13 @@ compare, read every new WRONG, keep or revert each fix by its numbers.
   (outside sites citing Sefaria: where else to mine), Jastrow's abbreviation table
   (Sefaria-Data `lexicon/jastrow_refs.txt`, 149 entries: a fixed list for the academic register).
 
+**Dataset v2** (prepared a2a40a0; owner said yes 2026-11-29): Mi Yodeya refresh mined (39 new
+pairs since 2026-11-24), Wikipedia refresh mining; then, after the rescore and the Jastrow eval,
+`verify` + `verify_he` (Sefaria), `export_dataset.py`. The review verdicts column joins when the
+mislink sheet is done. Upload: the owner's Hugging Face login; tag `dataset-v2`: norm-operator.
+Jastrow as its own dataset waits on Sefaria's answer: draft note in `private/` (gitignored,
+`email-sefaria-jastrow-dataset.txt`, to developers@sefaria.org), owner to send.
+
 ## Next work, in order
 
 1. **Recover the 163 lost links safely** (first fixes in f87d833, measuring; not yet tried:
