@@ -22,9 +22,19 @@ nothing merged or pushed (norm-operator's)._
 - With the owner or other roles (not norm-builder's): demo deploy, Powered by Sefaria form, email
   replies, where to deploy the API, posting the #1016 comment / PR, outreach.
 
+## Running now
+
+Full rescore of code d409de7f37 (f87d833: the fixes for items 1-2 below), started 2026-11-29,
+PID 87953 (caffeinate holds the laptop awake for its life), log
+`pipeline/web_pairs_raw/full_eval_d409de7f37.log`. Baseline to compare:
+`pipeline/web_pairs_raw/web_pairs_full_scored.b938f50b68.json`. It also fills the new API memo
+(`pipeline/web_pairs_raw/api_memo.json`), so later reruns take minutes, not hours. When it ends:
+compare, read every new WRONG, keep or revert each fix by its numbers.
+
 ## Next work, in order
 
-1. **Recover the 163 lost links safely** (resolver; measure against the b938f50b68 baseline, whole
+1. **Recover the 163 lost links safely** (first fixes in f87d833, measuring; not yet tried:
+   Yuma/Yoma (u/o) and Kiddusin/Kiddushin (s/sh), perhaps for tractate names only) (resolver; measure against the b938f50b68 baseline, whole
    set, WRONG must not rise). By kind: 35 Shulchan Arukh sections (`yora daiya 240.17`,
    `SH"A Y"D 91:1`, `Shulhan Arukh O'h 101:2`), 29 Talmud dafim (`Yuma 87a`, `Kiddusin 30a`,
    `Baba Mesia 59a`), 20 Mishneh Torah (`Hilchos Nazirus 3:13`), 16 Tanakh (`Yirmiya 50:4`,
@@ -33,7 +43,7 @@ nothing merged or pushed (norm-operator's)._
    matcher rejects (u/o: Yuma; s/sh: Kiddusin; final -a/-ah). Keep Challah != Kallah,
    Deot != Deut, Kilayim != Kelim. Same work: `_words_match`'s loose pairs (Orach = Rokeach,
    Ohel = Hall, Tosfot = Tosefta, Rosh = Rash, Piskei = Pitchei).
-2. **Two scoring/resolver fixes from the rescore:**
+2. **Two scoring/resolver fixes from the rescore** (both done: 2a78e84 scoring, f87d833 alias):
    - 10 `Tosfos X 9a` -> Tosafot on X now count WRONG (were label noise): `_layer_noise` uses the
      stricter matcher, which no longer takes Tosfos for Tosafot. A scoring regression; our link is
      right. Fix the eval, not the resolver.
