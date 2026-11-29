@@ -19,6 +19,15 @@ from benchmark import classify
 
 # (source, canonical title, should accept?, why)
 GUARD = [
+    # 2026-11-29: book names matched loosely, but only against the Tanakh's Hebrew names
+    ("Yirmiya", "Jeremiah", True, "Yirmiya = Yirmiyahu"),
+    ("Yechezkayl", "Ezekiel", True, "a respelled Yechezkel"),
+    ("Ezer", "Ezra", False, "under 6 letters: Even HaEzer is not Ezra"),
+    ("Yad Malachi", "Malachi", False, "Malachi is left out (Yad Malachi)"),
+    # a section the writer named implies the Shulchan Arukh; repeated words keep their order
+    ("Kaf Hachayim Orach Chayim", "Kaf HaChayim on Shulchan Arukh, Orach Chayim", True, "OC named"),
+    ("Kaf Hachayim", "Kaf HaChayim on Shulchan Arukh, Orach Chayim", False, "no section named"),
+    ("Aruch Hashulchan", "Shulchan Arukh", False, "still a reorder"),
     # spelling / casing only: accept
     ("Berakoth", "Berakhot", True, "academic spelling"),
     ("Kesubos", "Ketubot", True, "Ashkenazi s for tav"),
@@ -74,6 +83,10 @@ GUARD = [
 
 # (raw, string that MUST be among candidates, or None) and (raw, string that must NOT be)
 MUST = [
+    ("yora daiya 240.17", "Yoreh Deah 240:17"),
+    ("Shulhan Arukh O'h 101:2", "Shulhan Arukh OC 101:2"),
+    ("Orah Hayyim 196:1", "Orach Chayim 196:1"),
+    ('SH"A Y"D 91:1', 'S"A Y"D 91:1'),
     ("Shabbat (23a", "Shabbat 23a"),
     ("Kitzur Shulchan Aruch, chapter 2, \u00b6 3", "Kitzur Shulchan Aruch 2:3"),
     ("Mishnah Sanhedrin chap. 10 mishna 3", "Mishnah Sanhedrin 10:3"),
@@ -116,7 +129,16 @@ ORDER = [
     ("Pirkei Avot 4:5:7", "Pirkei Avot 4:5", "Pirkei Avot 4"),
 ]
 # results that guess something the citation never said (resolve._guessed_something)
+# An alias matched by spelling that stands for one part of a work (_alias_picks_a_part)
+ALIAS_PART = [
+    ("Tosefta Kelim", "Tosefta Keilim", "https://www.sefaria.org/Tosefta_Kelim_Kamma.5.7", True),
+    ("Rambam, Hilchot Edut", "Rambam, Hilchot Edut", "https://www.sefaria.org/Mishneh_Torah,_Testimony.4.1", False),
+    ("Kesubos", "Ketubot", "https://www.sefaria.org/Ketubot.30b", False),
+]
+
 GUESSED = [
+    ("Kaf Hachayim OC 23:1", "https://www.sefaria.org/Kaf_HaChayim_on_Shulchan_Arukh,_Orach_Chayim.23.1", False),
+    ("Kaf Hachayim Yore Dea 23:1", "https://www.sefaria.org/Kaf_HaChayim_on_Shulchan_Arukh,_Yoreh_De'ah.23.1", False),
     ("Brakhot 11:13", "https://www.sefaria.org/Berakhot.11a.13", True),
     ("Megilla (9:22", "https://www.sefaria.org/Megillah.9a.22", True),
     ("Shabbat 31a", "https://www.sefaria.org/Shabbat.31a", False),
@@ -126,6 +148,8 @@ GUESSED = [
 ]
 # which ambiguity convention a result relies on ("strict" mode declines these)
 CONVENTION = [
+    ("yora daiya 240.17", "https://www.sefaria.org/Shulchan_Arukh,_Yoreh_De'ah.240.17", "bare_section"),
+    ("Orah Hayyim 196:1", "https://www.sefaria.org/Shulchan_Arukh,_Orach_Chayim.196.1", "bare_section"),
     ("YD 289", "https://www.sefaria.org/Shulchan_Arukh,_Yoreh_De'ah.289", "bare_section"),
     ("Shulchan Aruch YD 289", "https://www.sefaria.org/Shulchan_Arukh,_Yoreh_De'ah.289", None),
     ("Kilayim 9:3", "https://www.sefaria.org/Mishnah_Kilayim.9.3", "mishnah"),
@@ -181,6 +205,10 @@ def main():
         c = candidates(raw)
         if first in c and second in c and c.index(first) > c.index(second):
             fails.append(f"ORDER {raw!r}: {first!r} should precede {second!r}")
+    from citenorm.resolve import _alias_picks_a_part
+    for head, alias, url, want in ALIAS_PART:
+        if _alias_picks_a_part(head, alias, url) != want:
+            fails.append(f"ALIAS_PART {head!r} via {alias!r} -> {url}: expected {want}")
     for raw, url, want in GUESSED:
         if _guessed_something(raw, url) != want:
             fails.append(f"GUESSED {raw!r} -> {url}: expected {want}")
@@ -200,7 +228,7 @@ def main():
             fails.append(f"SCORE {url} vs {label!r}: expected {want}")
     if _book_group("bereishis") != "genesis" or _book_group("shoftim") is not None:
         fails.append("BOOKS: bereishis->genesis, shoftim excluded")
-    total = len(GUARD) + len(MUST) + len(MUST_NOT) + len(ORDER) + len(GUESSED) + len(CONVENTION) + len(REASONS) + len(SCORE) + len(LAYER) + 1
+    total = len(GUARD) + len(MUST) + len(MUST_NOT) + len(ORDER) + len(GUESSED) + len(CONVENTION) + len(REASONS) + len(SCORE) + len(LAYER) + len(ALIAS_PART) + 1
     for f in fails:
         print("FAIL", f)
     print(f"{total - len(fails)}/{total} passed")

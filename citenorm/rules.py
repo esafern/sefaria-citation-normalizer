@@ -101,6 +101,19 @@ BOOKS = [
 ]
 
 
+# Other spellings of the Shulchan Arukh's section names and abbreviation. Kept here, not in
+# shared_dialect.py (which the blog's copy must match byte for byte; that port is on hold).
+# resolve.py's section checks use SECTION_SPELLING_RE, so `strict` mode still sees a bare
+# section written this way.
+SECTION_SPELLINGS = [
+    (re.compile(r"\bY[oa]r[ae]h?\s+D[ae]['iy]{0,2}a?h?\b", re.I), "Yoreh Deah"),
+    (re.compile(r"\bOr[ae]?[ck]?h\s+[CH]?h?[ae]y{0,2}[iy]?m\b", re.I), "Orach Chayim"),
+    (re.compile(r"\bO'[hc]h?\b"), "OC"),
+    (re.compile(r"\bSH\"A\b"), 'S"A'),
+]
+SECTION_SPELLING_RE = re.compile("|".join(p.pattern for p, _ in SECTION_SPELLINGS[:3]), re.I)
+
+
 def _strip_tail(s):
     """Strip editorial tails (notes, s.v., footnote numbers), but never the
     only number: "Megillah 15b 4" -> "Megillah 15b", while "Yalkut Shimoni
@@ -192,6 +205,15 @@ def candidates(citation):
             sp = re.sub(pat, rep, sp, flags=re.I)
         if sp != src:
             add(_strip_tail(_numbers_to_colon(sp)))
+
+    # Spelled-out section names in other spellings ("yora daiya", "Orah Hayyim", "O'h"),
+    # rewritten to the forms below handle. A fixed list of four names (LESSONS 7).
+    respelled = citation
+    for pat, full in SECTION_SPELLINGS:
+        respelled = re.sub(pat, full, respelled)
+    if respelled != citation:
+        add(_numbers_to_colon(respelled))
+        citation = respelled
 
     # Shulchan Aruch section abbreviations (O.Ch., Y.D., E.H., C.M.)
     for pat, full in shared_dialect.SECTIONS:

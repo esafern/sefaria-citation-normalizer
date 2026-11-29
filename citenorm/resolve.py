@@ -352,13 +352,47 @@ def _distinctive(words):
     return out
 
 
+# The Tanakh's Hebrew book names, for a looser spelling match than the general one
+# (Yirmiya = Yirmiyahu, Yechezkayl = Yechezkel). Safe because the targets are a short,
+# fixed list of names unlike each other (LESSONS 7). Left out: names that are also
+# something else (Shoftim, Shmuel, Melachim, Malachi; LESSONS 7) and names under 6
+# letters, which collide (Ezra and Ezer, Yoel and Yael).
+_HEBREW_BOOKS = {
+    "bereshit": "genesis", "shemot": "exodus", "vayikra": "leviticus", "bamidbar": "numbers",
+    "devarim": "deuteronomy", "yehoshua": "joshua", "yeshayahu": "isaiah", "yirmiyahu": "jeremiah",
+    "yechezkel": "ezekiel", "hoshea": "hosea", "ovadiah": "obadiah", "nachum": "nahum",
+    "chavakuk": "habakkuk", "tzefaniah": "zephaniah", "chaggai": "haggai", "zechariah": "zechariah",
+    "tehillim": "psalms", "mishlei": "proverbs", "kohelet": "ecclesiastes", "nechemiah": "nehemiah",
+}
+
+
+def _book_skel(k):
+    # -yahu and -yah are one name (Yirmiyahu, Yirmiya); a final h is silent
+    k = re.sub(r"(?:hu|h)$", "", re.sub(r"[^a-z]", "", k.lower()))
+    return _skeleton(k) if k else k
+
+
+_BOOK_SKELS = None
+
+
 def _book_group(k):
     """The English book title for a Hebrew book-name word key, else None."""
+    global _BOOK_SKELS
     from .rules import BOOKS
     for pat, eng in BOOKS:
         if " " not in eng and re.fullmatch(pat.lower().replace("'", ""), k):
             return eng.lower()
-    return k if any(k == e.lower() for _, e in BOOKS) else None
+    if any(k == e.lower() for _, e in BOOKS):
+        return k
+    if len(k) >= 6:
+        if _BOOK_SKELS is None:
+            _BOOK_SKELS = {}
+            for heb, eng in _HEBREW_BOOKS.items():
+                _BOOK_SKELS.setdefault(_book_skel(heb), set()).add(eng)
+        hit = _BOOK_SKELS.get(_book_skel(k), set())
+        if len(hit) == 1 and k[:1] == next(h for h, e in _HEBREW_BOOKS.items() if e in hit)[:1]:
+            return next(iter(hit))
+    return None
 
 
 def _matches_any(k, keys, keys_are_title=True):
@@ -405,9 +439,14 @@ def _guard_reason(source, canon):
     if not all(_matches_any(k, can) for k in src):
         return f"drops {', '.join(repr(w) for w in dropped) or 'a word'}"
     # same order: "Aruch Hashulchan" -> "Shulchan Aruch" is a different book
-    pos = [next(i for i, c in enumerate(can) if _matches_any(k, [c])) for k in src]
-    if pos != sorted(pos):
-        return "changes the word order"
+    # (matched left to right, so a repeated word - "Kaf HaChayim ... Orach Chayim" - pairs
+    # with its own occurrence, not the first one)
+    at = 0
+    for k in src:
+        nxt = next((i for i in range(at, len(can)) if _matches_any(k, [can[i]])), None)
+        if nxt is None:
+            return "changes the word order"
+        at = nxt + 1
     # no added numbers: "..., part" -> "..., Part 1" picks a part
     extra = set(re.findall(r"\d+", canon)) - set(re.findall(r"\d+", source))
     if extra:
@@ -420,8 +459,12 @@ def _guard_reason(source, canon):
         canon = re.split(r"\s(?:and)\s", canon)[0]
     src_all = [_word_key(w) for w in _split_words(source)]
     canon_words = _split_words(canon)
+    # "Kaf Hachayim OC 23:1" -> "Kaf HaChayim on Shulchan Arukh, Orach Chayim": the section
+    # the writer named implies the Shulchan Arukh, so those two words aren't added meaning.
+    sa_implied = _names_a_section(source)
     added = [w for i, w in enumerate(canon_words)
-             if (w.lower() not in _CANON_MAY_ADD
+             if not (sa_implied and w.lower() in ("shulchan", "arukh", "aruch"))
+             and (w.lower() not in _CANON_MAY_ADD
                  or (w.lower() in ("talmud", "bavli") and i > 0))
              and not _matches_any(_word_key(w) if w not in ("I", "II", "III", "IV") else w.lower(),
                                   src_all + src, keys_are_title=False)]
@@ -694,6 +737,38 @@ def _title_index():
     return idx
 
 
+_RAMBAM_HEAD = re.compile(r"^(?:(?:Rambam|Maimonides|Mishneh Torah|Yad)\W+)?(?:Hil(?:chot|chos|khot|\.)?|Laws of)\s+", re.I)
+_RAMBAM_TITLES = None
+
+
+def _rambam_section_matches(head):
+    """Sefaria's "Rambam, Hilchot X" titles whose X is the citation's X up to vowels
+    (Nazirus = Nezirut, Mechusrei Kaparah = Mechussarei Kapparah): the consonants must
+    agree word for word, first letters too. Loose, but only over this one family of
+    titles, and every pick is still verified live and checked for ambiguity."""
+    global _RAMBAM_TITLES
+    m = _RAMBAM_HEAD.match(head)
+    if not m:
+        return []
+    want = [_word_key(w) for w in _split_words(head[m.end():])]
+    want = [w for w in want if w]
+    if not want:
+        return []
+    if _RAMBAM_TITLES is None:
+        _RAMBAM_TITLES = []
+        for t in _load_titles():
+            tm = re.match(r"^Rambam, Hilchot (.+)$", t)
+            if tm and "<" not in t:
+                _RAMBAM_TITLES.append(([_word_key(w) for w in _split_words(tm.group(1))], t))
+    out = []
+    for ws, t in _RAMBAM_TITLES:
+        ws = [w for w in ws if w]
+        if len(ws) == len(want) and all(
+                a[:1] == b[:1] and _skeleton(a) == _skeleton(b) for a, b in zip(want, ws)):
+            out.append(t)
+    return out
+
+
 def _vocab_matches(head):
     words = _distinctive(_split_words(head))
     if not words:
@@ -709,7 +784,25 @@ def _vocab_matches(head):
         for t in _title_index().get(k, []):
             if _keeps_all_words(head, t):
                 out.append(t)
+    for t in _rambam_section_matches(head):
+        if t not in out:
+            out.append(t)
     return out
+
+
+def _alias_picks_a_part(head, alias, url):
+    """True when `alias` (a title matched by spelling) belongs to a work whose real title
+    is the alias plus more words the citation doesn't have: Sefaria files "Tosefta Keilim"
+    under Tosefta Kelim *Kamma*, though Kelim has three parts (Kamma, Metzia, Batra)."""
+    path = urllib.parse.unquote(url.split("sefaria.org/", 1)[-1])
+    title = re.split(r"\.(?=\d)", path, maxsplit=1)[0].replace("_", " ")
+    tw = _distinctive(_split_words(title))
+    aw = _distinctive(_split_words(alias))
+    hw = _distinctive(_split_words(head))
+    if not aw or not all(_matches_any(a, tw) for a in aw):
+        return False          # a different name altogether (an English title): not this case
+    extra = [w for w in tw if not _matches_any(w, aw) and not _matches_any(w, hw)]
+    return bool(extra)
 
 
 def _resolve_via_vocabulary(cands, polite):
@@ -733,6 +826,10 @@ def _resolve_via_vocabulary(cands, polite):
             except Exception as e:
                 raise ResolverUnavailable(str(e)) from e
             _pause(polite)
+            if url and _alias_picks_a_part(head, t, url):
+                _note("rejected", f"{t!r} -> {_short(url)}: rejected, the title {t!r} stands for a "
+                      f"part the citation doesn't name", reason="alias picks a part")
+                continue
             if url and not _adds_part_numeral(head, url):
                 hits[url] = t
         if len(hits) == 1:
@@ -753,6 +850,11 @@ _SECTION_IN_TEXT = re.compile(
     r"E\.?\s?H|E\"H|EH|Even|Ev\.?\s?H|C\.?\s?M|Ch?\"M|CM|Choshen|Hoshen)\b", re.I)
 
 
+def _names_a_section(text):
+    from .rules import SECTION_SPELLING_RE
+    return bool(_SECTION_IN_TEXT.search(text) or SECTION_SPELLING_RE.search(text))
+
+
 def _guess_reason(citation, url):
     """Sefaria (or one of its alt titles) filled in something the citation never
     said. Reject such results; choosing is guessing.
@@ -764,7 +866,7 @@ def _guess_reason(citation, url):
     if re.search(r"\.\d+[ab](?:[.\-]|$)", path) and not re.search(r"\d\s*[ab]\b|\bdaf\b|\bamud\b", citation, re.I):
         return "it picks a side of the Talmud page (a or b) the citation doesn't give"
     title = path.split(".")[0]
-    if _SECTION_NAMES.search(title) and not _SECTION_IN_TEXT.search(citation):
+    if _SECTION_NAMES.search(title) and not _names_a_section(citation):
         return "it picks a section of the Shulchan Arukh the citation doesn't name"
     return None
 
@@ -781,6 +883,12 @@ _BARE_SECTION = re.compile(
     r"E\.?\s?H\.?|E\"H|EH|Even\s+Ha-?\s?Ezer|C\.?\s?M\.?|Ch?\"M|CM|Choshen\s+Mishpat)\b", re.I)
 
 
+def _bare_section(citation):
+    from .rules import SECTION_SPELLING_RE
+    return bool(_BARE_SECTION.match(citation)) or bool(
+        re.match(r"^\s*(?:" + SECTION_SPELLING_RE.pattern + ")", citation, re.I))
+
+
 def _convention_used(citation, url):
     """Which ambiguity convention (if any) a result depends on. Sefaria's own
     aliases and Ref() behavior answer these the "common" way; "strict" mode
@@ -793,7 +901,7 @@ def _convention_used(citation, url):
                      "Ber." for Bereshit)
     """
     path = urllib.parse.unquote(url.split("sefaria.org/", 1)[-1])
-    if _BARE_SECTION.match(citation) and path.startswith("Shulchan_Arukh"):
+    if _bare_section(citation) and path.startswith("Shulchan_Arukh"):
         return "bare_section"
     if path.startswith("Mishnah_") and not re.search(r"mishn|\bM\.\s", citation, re.I):
         return "mishnah"
