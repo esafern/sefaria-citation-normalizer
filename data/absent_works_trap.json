@@ -1,0 +1,971 @@
+{
+ "note": "Citations of works Sefaria does not have (data/sefaria_most_wanted.json). Each must stay unlinked; test_absent_trap.py checks it live, and first re-checks that the work is still absent. Built by pipeline/build_absent_trap.py.",
+ "source": "Citation strings from Halachipedia (short source references only; see data/README.md).",
+ "works": [
+  {
+   "work": "Yalkut Yosef",
+   "tier": "MOD",
+   "halachipedia_citations": 945,
+   "citations": [
+    "Yalkut Yosef",
+    "Yalkut Yosef (306:67",
+    "Yalkut Yosef (vol 3 pg 604)",
+    "Yalkut Yosef 206:23",
+    "Yalkut Yosef 326:1",
+    "Yalkut Yosef 527:3",
+    "Yalkut Yosef E.H. 1:20"
+   ]
+  },
+  {
+   "work": "Chazon Ovadyah",
+   "tier": "MOD",
+   "halachipedia_citations": 573,
+   "citations": [
+    "Chazon Ovadyah",
+    "Chazon Ovadayah (p. 317)",
+    "Chazon Ovadyah (p. 100)",
+    "Chazon Ovadyah (pg 132-4)",
+    "Chazon Ovadyah (pg 154)",
+    "Chazon Ovadyah (vol 1, pg 119)",
+    "Chazon Ovadyah pg 124"
+   ]
+  },
+  {
+   "work": "Igrot Moshe",
+   "tier": "MOD",
+   "halachipedia_citations": 485,
+   "citations": [
+    "Igrot Moshe",
+    "Iggeros Moshe E.H. 1:91",
+    "Igros Moshe EH 1:63:1",
+    "Igrot Moshe 2:92",
+    "Igrot Moshe 5:40:2",
+    "Igrot Moshe O.C. 4:34",
+    "Igrot Moshe YD 1:249"
+   ]
+  },
+  {
+   "work": "Shemirat Shabbat KeHilchata",
+   "tier": "MOD",
+   "halachipedia_citations": 409,
+   "citations": [
+    "Shemirat Shabbat KeHilchata",
+    "Shemiras Shabbos Kehilchasa (3:56)",
+    "Shemirat Shabbat KeHilchata 1:13",
+    "Shemirat Shabbat KeHilchata 28:81",
+    "Shemirat Shabbat KeHilchata 34:3",
+    "Shemirat Shabbat KeHilchata 8:9",
+    "Shemirat Shabbat Kehilchata 21 note 21"
+   ]
+  },
+  {
+   "work": "Yabia Omer",
+   "tier": "MOD",
+   "halachipedia_citations": 320,
+   "citations": [
+    "Yabia Omer",
+    "Yabia Omer 4:1",
+    "Yabia Omer 8:22-23",
+    "Yabia Omer EH 3:12",
+    "Yabia Omer OC 3:36",
+    "Yabia Omer YD 11:41"
+   ]
+  },
+  {
+   "work": "Yad Malachi",
+   "tier": "PD",
+   "halachipedia_citations": 243,
+   "citations": [
+    "Yad Malachi"
+   ]
+  },
+  {
+   "work": "Halacha Brurah",
+   "tier": "MOD",
+   "halachipedia_citations": 240,
+   "citations": [
+    "Halacha Brurah",
+    "Halacha Berura 124:15 (vol. 6, pg. 271)",
+    "Halacha Brurah 128:57",
+    "Halacha Brurah 168:34",
+    "Halacha Brurah 205:13",
+    "Halacha Brurah 257:28",
+    "Halacha Brurah 51:12"
+   ]
+  },
+  {
+   "work": "Or Letzion",
+   "tier": "MOD",
+   "halachipedia_citations": 209,
+   "citations": [
+    "Or Letzion",
+    "Ohr LeTzion 2:1:15",
+    "Or LeTzion 2:3:3",
+    "Or Letzion (vol 2, pg 259)",
+    "Or Letzion 2:17:4",
+    "Or Letzion 2:46:39",
+    "Or Letzion 3:29:16"
+   ]
+  },
+  {
+   "work": "Piskei Teshuvot",
+   "tier": "MOD",
+   "halachipedia_citations": 189,
+   "citations": [
+    "Piskei Teshuvot",
+    "Piske Teshuvot 686:5",
+    "Piskei Teshuvot 128:55",
+    "Piskei Teshuvot 208:3",
+    "Piskei Teshuvot 306:22",
+    "Piskei Teshuvot 489:24",
+    "Piskei Teshuvot 685:7"
+   ]
+  },
+  {
+   "work": "Badei Hashulchan",
+   "tier": "MOD",
+   "halachipedia_citations": 186,
+   "citations": [
+    "Badei Hashulchan",
+    "Badei HaShulchan 108:12",
+    "Badei Hashulchan 189:104",
+    "Badei Hashulchan 194:15",
+    "Badei Hashulchan 199:11",
+    "Badei Hashulchan 400:16",
+    "Badei Hashulchan 94:15"
+   ]
+  },
+  {
+   "work": "Yechave Daat",
+   "tier": "MOD",
+   "halachipedia_citations": 170,
+   "citations": [
+    "Yechave Daat",
+    "Yacheve Daat",
+    "Yechava Daat 6:52",
+    "Yechave Daat 1:91:8",
+    "Yechave Daat 3:10",
+    "Yechave Daat 5:11",
+    "Yechave Daat 6:51"
+   ]
+  },
+  {
+   "work": "Shevet Halevi",
+   "tier": "MOD",
+   "halachipedia_citations": 166,
+   "citations": [
+    "Shevet Halevi",
+    "Sheivet HaLevi 3:51",
+    "Shevet Halevi (9:159:2)",
+    "Shevet Halevi 2:103",
+    "Shevet Halevi 4:16",
+    "Shevet Halevi 6:242",
+    "Shevet Halevi 9:198"
+   ]
+  },
+  {
+   "work": "Chazon Ish",
+   "tier": "PD",
+   "halachipedia_citations": 160,
+   "citations": [
+    "Chazon Ish",
+    "Chazon Ish 134:14",
+    "Chazon Ish 47:12",
+    "Chazon Ish 72:1",
+    "Chazon Ish OC 118:3",
+    "Chazon Ish OC 6:10"
+   ]
+  },
+  {
+   "work": "Tzitz Eliezer",
+   "tier": "MOD",
+   "halachipedia_citations": 141,
+   "citations": [
+    "Tzitz Eliezer",
+    "Tzitz Eli'ezer 8:1",
+    "Tzitz Eliezer 11:64:14",
+    "Tzitz Eliezer 13:63",
+    "Tzitz Eliezer 15:12:2",
+    "Tzitz Eliezer 21:11",
+    "Tzitz Eliezer 8:15-15:15"
+   ]
+  },
+  {
+   "work": "Birkei Yosef",
+   "tier": "PD",
+   "halachipedia_citations": 129,
+   "citations": [
+    "Birkei Yosef",
+    "Birkei Yosef (Choshen Mishpat 25:26)",
+    "Birkei Yosef 186:4",
+    "Birkei Yosef 244:12",
+    "Birkei Yosef 340:12",
+    "Birkei Yosef 51:1",
+    "Birkei Yosef 85:10"
+   ]
+  },
+  {
+   "work": "Nitei Gavriel",
+   "tier": "MOD",
+   "halachipedia_citations": 117,
+   "citations": [
+    "Nitei Gavriel",
+    "Nite Gavriel 11:1",
+    "Nitei Gavriel (vol 2, 95:14)",
+    "Nitei Gavriel 10:7",
+    "Nitei Gavriel 130:28:44",
+    "Nitei Gavriel 1:9",
+    "Nitei Gavriel 50:12"
+   ]
+  },
+  {
+   "work": "Pri Chadash",
+   "tier": "PD",
+   "halachipedia_citations": 114,
+   "citations": [
+    "Pri Chadash",
+    "Pri Chadash (Yoreh Deah 116:1)",
+    "Pri Chadash 117:4",
+    "Pri Chadash 472:9",
+    "Pri Chadash 51",
+    "Pri Chadash 68",
+    "Pri Chadash OC 496:14"
+   ]
+  },
+  {
+   "work": "Chelkat Binyamin",
+   "tier": "MOD",
+   "halachipedia_citations": 109,
+   "citations": [
+    "Chelkat Binyamin",
+    "Chelkas Binyamin 186",
+    "Chelkat Binyamin 160:108",
+    "Chelkat Binyamin 160:79",
+    "Chelkat Binyamin 162:6",
+    "Chelkat Binyamin 173:31",
+    "Chelkat Binyamin 177:57"
+   ]
+  },
+  {
+   "work": "Taharat Habayit",
+   "tier": "MOD",
+   "halachipedia_citations": 108,
+   "citations": [
+    "Taharat Habayit",
+    "Taharat HaBayit (vol. 1 Siman 2 page 58, vol. 2 Siman 13 page 377",
+    "Taharat Habayit (vol. 2, pg. 108)",
+    "Taharat Habayit 4:3",
+    "Taharat Habayit v. 1 p. 334",
+    "Taharat Habayit v. 1 p. 6",
+    "Taharat Habayit v. 2 p. 57"
+   ]
+  },
+  {
+   "work": "Halichot Shlomo",
+   "tier": "MOD",
+   "halachipedia_citations": 102,
+   "citations": [
+    "Halichot Shlomo",
+    "Halichos Shelomo 2:11:16",
+    "Halichot Shlomo (vol 1, 5:10)",
+    "Halichot Shlomo 18:2",
+    "Halichot Shlomo 23:27",
+    "Halichot Shlomo 8:33",
+    "Halichot Shlomo p. 136"
+   ]
+  },
+  {
+   "work": "Minchat Yitzchak",
+   "tier": "MOD",
+   "halachipedia_citations": 98,
+   "citations": [
+    "Minchat Yitzchak",
+    "Minchas Yitzchak 2:43",
+    "Minchat Yitzchak (3:50)",
+    "Minchat Yitzchak 1:70",
+    "Minchat Yitzchak 3:38",
+    "Minchat Yitzchak 5:102",
+    "Minchat Yitzchak 7:85"
+   ]
+  },
+  {
+   "work": "Rivevot Efraim",
+   "tier": "MOD",
+   "halachipedia_citations": 88,
+   "citations": [
+    "Rivevot Efraim",
+    "Revivot Efraim",
+    "Rivevos Ephraim 6:76",
+    "Rivevot Efraim 2:125:8",
+    "Rivevot Efraim 5:43",
+    "Rivevot Ephraim 1:127",
+    "Rivevot Ephraim 7:239"
+   ]
+  },
+  {
+   "work": "Teshuvot VeHanhagot",
+   "tier": "MOD",
+   "halachipedia_citations": 68,
+   "citations": [
+    "Teshuvot VeHanhagot",
+    "Teshuvos V'Hanhagos 1:805",
+    "Teshuvot VeHanhagot 2:37",
+    "Teshuvot Vehanhagot 2:136",
+    "Teshuvot Vehanhagot 3:76",
+    "Teshuvot Vihanhagot 1:261",
+    "Teshuvot Vihanhagot 4:274:9"
+   ]
+  },
+  {
+   "work": "Tiltulei Shabbat",
+   "tier": "MOD",
+   "halachipedia_citations": 64,
+   "citations": [
+    "Tiltulei Shabbat",
+    "Tiltulei Shabbat (pg 31)",
+    "Tiltulei Shabbat (pg 43 note 25(4)",
+    "Tiltulei Shabbat (pg 55",
+    "Tiltulei Shabbat p. 147",
+    "Tiltulei Shabbat pp. 147-8"
+   ]
+  },
+  {
+   "work": "Minchat Shlomo",
+   "tier": "MOD",
+   "halachipedia_citations": 60,
+   "citations": [
+    "Minchat Shlomo",
+    "Minchas Shelomo 1:91:25",
+    "Minchat Shlomo (pages 85-88",
+    "Minchat Shlomo 1:27",
+    "Minchat Shlomo 1:91:13",
+    "Minchat Shlomo 2:124:4",
+    "Minchat Shlomo 2:68:14"
+   ]
+  },
+  {
+   "work": "Menuchat Ahava",
+   "tier": "MOD",
+   "halachipedia_citations": 56,
+   "citations": [
+    "Menuchat Ahava",
+    "Menchat Ahava v. 1 p. 333",
+    "Menuchat Ahava (vol 1, pg 234)",
+    "Menuchat Ahava (vol 2, 9:15, pg 304)",
+    "Menuchat Ahava 1:13:12",
+    "Menuchat Ahava 24:15-6",
+    "Menuchat Ahava 3:16:4"
+   ]
+  },
+  {
+   "work": "Chavot Daat",
+   "tier": "PD",
+   "halachipedia_citations": 54,
+   "citations": [
+    "Chavot Daat",
+    "Chavot Da'at",
+    "Chavot Daat 122",
+    "Chavot Daat 161:1",
+    "Chavot Daat 177:18",
+    "Chavot Daat 186:3",
+    "Chavot Daat 194:1"
+   ]
+  },
+  {
+   "work": "Orchot Shabbat",
+   "tier": "MOD",
+   "halachipedia_citations": 52,
+   "citations": [
+    "Orchot Shabbat",
+    "Orchos Shabbat 11:35",
+    "Orchot Shabbat (v. 3, p. 305)",
+    "Orchot Shabbat 1:6:18",
+    "Orchot Shabbat 6:18",
+    "Orchot Shabbat v. 2 p. 16",
+    "Orchot Shabbat v. 3 p. 29"
+   ]
+  },
+  {
+   "work": "Torat HaMoadim",
+   "tier": "MOD",
+   "halachipedia_citations": 45,
+   "citations": [
+    "Torat HaMoadim",
+    "Torat HaMoadim 3:8",
+    "Torat HaMoadim 5:1",
+    "Torat HaMoadim 5:25",
+    "Torat Hamoadim 11:5",
+    "Torat Hamoadim 5:19"
+   ]
+  },
+  {
+   "work": "Halichot Olam",
+   "tier": "MOD",
+   "halachipedia_citations": 43,
+   "citations": [
+    "Halichot Olam",
+    "Halichos Olom 7:page 102",
+    "Halichot Olam (vol 1 pg 59)",
+    "Halichot Olam 1:195",
+    "Halichot Olam 3:8",
+    "Halichot Olam v. 1 p. 166-8",
+    "Halichot Olam v. 7 p. 91"
+   ]
+  },
+  {
+   "work": "Ginzei Hakodesh",
+   "tier": "MOD",
+   "halachipedia_citations": 42,
+   "citations": [
+    "Ginzei Hakodesh",
+    "Ginizei HaKodesh 11:7",
+    "Ginzei Hakodesh 15:1",
+    "Ginzei Hakodesh 15:15",
+    "Ginzei Hakodesh 15:3",
+    "Ginzei Hakodesh 15:8",
+    "Ginzei Hakodesh 5:13"
+   ]
+  },
+  {
+   "work": "Shalmei Yehuda",
+   "tier": "MOD",
+   "halachipedia_citations": 41,
+   "citations": [
+    "Shalmei Yehuda",
+    "Shalmei Yehuda (p. 14)",
+    "Shalmei Yehuda (pg 19)",
+    "Shalmei Yehuda (pg 72,76)",
+    "Shalmei Yehuda 11:4 p. 180",
+    "Shalmei Yehuda 3:3 p. 63",
+    "Shalmei Yehuda 6:5"
+   ]
+  },
+  {
+   "work": "Mishpitei Aretz",
+   "tier": "MOD",
+   "halachipedia_citations": 36,
+   "citations": [
+    "Mishpitei Aretz",
+    "Mishpatei Aretz v. 3 p. 337",
+    "Mishpitei Aretz 12:5",
+    "Mishpitei Aretz 3:11 fn. 34",
+    "Mishpitei Aretz 8:10",
+    "Mishpitei Aretz 8:6",
+    "Mishpitei Aretz pg. 23 fn. 9"
+   ]
+  },
+  {
+   "work": "Beer Moshe",
+   "tier": "MOD",
+   "halachipedia_citations": 35,
+   "citations": [
+    "Beer Moshe",
+    "Be'er Moshe 3:1",
+    "Beer Moshe 1:61:2",
+    "Beer Moshe 2:92",
+    "Beer Moshe 4:41",
+    "Beer Moshe 5:122",
+    "Beer Moshe 6:6"
+   ]
+  },
+  {
+   "work": "Mishneh Halachot",
+   "tier": "MOD",
+   "halachipedia_citations": 33,
+   "citations": [
+    "Mishneh Halachot",
+    "Mishneh Halachos 11:111",
+    "Mishneh Halachot 14:191",
+    "Mishneh Halachot 3:40",
+    "Mishneh Halachot 6:123",
+    "Mishneh Halachot 6:78"
+   ]
+  },
+  {
+   "work": "Ishei Yisrael",
+   "tier": "MOD",
+   "halachipedia_citations": 32,
+   "citations": [
+    "Ishei Yisrael",
+    "Ishei Yisrael (16:6",
+    "Ishei Yisrael 13:34",
+    "Ishei Yisrael 24:38",
+    "Ishei Yisrael 2:33",
+    "Ishei Yisrael 39:68",
+    "Ishei Yisrael 5:27"
+   ]
+  },
+  {
+   "work": "Avnei Nezer",
+   "tier": "PD",
+   "halachipedia_citations": 32,
+   "citations": [
+    "Avnei Nezer",
+    "Avnei Neizer 199:10",
+    "Avnei Nezer (Orach Chaim 183)",
+    "Avnei Nezer CM 40.",
+    "Avnei Nezer OC 287",
+    "Avnei Nezer OC 403",
+    "Avnei Nezer Y.D. 92"
+   ]
+  },
+  {
+   "work": "Sdei Chemed",
+   "tier": "PD",
+   "halachipedia_citations": 32,
+   "citations": [
+    "Sdei Chemed",
+    "Sdei Chemed (v. 4",
+    "Sdei Chemed (v. 4, n. 38)",
+    "Sdei Chemed 5:page 277",
+    "Sdei Chemed v. 10 p. 54",
+    "Sdei Chemed vol 5 pg 260"
+   ]
+  },
+  {
+   "work": "Darkei Teshuva",
+   "tier": "PD",
+   "halachipedia_citations": 31,
+   "citations": [
+    "Darkei Teshuva",
+    "Darchei Teshuva 112:4",
+    "Darchei Teshuva 12",
+    "Darkei Teshuva 114:3",
+    "Darkei Teshuva 117:25",
+    "Darkei Teshuva 82:26",
+    "Darkei Teshuva 95:39"
+   ]
+  },
+  {
+   "work": "Sidrei Tahara",
+   "tier": "PD",
+   "halachipedia_citations": 30,
+   "citations": [
+    "Sidrei Tahara",
+    "Sidrei Tahara 189:12",
+    "Sidrei Tahara 190:93",
+    "Sidrei Tahara 193:3",
+    "Sidrei Tahara 195:7",
+    "Sidrei Tahara 196:42"
+   ]
+  },
+  {
+   "work": "Hagahot Maimoniyot",
+   "tier": "PD",
+   "halachipedia_citations": 29,
+   "citations": [
+    "Hagahot Maimoniyot",
+    "Hagahot Maimoniyot 11:1",
+    "Hagahot Maimoniyot 11:8",
+    "Hagahot Maimoniyot 30:6",
+    "Hagahot Maimoniyot 5:30",
+    "Hagahot Maimoniyot 6:1"
+   ]
+  },
+  {
+   "work": "Agur Bohalecha",
+   "tier": "MOD",
+   "halachipedia_citations": 29,
+   "citations": [
+    "Agur Bohalecha",
+    "Agur Bohalecha 13:16",
+    "Agur Bohalecha 1:15",
+    "Agur Bohalecha 1:8",
+    "Agur Bohalecha 6:1",
+    "Agur Bohalecha 7:3",
+    "Agur Bohalecha 9:12"
+   ]
+  },
+  {
+   "work": "Brit Yehuda",
+   "tier": "MOD",
+   "halachipedia_citations": 28,
+   "citations": [
+    "Brit Yehuda",
+    "Bris Yehuda 11: note 62",
+    "Brit Yehuda 10:36",
+    "Brit Yehuda 12:2",
+    "Brit Yehuda 20:3",
+    "Brit Yehuda 28:8",
+    "Brit Yehuda 2:42"
+   ]
+  },
+  {
+   "work": "Chut Shani",
+   "tier": "MOD",
+   "halachipedia_citations": 28,
+   "citations": [
+    "Chut Shani",
+    "Chut Hashani 3:1",
+    "Chut Shani (vol 2, p. 227)",
+    "Chut Shani 2:33-1",
+    "Chut Shani ch. 13",
+    "Chut Shani p. 216",
+    "Chut Shani pg. 303"
+   ]
+  },
+  {
+   "work": "Rabbenu Yerucham",
+   "tier": "PD",
+   "halachipedia_citations": 28,
+   "citations": [
+    "Rabbenu Yerucham",
+    "Rabbenu Yerucham (3:3)",
+    "Rabbenu Yerucham (pg 68c)",
+    "Rabbenu Yerucham 17:5",
+    "Rabbenu Yerucham 1:8",
+    "Rabbenu Yerucham 3:2.",
+    "Rabbenu Yerucham 5:4"
+   ]
+  },
+  {
+   "work": "Pitchei Choshen",
+   "tier": "MOD",
+   "halachipedia_citations": 28,
+   "citations": [
+    "Pitchei Choshen",
+    "Pitchei Choshen 10:2",
+    "Pitchei Choshen 3:1.15",
+    "Pitchei Choshen 3:1.4",
+    "Pitchei Choshen 3:1.7",
+    "Pitchei Choshen 3:2.2"
+   ]
+  },
+  {
+   "work": "Yismach Lev",
+   "tier": "MOD",
+   "halachipedia_citations": 27,
+   "citations": [
+    "Yismach Lev",
+    "Yismach Lev 251",
+    "Yismach Lev v. 1 p. 375 n. 86",
+    "Yismach Lev v. 4 p. 305",
+    "Yismach Lev v. 4 p. 308",
+    "Yismach Lev v. 4 p. 312",
+    "Yismach Lev v. 4 p. 320"
+   ]
+  },
+  {
+   "work": "Torat Ribbit",
+   "tier": "MOD",
+   "halachipedia_citations": 25,
+   "citations": [
+    "Torat Ribbit",
+    "Torat Ribbit 10:4",
+    "Torat Ribbit 10:79",
+    "Torat Ribbit 17:33",
+    "Torat Ribbit 27:3",
+    "Torat Ribbit 8:15",
+    "Torat Ribbit 8:4"
+   ]
+  },
+  {
+   "work": "Knesset Hagedola",
+   "tier": "PD",
+   "halachipedia_citations": 25,
+   "citations": [
+    "Knesset Hagedola",
+    "Kenesset HaGedolah",
+    "Knesset Gedolah",
+    "Knesset HaGedolah 1:1",
+    "Knesset Hagedola 248:16",
+    "Knesset Hagedola 84:52",
+    "Knesset Hagedolah"
+   ]
+  },
+  {
+   "work": "Maamar Mordechai",
+   "tier": "PD",
+   "halachipedia_citations": 24,
+   "citations": [
+    "Maamar Mordechai",
+    "Ma'amar Mordechai 273:1",
+    "Maamar Mordechai (645:4)",
+    "Maamar Mordechai 265:2",
+    "Maamar Mordechai 473:1",
+    "Maamar Mordechai 557",
+    "Maamar Mordechai 682:3"
+   ]
+  },
+  {
+   "work": "Otzar Haposkim",
+   "tier": "MOD",
+   "halachipedia_citations": 24,
+   "citations": [
+    "Otzar Haposkim",
+    "Otzar Haposkim 21:20:2",
+    "Otzar Haposkim 22:4:1",
+    "Otzar Haposkim 22:9:13",
+    "Otzar Haposkim 62:23",
+    "Otzar Haposkim 62:3:4"
+   ]
+  },
+  {
+   "work": "Chelkat Yakov",
+   "tier": "MOD",
+   "halachipedia_citations": 23,
+   "citations": [
+    "Chelkat Yakov",
+    "Chelkas Yaakov 4:41",
+    "Chelkat Yaakov 2:98",
+    "Chelkat Yaakov Yoreh Deah Siman 136",
+    "Chelkat Yakov 186",
+    "Chelkat Yakov 1:78",
+    "Chelkat Yakov OC 1:1"
+   ]
+  },
+  {
+   "work": "Mekor Chaim",
+   "tier": "PD",
+   "halachipedia_citations": 22,
+   "citations": [
+    "Mekor Chaim",
+    "Mekor Chaim (671:4)",
+    "Mekor Chaim 2:6",
+    "Mekor Chaim 440:3",
+    "Mekor Chaim 46:2",
+    "Mekor Chaim 694",
+    "Mekor Chaim OC 135"
+   ]
+  },
+  {
+   "work": "Ashrei Ha'ish",
+   "tier": "MOD",
+   "halachipedia_citations": 22,
+   "citations": [
+    "Ashrei Ha'ish",
+    "Ashrei Ha'ish 38:12",
+    "Ashrei Ha'ish 40:2",
+    "Ashrei Ha'ish 59:4",
+    "Ashrei Haish 2:18:20",
+    "Ashrei Haish 2:44:12",
+    "Ashrei Haish 3:54:16"
+   ]
+  },
+  {
+   "work": "Horah Brurah",
+   "tier": "MOD",
+   "halachipedia_citations": 22,
+   "citations": [
+    "Horah Brurah",
+    "Horaa Berura 160:56",
+    "Horah Brurah 159:4",
+    "Horah Brurah 168:13",
+    "Horah Brurah 174:4",
+    "Horah Brurah 88:9"
+   ]
+  },
+  {
+   "work": "Minchat Asher",
+   "tier": "MOD",
+   "halachipedia_citations": 21,
+   "citations": [
+    "Minchat Asher",
+    "Minchas Asher 1:25",
+    "Minchat Asher 1:115",
+    "Minchat Asher 1:32",
+    "Minchat Asher 2:39",
+    "Minchat Asher 3:35:1:3"
+   ]
+  },
+  {
+   "work": "Har Tzvi",
+   "tier": "MOD",
+   "halachipedia_citations": 21,
+   "citations": [
+    "Har Tzvi",
+    "Har Tzvi 1:10",
+    "Har Tzvi 1:127",
+    "Har Tzvi 1:6",
+    "Har Tzvi 2:18:5",
+    "Har Tzvi EH 4",
+    "Har Tzvi YD 126"
+   ]
+  },
+  {
+   "work": "Gesher Hachaim",
+   "tier": "PD",
+   "halachipedia_citations": 21,
+   "citations": [
+    "Gesher Hachaim",
+    "Gesher HaChaim 29:6",
+    "Gesher Hachaim 1:13:7",
+    "Gesher Hachaim 1:20:10",
+    "Gesher Hachaim 1:20:5:2",
+    "Gesher Hachaim v. 1 p. 326"
+   ]
+  },
+  {
+   "work": "Shulchan Shlomo",
+   "tier": "MOD",
+   "halachipedia_citations": 20,
+   "citations": [
+    "Shulchan Shlomo",
+    "Shulchan Shelomo 302:5",
+    "Shulchan Shlomo 292:1",
+    "Shulchan Shlomo 313:7",
+    "Shulchan Shlomo 328:4:3",
+    "Shulchan Shlomo 340:35"
+   ]
+  },
+  {
+   "work": "Amot Shel Halacha",
+   "tier": "MOD",
+   "halachipedia_citations": 20,
+   "citations": [
+    "Amot Shel Halacha"
+   ]
+  },
+  {
+   "work": "Maharam Shik",
+   "tier": "PD",
+   "halachipedia_citations": 19,
+   "citations": [
+    "Maharam Shik",
+    "Maharam Shick OC 85",
+    "Maharam Shik 370",
+    "Maharam Shik EH 1",
+    "Maharam Shik EH 149",
+    "Maharam Shik YD 161",
+    "Maharam Shik YD 368"
+   ]
+  },
+  {
+   "work": "Matnat Yado",
+   "tier": "MOD",
+   "halachipedia_citations": 19,
+   "citations": [
+    "Matnat Yado",
+    "Matnat Yado 18-19",
+    "Matnat Yado fn 52",
+    "Matnat Yado fn. 10",
+    "Matnat Yado fn. 24",
+    "Matnat Yado fn. 55",
+    "Matnat Yado fn. 71"
+   ]
+  },
+  {
+   "work": "Daat Torah",
+   "tier": "PD",
+   "halachipedia_citations": 18,
+   "citations": [
+    "Daat Torah",
+    "Daas Torah",
+    "Daat Torah (Siman 695)",
+    "Daat Torah 52",
+    "Daat Torah 664",
+    "Daat Torah 89:3",
+    "Da’as Torah 204"
+   ]
+  },
+  {
+   "work": "Nishmat Avraham",
+   "tier": "MOD",
+   "halachipedia_citations": 18,
+   "citations": [
+    "Nishmat Avraham",
+    "Nishmas Abraham page 324",
+    "Nishmas Avraham 1:pages 275-276",
+    "Nishmas Avraham 5:page 46",
+    "Nishmat Avraham 330:3",
+    "Nishmat Avraham 695",
+    "Nishmat Avraham Volume 5:4"
+   ]
+  },
+  {
+   "work": "Yafeh Lelev",
+   "tier": "PD",
+   "halachipedia_citations": 18,
+   "citations": [
+    "Yafeh Lelev",
+    "Yafeh L'lev",
+    "Yafeh LeLev Orach Chayim vol. 1 159:6",
+    "Yafeh Lelev 1:4:22",
+    "Yafeh Lelev 25:10",
+    "Yafeh Lelev 2:262:2",
+    "Yafeh Lelev EH 61:6"
+   ]
+  },
+  {
+   "work": "Maharam Chalavah",
+   "tier": "PD",
+   "halachipedia_citations": 18,
+   "citations": [
+    "Maharam Chalavah",
+    "Maharam Chalavah 45b",
+    "Maharam Chalavah 4a",
+    "Maharam Chalavah 6b s.v.",
+    "Maharam Chalavah 99b"
+   ]
+  },
+  {
+   "work": "Nefesh Harav",
+   "tier": "MOD",
+   "halachipedia_citations": 18,
+   "citations": [
+    "Nefesh Harav",
+    "Nefesh HaRav",
+    "Nefesh HaRav 191",
+    "Nefesh HaRav p. 281",
+    "Nefesh HaRav, p. 196",
+    "Nefesh Harav p. 217",
+    "Nefesh Harav pg. 123-124"
+   ]
+  },
+  {
+   "work": "Rokeach",
+   "tier": "PD",
+   "halachipedia_citations": 18,
+   "citations": [
+    "Rokeach",
+    "Roke'ach (299)",
+    "Roke'ach 366",
+    "Rokeach 320 pg 210",
+    "Rokeach 55",
+    "Rokei’ach"
+   ]
+  },
+  {
+   "work": "Ravyah",
+   "tier": "PD",
+   "halachipedia_citations": 17,
+   "citations": [
+    "Ravyah",
+    "Ra'avyah,",
+    "Ravya 563 page 284",
+    "Ravyah (",
+    "Ravyah 2:694",
+    "Ravyah 480",
+    "Ravyah 542"
+   ]
+  },
+  {
+   "work": "Yaskil Avdi",
+   "tier": "MOD",
+   "halachipedia_citations": 17,
+   "citations": [
+    "Yaskil Avdi",
+    "Yaskil Avdi 4:17:3",
+    "Yaskil Avdi 5:26",
+    "Yaskil Avdi 6:19:2",
+    "Yaskil Avdi 8:38:11",
+    "Yaskil Avdi EH 5:10:1:4",
+    "Yaskil Avdi Y.D. 5:9"
+   ]
+  },
+  {
+   "work": "Machzik Bracha",
+   "tier": "PD",
+   "halachipedia_citations": 17,
+   "citations": [
+    "Machzik Bracha",
+    "Machazik Beracha (Orach Chaim 231)",
+    "Machazik Bracha 1:1",
+    "Machzik Bracha 1:8",
+    "Machzik Bracha 302:2",
+    "Machzik Bracha 552:2",
+    "Machzik Bracha 84:41"
+   ]
+  }
+ ]
+}

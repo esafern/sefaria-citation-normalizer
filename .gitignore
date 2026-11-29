@@ -50,3 +50,5 @@ dist/
 # per-code-version answer caches (benchmark.py)
 pipeline/verify_cache.*.json
 pipeline/verify_cache.json
+pipeline/hp_triage.json
+pipeline/hp_review.csv

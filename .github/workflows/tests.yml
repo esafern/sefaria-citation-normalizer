@@ -20,4 +20,5 @@ jobs:
       - run: python demo/test_demo_offline.py
       - run: python test_cache_offline.py      # non-UTF-8 locale, stub files, outages
       - run: python test_api_offline.py        # the REST API, with a stand-in for Sefaria
+      - run: python test_hp_review_offline.py  # Halachipedia triage: names, twins, the spreadsheet round trip
       - run: citenorm-api --help

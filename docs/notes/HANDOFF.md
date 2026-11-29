@@ -70,6 +70,11 @@ Sefaria-Project issue #4150 links to evidence files on that branch. Don't move o
   `docs/known_wrong.json`. Answer caches are now named by `citenorm.code_fingerprint()`.
   `known-good` is set once the sample eval at HEAD finishes.
 
+**2026-11-27 (norm-builder):** full rescore on current code (mangled WRONG 156 -> 104, 163 links
+lost to unlinked; `docs/EVALUATION.md`), the absent-works trap (0 of 468 linked; in
+`release_check.py`), and the Halachipedia triage as a spreadsheet (see below). Where things
+stand and what's next: `STATE-norm-builder.md`.
+
 **Waiting on the owner:**
 1. ~~Code license~~: **MIT**, decided 2026-11-25; LICENSE added, v0.1.0 tagged and released.
 2. ~~Default conventions~~: **ship `common`** (decided 2026-11-25). `strict` stays available.
@@ -78,7 +83,8 @@ Sefaria-Project issue #4150 links to evidence files on that branch. Don't move o
    `dataset-v1` at 9b9bde6d; linked from the README, `docs/DATASET.md` and `data/README.md`.
 4. **Demo deploy:** paste the handoff message to girsa-demo-operator (in this session's
    transcript, and below); give the go there for the app and, separately, for the footer link.
-5. **Powered by Sefaria form:** once the demo is live, apply via Developer Settings, using the
+5. **Powered by Sefaria form:** once the demo is live, apply via the Formstack form (Developer
+   Settings is merged in Sefaria's code but not live: `/settings/developer` is 404 on 2026-11-29), using the
    draft answers in `docs/notes/POWERED-BY-SEFARIA.md` (live link: the demo URL).
 6. **Emails sent 2026-11-25** (by the owner): the title-data report to corrections@sefaria.org
    (rotated Mishneh Torah aliases, the stray "Drafting" title on the Mishnah Berurah, HTML in
@@ -97,6 +103,24 @@ Handoff message for girsa-demo-operator (paste into its pane):
 > color, so it doesn't draw attention from the video. That's a visible change: needs the
 > reviewer's go, and girsa-ui-steward may want to see the CSS line. No Powered-by badge on the
 > home page (the reviewer's ruling); the badge is only on the demo page.
+
+## Halachipedia triage: a spreadsheet, not a web page (2026-11-27)
+
+The 2026-08-18 plan (item 13 below, "Latest work") was a local web dashboard styled after
+yad-malachi's. **Dropped (owner, 2026-11-27):** citenorm is a library, a CLI and a REST API
+(and a tiny demo); a labeling tool for ~200 works doesn't need a UI. Instead:
+`pipeline/hp_triage.py` builds the queue (offline), `pipeline/hp_review.py export` writes
+`pipeline/hp_review.csv` to fill in a spreadsheet, and `hp_review.py import` appends the
+decisions to `data/hp_review_decisions.jsonl` (append-only, all or nothing, titles checked
+against Sefaria's title list). Measured on the full 640 pages: the top 200 works cover 65% of
+the 38,195 citations (the old prototype's ~16% was wrong).
+
+**If a UI is ever needed, it matches Mishmeret's "Quiet" look** (the reviewer's Board #28,
+2026-10-13: one system face at few sizes, neutral greys, 1px hairlines, colour only in small
+marks, dark mode; `~/work/mishmeret/mishmeret/board_server.py`), with the structural rules of
+`~/work/sefer-digitization-pipeline/review_frontend/STYLE.md` part B (colour tokens, no inline
+style, one panel layout). The yad-malachi paths below are stale: that repo is now
+`~/work/old-yad-malachi` (archived); its successor is `~/work/sefer-digitization-pipeline`.
 
 ## Status as of 2026-11-24 (superseded above)
 
@@ -249,7 +273,8 @@ A fresh sample eval on current code (`sample_eval.log`) is running.
 12. Push `main` and `next-work`; delete the two merged remote branches.
 
 **13. Older items, not touched in the 2026-11-23/24 sessions:**
-- **Halachipedia review dashboard.** Scope agreed 2026-08-18: a local review tool for the
+- **Halachipedia review dashboard** (superseded 2026-11-27: a spreadsheet instead, see
+  "Halachipedia triage" above). Scope agreed 2026-08-18: a local review tool for the
   ~8,789 Halachipedia citations that still don't resolve (`pipeline/hp_unresolved.json`),
   grouped by work name ("head") so a reviewer labels the most-cited works first. Look and
   feel copied from `~/work/yad-malachi/yad-malachi-pipeline` (stdlib HTTP server,

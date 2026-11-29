@@ -398,9 +398,15 @@ def evaluate():
     # a sample run) sharing one cache overwrite each other's entries on save, and a
     # cache filled by older code silently returns stale answers.
     from citenorm import code_fingerprint
+    import subprocess
     tag = os.path.splitext(os.path.basename(OUT))[0]
+    # Stamp the code at the start: a run takes hours, and reading the fingerprint or
+    # commit at the end labels the scores with whatever the files say by then.
+    fingerprint = code_fingerprint()
+    commit = subprocess.run(["git", "rev-parse", "--short=8", "HEAD"], cwd=ROOT,
+                            capture_output=True, text=True).stdout.strip()
     # one cache per output AND per version of the resolver code
-    cache = Cache(os.path.join(RAW, f"resolve_cache_{tag}.{code_fingerprint()}.json"))
+    cache = Cache(os.path.join(RAW, f"resolve_cache_{tag}.{fingerprint}.json"))
     pairs = json.load(open(OUT))["pairs"]
     tally = collections.defaultdict(collections.Counter)
     wrong = []
@@ -421,10 +427,7 @@ def evaluate():
             cache.save()
             print(f"  {i}/{len(pairs)}", flush=True)
     cache.save()
-    import subprocess
-    commit = subprocess.run(["git", "rev-parse", "--short=8", "HEAD"], cwd=ROOT,
-                            capture_output=True, text=True).stdout.strip()
-    stamp = {"commit": commit, "code_fingerprint": code_fingerprint(),
+    stamp = {"commit": commit, "code_fingerprint": fingerprint,
              "errors": dict(tally.get("errors", {}))}
     with open(OUT.replace(".json", "_scored.meta.json"), "w", encoding="utf-8") as f:
         json.dump(stamp, f, indent=1)
