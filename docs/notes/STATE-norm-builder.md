@@ -50,7 +50,8 @@ nothing merged or pushed (norm-operator's)._
    the owner's decisions (a work -> title map) to label citations.
 6. **Bare tractate names that need a spelling correction** (`Kesubos`, `Mesechtas Berochos`):
    measure; a change is the owner's mislink-risk decision.
-7. **Hebrew-script citations** (ROADMAP), from the Hebrew Wikipedia pairs.
+7. **Hebrew-script citations** (ROADMAP), from the Hebrew Wikipedia pairs; start from
+   `pipeline/link_readiness.py` (in scope for Hebrew cites, owner 2026-11-29).
 8. **Demo: show the reason for unlinked citations** (ROADMAP). Prepare only; girsa-demo-operator.
 
 Lower priority (owner, 2026-11-27): offline mode (`--offline`); cache commands.

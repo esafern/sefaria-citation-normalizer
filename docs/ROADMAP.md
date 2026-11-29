@@ -52,5 +52,7 @@ Sketch:
 ### Resolver
 
 - Multi-part works where the first number is the part (`Moreh Nevuchim 3:53:2` -> Guide, Part 3).
-- Hebrew-script citations (the Hebrew Wikipedia pairs are collected, not yet used).
+- Hebrew-script citations (the Hebrew Wikipedia pairs are collected, not yet used). Starting
+  point: `pipeline/link_readiness.py`, which already proposes and verifies Hebrew candidates
+  (`רש"י ז"ל בפ"ב דנדרים י"ט ב'` -> *Rashi on Nedarim 19b*; example in `data/link-readiness-demo.md`).
 - The private blog's port of the guards and rules (on hold).

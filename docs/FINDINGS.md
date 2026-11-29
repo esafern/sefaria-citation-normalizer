@@ -153,10 +153,9 @@ This is the "findings go back to the normalizer" point. The excursion was launch
 hunt absent works; it instead mapped a large **Hebrew normalization frontier**. Today's
 deterministic rules are English-facing (`-os/-as`, ArtScroll tails); classic Hebrew
 halacha needs a parallel Hebrew tier — chapter-name→daf and perek-name→masechet maps,
-and bare-work-name + surrounding-siman resolution. A link-readiness demo
-prototyped exactly this (`pipeline/link_readiness.py`: `רש"י ז"ל בפ"ב דנדרים`
-→ *Rashi on Nedarim 19b*, verified against the linker; removed with the Yad Malachi material on
-2026-11-29, still in git history at 69e1ce67); Wikisource shows the scale of
+and bare-work-name + surrounding-siman resolution. The project's **link-readiness demo
+already prototypes exactly this** (`pipeline/link_readiness.py`: `רש"י ז"ל בפ"ב דנדרים`
+→ *Rashi on Nedarim 19b*, verified against the linker); Wikisource shows the scale of
 text — the entire classic-Hebrew corpus — that such a tier would light up.
 
 ### A contemporary echo — a Hebrew halacha forum (reference-only scan)
