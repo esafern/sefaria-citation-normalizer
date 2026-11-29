@@ -20,6 +20,9 @@ ours or theirs, for a person to judge. They're not writer-chosen like the web pa
 
 Subcommands:
   extract       dump -> pipeline/sefaria_dump/{jastrow,linker}_pairs.json   (offline, bson needed)
+  index         dump -> pipeline/sefaria_dump/index_categories.json: each book's title -> its
+                   Sefaria category path (for the dataset's `categories` column; needs index.bson:
+                   tar xzf dump_small.tar.gz ./dump/sefaria/index.bson)
   sample N      -> pipeline/sefaria_dump/sample.json: N distinct texts, half from each source,
                    only ones worth testing (has a number, not 'Ib.', not already canonical)
   eval          resolve the sample (networked; cached, and Sefaria's answers memoized) and score
@@ -71,6 +74,17 @@ def extract():
         with open(os.path.join(DUMP, f"{name}_pairs.json"), "w", encoding="utf-8") as f:
             json.dump(rows, f, ensure_ascii=False)
         print(f"{name}: {len(rows)} pairs, {len({r['raw'] for r in rows})} distinct texts")
+
+
+def index_categories():
+    out = {}
+    for d in _bson_docs("index.bson"):
+        if d.get("title") and d.get("categories"):
+            out[d["title"]] = d["categories"]
+    path = os.path.join(DUMP, "index_categories.json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False)
+    print(f"{len(out)} books -> {path}")
 
 
 def worth_testing(raw, ref):
@@ -145,6 +159,8 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "extract":
         extract()
+    elif cmd == "index":
+        index_categories()
     elif cmd == "sample":
         sample(int(sys.argv[2]) if len(sys.argv) > 2 else 2000)
     elif cmd == "eval":
