@@ -10,6 +10,7 @@ benchmark (2026-11-23/24). Two kinds:
 
 Run: python3 test_rules_offline.py   (exit 1 on any failure)
 """
+import os
 import sys
 
 from citenorm.resolve import _keeps_all_words, _book_group, _guessed_something, _convention_used, _guard_reason, _guess_reason
@@ -144,6 +145,17 @@ REASONS = [
      "it picks a side of the Talmud page (a or b) the citation doesn't give"),
 ]
 # scoring
+# The web-pairs scorer's label-noise rule (pipeline/web_pairs._layer_noise): (raw, ours, gold, noise?)
+LAYER = [
+    # the writer named Tosafot (as "Tosfos") and we linked it; the link went to the daf
+    ("Tosfos Berachos 60b", "https://www.sefaria.org/Tosafot_on_Berakhot.60b", "Berakhot 60b:2", True),
+    ("Tosefos to Taanis 9a", "https://www.sefaria.org/Tosafot_on_Taanit.9a", "Taanit 9a:1", True),
+    # the writer named no work; we followed the convention and the link went to the Tur
+    ("YD 124:1", "https://www.sefaria.org/Shulchan_Arukh,_Yoreh_De'ah.124.1", "Tur, Yoreh De'ah 124:1", False),
+    # the writer named Tosafot and we dropped it: still wrong
+    ("Tosfot Avodah Zarah 11a", "https://www.sefaria.org/Avodah_Zarah.11a", "Tosafot on Avodah Zarah 11a:1", False),
+]
+
 SCORE = [
     ("https://www.sefaria.org/Shabbat.88", "Shabbat 88a", "coarser"),
     ("https://www.sefaria.org/Bava_Metzia.85b", "Bava Metzia 85a:23-85b:1", "coarser"),
@@ -178,12 +190,17 @@ def main():
     for raw, url, want in CONVENTION:
         if _convention_used(raw, url) != want:
             fails.append(f"CONVENTION {raw!r} -> {url}: expected {want}")
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "pipeline"))
+    from web_pairs import _layer_noise
+    for raw, url, gold, want in LAYER:
+        if _layer_noise(raw, url, gold) != want:
+            fails.append(f"LAYER {raw!r} -> {url} vs {gold!r}: expected label noise={want}")
     for url, label, want in SCORE:
         if classify(url, label) != want:
             fails.append(f"SCORE {url} vs {label!r}: expected {want}")
     if _book_group("bereishis") != "genesis" or _book_group("shoftim") is not None:
         fails.append("BOOKS: bereishis->genesis, shoftim excluded")
-    total = len(GUARD) + len(MUST) + len(MUST_NOT) + len(ORDER) + len(GUESSED) + len(CONVENTION) + len(REASONS) + len(SCORE) + 1
+    total = len(GUARD) + len(MUST) + len(MUST_NOT) + len(ORDER) + len(GUESSED) + len(CONVENTION) + len(REASONS) + len(SCORE) + len(LAYER) + 1
     for f in fails:
         print("FAIL", f)
     print(f"{total - len(fails)}/{total} passed")

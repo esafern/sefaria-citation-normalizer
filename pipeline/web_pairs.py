@@ -357,7 +357,7 @@ def _layer_noise(raw, url, gold):
     the commentary they were reading), not a mislink. If the raw DOES name the
     commentator ('Tosfot Avodah Zarah 11a') and we dropped it, it stays WRONG."""
     from benchmark import ref_tokens
-    from citenorm.resolve import _distinctive, _split_words, _matches_any
+    from citenorm.resolve import _distinctive, _split_words, _matches_any, _translit
     ours = " ".join(ref_tokens(url))
     g = " ".join(ref_tokens(gold))
     raw_words = _distinctive(_split_words(raw.replace('"', "").replace("\u201d", "")))  # Rash"i = Rashi
@@ -383,7 +383,14 @@ def _layer_noise(raw, url, gold):
         b2 = m.group(2)
         if not ((b2 + " ").startswith(base + " ") or (base + " ").startswith(b2 + " ")):
             continue
-        named = any(_matches_any(c, raw_words) for c in _distinctive(_split_words(m.group(1))))
+        # Did the writer name the commentator? Same consonants and first letter is enough
+        # here (Tosfos/Tosafot): this only decides how a link is scored, and the resolver's
+        # stricter matcher (which keeps Challah != Kallah) would call a correct
+        # "Tosfos Berachos 60b" -> Tosafot on Berakhot WRONG.
+        def said(c):
+            return _matches_any(c, raw_words) or any(
+                c[:1] == w[:1] and _translit(c)[0] == _translit(w)[0] for w in raw_words)
+        named = any(said(c) for c in _distinctive(_split_words(m.group(1))))
         # gold has a layer the writer never named -> label noise;
         # ours has a layer the writer DID name -> we're right, the link was coarse
         return (not named) if gold_is_layered else named
