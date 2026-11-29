@@ -249,7 +249,7 @@ A fresh sample eval on current code (`sample_eval.log`) is running.
    links, but Reddit's data terms restrict ML use.
 3. ~~When to post~~ **Posted 2026-11-24:** the #1016 comment, and the hyphen issue as #4150; no
    replies as of 2026-11-29. Still open: offering the PR. (Was: when to post the #1016 comment (and offer the PR); also whether to file a
-   separate issue for hyphenated titles being unreachable.
+   separate issue for hyphenated titles being unreachable.)
 4. **Repo license.** There is none; the committed web pairs are CC BY-SA.
 
 **Blocked on the blog repo (on hold by request):**
