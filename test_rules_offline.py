@@ -19,6 +19,19 @@ from benchmark import classify
 
 # (source, canonical title, should accept?, why)
 GUARD = [
+    # 2026-11-30: look-alikes the skeleton couldn't separate
+    ("Orach", "Rokeach", False, "leading vowel"),
+    ("Ohel", "Hall", False, "leading vowel"),
+    ("Tosfot Berakhot", "Tosefta Berakhot", False, "final vowel"),
+    ("Rosh", "Rash", False, "short word, different vowel"),
+    ("Megilla", "Megillah", True, "silent final h"),
+    ("Shabbos", "Shabbat", True, "kamatz a/o in a longer word"),
+    # tractate names, loosely but only against the 63 (and only when one fits)
+    ("Yuma", "Yoma", True, "u/o in a tractate name"),
+    ("Kiddusin", "Kiddushin", True, "s/sh in a tractate name"),
+    ("Baba Mesia", "Bava Metzia", True, "s/tz in a tractate name"),
+    ("Kelim", "Kilayim", False, "two tractates fit: strict"),
+    ("Kallah", "Challah", False, "kaf vs chet still"),
     # 2026-11-29: book names matched loosely, but only against the Tanakh's Hebrew names
     ("Yirmiya", "Jeremiah", True, "Yirmiya = Yirmiyahu"),
     ("Yechezkayl", "Ezekiel", True, "a respelled Yechezkel"),

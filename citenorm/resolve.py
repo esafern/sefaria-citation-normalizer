@@ -343,6 +343,24 @@ def _vowel_groups(k):
     return out
 
 
+def _same_shape(a, b):
+    """What the consonant skeleton and vowel classes can't see:
+      - a leading vowel: Orach is not Rokeach, Ohel is not Hall (both reduce to r-ch, h-l);
+      - a final vowel (a silent final h aside): Tosefta is not Tosfot, Megilla = Megillah;
+      - in a short word, the vowel itself: Rosh is not Rash (a and o share a class, which is
+        right for Ashkenazi kamatz in longer words: Shabbos = Shabbat)."""
+    def opens(w):
+        return w[:1] in "aeiou"
+
+    def closes(w):
+        return re.sub(r"(?<=[aeiou])h$", "", w)[-1:] in "aeiou"
+    if opens(a) != opens(b) or closes(a) != closes(b):
+        return False
+    if max(len(a), len(b)) <= 4 and re.sub(r"[^aeiou]", "", a) != re.sub(r"[^aeiou]", "", b):
+        return False
+    return True
+
+
 def _words_match(a, b):
     """Same word up to Hebrew transliteration (see _translit). Short words must
     match exactly. The ratio fallback is strict (0.9, same first letter): a
@@ -357,6 +375,8 @@ def _words_match(a, b):
         return quiet(a) == quiet(b)
     ca, _ = _translit(a)
     cb, _ = _translit(b)
+    if not _same_shape(a, b):
+        return False
     if ca == cb and _vowel_groups(a) == _vowel_groups(b):
         return True
     # Fallback for vowel-only differences (Tosfot/Tosafot): the consonants must be
@@ -429,6 +449,39 @@ def _book_group(k):
     return None
 
 
+# The words of the Mishnah's 63 tractate names, for a looser match than the general one
+# (Yuma = Yoma, Kiddusin = Kiddushin, Mesia = Metzia): vowels ignored and s/sh/t/tz alike, but
+# only against this fixed list, and only when exactly one tractate word fits (Kilayim/Kelim,
+# Shabbat/Sheviit/Shevuot collide that way and keep the strict match). LESSONS 7.
+_TRACTATE_WORDS = """berakhot peah demai kilayim sheviit terumot maasrot maaser sheni challah orlah bikkurim
+shabbat eruvin pesachim shekalim yoma sukkah beitzah rosh hashanah taanit megillah moed katan chagigah
+yevamot ketubot nedarim nazir sotah gittin kiddushin bava kamma metzia batra sanhedrin makkot shevuot
+eduyot avodah zarah avot horayot zevachim menachot chullin bekhorot arakhin temurah keritot meilah
+tamid middot kinnim kelim oholot negaim parah tahorot mikvaot niddah makhshirin zavim tevul yadayim
+oktzin""".split()
+_TRACTATE_SKELS = None
+
+
+def _tractate_skel(w):
+    c, _ = _translit(w)
+    return re.sub(r"[tSzs]", "s", c)
+
+
+def _tractate_word(k):
+    """The tractate-name word k stands for, if exactly one fits; else None."""
+    global _TRACTATE_SKELS
+    if len(k) < 4:
+        return None
+    if _TRACTATE_SKELS is None:
+        _TRACTATE_SKELS = {}
+        for w in _TRACTATE_WORDS:
+            if len(w) >= 4:
+                _TRACTATE_SKELS.setdefault(_tractate_skel(w), set()).add(w)
+    sk = _tractate_skel(k)
+    hit = _TRACTATE_SKELS.get(sk, set()) if len(sk) >= 2 else set()
+    return next(iter(hit)) if len(hit) == 1 and k[:1] == next(iter(hit))[:1] else None
+
+
 def _matches_any(k, keys, keys_are_title=True):
     """Does citation/title word k match any of keys? The Rambam name group is
     asymmetric: a citation's "Yad"/"Moses" may stand for the Rambam, but a title's
@@ -441,6 +494,9 @@ def _matches_any(k, keys, keys_are_title=True):
         return True
     bg = _book_group(k)
     if bg and any(_book_group(c) == bg for c in keys if c):
+        return True
+    tw = _tractate_word(k)
+    if tw and any(_tractate_word(c) == tw for c in keys if c):
         return True
     return any(_words_match(k, c) for c in keys if c)
 
