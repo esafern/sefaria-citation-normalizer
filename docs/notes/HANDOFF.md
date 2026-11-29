@@ -158,7 +158,7 @@ correctness test**; the benchmark has 32 circular rule-labeled rows (loose end 8
 - Sefaria case-sensitivity research: full 1,097-group check (0 divergent; 1,093/1,093
   miscasings fail; 18 lowercase + 24 hyphenated alt titles unreachable). Comment for issue
   #1016: `docs/upstream/issue-1016-comment.md`; draft PR: `docs/upstream/SEFARIA-CASE-SENSITIVITY-PR.md`.
-  **Neither posted.**
+  **Comment posted on #1016, 2026-11-24; the PR not offered yet.**
 - Branches: `0ctxcz` merged, `pd-index-submissions` updated and merged, `lw5947` deleted.
 
 ### Update, 2026-11-24 evening
@@ -247,7 +247,8 @@ A fresh sample eval on current code (`sample_eval.log`) is running.
    convention (~13% mislinks on this pattern) or leave bare sections unlinked.
 2. **Reddit** as a source (r/Judaism via the Arctic Shift research archive): useful
    links, but Reddit's data terms restrict ML use.
-3. **When to post** the #1016 comment (and offer the PR); also whether to file a
+3. ~~When to post~~ **Posted 2026-11-24:** the #1016 comment, and the hyphen issue as #4150; no
+   replies as of 2026-11-29. Still open: offering the PR. (Was: when to post the #1016 comment (and offer the PR); also whether to file a
    separate issue for hyphenated titles being unreachable.
 4. **Repo license.** There is none; the committed web pairs are CC BY-SA.
 

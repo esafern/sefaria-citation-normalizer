@@ -1,4 +1,5 @@
-<!-- Draft NEW issue for https://github.com/Sefaria/Sefaria-Project/issues (not posted).
+<!-- FILED as https://github.com/Sefaria/Sefaria-Project/issues/4150 on 2026-11-24 (esafern);
+     no reply as of 2026-11-29.
      Permalinks pinned to master @ c18cf5a (2026-11-23). Repro re-checked live 2026-11-25.
      Evidence: docs/upstream/evidence/hyphen_titles_results.json. Post everything below this comment. -->
 
