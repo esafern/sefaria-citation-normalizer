@@ -30,7 +30,6 @@ others remain in WRONG. See `docs/EVALUATION.md`.
 | `hp_review_decisions.jsonl` | (Created by the first import.) Human decisions naming each Halachipedia work's Sefaria title (or absent, depends, not a work), one line per decision, append-only. | `pipeline/hp_review.py import` from the triage spreadsheet. | CC BY-SA 4.0. |
 | `wikidata_deathdate_findings.json` | The death-year cross-check behind the public-domain split. | Wikidata (CC0) | CC0 |
 | `ANALYSIS.md`, `english_gap.json`, `MOST-CITED-ABSENT-BY-CORPUS.md` | Analyses built on the list: top works, genres, which present works lack English. | Our analysis | CC BY-SA 4.0 |
-| `CASE-YAD-MALACHI.md`, `images/`, `ocr-samples/` | A worked digitization case for the most-cited public-domain absent work. Images are page scans of public-domain printings (sources cited in the document) and one screenshot illustrating a broken citation. | As cited in the document | Text: CC BY-SA 4.0. Scans: public-domain works; respect each scan provider's terms. |
 
 ## Mining by-products in `pipeline/`
 
