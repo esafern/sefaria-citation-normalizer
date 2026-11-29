@@ -52,8 +52,10 @@ compare, read every new WRONG, keep or revert each fix by its numbers.
 3. **Sefaria HTTP 500 on some inputs:** `/api/name/Chizkuni, Bereshis 38:9` (and `Midrash Aggadah,
    Bereshit 9:3`, `Yalkut Shimoni on Shemot 417:1`, ...) always answers 500; the resolver takes it
    for an outage, so 10 pairs can never resolve. Fix: before raising `ResolverUnavailable`, probe a
-   known-good name; if that works, treat the candidate as not a reference. Also an upstream report
-   (`docs/upstream/`), owner's call when to send.
+   known-good name; if that works, treat the candidate as not a reference. Upstream issue drafted:
+   `docs/upstream/issue-alt-struct-500.md` (cause: a parasha alt-struct node of depth 0 has no
+   `refs`, so `get_ref_from_sections` raises AttributeError; the reader page 500s too). Not posted;
+   owner's call.
 4. **Multi-part works** (ROADMAP): `Moreh Nevuchim 3:53:2` -> Guide, Part 3.
 5. **Halachipedia triage, networked part:** `pipeline/hp_reresolve.py` (not written) marks the
    strings today's resolver links, so the sheet shows what is still unresolved per work; then use
