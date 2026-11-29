@@ -25,6 +25,7 @@ Subcommands:
                    tar xzf dump_small.tar.gz ./dump/sefaria/index.bson)
   sample N      -> pipeline/sefaria_dump/sample.json: N distinct texts, half from each source,
                    only ones worth testing (has a number, not 'Ib.', not already canonical)
+  rescore       score sample_scored.json again, no network (labels put in each book's main title)
   eval          resolve the sample (networked; cached, and Sefaria's answers memoized) and score
                    it like the web pairs -> sample_scored.json, the disagreements printed
 """
@@ -77,14 +78,80 @@ def extract():
 
 
 def index_categories():
-    out = {}
+    out, alt = {}, {}
     for d in _bson_docs("index.bson"):
-        if d.get("title") and d.get("categories"):
-            out[d["title"]] = d["categories"]
-    path = os.path.join(DUMP, "index_categories.json")
+        prim = d.get("title")
+        if prim and d.get("categories"):
+            out[prim] = d["categories"]
+        for t in (d.get("schema") or {}).get("titles", []) or []:
+            if t.get("lang") == "en" and t.get("text"):
+                alt.setdefault(t["text"], prim)
+        if prim:
+            alt.setdefault(prim, prim)
+    for name, obj in (("index_categories.json", out), ("index_titles.json", alt)):
+        with open(os.path.join(DUMP, name), "w", encoding="utf-8") as f:
+            json.dump(obj, f, ensure_ascii=False)
+    print(f"{len(out)} books, {len(alt)} English titles -> {DUMP}")
+
+
+def canonical_ref(ref, titles):
+    """Sefaria's labels sometimes use another of a book's titles ("Tosefta Kilaim 3:12",
+    "Bereishit Rabbah 96:5"); put the book's main title in front, as /api/name would."""
+    parts = re.split(r"(?<=[\w')])(?=[ ,])", ref)
+    for k in range(len(parts), 0, -1):
+        t = "".join(parts[:k]).strip()
+        if t in titles:
+            return titles[t] + ref[len("".join(parts[:k])):]
+    return ref
+
+
+def _titles():
+    path = os.path.join(DUMP, "index_titles.json")
+    if not os.path.exists(path):
+        raise SystemExit("no index_titles.json: run sefaria_pairs.py index (needs index.bson)")
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _score(rows):
+    """Score rows that already have our answer ('ours'); labels put in their main title."""
+    sys.path[:0] = [ROOT, HERE]
+    from benchmark import classify
+    from web_pairs import _layer_noise
+    titles = _titles()
+    tally = collections.defaultdict(collections.Counter)
+    for r in rows:
+        if "ours" not in r:
+            tally[r["source"]]["unavailable"] += 1
+            continue
+        label = canonical_ref(r["sefaria_ref"], titles)
+        k = classify(r["ours"], label)
+        if k == "WRONG" and _layer_noise(r["raw"], r["ours"], label):
+            k = "label_noise"
+        r["label"], r["outcome"] = label, k
+        tally[r["source"]][k] += 1
+    return tally
+
+
+def report(rows, tally):
+    for src, c in tally.items():
+        print(f"{src:8} n={sum(c.values())}: " + ", ".join(
+            f"{k} {c[k]}" for k in ("correct", "coarser", "finer", "label_noise", "WRONG", "unresolved",
+                                    "unavailable")))
+    for r in rows:
+        if r.get("outcome") == "WRONG":
+            print(f"  WRONG [{r['source']}] {r['raw']!r} -> {r['ours']}  (Sefaria: {r['label']})")
+
+
+def rescore():
+    """Score sample_scored.json again without asking Sefaria (labels, scoring rules changed)."""
+    path = os.path.join(DUMP, "sample_scored.json")
+    with open(path, encoding="utf-8") as f:
+        rows = json.load(f)
+    tally = _score(rows)
     with open(path, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False)
-    print(f"{len(out)} books -> {path}")
+        json.dump(rows, f, ensure_ascii=False, indent=1)
+    report(rows, tally)
 
 
 def worth_testing(raw, ref):
@@ -119,46 +186,34 @@ def sample(n, seed=20261129):
 def evaluate():
     sys.path[:0] = [ROOT, HERE]
     os.environ.setdefault("CITENORM_API_MEMO", os.path.join(HERE, "web_pairs_raw", "api_memo.json"))
-    from benchmark import classify
     from citenorm import code_fingerprint
     from citenorm.resolve import resolve, Cache, ResolverUnavailable, save_api_memo
-    from web_pairs import _layer_noise
     with open(os.path.join(DUMP, "sample.json"), encoding="utf-8") as f:
         rows = json.load(f)
     cache = Cache(os.path.join(DUMP, f"resolve_cache_sample.{code_fingerprint()}.json"))
-    tally = collections.defaultdict(collections.Counter)
     for i, r in enumerate(rows, 1):
         try:
-            url = resolve(r["raw"].translate(_SUPER), cache=cache, polite=0.3)
+            r["ours"] = resolve(r["raw"].translate(_SUPER), cache=cache, polite=0.3)
         except ResolverUnavailable:
-            tally[r["source"]]["unavailable"] += 1
             continue
-        k = classify(url, r["sefaria_ref"])
-        if k == "WRONG" and _layer_noise(r["raw"], url, r["sefaria_ref"]):
-            k = "label_noise"
-        r["ours"], r["outcome"] = url, k
-        tally[r["source"]][k] += 1
         if i % 25 == 0:
             cache.save()
             save_api_memo()
             print(f"  {i}/{len(rows)}", flush=True)
     cache.save()
     save_api_memo()
+    tally = _score(rows)
     with open(os.path.join(DUMP, "sample_scored.json"), "w", encoding="utf-8") as f:
         json.dump(rows, f, ensure_ascii=False, indent=1)
-    for src, c in tally.items():
-        print(f"{src:8} n={sum(c.values())}: " + ", ".join(
-            f"{k} {c[k]}" for k in ("correct", "coarser", "finer", "label_noise", "WRONG", "unresolved",
-                                    "unavailable")))
-    for r in rows:
-        if r.get("outcome") == "WRONG":
-            print(f"  WRONG [{r['source']}] {r['raw']!r} -> {r['ours']}  (Sefaria: {r['sefaria_ref']})")
+    report(rows, tally)
 
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "extract":
         extract()
+    elif cmd == "rescore":
+        rescore()
     elif cmd == "index":
         index_categories()
     elif cmd == "sample":

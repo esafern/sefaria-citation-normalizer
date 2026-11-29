@@ -46,6 +46,13 @@ compare, read every new WRONG, keep or revert each fix by its numbers.
   (outside sites citing Sefaria: where else to mine), Jastrow's abbreviation table
   (Sefaria-Data `lexicon/jastrow_refs.txt`, 149 entries: a fixed list for the academic register).
 
+**Jastrow/linker sample scored** (2026-11-29, code d409de7f37; labels put in each book's main
+title, `sefaria_pairs.py rescore`): Jastrow n=1000: correct 585, coarser 174, finer 1, WRONG 9,
+unlinked 226, unavailable 5. Linker n=1000: correct 757, coarser 27, finer 1, WRONG 0, unlinked 214.
+All 9 WRONG are one pattern, ours: "<midrash> to <ch>, <v>" (`Ruth R. to II, 15`,
+`Midr. Till. to Ps. CXVIII, 20`): the numbers are the verse it comments on, not the midrash's own
+section. Fix next (abstain on "to" + numbers for a midrash), measured with the memo.
+
 **Dataset v2** (prepared a2a40a0; owner said yes 2026-11-29): Mi Yodeya refresh mined (39 new
 pairs since 2026-11-24), Wikipedia refresh mining; then, after the rescore and the Jastrow eval,
 `verify` + `verify_he` (Sefaria), `export_dataset.py`. The review verdicts column joins when the
