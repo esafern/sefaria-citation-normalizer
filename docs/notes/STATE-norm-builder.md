@@ -60,6 +60,13 @@ mislink sheet is done. Upload: the owner's Hugging Face login; tag `dataset-v2`:
 Jastrow: used internally (eval, review sheet), not published. Publishing it: on hold (owner);
 the draft note is in `private/` (gitignored). Don't raise it unless the owner does.
 
+**Resolver changes since the running rescore's code (d409de7f37), all unmeasured** (built
+2026-11-30 while it ran; offline cases pass; the next full run, fast with the memo, decides each):
+6d464bd "<midrash> to <verse>" rejected (Jastrow's 9); a 500 on one input = not a reference
+(#4186). 146e461 multi-part works ("Moreh Nevuchim 3:53:2" -> Guide, Part 3). 3bdb905 + 2ed312c
+look-alikes kept apart (leading/final vowel, short-word vowel) and tractate names matched loosely
+against the 63 (Yuma, Kiddusin, Mesia).
+
 ## Next work, in order
 
 1. **Recover the 163 lost links safely** (first fixes in f87d833, measuring; not yet tried:
