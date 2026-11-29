@@ -50,8 +50,8 @@ compare, read every new WRONG, keep or revert each fix by its numbers.
 pairs since 2026-11-24), Wikipedia refresh mining; then, after the rescore and the Jastrow eval,
 `verify` + `verify_he` (Sefaria), `export_dataset.py`. The review verdicts column joins when the
 mislink sheet is done. Upload: the owner's Hugging Face login; tag `dataset-v2`: norm-operator.
-Jastrow as its own dataset waits on Sefaria's answer: draft note in `private/` (gitignored,
-`email-sefaria-jastrow-dataset.txt`, to developers@sefaria.org), owner to send.
+Jastrow: used internally (eval, review sheet), not published. Publishing it: on hold (owner);
+the draft note is in `private/` (gitignored). Don't raise it unless the owner does.
 
 ## Next work, in order
 
@@ -79,7 +79,7 @@ Jastrow as its own dataset waits on Sefaria's answer: draft note in `private/` (
    `refs`, so `get_ref_from_sections` raises AttributeError; the reader page 500s too). Widened
    2026-11-29: 1,107 indexes have such nodes (Psalms' books, Shulchan Arukh topics, Chizkuni, ...),
    and on depth-1 nodes extra numbers are dropped silently: `Genesis, Noach 6:9` -> Genesis 9:18-10:32.
-   Not posted; owner's call.
+   **Filed as #4186** (2026-11-29, by the owner).
 4. **Multi-part works** (ROADMAP): `Moreh Nevuchim 3:53:2` -> Guide, Part 3.
 5. **Halachipedia triage, networked part:** `pipeline/hp_reresolve.py` (not written) marks the
    strings today's resolver links, so the sheet shows what is still unresolved per work; then use

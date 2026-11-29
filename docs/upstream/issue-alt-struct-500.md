@@ -1,4 +1,4 @@
-<!-- Draft NEW issue for https://github.com/Sefaria/Sefaria-Project/issues (NOT POSTED).
+<!-- FILED as https://github.com/Sefaria/Sefaria-Project/issues/4186 on 2026-11-29 (esafern).
      Permalinks pinned to master @ 45445db (2026-11-29). Repro checked live 2026-11-29.
      Scope from Sefaria's developer database dump of 2026-11-29 (index collection): 1,107 indexes
      have alternate-structure nodes of depth 0.
