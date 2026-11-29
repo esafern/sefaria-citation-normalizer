@@ -57,6 +57,13 @@ Gaps a reviewer or a first-time visitor would hit:
 - **Open policy decisions 1, 5 and 6** (bare sections, Mishnah convention, short aliases) are
   currently hard-wired.
 
+## Status (2026-11-29)
+
+Applied (Formstack form, by the owner); no reply yet. Live link: https://girsa.net/cite/ (the
+demo, on the Girsa site). GitHub page: description, homepage and topics set. One-page method:
+`docs/METHOD.md`. Yad Malachi digitization material removed (out of scope); the link-readiness
+prototype stays (Hebrew citations). Open from the plan below: 12 (MCP tool / linker pre-pass).
+
 ## Progress (2026-11-25)
 
 Done: 1 (merge), 2 (data licenses, data README; the code license awaits the owner's choice), 3

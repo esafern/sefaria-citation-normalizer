@@ -81,15 +81,15 @@ stand and what's next: `STATE-norm-builder.md`.
 3. ~~Hugging Face upload~~: **published 2026-11-25**,
    https://huggingface.co/datasets/esafern/torah-citations-to-sefaria (revision 12906d3e), tagged
    `dataset-v1` at 9b9bde6d; linked from the README, `docs/DATASET.md` and `data/README.md`.
-4. **Demo deploy:** paste the handoff message to girsa-demo-operator (in this session's
-   transcript, and below); give the go there for the app and, separately, for the footer link.
-5. **Powered by Sefaria form:** once the demo is live, apply via the Formstack form (Developer
-   Settings is merged in Sefaria's code but not live: `/settings/developer` is 404 on 2026-11-29), using the
-   draft answers in `docs/notes/POWERED-BY-SEFARIA.md` (live link: the demo URL).
+4. ~~Demo deploy~~: **live** at https://girsa.net/cite/, linked from the Girsa home page
+   (checked 2026-11-29).
+5. ~~Powered by Sefaria form~~: **submitted** (Formstack form, by the owner; no reply as of
+   2026-11-29). Developer Settings, the new route, is merged in Sefaria's code but not live
+   (`/settings/developer` is 404 on 2026-11-29).
 6. **Emails sent 2026-11-25** (by the owner): the title-data report to corrections@sefaria.org
    (rotated Mishneh Torah aliases, the stray "Drafting" title on the Mishnah Berurah, HTML in
    titles, lowercase-initial titles) and the conventions letter to developers@sefaria.org. Drafts
-   kept locally in `private/`. Watch for replies; a reply from developers@ may settle the
+   kept locally in `private/`. No replies as of 2026-11-29. Watch for them; a reply from developers@ may settle the
    conventions question for good (current default: `common`).
 7. The open items from 2026-11-24 below still stand (emails to send, the #1016 comment's raw
    HTML, the blog port).
@@ -277,7 +277,7 @@ A fresh sample eval on current code (`sample_eval.log`) is running.
   "Halachipedia triage" above). Scope agreed 2026-08-18: a local review tool for the
   ~8,789 Halachipedia citations that still don't resolve (`pipeline/hp_unresolved.json`),
   grouped by work name ("head") so a reviewer labels the most-cited works first. Look and
-  feel copied from `~/work/yad-malachi/yad-malachi-pipeline` (stdlib HTTP server,
+  feel copied from yad-malachi's review pipeline (now `~/work/old-yad-malachi`, archived; stdlib HTTP server,
   append-only JSONL decisions, vanilla JS frontend). Not built. The head-extraction
   prototype lived in a temp scratchpad and is gone, and it measured the top 200 heads
   covering ~16% of citations (not the ~40% first estimated). Why it still matters:
@@ -512,7 +512,7 @@ the blog repo's `HANDOFF.md`, "Correction (2026-08-16)" note.
 - **HP triage review dashboard — scope decided, not built.** Owner confirmed
   (2026-08-18): review target is the Halachipedia unresolved-citation triage
   queue (the tier-2 design plan's "~200 top-frequency heads cover 40%"
-  concrete next task), styled after `~/work/yad-malachi/yad-malachi-pipeline`'s
+  concrete next task), styled after yad-malachi's (now `~/work/old-yad-malachi`, archived)
   review dashboard pattern — explicitly "don't reinvent the wheel, use a
   familiar look and feel". That pattern, read directly from the source: a
   stdlib-only local HTTP server (`review_server.py`, `ThreadingHTTPServer`, no
@@ -829,9 +829,12 @@ author-specific, by design, to avoid one-author overfitting.
 ## Quick orientation
 
 ```bash
-python3 test_rules_offline.py              # 67 offline regression cases (no network); must pass
-python3 benchmark.py --strict              # correctness vs the verified dataset; must show WRONG 0
-python3 test_shared_dialect.py             # diff-check vs the blog repo's vendored copy
+python3 test_rules_offline.py              # 108 offline regression cases (no network); must pass
+python3 test_cache_offline.py; python3 test_api_offline.py; python3 demo/test_demo_offline.py
+python3 test_hp_review_offline.py          # Halachipedia triage sheet round trip
+python3 benchmark.py --strict              # networked; must show WRONG 0
+python3 test_absent_trap.py                # networked; works Sefaria lacks stay unlinked
+python3 release_check.py                   # all of the above + the web sample at HEAD's code
+python3 test_shared_dialect.py             # diff-check vs the blog repo's vendored copy (skips without it)
 python3 pipeline/build_final.py            # rebuild the most-wanted list (uses work_frequency.json)
-python3 -c "import json;print(len(json.load(open('data/citation_dataset.json'))))"  # 139
 ```
