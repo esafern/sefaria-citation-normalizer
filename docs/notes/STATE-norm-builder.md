@@ -64,7 +64,7 @@ Before a long networked run: keep the laptop awake for its lifetime
 
 - Tier 2 (HANDOFF 1c): waits on the owner's decision whether "never mislinked" stays inviolable.
 - Blog-repo port and its 43-citation coverage regression (HANDOFF 1d, ROADMAP): on hold, and
-  `~/work/rav-shvat-blog` is foreign to this role.
+  the blog repo is foreign to this role.
 - API deployment, demo deployment, tags, pushes: norm-operator / girsa-demo-operator / owner.
 - Most-wanted list (HANDOFF 2): done; the Wikidata death-date check is worth rerunning
   periodically, no date set.

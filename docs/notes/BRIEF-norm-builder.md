@@ -33,7 +33,8 @@ As needed: `docs/EVALUATION.md`, `docs/API.md`, `docs/RELEASING.md` (tags and wh
   `prod`) are not this role's to set; see `docs/RELEASING.md`.
 - Deploys (the girsa.net demo, the REST API) are not this role's: prepare the archive, checks and
   instructions, then hand off (LESSONS 18).
-- `~/work/rav-shvat-blog` (the private blog repo) is foreign: don't touch it.
+- The private blog repo (listed as foreign in `.mishmeret/config.json`) is not this role's:
+  don't touch it, and don't name it in this public repo.
 
 ## What this project is
 

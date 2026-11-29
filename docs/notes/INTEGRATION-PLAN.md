@@ -54,7 +54,7 @@ Two independently-maintained citation linkers exist:
    itself; needs network or cache to produce a link. General-purpose, no per-work
    whitelist, the intended eventual Sefaria contribution.
 2. **The blog repo** (`the blog repo's pipeline/sefaria_linker/`) — a private repo
-   building Rav Ari Shvat's Torah blog. Contains **two different designs**:
+   building a Torah blog. Contains **two different designs**:
    - `offline.py` — hardcoded per-work regex → URL construction (`TALMUD`, `TANACH`,
      `RAMBAM` dicts, qualified-tractate handling, dual commentary+base linking). No
      network, ever. **This is what actually runs** — `pipeline/sefaria.py` calls only
