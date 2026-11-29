@@ -31,6 +31,21 @@ PID 87953 (caffeinate holds the laptop awake for its life), log
 (`pipeline/web_pairs_raw/api_memo.json`), so later reruns take minutes, not hours. When it ends:
 compare, read every new WRONG, keep or revert each fix by its numbers.
 
+**Queued after it (one Sefaria job at a time):**
+- `python3 pipeline/sefaria_pairs.py eval`: 2,000 citations with Sefaria's own answers, from
+  Sefaria's developer database dump (2.7 GB, `pipeline/sefaria_dump/`, gitignored): 1,000 from
+  Jastrow's dictionary (96,691 linked citations, 1903 academic shorthand: `Y. Sabb. III, 6a`,
+  `Targ. Y. Gen. XIX, 6`) and 1,000 from Sefaria's linker output on its English library (485,670
+  spans). Labels are Sefaria's readings, partly machine-made: disagreements are mislink candidates.
+- Then the owner's review sheet of mislink candidates (owner, 2026-11-29: "mislinks - where the
+  text given doesn't align with the link given"): (A) the web-pair WRONGs (ours vs the writer's link,
+  which matches the text?), plus the Jastrow/linker disagreements; (B) Halachipedia links reached
+  by a guess-prone route (a suggestion, the title list, a convention), with the footnote for
+  context. Replaces the work-title sheet (`pipeline/hp_review.csv`, dropped: mostly non-decisions).
+- Also in the dump for later: 2.36M Hebrew linker spans (Hebrew-script citations), `webpages`
+  (outside sites citing Sefaria: where else to mine), Jastrow's abbreviation table
+  (Sefaria-Data `lexicon/jastrow_refs.txt`, 149 entries: a fixed list for the academic register).
+
 ## Next work, in order
 
 1. **Recover the 163 lost links safely** (first fixes in f87d833, measuring; not yet tried:

@@ -52,3 +52,6 @@ pipeline/verify_cache.*.json
 pipeline/verify_cache.json
 pipeline/hp_triage.json
 pipeline/hp_review.csv
+
+# Sefaria developer database dump (2.7 GB; storage.googleapis.com/sefaria-mongo-backup)
+pipeline/sefaria_dump/

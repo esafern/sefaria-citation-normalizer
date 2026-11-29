@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""Labeled citations from Sefaria's own data: Jastrow's dictionary and Sefaria's linker output.
+
+Source: Sefaria's developer database dump, public and refreshed daily (2.7 GB; the file their
+own standalone Docker image downloads):
+  https://storage.googleapis.com/sefaria-mongo-backup/dump_small.tar.gz
+Unpack only what this needs into pipeline/sefaria_dump/ (gitignored):
+  tar xzf dump_small.tar.gz ./dump/sefaria/lexicon_entry.bson ./dump/sefaria/marked_up_text_chunks.bson
+Reading BSON needs pymongo's `bson` (development only, never a citenorm dependency):
+  python3 -m venv /tmp/dumpvenv && /tmp/dumpvenv/bin/pip install pymongo
+  /tmp/dumpvenv/bin/python pipeline/sefaria_pairs.py extract
+
+Two sources, both "text as printed -> the reference Sefaria links it to":
+  jastrow  links inside Jastrow's dictionary entries (lexicon_entry): 1903 academic shorthand,
+           'Y. Sabb. III, 6a' -> Jerusalem Talmud Shabbat 3:3:10, 'Koh. R. to VII, 11'.
+  linker   English citation spans Sefaria's linker resolved in its own library
+           (marked_up_text_chunks): 'Shmuel II 19:36' -> II Samuel 19:36, with the citing ref.
+The labels are Sefaria's readings, partly machine-made: a disagreement is a candidate mislink,
+ours or theirs, for a person to judge. They're not writer-chosen like the web pairs.
+
+Subcommands:
+  extract       dump -> pipeline/sefaria_dump/{jastrow,linker}_pairs.json   (offline, bson needed)
+  sample N      -> pipeline/sefaria_dump/sample.json: N distinct texts, half from each source,
+                   only ones worth testing (has a number, not 'Ib.', not already canonical)
+  eval          resolve the sample (networked; cached, and Sefaria's answers memoized) and score
+                   it like the web pairs -> sample_scored.json, the disagreements printed
+"""
+import collections
+import json
+import os
+import random
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+DUMP = os.path.join(HERE, "sefaria_dump")
+BSON_DIR = os.path.join(DUMP, "dump", "sefaria")
+_LINK = re.compile(r'<a[^>]*data-ref="([^"]*)"[^>]*>(.*?)</a>', re.S)
+_SUPER = str.maketrans("\u1d43\u1d47\u1d9c\u1d48", "abcd")       # Jastrow's superscript a-d
+
+
+def _bson_docs(name):
+    import bson                                              # pymongo's; see the docstring
+    with open(os.path.join(BSON_DIR, name), "rb") as f:
+        yield from bson.decode_file_iter(f)
+
+
+def _clean(t):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", t)).strip()
+
+
+def extract():
+    jastrow = []
+    for d in _bson_docs("lexicon_entry.bson"):
+        if d.get("parent_lexicon") != "Jastrow Dictionary":
+            continue
+        t = json.dumps(d.get("content", {}), ensure_ascii=False).replace('\\"', '"')
+        for ref, txt in _LINK.findall(t):
+            if not ref.startswith("Jastrow"):
+                jastrow.append({"raw": _clean(txt), "sefaria_ref": ref, "where": d.get("headword")})
+    linker = []
+    for d in _bson_docs("marked_up_text_chunks.bson"):
+        if d.get("language") != "en":
+            continue
+        for s in d.get("spans", []):
+            if s.get("type") == "citation" and s.get("ref"):
+                linker.append({"raw": _clean(s.get("text") or ""), "sefaria_ref": s["ref"],
+                               "where": d.get("ref"), "version": d.get("versionTitle")})
+    for name, rows in (("jastrow", jastrow), ("linker", linker)):
+        with open(os.path.join(DUMP, f"{name}_pairs.json"), "w", encoding="utf-8") as f:
+            json.dump(rows, f, ensure_ascii=False)
+        print(f"{name}: {len(rows)} pairs, {len({r['raw'] for r in rows})} distinct texts")
+
+
+def worth_testing(raw, ref):
+    """A citation worth resolving: has a number, starts with a word, isn't 'Ib.'/'ibid' (needs
+    the previous citation), and isn't already Sefaria's own form of the reference."""
+    r = raw.translate(_SUPER)
+    if not re.search(r"\d|\b[IVXL]+\b", r) or re.match(r"^\s*(?:ib\.?|ibid\.?)\b", r, re.I):
+        return False
+    if not re.match(r"^[A-Za-z\u1e00-\u1eff]", r):    # 'IV), 5': a fragment, its work said earlier
+        return False
+    title = re.split(r"\s\d", ref)[0]
+    return not r.startswith(title)
+
+
+def sample(n, seed=20261129):
+    out = []
+    for name in ("jastrow", "linker"):
+        with open(os.path.join(DUMP, f"{name}_pairs.json"), encoding="utf-8") as f:
+            rows = json.load(f)
+        first = {}
+        for r in rows:                                     # one row per distinct text
+            if r["raw"] not in first and worth_testing(r["raw"], r["sefaria_ref"]):
+                first[r["raw"]] = dict(r, source=name)
+        pool = sorted(first.values(), key=lambda r: r["raw"])
+        random.Random(seed).shuffle(pool)
+        out += pool[: n // 2]
+        print(f"{name}: {len(first)} distinct texts worth testing; sampled {min(n // 2, len(pool))}")
+    with open(os.path.join(DUMP, "sample.json"), "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+
+
+def evaluate():
+    sys.path[:0] = [ROOT, HERE]
+    os.environ.setdefault("CITENORM_API_MEMO", os.path.join(HERE, "web_pairs_raw", "api_memo.json"))
+    from benchmark import classify
+    from citenorm import code_fingerprint
+    from citenorm.resolve import resolve, Cache, ResolverUnavailable, save_api_memo
+    from web_pairs import _layer_noise
+    with open(os.path.join(DUMP, "sample.json"), encoding="utf-8") as f:
+        rows = json.load(f)
+    cache = Cache(os.path.join(DUMP, f"resolve_cache_sample.{code_fingerprint()}.json"))
+    tally = collections.defaultdict(collections.Counter)
+    for i, r in enumerate(rows, 1):
+        try:
+            url = resolve(r["raw"].translate(_SUPER), cache=cache, polite=0.3)
+        except ResolverUnavailable:
+            tally[r["source"]]["unavailable"] += 1
+            continue
+        k = classify(url, r["sefaria_ref"])
+        if k == "WRONG" and _layer_noise(r["raw"], url, r["sefaria_ref"]):
+            k = "label_noise"
+        r["ours"], r["outcome"] = url, k
+        tally[r["source"]][k] += 1
+        if i % 25 == 0:
+            cache.save()
+            save_api_memo()
+            print(f"  {i}/{len(rows)}", flush=True)
+    cache.save()
+    save_api_memo()
+    with open(os.path.join(DUMP, "sample_scored.json"), "w", encoding="utf-8") as f:
+        json.dump(rows, f, ensure_ascii=False, indent=1)
+    for src, c in tally.items():
+        print(f"{src:8} n={sum(c.values())}: " + ", ".join(
+            f"{k} {c[k]}" for k in ("correct", "coarser", "finer", "label_noise", "WRONG", "unresolved",
+                                    "unavailable")))
+    for r in rows:
+        if r.get("outcome") == "WRONG":
+            print(f"  WRONG [{r['source']}] {r['raw']!r} -> {r['ours']}  (Sefaria: {r['sefaria_ref']})")
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+    if cmd == "extract":
+        extract()
+    elif cmd == "sample":
+        sample(int(sys.argv[2]) if len(sys.argv) > 2 else 2000)
+    elif cmd == "eval":
+        evaluate()
+    else:
+        print(__doc__)
