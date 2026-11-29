@@ -8,9 +8,15 @@ Sources: developers.sefaria.org ("Projects Powered By Sefaria", "Project Accepta
 
 1. **Showcase:** https://powered-by.sefaria.org (about 180 projects). It's curated: "Use of
    Sefaria's API or data does not automatically result in inclusion."
-2. **How to apply (new this month):** sefaria.org account -> Settings -> **Developer Settings** ->
-   create a project (this is also where API keys now live) -> **"Publish your project"**. The old
-   Formstack form is being retired; existing listings were migrated on 2026-11-19.
+2. **How to apply: the Formstack form, for now** (checked live 2026-11-29). An earlier version of
+   this note said to apply through sefaria.org -> Settings -> Developer Settings -> "Publish your
+   project", with the Formstack form retired. **That was wrong:** it was read from Sefaria's code
+   (PRs #4042, #4100, #4101, merged to master 2026-11-19/24), not from the live site. On
+   2026-11-29 `https://www.sefaria.org/settings/developer` answers 404 (while `/settings/account`
+   exists), so Developer Settings is merged but not deployed. developers.sefaria.org's
+   "Projects Powered By Sefaria" page now shows only the showcase banner, no instructions. Until
+   Developer Settings is live, use the Formstack form. The new form's questions (item 3) come from
+   the same code, so they show what Sefaria will ask, not necessarily what the Formstack form asks.
 3. **What the form asks** (from the data model): project name, **live link**, source-code URL,
    description, why you built it, category, which Sefaria tools you used (Sefaria API, Linker, MCP,
    ...), reach (number of users, or "proof of concept"), an image, whether you show the Powered-by

@@ -83,7 +83,8 @@ stand and what's next: `STATE-norm-builder.md`.
    `dataset-v1` at 9b9bde6d; linked from the README, `docs/DATASET.md` and `data/README.md`.
 4. **Demo deploy:** paste the handoff message to girsa-demo-operator (in this session's
    transcript, and below); give the go there for the app and, separately, for the footer link.
-5. **Powered by Sefaria form:** once the demo is live, apply via Developer Settings, using the
+5. **Powered by Sefaria form:** once the demo is live, apply via the Formstack form (Developer
+   Settings is merged in Sefaria's code but not live: `/settings/developer` is 404 on 2026-11-29), using the
    draft answers in `docs/notes/POWERED-BY-SEFARIA.md` (live link: the demo URL).
 6. **Emails sent 2026-11-25** (by the owner): the title-data report to corrections@sefaria.org
    (rotated Mishneh Torah aliases, the stray "Drafting" title on the Mishnah Berurah, HTML in
