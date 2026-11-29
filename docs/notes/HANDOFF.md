@@ -19,8 +19,7 @@ deterministically with no model at link time.
 
 ## Current status (2026-11-25): public-release polish, start here
 
-The repo was polished for public use and a Powered by Sefaria listing (plan:
-`docs/notes/POWERED-BY-SEFARIA.md`). All on `main`; `next-work` is **frozen** at 53d166a because
+The repo was polished for public use. All on `main`; `next-work` is **frozen** at 53d166a because
 Sefaria-Project issue #4150 links to evidence files on that branch. Don't move or delete it.
 
 **Done 2026-11-25:**
@@ -83,16 +82,9 @@ stand and what's next: `STATE-norm-builder.md`.
    `dataset-v1` at 9b9bde6d; linked from the README, `docs/DATASET.md` and `data/README.md`.
 4. ~~Demo deploy~~: **live** at https://girsa.net/cite/, linked from the Girsa home page
    (checked 2026-11-29).
-5. ~~Powered by Sefaria form~~: **submitted** (Formstack form, by the owner; no reply as of
-   2026-11-29). Developer Settings, the new route, is merged in Sefaria's code but not live
-   (`/settings/developer` is 404 on 2026-11-29).
-6. **Emails sent 2026-11-25** (by the owner): the title-data report to corrections@sefaria.org
-   (rotated Mishneh Torah aliases, the stray "Drafting" title on the Mishnah Berurah, HTML in
-   titles, lowercase-initial titles) and the conventions letter to developers@sefaria.org. Drafts
-   kept locally in `private/`. No replies as of 2026-11-29. Watch for them; a reply from developers@ may settle the
-   conventions question for good (current default: `common`).
-7. The open items from 2026-11-24 below still stand (emails to send, the #1016 comment's raw
-   HTML, the blog port).
+5. ~~Powered by Sefaria~~: applied (by the owner). Details: the owner's private notes.
+6. Correspondence with outside orgs: the owner's; private notes.
+7. The open items from 2026-11-24 below still stand (the blog port).
 
 Handoff message for girsa-demo-operator (paste into its pane):
 
@@ -247,9 +239,7 @@ A fresh sample eval on current code (`sample_eval.log`) is running.
    convention (~13% mislinks on this pattern) or leave bare sections unlinked.
 2. **Reddit** as a source (r/Judaism via the Arctic Shift research archive): useful
    links, but Reddit's data terms restrict ML use.
-3. ~~When to post~~ **Posted 2026-11-24:** the #1016 comment, and the hyphen issue as #4150; no
-   replies as of 2026-11-29. Still open: offering the PR. (Was: when to post the #1016 comment (and offer the PR); also whether to file a
-   separate issue for hyphenated titles being unreachable.)
+3. ~~When to post~~ **Posted 2026-11-24:** the #1016 comment, and the hyphen issue as #4150.
 4. **Repo license.** There is none; the committed web pairs are CC BY-SA.
 
 **Blocked on the blog repo (on hold by request):**
@@ -298,15 +288,9 @@ A fresh sample eval on current code (`sample_eval.log`) is running.
   2026-11-24** (md5 keys), and the 1,259 unreachable `fr_` files in `pipeline/mine_cache/`
   were deleted. Its 1,506 URL/name-keyed files (`sheet_`, `tag_`, `nm_`) are stable and were
   kept. No `hash()`-keyed caches remain in `pipeline/`.
-- **Aruch HaShulchan translation outreach.** The translation-availability pass
-  (`data/ANALYSIS.md`) found that Joshua Broyde, an independent ML engineer, published a
-  complete, free, LLM-generated English translation of all four sections of the Aruch
-  HaShulchan in May 2026, made from Sefaria's own Hebrew, with code and data on GitHub. The
-  Aruch HaShulchan is cited heavily and has no Sefaria English. That makes it a much
-  cheaper path than commissioning a translation, though it's an AI first draft, not a
-  licensed edition. The open item is a conversation, with him and/or Sefaria, about
-  license, quality review and hosting. Owner's call, held with the other "contribute
-  when polished" outreach.
+- **Aruch HaShulchan translation.** A complete, free, LLM-generated English translation of all
+  four sections was published in May 2026 (see `data/ANALYSIS.md`). What to do with it: the
+  owner's; private notes.
 - **Tier 2 (an LLM layer for the knowledge-heavy misses).** The 2026-08-18 design plan
   said: build the evaluation harness first, try "tier 1.5" (matching against Sefaria's
   65k-title list) next, and decide on mislink tolerance before writing any model code.
@@ -365,8 +349,8 @@ A fresh sample eval on current code (`sample_eval.log`) is running.
     same query's `completions` list has `"Rosh Hashanah"` as its first suggestion. This means
     contributing our alias data to their fuzzy matcher would not fix anything we depend on —
     it's not in the decision path. A bug report against the exact-match path is drafted at
-    `docs/upstream/SEFARIA-CASE-SENSITIVITY-BUG.md` (this repo), not yet posted (see "Contribute to
-    Sefaria" below).
+    `docs/upstream/SEFARIA-CASE-SENSITIVITY-BUG.md` (this repo); posted as a comment on #1016
+    (2026-11-24).
   - **Tier-2 design plan** (dispatched to an Opus-backed planning pass): recommends *not*
     building tier 2 yet — land "tier 1.5" first (case/whitespace candidates, done above in
     part; vocabulary-anchored span extraction against Sefaria's own 65k-title list, vendored
@@ -804,22 +788,9 @@ those would recover several.
      sections) was published May 2026 by an independent ML engineer (Joshua Broyde), sourced
      from Sefaria's own Hebrew text, code/data on GitHub — not a traditional license, quality
      self-described as AI first-pass, but a materially cheaper option than commissioning from
-     scratch. Worth a direct conversation with the author — not yet reached out to, the
-     owner's call on outreach per item 3 below.
-3. **Contribute to Sefaria — when it's "truly real."** The strongest form isn't a repo link
-   but a PR / data contribution into Sefaria's own repos: the dataset (as linker eval cases),
-   the dialect map, and the most-wanted list (for their library/licensing team). Hold outreach
-   until the deliverable is polished — the owner's explicit call.
-   - **New, sharper candidate found 2026-08-18**: `Ref()`'s exact-match title lookup (the
-     path that actually decides `/api/name`'s `is_ref`/`url` — separate from and *not*
-     covered by Sefaria's fuzzy `AutoCompleter`, confirmed by reading `sefaria/model/text.py`
-     and `autospell.py` directly) is case-sensitive beyond the first letter of the query, with
-     no fallback to the suggestion engine that already has the right answer. Draft bug report
-     at `docs/upstream/SEFARIA-CASE-SENSITIVITY-BUG.md` (this repo) — not posted, pending the same
-     "deliverable is polished" call as the dataset/dialect-map contribution. This also
-     sharpens the already-drafted-but-unposted comment on their issue #577 in the blog repo's
-     `archive/SEFARIA-CONTRIB-DRAFTS.md` (draft B, "the alias list is structurally
-     incomplete") with a concrete root cause instead of just symptom examples.
+     scratch.
+3. **Contributions to outside orgs:** the owner's; plans in private notes. The case-sensitivity
+   report went out as the #1016 comment (2026-11-24); the hyphen report is #4150.
 
 ## Provenance & privacy
 

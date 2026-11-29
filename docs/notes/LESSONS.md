@@ -65,7 +65,7 @@ alongside `HANDOFF.md` ("Current status"). Each lesson names the incident that t
     backoff, bulk dumps over crawling, and checking robots.txt kept every source usable.
 
 12. **A Sefaria API quirk is often a Sefaria bug worth reporting, with data.** The case
-    sensitivity of `Ref()` was already a 2022 issue (#1016) with no replies. What a report
+    sensitivity of `Ref()` was already a 2022 issue (#1016). What a report
     can add is the cause in their code, the scope (every Ref endpoint, including their own
     linker), and a full check that a fix is safe: all 1,097 case-variant groups resolve to
     one text each. That check also turned up two more unreachable title families

@@ -19,8 +19,8 @@ nothing merged or pushed (norm-operator's)._
   `release_check.py` now (with `test_hp_review_offline.py` and `test_api_offline.py`).
 - **Halachipedia triage sheet ready:** `pipeline/hp_review.csv` (top 200 works, 65% of citations),
   waiting on the owner to fill in; `python3 pipeline/hp_review.py import` takes it back.
-- With the owner or other roles (not norm-builder's): demo deploy, Powered by Sefaria form, email
-  replies, where to deploy the API, posting the #1016 comment / PR, outreach.
+- With the owner or other roles (not norm-builder's): where to deploy the API; anything with
+  outside orgs.
 
 ## Running now
 
@@ -105,4 +105,4 @@ Before a long networked run: keep the laptop awake for its lifetime
 - API deployment, demo deployment, tags, pushes: norm-operator / girsa-demo-operator / owner.
 - Most-wanted list (HANDOFF 2): done; the Wikidata death-date check is worth rerunning
   periodically, no date set.
-- Contributions to Sefaria (HANDOFF 3): held for the owner's call.
+- Contributions to outside orgs (HANDOFF 3): the owner's.

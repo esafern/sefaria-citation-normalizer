@@ -10,7 +10,7 @@
 > **1. Already reported: file as a comment on #1016, not a new issue.**
 > [Sefaria/Sefaria-Project#1016](https://github.com/Sefaria/Sefaria-Project/issues/1016)
 > ("Case sensitivity inconsistent with 2-word titles in names/refs on Links REST API",
-> opened 2022-09-18 by DovOps, **still open, zero replies, no labels**) is the same
+> opened 2022-09-18 by DovOps, **still open**) is the same
 > bug seen from `/api/links`, even using `Rosh Hashanah` as its example. The reporter
 > guessed it was a search-index or data problem. What this draft adds is the root cause
 > (one shared code path in `Ref()`), the wider scope, and evidence that a fix is safe.
