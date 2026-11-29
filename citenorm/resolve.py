@@ -844,6 +844,34 @@ def _alias_picks_a_part(head, alias, url):
     return bool(extra)
 
 
+_PART_TITLE = re.compile(r"^(?P<base>.+?), (?P<kind>Part|Maamar|Ma'amar|Gate|Sha'?ar|Volume|Treatise) "
+                         r"(?P<n>[0-9]+|[IVX]+)$")
+_PART_INDEX = None
+
+
+def _roman(n):
+    return {1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "VIII", 9: "IX", 10: "X"}.get(n)
+
+
+def _part_titles(head, n):
+    """Titles of part `n` of a book split into numbered parts ("Moreh Nevukhim, Part 3",
+    "Nefesh HaChayim, Gate I") whose book name is the citation's `head` up to spelling.
+    Writers cite these as plain numbers: "Moreh Nevuchim 3:53:2" is Part 3, 53:2."""
+    global _PART_INDEX
+    if _PART_INDEX is None:
+        _PART_INDEX = {}
+        for t in _load_titles():
+            m = _PART_TITLE.match(t)
+            if m and "<" not in t:
+                _PART_INDEX.setdefault(m.group("n"), []).append((m.group("base"), t))
+    out = []
+    for key in {str(n), _roman(n)} - {None}:
+        for base, t in _PART_INDEX.get(key, []):
+            if _keeps_all_words(head, base):
+                out.append(t)
+    return out
+
+
 def _resolve_via_vocabulary(cands, polite):
     """For each head+locator candidate, find titles in Sefaria's list that are the
     same name up to spelling/casing. Accept only if every such title that
@@ -853,15 +881,21 @@ def _resolve_via_vocabulary(cands, polite):
         if not m or re.search(r"\d", m.group("head")) or _SUBLOCATOR_TAIL.search(m.group("head")):
             continue
         head, nums = m.group("head"), m.group("nums").strip()
-        titles = _vocab_matches(head)[:8]
+        titles = [(t, nums, False) for t in _vocab_matches(head)[:8]]
+        pm = re.match(r"^(\d+)[:.](\d+[ab]?(?:[:.]\d+)?)$", nums)
+        if pm:                       # "Moreh Nevuchim 3:53:2" -> "Moreh Nevukhim, Part 3" + "53:2"
+            # (the part's numeral comes from the writer's own first number, so it isn't one
+            # Sefaria filled in: _adds_part_numeral doesn't apply)
+            titles += [(t, pm.group(2).replace(".", ":"), True)
+                       for t in _part_titles(head, int(pm.group(1)))[:4]]
         if not titles:
             continue
-        _note("titles", f"Sefaria's title list has the same name as {head!r}: {', '.join(titles[:4])}",
-              titles=titles)
+        _note("titles", f"Sefaria's title list has the same name as {head!r}: "
+              f"{', '.join(t for t, _, _ in titles[:4])}", titles=[t for t, _, _ in titles])
         hits = {}
-        for t in titles:
+        for t, tnums, from_part in titles:
             try:
-                url = _name(f"{t} {nums}")
+                url = _name(f"{t} {tnums}")
             except Exception as e:
                 raise ResolverUnavailable(str(e)) from e
             _pause(polite)
@@ -869,7 +903,7 @@ def _resolve_via_vocabulary(cands, polite):
                 _note("rejected", f"{t!r} -> {_short(url)}: rejected, the title {t!r} stands for a "
                       f"part the citation doesn't name", reason="alias picks a part")
                 continue
-            if url and not _adds_part_numeral(head, url):
+            if url and (from_part or not _adds_part_numeral(head, url)):
                 hits[url] = t
         if len(hits) == 1:
             url = next(iter(hits))

@@ -147,6 +147,13 @@ try:
 except urllib.error.HTTPError:
     pass
 ''',
+    "numbered parts: 'Moreh Nevuchim 3:53:2' finds 'Moreh Nevukhim, Part 3', no other book's": r'''
+R._load_titles = lambda: FAKE["books"] + ["Moreh Nevukhim, Part 3", "Nefesh HaChayim, Gate I",
+                                          "Noda BiYehudah I", "Sefer Kuzari"]
+assert R._part_titles("Moreh Nevuchim", 3) == ["Moreh Nevukhim, Part 3"], R._part_titles("Moreh Nevuchim", 3)
+assert R._part_titles("Nefesh HaChayim", 1) == ["Nefesh HaChayim, Gate I"]
+assert R._part_titles("Moreh Nevuchim", 2) == [] and R._part_titles("Berakhot", 3) == []
+''',
     "the demo reports an outage and caches nothing": r'''
 os.environ["CITENORM_DEMO_DATA"] = os.environ["CITENORM_CACHE"]
 sys.path[:0] = [os.path.join(HERE, "demo"), HERE]       # the repository, or the demo archive
