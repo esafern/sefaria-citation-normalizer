@@ -94,6 +94,33 @@ R._get_json = lambda path, timeout=15: (_ for _ in ()).throw(OSError("down"))
 r = R.explain("Berachos 5a", polite=0)
 assert r["outcome"] == "unavailable" and r["steps"][-1]["step"] == "error", r
 ''',
+    "the API memo answers offline, never keeps a failure, and is off by default": r'''
+import importlib, io, urllib.request
+R = importlib.reload(R)                                   # the real _get_json, not the stand-in
+net = {"n": 0, "down": False}
+def urlopen(req, timeout=15):
+    net["n"] += 1
+    if net["down"]:
+        raise OSError("network down")
+    return io.BytesIO(json.dumps({"is_ref": True, "url": "Berakhot.5a"}).encode())
+urllib.request.urlopen = urlopen
+R._get_json("/api/name/Berakhot%205a"); R._get_json("/api/name/Berakhot%205a")
+assert net["n"] == 2, "without CITENORM_API_MEMO every call must ask Sefaria"
+memo = os.path.join(os.environ["CITENORM_CACHE"], "api_memo.json")
+os.environ["CITENORM_API_MEMO"] = memo
+R = importlib.reload(R); urllib.request.urlopen = urlopen
+R._get_json("/api/name/Berakhot%205a"); R.save_api_memo()
+R = importlib.reload(R); net["down"] = True; urllib.request.urlopen = urlopen
+assert R._get_json("/api/name/Berakhot%205a")["is_ref"] is True and net["n"] == 3, "not answered from the memo"
+try:
+    R._get_json("/api/name/Shabbat%202a")
+    raise SystemExit("expected the outage to raise")
+except OSError:
+    pass
+R.save_api_memo()
+with open(memo, encoding="utf-8") as f:
+    assert "/api/name/Shabbat%202a" not in json.load(f), "a failure was remembered"
+''',
     "the demo reports an outage and caches nothing": r'''
 os.environ["CITENORM_DEMO_DATA"] = os.environ["CITENORM_CACHE"]
 sys.path[:0] = [os.path.join(HERE, "demo"), HERE]       # the repository, or the demo archive

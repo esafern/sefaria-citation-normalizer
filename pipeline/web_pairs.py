@@ -400,7 +400,10 @@ def _layer_noise(raw, url, gold):
 def evaluate():
     sys.path.insert(0, ROOT)
     from benchmark import classify
-    from citenorm.resolve import resolve, Cache, ResolverUnavailable
+    from citenorm.resolve import resolve, Cache, ResolverUnavailable, save_api_memo
+    # Sefaria's answers are memoized across runs (CITENORM_API_MEMO), so rescoring a changed
+    # resolver asks Sefaria only the questions it hasn't asked before.
+    os.environ.setdefault("CITENORM_API_MEMO", os.path.join(RAW, "api_memo.json"))
     # One resolver cache per output file: concurrent runs (a background full run and
     # a sample run) sharing one cache overwrite each other's entries on save, and a
     # cache filled by older code silently returns stale answers.
@@ -432,8 +435,10 @@ def evaluate():
             wrong.append((r["raw"], url, r["sefaria_ref"], r["where"]))
         if i % 25 == 0:
             cache.save()
+            save_api_memo()
             print(f"  {i}/{len(pairs)}", flush=True)
     cache.save()
+    save_api_memo()
     stamp = {"commit": commit, "code_fingerprint": fingerprint,
              "errors": dict(tally.get("errors", {}))}
     with open(OUT.replace(".json", "_scored.meta.json"), "w", encoding="utf-8") as f:

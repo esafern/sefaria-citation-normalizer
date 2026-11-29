@@ -79,10 +79,59 @@ def _cache_dir():
     return d
 
 
+# Opt-in memo of Sefaria's answers, for evaluation runs (CITENORM_API_MEMO=<file>): with it,
+# rescoring a changed resolver over thousands of citations asks Sefaria only what it hasn't
+# asked before. Off by default, so the library always asks Sefaria. Only successful answers
+# are kept; a failure is never remembered (an outage must not become "not a reference").
+# Sefaria's data changes over time: delete the file to start fresh.
+_API_MEMO = None
+_API_MEMO_DIRTY = False
+_LAST_FETCH_WAS_NETWORK = True
+
+
+def _api_memo():
+    global _API_MEMO
+    path = os.environ.get("CITENORM_API_MEMO")
+    if not path:
+        return None
+    if _API_MEMO is None:
+        try:
+            with open(path, encoding="utf-8") as f:
+                _API_MEMO = json.load(f)
+        except (OSError, ValueError):
+            _API_MEMO = {}
+    return _API_MEMO
+
+
+def save_api_memo():
+    """Write the memo (if CITENORM_API_MEMO is set and anything new was asked)."""
+    global _API_MEMO_DIRTY
+    path = os.environ.get("CITENORM_API_MEMO")
+    if path and _API_MEMO is not None and _API_MEMO_DIRTY:
+        _write_json_atomic(path, _API_MEMO)
+        _API_MEMO_DIRTY = False
+
+
+def _pause(polite):
+    """Wait between requests to Sefaria; no wait after an answer that came from the memo."""
+    if polite and _LAST_FETCH_WAS_NETWORK:
+        time.sleep(polite)
+
+
 def _get_json(path, timeout=15):
     """GET a Sefaria API path (e.g. "/api/name/Berakhot 2a") as JSON, with our User-Agent."""
+    global _API_MEMO_DIRTY, _LAST_FETCH_WAS_NETWORK
+    memo = _api_memo() if not path.startswith("/api/index/") else None
+    if memo is not None and path in memo:
+        _LAST_FETCH_WAS_NETWORK = False
+        return json.loads(json.dumps(memo[path]))          # a copy: callers may change it
+    _LAST_FETCH_WAS_NETWORK = True
     req = urllib.request.Request(BASE + path, headers={"User-Agent": USER_AGENT})
-    return json.loads(urllib.request.urlopen(req, timeout=timeout).read())
+    data = json.loads(urllib.request.urlopen(req, timeout=timeout).read())
+    if memo is not None:
+        memo[path] = data
+        _API_MEMO_DIRTY = True
+    return data
 
 # The renamed corpus-prefix forms rules.candidates() can produce (the
 # replacement side of shared_dialect.PREFIXES), longest first so a shorter
@@ -468,8 +517,7 @@ def _canonicalize_and_resolve(prefix, head, nums, polite):
                 url = _name(f"{prefix}{canon} {nums}")
             except Exception as e:
                 raise ResolverUnavailable(str(e)) from e
-            if polite:
-                time.sleep(polite)
+            _pause(polite)
             if url and _adds_part_numeral(head, url):
                 _note("rejected", f"{_short(url)}: rejected, it picks a part (I/II) the citation doesn't name",
                       reason="part numeral")
@@ -538,8 +586,7 @@ def _resolve_bare_via_canonicalization(cands, orig_citation, polite):
                 url = _name(key)
             except Exception as e:
                 raise ResolverUnavailable(str(e)) from e
-            if polite:
-                time.sleep(polite)
+            _pause(polite)
             if url:
                 _note("matched", f"{cand!r} -> {key!r} -> {_short(url)}", via="suggestion", suggestion=key)
                 return url
@@ -685,8 +732,7 @@ def _resolve_via_vocabulary(cands, polite):
                 url = _name(f"{t} {nums}")
             except Exception as e:
                 raise ResolverUnavailable(str(e)) from e
-            if polite:
-                time.sleep(polite)
+            _pause(polite)
             if url and not _adds_part_numeral(head, url):
                 hits[url] = t
         if len(hits) == 1:
@@ -821,8 +867,7 @@ def _resolve_common(citation, cache=None, online=True, polite=0.2):
                 url = _name(cand)
             except Exception as e:
                 raise ResolverUnavailable(str(e)) from e
-            if polite:
-                time.sleep(polite)
+            _pause(polite)
             if url:
                 _note("matched", f"{cand!r} is a Sefaria reference -> {_short(url)}", via="spelling",
                       candidate=cand)
