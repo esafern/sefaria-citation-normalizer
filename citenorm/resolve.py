@@ -19,6 +19,7 @@ import json
 import os
 import re
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -176,8 +177,41 @@ class Cache:
             self._dirty = False
 
 
+_UP_CHECKED = [0.0, False]     # [when, answer] of the last "is Sefaria up?" check
+
+
+def _sefaria_up():
+    """Does Sefaria answer a question it always answers? Asked over the network (never the
+    memo), at most once a minute."""
+    now = time.time()
+    if now - _UP_CHECKED[0] > 60:
+        try:
+            req = urllib.request.Request(BASE + "/api/name/Genesis", headers={"User-Agent": USER_AGENT})
+            ok = bool(json.loads(urllib.request.urlopen(req, timeout=15).read()).get("is_ref"))
+        except Exception:
+            ok = False
+        _UP_CHECKED[:] = [now, ok]
+    return _UP_CHECKED[1]
+
+
+def _name_json(q, timeout=15):
+    """/api/name for q. A 500 while Sefaria otherwise answers is about this input (Sefaria
+    issue #4186: "Chizkuni, Bereshis 38:9"), so it means "not a reference" (None); a 500
+    while Sefaria doesn't answer is an outage and raises, as any other failure does."""
+    try:
+        return _get_json("/api/name/" + urllib.parse.quote(q), timeout=timeout)
+    except urllib.error.HTTPError as e:
+        if e.code == 500 and _sefaria_up():
+            _note("server error", f"Sefaria answers {q!r} with a server error (its issue #4186); "
+                  f"taken as not a reference")
+            return None
+        raise
+
+
 def _name(q, timeout=15):
-    d = _get_json("/api/name/" + urllib.parse.quote(q), timeout=timeout)
+    d = _name_json(q, timeout=timeout)
+    if d is None:
+        return None
     if d.get("is_ref") and d.get("url"):
         return BASE + "/" + d["url"].lstrip("/")
     return None
@@ -188,7 +222,7 @@ def _name_candidates(work, limit=5, timeout=15):
     ref match, then typed ref completions (skipping AuthorTopic/Topic
     entries, e.g. "Bereshit" the Topic vs "Bereshit Rabbah" the text), then
     bare completion strings as a last resort (older API shape)."""
-    d = _get_json("/api/name/" + urllib.parse.quote(work), timeout=timeout)
+    d = _name_json(work, timeout=timeout) or {}
     out = []
 
     def add(x):
@@ -577,7 +611,12 @@ def _name_ref_completions(work, limit=10, timeout=15):
     """Like _name_candidates, but keeps each completion's canonical `key`
     (not just its display `title`) — needed to resolve a target whose
     canonical form isn't textually close to the query."""
-    d = _get_json("/api/name/" + urllib.parse.quote(work) + f"?limit={limit}", timeout=timeout)
+    try:
+        d = _get_json("/api/name/" + urllib.parse.quote(work) + f"?limit={limit}", timeout=timeout)
+    except urllib.error.HTTPError as e:
+        if e.code == 500 and _sefaria_up():        # about this input (see _name_json)
+            return []
+        raise
     return [o for o in (d.get("completion_objects") or [])
             if o.get("type") == "ref" and o.get("key")]
 
@@ -850,6 +889,9 @@ _SECTION_IN_TEXT = re.compile(
     r"E\.?\s?H|E\"H|EH|Even|Ev\.?\s?H|C\.?\s?M|Ch?\"M|CM|Choshen|Hoshen)\b", re.I)
 
 
+_TO_VERSE = re.compile(r"\b(?:to|on)\s+(?:[A-Z][a-z]{0,4}\.\s+)?(?:[IVXLC]+\b|\d)")
+
+
 def _names_a_section(text):
     from .rules import SECTION_SPELLING_RE
     return bool(_SECTION_IN_TEXT.search(text) or SECTION_SPELLING_RE.search(text))
@@ -868,6 +910,11 @@ def _guess_reason(citation, url):
     title = path.split(".")[0]
     if _SECTION_NAMES.search(title) and not _names_a_section(citation):
         return "it picks a section of the Shulchan Arukh the citation doesn't name"
+    # "Ruth R. to II, 15", "Midr. Till. to Ps. CXVIII, 20": the numbers are the verse the
+    # midrash comments on, not its own section; only a work laid out by that verse ("X on Y")
+    # can take them as they are.
+    if _TO_VERSE.search(citation) and "_on_" not in title:
+        return "its numbers are the verse the work comments on, not the work's own"
     return None
 
 

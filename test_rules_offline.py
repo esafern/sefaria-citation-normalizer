@@ -137,6 +137,11 @@ ALIAS_PART = [
 ]
 
 GUESSED = [
+    # "<midrash> to <verse>": the numbers are the verse, not the midrash's section (Jastrow)
+    ("Ruth R. to II, 15", "https://www.sefaria.org/Ruth_Rabbah.2.15", True),
+    ("Midr. Till. to Ps. CXVIII, 20", "https://www.sefaria.org/Midrash_Tehillim.118.20", True),
+    ("Rashi to Devarim 21:27", "https://www.sefaria.org/Rashi_on_Deuteronomy.21.27", False),
+    ("Gen. R. s. 96", "https://www.sefaria.org/Bereshit_Rabbah.96", False),
     ("Kaf Hachayim OC 23:1", "https://www.sefaria.org/Kaf_HaChayim_on_Shulchan_Arukh,_Orach_Chayim.23.1", False),
     ("Kaf Hachayim Yore Dea 23:1", "https://www.sefaria.org/Kaf_HaChayim_on_Shulchan_Arukh,_Yoreh_De'ah.23.1", False),
     ("Brakhot 11:13", "https://www.sefaria.org/Berakhot.11a.13", True),

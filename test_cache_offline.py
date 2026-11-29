@@ -121,6 +121,32 @@ R.save_api_memo()
 with open(memo, encoding="utf-8") as f:
     assert "/api/name/Shabbat%202a" not in json.load(f), "a failure was remembered"
 ''',
+    "a 500 on one input while Sefaria answers is 'not a reference'; with Sefaria down, an outage": r'''
+import importlib, io, urllib.request, urllib.error
+R = importlib.reload(R)
+state = {"down": False}
+def urlopen(req, timeout=15):
+    url = req.full_url if hasattr(req, "full_url") else req
+    if state["down"]:
+        raise urllib.error.HTTPError(url, 500, "Internal Server Error", {}, None)
+    if "Genesis" in url and "Chizkuni" not in url:
+        return io.BytesIO(json.dumps({"is_ref": True, "url": "Genesis"}).encode())
+    if "Bereshis" in url and "38" in url:
+        raise urllib.error.HTTPError(url, 500, "Internal Server Error", {}, None)
+    return io.BytesIO(json.dumps({"is_ref": False, "completions": [], "completion_objects": []}).encode())
+urllib.request.urlopen = urlopen
+R._load_titles = lambda: FAKE["books"]
+assert R._name("Chizkuni, Bereshis 38:9") is None, "a 500 on one input should read as not a reference"
+c = R.Cache(os.path.join(os.environ["CITENORM_CACHE"], "a.json"))
+assert R.resolve("Chizkuni, Bereshis 38:9", cache=c, polite=0) is None
+state["down"] = True
+R._UP_CHECKED[:] = [0.0, False]
+try:
+    R._name("Chizkuni, Bereshis 38:9")
+    raise SystemExit("expected an outage to raise")
+except urllib.error.HTTPError:
+    pass
+''',
     "the demo reports an outage and caches nothing": r'''
 os.environ["CITENORM_DEMO_DATA"] = os.environ["CITENORM_CACHE"]
 sys.path[:0] = [os.path.join(HERE, "demo"), HERE]       # the repository, or the demo archive
