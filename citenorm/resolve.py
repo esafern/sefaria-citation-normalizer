@@ -452,9 +452,10 @@ def _book_group(k):
 # The words of the Mishnah's 63 tractate names, for a looser match than the general one
 # (Yuma = Yoma, Kiddusin = Kiddushin, Mesia = Metzia): vowels ignored and s/sh/t/tz alike, but
 # only against this fixed list, and only when exactly one tractate word fits (Kilayim/Kelim,
-# Shabbat/Sheviit/Shevuot collide that way and keep the strict match). LESSONS 7.
+# Shabbat/Sheviit/Shevuot collide that way and keep the strict match). LESSONS 7. Left out:
+# "rosh" (also the Rosh, a commentator; the loose match took Rash for it).
 _TRACTATE_WORDS = """berakhot peah demai kilayim sheviit terumot maasrot maaser sheni challah orlah bikkurim
-shabbat eruvin pesachim shekalim yoma sukkah beitzah rosh hashanah taanit megillah moed katan chagigah
+shabbat eruvin pesachim shekalim yoma sukkah beitzah hashanah taanit megillah moed katan chagigah
 yevamot ketubot nedarim nazir sotah gittin kiddushin bava kamma metzia batra sanhedrin makkot shevuot
 eduyot avodah zarah avot horayot zevachim menachot chullin bekhorot arakhin temurah keritot meilah
 tamid middot kinnim kelim oholot negaim parah tahorot mikvaot niddah makhshirin zavim tevul yadayim
