@@ -8,8 +8,9 @@ development numbers (docs/EVALUATION.md). The rule: don't look at its failures w
 If one is fixed anyway, its row moves to development and a fresh held-out sample is drawn.
 
 Two parts:
-  web     pairs mined after 2026-11-24 (Mi Yodeya, English Wikipedia) and the Stack Exchange
-          comments (Mi Yodeya and three other sites), whose text isn't in the development set;
+  web     pairs mined after 2026-11-24 (Mi Yodeya, English Wikipedia), the Stack Exchange
+          comments (Mi Yodeya and three other sites), and English Wikiquote and Wiktionary, whose
+          text isn't in the development set;
           labeled by their writers, like the web pairs.
   sefaria a second Jastrow + linker sample (another seed, none of the first sample's texts);
           labeled by Sefaria (see sefaria_pairs.py).
@@ -35,7 +36,8 @@ DUMP = os.path.join(HERE, "sefaria_dump")
 SEED = 20261130
 # never developed on: pairs mined after 2026-11-24, and the Stack Exchange comments (first mined
 # 2026-11-30, straight into this set)
-SINCE_FILES = ("*from_2026*_pairs.jsonl", "wikipedia_en_2026*_pairs.jsonl", "*comments_pairs.jsonl")
+SINCE_FILES = ("*from_2026*_pairs.jsonl", "wikipedia_en_2026*_pairs.jsonl", "*comments_pairs.jsonl",
+               "wikiquote_*_pairs.jsonl", "wiktionary_*_pairs.jsonl")
 
 
 def build(n_sefaria=1000):

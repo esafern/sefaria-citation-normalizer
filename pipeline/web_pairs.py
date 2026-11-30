@@ -257,7 +257,8 @@ def mine_miyodeya_api(since=1712448000, suffix=""):
 
 def _wapi(lang, **params):
     params.update(format="json", formatversion="2")
-    url = f"https://{lang}.wikipedia.org/w/api.php?" + urllib.parse.urlencode(params)
+    host = lang if "." in lang else f"{lang}.wikipedia.org"     # "en", or a host: "en.wikiquote.org"
+    url = f"https://{host}/w/api.php?" + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     for attempt in range(4):
         try:
@@ -274,7 +275,7 @@ _CITE = re.compile(r"\{\{\s*cite[^{}]*?\burl\s*=\s*(https?://[^\s|}]*sefaria\.or
 _TITLE = re.compile(r"\|\s*title\s*=\s*([^|}]+)", re.I)
 
 
-def mine_wikipedia(lang, suffix=""):
+def mine_wikipedia(lang, suffix="", source=None):
     pages = set()
     for query in ("www.sefaria.org", "sefaria.org", "www.sefaria.org.il"):
         for proto in ("https", "http"):
@@ -288,7 +289,9 @@ def mine_wikipedia(lang, suffix=""):
                 cont = d["continue"]
     pages = sorted(pages)
     print(f"wikipedia/{lang}: {len(pages)} articles link to Sefaria")
-    out = open(os.path.join(RAW, f"wikipedia_{lang}{suffix}_pairs.jsonl"), "w")
+    source = source or f"wikipedia_{lang}"
+    host = lang if "." in lang else f"{lang}.wikipedia.org"
+    out = open(os.path.join(RAW, f"{source}{suffix}_pairs.jsonl"), "w")
     n = 0
     for i in range(0, len(pages), 50):
         d = _wapi(lang, action="query", prop="revisions", rvprop="content", rvslots="main",
@@ -309,8 +312,8 @@ def mine_wikipedia(lang, suffix=""):
                 if tref and anchor_ok(a):
                     n += 1
                     out.write(json.dumps({"raw": a, "href": href, "tref": tref,
-                                          "source": f"wikipedia_{lang}",
-                                          "where": f"https://{lang}.wikipedia.org/wiki/"
+                                          "source": source,
+                                          "where": f"https://{host}/wiki/"
                                                    + urllib.parse.quote(p["title"].replace(" ", "_"))},
                                          ensure_ascii=False) + "\n")
         print(f"  {min(i + 50, len(pages))}/{len(pages)} articles, {n} pairs", flush=True)
@@ -591,6 +594,9 @@ if __name__ == "__main__":
         stamp = time.strftime("_%Y%m%d")
         for lang in (sys.argv[2:] or ["en", "he"]):
             mine_wikipedia(lang, suffix=stamp)
+    elif cmd == "wikimedia":   # web_pairs.py wikimedia en.wikiquote.org en.wiktionary.org ...
+        for host in sys.argv[2:]:
+            mine_wikipedia(host, source=host.split(".")[1] + "_" + host.split(".")[0])
     elif cmd == "verify_he":
         verify_he()
     elif cmd == "verify":
