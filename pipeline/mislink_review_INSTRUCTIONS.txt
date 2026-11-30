@@ -1,0 +1,87 @@
+Instructions for mislink_review.csv
+=====================================
+
+What this is
+
+  A spreadsheet of 120 citations of Jewish texts (Talmud, Tanakh, Mishnah, Midrash, halachic
+  works), as people wrote them online. For each one, two links to Sefaria (www.sefaria.org)
+  disagree. One of them may point to the wrong text. Your job is to say which link matches what
+  the text actually cites.
+
+  Open the file in Excel, Numbers or Google Sheets. Most rows take a few seconds; harder ones a
+  minute or two of reading.
+
+
+The columns
+
+  source      Where the citation comes from:
+                web  a post on Mi Yodeya (Judaism Stack Exchange) or a Wikipedia article,
+                     where the writer added their own link (94 rows)
+                hp   a footnote on Halachipedia (26 rows)
+  citation    The citation exactly as it was written.
+  context     For web rows: the post or article it came from - open it to read the sentence.
+              For hp rows: the Halachipedia page, then the footnote text around the citation.
+  our_link    One candidate Sefaria page.
+  other_link  For web rows: the link the writer put on the citation.
+              For hp rows: a list of the references Sefaria's own linker found anywhere on that
+              Halachipedia page (not a link for this citation in particular).
+  other_is    Says which of the two above "other_link" is.
+  verdict     YOUR ANSWER - see below.
+  note        Optional: why, or what the right reference is.
+  key         An internal id. Do not change it.
+
+
+What to write in "verdict" (one word)
+
+  ours        our_link is what the text cites; other_link isn't.
+  other       other_link is right; our_link is wrong.
+  both        Both are acceptable - the same place, or one contains the other (for example a
+              chapter and a verse inside that chapter).
+  neither     The text means something else entirely.
+  cant_tell   You can't decide from the text and its context. Always an acceptable answer.
+
+
+Examples
+
+  citation   Y"D 289
+  our_link   Shulchan Arukh, Yoreh De'ah 289
+  other_link Tur, Yoreh De'ah 289:1 (the writer's link)
+  -> Read the post. If it is plainly about the Shulchan Arukh: ours. If it was discussing the
+     Tur: other.
+
+  citation   Hilchos Malveh Vloveh 5:1
+  our_link   Mishneh Torah, Inheritances 5:1
+  other_link Mishneh Torah, Creditor and Debtor 5:1 (the writer's link)
+  -> "Malveh v'Loveh" is Creditor and Debtor: other.
+
+  citation   Sotah 3/8
+  our_link   Sotah, chapter 3 (Talmud)
+  other_link Mishnah Sotah 3:8 (the writer's link)
+  -> If both fit the text: both. If the post clearly means the Mishnah: other.
+
+
+The Halachipedia (hp) rows
+
+  Here other_link is a list, so the question is simply: is our_link right?
+    right                                                  -> ours
+    wrong, and the list or the footnote shows the right one -> other (put the right reference
+                                                              in "note")
+    wrong, nothing better listed                           -> neither (put the right reference
+                                                              in "note" if you know it)
+    unsure                                                 -> cant_tell
+
+  Example:
+    citation   S"A 3:3
+    context    ...footnote: "Shach 3:10. S"A 3:3 writes that it is always preferable to have a..."
+    our_link   Song of Songs 3:3
+  -> The footnote is about the Shulchan Aruch (Choshen Mishpat), not Song of Songs:
+     neither, note "S"A = Shulchan Aruch, Choshen Mishpat 3:3".
+
+
+Please
+
+  - Change only "verdict" and "note". Leave every other column as it is, especially "key".
+  - Partial work is fine: blank rows are simply skipped, and the sheet can be sent back more
+    than once.
+  - When in doubt, cant_tell.
+  - Save as CSV (UTF-8) - in Excel: File > Save As > "CSV UTF-8" - and send the file back.
