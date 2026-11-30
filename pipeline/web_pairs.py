@@ -129,6 +129,42 @@ def consistent(raw, tref):
 _A = re.compile(r"<a\s[^>]*href=\"([^\"]+)\"[^>]*>(.*?)</a>", re.S | re.I)
 
 
+# A Markdown link in a comment: [text](url "optional title")
+_MD = re.compile(r"\[([^\]\n]{1,200})\]\((https?://[^)\s]*sefaria\.org[^)\s]*)(?:\s+\"[^\"]*\")?\)", re.I)
+
+
+def mine_comments(site="judaism", source="miyodeya_comments"):
+    """Comments in a Stack Exchange dump (Comments.xml). Their text is Markdown, so links are
+    [text](url), not HTML. CC BY-SA like the posts; `where` points at the comment."""
+    import py7zr  # noqa: F401  (venv only)
+    sitedir = os.path.join(RAW, site)
+    path = os.path.join(sitedir, "Comments.xml")
+    if not os.path.exists(path):
+        os.makedirs(sitedir, exist_ok=True)
+        with py7zr.SevenZipFile(os.path.join(RAW, f"{site}.stackexchange.com.7z")) as z:
+            z.extract(path=sitedir, targets=["Comments.xml"])
+    out = open(os.path.join(RAW, f"{source}_pairs.jsonl"), "w", encoding="utf-8")
+    n_comments = n_pairs = 0
+    import xml.etree.ElementTree as ET
+    for _, el in ET.iterparse(path, events=("end",)):
+        if el.tag != "row":
+            continue
+        text = el.get("Text") or ""
+        if "sefaria" in text:
+            n_comments += 1
+            for inner, href in _MD.findall(text):
+                tref = href_to_tref(href)
+                a = clean_anchor(inner)
+                if tref and anchor_ok(a):
+                    n_pairs += 1
+                    out.write(json.dumps({"raw": a, "href": html.unescape(href), "tref": tref,
+                                          "source": source,
+                                          "where": f"https://{site}.stackexchange.com/posts/comments/{el.get('Id')}"},
+                                         ensure_ascii=False) + "\n")
+        el.clear()
+    print(f"{source}: {n_comments} comments with sefaria links, {n_pairs} pairs")
+
+
 def mine_stackexchange(site="judaism", source="miyodeya"):
     """Any Stack Exchange site dump: <site>.stackexchange.com.7z from archive.org."""
     import py7zr  # noqa: F401  (venv only)
@@ -534,6 +570,9 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "miyodeya":
         mine_stackexchange()
+    elif cmd == "comments":   # web_pairs.py comments [site ...]: Stack Exchange comments (Markdown links)
+        for site in (sys.argv[2:] or ["judaism"]):
+            mine_comments(site, "miyodeya_comments" if site == "judaism" else f"se_{site}_comments")
     elif cmd == "miyodeya_api":
         # web_pairs.py miyodeya_api [YYYY-MM-DD]: a refresh from that date, into its own file
         if len(sys.argv) > 2:

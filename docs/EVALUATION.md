@@ -87,7 +87,8 @@ optimistic. Each fix is checked on the whole set, which guards against new misli
 against overfitting.
 
 A **held-out** set is kept apart (`pipeline/holdout.py`, since 2026-11-30): web pairs mined after
-2026-11-24 whose text isn't in the development set, and a second sample of 2,000 Jastrow and
+2026-11-24 and Stack Exchange comments (both never developed on) whose text isn't in the
+development set, and a second sample of 2,000 Jastrow and
 Sefaria-linker citations, none from the first. It's scored only at milestones and reported next to
 the development numbers. Its failures aren't read while developing; if one is fixed anyway, that row
 moves to development and a fresh held-out sample is drawn.
