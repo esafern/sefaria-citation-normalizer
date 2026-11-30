@@ -19,6 +19,8 @@ from benchmark import classify
 
 # (source, canonical title, should accept?, why)
 GUARD = [
+    ('S"A', "S.S.", False, "a quoted acronym is one word (S\"A is not Song of Songs)"),
+    ('Rash"i on Genesis', "Rashi on Genesis", True, "Rash\"i = Rashi"),
     # 2026-11-30: look-alikes the skeleton couldn't separate
     ("Orach", "Rokeach", False, "leading vowel"),
     ("Ohel", "Hall", False, "leading vowel"),

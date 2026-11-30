@@ -272,6 +272,9 @@ _RAMBAM_TITLE = {"rambam", "maimonides", "mishneh"}
 def _split_words(s):
     # rejoin a hyphenated/apostrophized article: Ha-Shanah, Ha'Shanah -> HaShanah
     s = re.sub(r"\b(ha|de|ve)[-'’](?=[a-z])", r"\1", s, flags=re.I)
+    # a quoted acronym is one word, the Hebrew way of abbreviating: S"A, Y"D, Rash"i, B"M.
+    # Split into letters, S"A lost its A as the English article and matched "S.S." (Song of Songs).
+    s = re.sub(r"(?<=[A-Za-z])[\"”״](?=[A-Za-z])", "", s)
     return re.findall(r"[A-Za-z'’]+", s)
 
 
