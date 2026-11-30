@@ -82,6 +82,15 @@ be confirmed); rerun it on the linker's earlier failures we hold (`pipeline/hp_f
 `pipeline/miyodeya_failures.json`). Before any rerun that should see new Sefaria data: refresh the
 title list (`~/.cache/citenorm/titles.json`) and start a fresh API memo; both freeze old answers.
 
+**Sources tried 2026-11-30:** Stack Exchange comments (967 pairs) and English Wikiquote (555) /
+Wiktionary (23): into the held-out set (715 web pairs now). Common Crawl per site
+(`pipeline/cc_pairs.py`): low yield - most Torah sites link through Sefaria's plugin, in the
+browser (thetorah.com 1/40 pages, Lehrhaus 1/30). Sefaria's `webpages` record is a list of plugin
+sites (1.56M pages, 4,041 sites): page-level linker labels, used by `hp_check.py`. GitHub Markdown:
+2,940 files mention sefaria.org (search capped at 1,000/query, licenses per repo) - not mined.
+Jewish Encyclopedia (26k pages, public domain, linker labels per page): needs citation detection
+in running text (find-refs), so after the rate answer.
+
 ## Next work, in order
 
 1. **Recover the 163 lost links safely** (first fixes in f87d833, measuring; not yet tried:
