@@ -2,9 +2,8 @@
 
 ## Merge status
 
-Merged into `main` and pushed through **8ba4682** (merge 4bbdad2, 2026-11-30); the main clone's
-stale files cleaned by the operator. `main` merged back into `norm-builder` right after. Waiting:
-nothing but this note.
+Merged into `main` and pushed through **7c31abf** (fast-forward, 2026-11-30). Waiting: STATE notes
+only (the linker-measurement plan; this status).
 
 ## Where things stand
 
@@ -109,7 +108,8 @@ title list (`~/.cache/citenorm/titles.json`) and start a fresh API memo; both fr
    `refs`, so `get_ref_from_sections` raises AttributeError; the reader page 500s too). Widened
    2026-11-29: 1,107 indexes have such nodes (Psalms' books, Shulchan Arukh topics, Chizkuni, ...),
    and on depth-1 nodes extra numbers are dropped silently: `Genesis, Noach 6:9` -> Genesis 9:18-10:32.
-   **Filed as #4186** (2026-11-29, by the owner).
+   **Filed as #4186** (2026-11-29, by the owner). #1016 and #4150 closed by Sefaria 2026-11-30
+   (as Ref() matters); left to rest (owner).
 4. **Multi-part works** (ROADMAP): `Moreh Nevuchim 3:53:2` -> Guide, Part 3.
 5. **Halachipedia triage, networked part:** `pipeline/hp_reresolve.py` (not written) marks the
    strings today's resolver links, so the sheet shows what is still unresolved per work; then use
