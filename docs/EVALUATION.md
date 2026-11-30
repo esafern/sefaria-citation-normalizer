@@ -67,6 +67,18 @@ scored: Sefaria's `/api/name` answers HTTP 500 for some "Commentator, Hebrew-boo
 inputs (`Chizkuni, Bereshis 38:9`; `Chizkuni, Genesis 38:9` is fine), which the resolver takes
 for an outage.
 
+**Full rerun after the 2026-11-30 resolver changes (code 33fb894e14, development numbers):**
+
+| | n | correct | coarser | finer | label noise | WRONG | unresolved |
+|---|---|---|---|---|---|---|---|
+| mangled | 7,250 | 2,773 | 1,741 | 11 | 255 | **94** | 2,376 |
+| clean | 11,977 | 8,085 | 3,425 | 18 | 246 | 183 | 20 |
+
+Against the 2026-11-27 code: 85 more correct and 59 more coarser, none lost; Sefaria's 500s on
+single inputs no longer leave citations without an answer (0, was 18). The one new mangled WRONG
+(`Shach in Yore Dea 242:13` -> Siftei Kohen) is right: Shach is Siftei Kohen's acronym, which the
+scorer doesn't know.
+
 ## Development and held-out numbers
 
 The resolver is improved by reading its failures on the sets above, so their numbers are

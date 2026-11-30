@@ -65,11 +65,12 @@ unlinked. Wrong is the number that matters. Two refinements kept the wrong list 
 
 ## Results
 
-On the 7,240 citations Sefaria does **not** resolve as written (full set, 2026-11-27):
+On the 7,250 citations Sefaria does **not** resolve as written (full set, 2026-11-30;
+development numbers, see [EVALUATION.md](EVALUATION.md) for the held-out set):
 
 | correct | coarser | finer | label noise | wrong | unlinked |
 |---|---|---|---|---|---|
-| 2,688 (37%) | 1,680 (23%) | 11 | 241 | 104 (1.4%) | 2,516 (35%) |
+| 2,773 (38%) | 1,741 (24%) | 11 | 255 | 94 (1.3%) | 2,376 (33%) |
 
 Most of the wrong ones follow one of the three conventions, or are cases where the writer's text
 and link disagree (a typo'd verse, a commentary named but the verse linked). A few are open
