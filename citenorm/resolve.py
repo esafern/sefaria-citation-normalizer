@@ -346,19 +346,16 @@ def _vowel_groups(k):
 def _same_shape(a, b):
     """What the consonant skeleton and vowel classes can't see:
       - a leading vowel: Orach is not Rokeach, Ohel is not Hall (both reduce to r-ch, h-l);
-      - a final vowel (a silent final h aside): Tosefta is not Tosfot, Megilla = Megillah;
-      - in a short word, the vowel itself: Rosh is not Rash (a and o share a class, which is
-        right for Ashkenazi kamatz in longer words: Shabbos = Shabbat)."""
+      - a final vowel (a silent final h aside, and a final y is a vowel: Yesodei = Yesodey):
+        Tosefta is not Tosfot, Megilla = Megillah.
+    (A rule for short words - Rosh != Rash - was tried and dropped: on the full set it only cost
+    real Ashkenazi spellings, Bovo = Bava, Odom = Adam.)"""
     def opens(w):
         return w[:1] in "aeiou"
 
     def closes(w):
-        return re.sub(r"(?<=[aeiou])h$", "", w)[-1:] in "aeiou"
-    if opens(a) != opens(b) or closes(a) != closes(b):
-        return False
-    if max(len(a), len(b)) <= 4 and re.sub(r"[^aeiou]", "", a) != re.sub(r"[^aeiou]", "", b):
-        return False
-    return True
+        return re.sub(r"(?<=[aeiou])h$", "", w)[-1:] in "aeiouy"
+    return opens(a) == opens(b) and closes(a) == closes(b)
 
 
 def _words_match(a, b):
@@ -496,8 +493,10 @@ def _matches_any(k, keys, keys_are_title=True):
     bg = _book_group(k)
     if bg and any(_book_group(c) == bg for c in keys if c):
         return True
+    # one side must be the tractate's own spelling: two loose spellings of different things
+    # can share a shape (Makos and the abbreviation "Makhsh."; Massei and Matot)
     tw = _tractate_word(k)
-    if tw and any(_tractate_word(c) == tw for c in keys if c):
+    if tw and any(_tractate_word(c) == tw and tw in (k, c) for c in keys if c):
         return True
     return any(_words_match(k, c) for c in keys if c)
 
@@ -986,7 +985,11 @@ _SECTION_IN_TEXT = re.compile(
     r"E\.?\s?H|E\"H|EH|Even|Ev\.?\s?H|C\.?\s?M|Ch?\"M|CM|Choshen|Hoshen)\b", re.I)
 
 
-_TO_VERSE = re.compile(r"\b(?:to|on)\s+(?:[A-Z][a-z]{0,4}\.\s+)?(?:[IVXLC]+\b|\d)")
+# Jastrow's form: a Roman chapter, a comma, a verse ("to II, 15", "to Ps. CXVIII, 20"); not
+# "on II Samuel 8:4" or "Biur Halachah to 553:2" (laid out by the Shulchan Arukh's numbers)
+_TO_VERSE = re.compile(r"\b(?:to|on)\s+(?:[A-Z][a-z]{0,4}\.\s+)?[IVXLC]+,\s*\d")
+# midrashim Sefaria lays out by the verse they comment on: the verse numbers fit as they are
+_BY_VERSE = re.compile(r"^(?:Kohelet_Rabbah|Shir_HaShirim_Rabbah)\b")
 
 
 def _names_a_section(text):
@@ -1026,7 +1029,7 @@ def _guess_reason(citation, url):
     # "Ruth R. to II, 15", "Midr. Till. to Ps. CXVIII, 20": the numbers are the verse the
     # midrash comments on, not its own section; only a work laid out by that verse ("X on Y")
     # can take them as they are.
-    if _TO_VERSE.search(citation) and "_on_" not in title:
+    if _TO_VERSE.search(citation) and "_on_" not in title and not _BY_VERSE.match(title):
         return "its numbers are the verse the work comments on, not the work's own"
     m = re.match(r"^(.+?)_on_Shulchan_Arukh", title)
     if m and not re.search(r"\bon\b|\bto\b|\bgloss|\bcomment", citation, re.I) and _has_responsa(m.group(1).replace("_", " ")):
