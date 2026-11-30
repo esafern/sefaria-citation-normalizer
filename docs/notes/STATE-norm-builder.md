@@ -2,14 +2,9 @@
 
 ## Merge status
 
-Merged into `main` (and pushed) through **69e1ce6** (merge 21a451b). `main` merged back into
-`norm-builder` 2026-11-30 (7d367c0: the operator's Mishmeret pin a3939e7), so the branch contains all
-of `main` and lands by fast-forward. Waiting: everything after 69e1ce6 on `norm-builder` (resolver
-changes measured on the full set; Sefaria-dump test sets, held-out set, dataset v2 prep; METHOD.md,
-Yad Malachi removal, LICENSE, notes, BRIEF rules). Merge request handed to the owner 2026-11-30.
-Also asked of the operator: discard the main clone's stale `data/web_pairs_scored.json` change and
-untracked `data/web_pairs_scored.meta.json` (a 2026-11-25 sample run; the guard keeps the main tree
-from norm-builder).
+Merged into `main` and pushed through **8ba4682** (merge 4bbdad2, 2026-11-30); the main clone's
+stale files cleaned by the operator. `main` merged back into `norm-builder` right after. Waiting:
+nothing but this note.
 
 ## Where things stand
 
