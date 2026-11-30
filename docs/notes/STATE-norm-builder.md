@@ -71,12 +71,9 @@ mislink sheet is done. Upload: the owner's Hugging Face login; tag `dataset-v2`:
 Jastrow: used internally (eval, review sheet), not published. Publishing it: on hold (owner);
 the draft note is in `private/` (gitignored). Don't raise it unless the owner does.
 
-**Resolver changes since the running rescore's code (d409de7f37), all unmeasured** (built
-2026-11-30 while it ran; offline cases pass; the next full run, fast with the memo, decides each):
-6d464bd "<midrash> to <verse>" rejected (Jastrow's 9); a 500 on one input = not a reference
-(#4186). 146e461 multi-part works ("Moreh Nevuchim 3:53:2" -> Guide, Part 3). 3bdb905 + 2ed312c
-look-alikes kept apart (leading/final vowel, short-word vowel) and tractate names matched loosely
-against the 63 (Yuma, Kiddusin, Mesia).
+**Resolver changes of 2026-11-29/30: measured and kept** (full set, code of c43c112: mangled
+correct 2,773, coarser 1,741, WRONG 94, unlinked 2,376, no-answer 0; vs 2026-11-27: +85 correct,
++59 coarser, none lost). Numbers in EVALUATION.md and METHOD.md. Next: score the held-out set.
 
 **Held-out set** (owner, 2026-11-30: are we fitting the test data?): `pipeline/holdout.py`
 built (76 new web pairs, 2,000 fresh Jastrow/linker citations; `pipeline/holdout/`, gitignored).
