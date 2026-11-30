@@ -70,12 +70,14 @@ def main(n=600):
     cites.sort()
     random.Random(SEED).shuffle(cites)
     cites = cites[:n]
-    results, tally = [], collections.Counter()
+    results, tally, unavailable = [], collections.Counter(), []
     for i, (raw, key, note) in enumerate(cites, 1):
         r = explain(raw, polite=0.3)
         url = r.get("url")
         if r.get("outcome") == "unavailable":
             tally["unavailable"] += 1
+            unavailable.append({"raw": raw, "page": key,
+                                "why": next((x["text"] for x in r["steps"] if x["step"] == "error"), "")})
             continue
         if not url:
             tally["unlinked"] += 1
@@ -97,6 +99,7 @@ def main(n=600):
     flagged = [r for r in results if not r["agrees"] and (r["via"] in ("suggestion", "title list") or r["convention"])]
     json.dump(results, open(os.path.join(OUT, "results.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump(flagged, open(os.path.join(OUT, "flagged.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(unavailable, open(os.path.join(OUT, "unavailable.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"{len(cites)} citations: {dict(tally)}; {len(flagged)} flagged for review -> {OUT}")
 
 
