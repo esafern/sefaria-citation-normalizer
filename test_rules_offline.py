@@ -101,6 +101,8 @@ GUARD = [
 
 # (raw, string that MUST be among candidates, or None) and (raw, string that must NOT be)
 MUST = [
+    ('EH"E 21', 'E"H 21'),
+    ('Shu"A EH"E 177', 'Shulchan Arukh, Even HaEzer 177'),
     ("yora daiya 240.17", "Yoreh Deah 240:17"),
     ("Shulhan Arukh O'h 101:2", "Shulhan Arukh OC 101:2"),
     ("Orah Hayyim 196:1", "Orach Chayim 196:1"),

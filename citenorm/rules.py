@@ -110,6 +110,8 @@ SECTION_SPELLINGS = [
     (re.compile(r"\bOr[ae]?[ck]?h\s+[CH]?h?[ae]y{0,2}[iy]?m\b", re.I), "Orach Chayim"),
     (re.compile(r"\bO'[hc]h?\b"), "OC"),
     (re.compile(r"\bSH\"A\b"), 'S"A'),
+    (re.compile(r"\bShu\"A\b", re.I), 'S"A'),
+    (re.compile(r"\bEH\"E\b", re.I), 'E"H'),      # Even HaEzer written EH"E
 ]
 SECTION_SPELLING_RE = re.compile("|".join(p.pattern for p, _ in SECTION_SPELLINGS[:3]), re.I)
 
