@@ -14,10 +14,12 @@ Rebuilt by `pipeline/export_dataset.py`. The section between the markers below i
 ```bash
 python3 pipeline/web_pairs.py miyodeya_api 2026-11-24      # new posts, own file
 python3 pipeline/web_pairs.py wikipedia_refresh en he       # today's links, own files
-WEB_PAIRS_OUT=$PWD/pipeline/web_pairs_raw/web_pairs_full.json python3 pipeline/web_pairs.py verify 1000000
+python3 pipeline/web_pairs.py comments judaism hermeneutics history christianity   # (venv with py7zr)
+python3 pipeline/web_pairs.py wikimedia en.wikiquote.org en.wiktionary.org
+WEB_PAIRS_OUT=$PWD/pipeline/web_pairs_raw/web_pairs_v2.json python3 pipeline/web_pairs.py verify 1000000
 python3 pipeline/web_pairs.py verify_he
 python3 pipeline/sefaria_pairs.py index                     # categories, from Sefaria's database dump
-python3 pipeline/export_dataset.py
+DATASET_SRC=$PWD/pipeline/web_pairs_raw/web_pairs_v2.json python3 pipeline/export_dataset.py
 ```
 
 <!-- HF-CARD-START -->
@@ -68,7 +70,9 @@ writer, not by an annotator or a model.
    - Mi Yodeya (Judaism Stack Exchange): the archive.org data dump of April 2024, and
      posts since then through the public Stack Exchange API;
    - English Wikipedia (articles that link to Sefaria, through the MediaWiki API);
-   - the Hermeneutics, History and Christianity Stack Exchange sites (data dumps).
+   - the Hermeneutics, History and Christianity Stack Exchange sites (data dumps);
+   - (v2) comments on Mi Yodeya and those sites (Markdown links in the dumps), and English
+     Wikiquote and Wiktionary.
 2. A pair was kept only if the link text names a work and contains a number, and every number
    in the link text appears in the link target. This drops prose links ("writes", "here") and
    links whose text and target disagree (e.g. text "Shabbat 105b", target Joshua 24:31).

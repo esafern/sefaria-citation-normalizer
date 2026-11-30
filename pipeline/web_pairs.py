@@ -417,7 +417,9 @@ def verify(per_source):
     cache = json.load(open(NAME_CACHE)) if os.path.exists(NAME_CACHE) else {}
     rows = []
     first = ["miyodeya_pairs.jsonl", "wikipedia_en_pairs.jsonl", "wikipedia_he_pairs.jsonl"]  # then the rest, alphabetically
-    files = [f for f in os.listdir(RAW) if f.endswith("_pairs.jsonl")]
+    # CC BY-SA sources only: Common Crawl pairs (cc_*) carry each site's own license, so they're
+    # kept for evaluation (pipeline/cc_pairs.py) and never enter the published set
+    files = [f for f in os.listdir(RAW) if f.endswith("_pairs.jsonl") and not f.startswith("cc_")]
     for fn in sorted(files, key=lambda f: (f not in first, first.index(f) if f in first else 0, f)):
         if fn.endswith("_pairs.jsonl"):
             rows += [json.loads(l) for l in open(os.path.join(RAW, fn))]

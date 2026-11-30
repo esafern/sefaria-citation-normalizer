@@ -21,7 +21,7 @@ import re
 import shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(ROOT, "pipeline", "web_pairs_raw", "web_pairs_full.json")
+SRC = os.environ.get("DATASET_SRC") or os.path.join(ROOT, "pipeline", "web_pairs_raw", "web_pairs_full.json")
 SRC_HE = os.path.join(ROOT, "pipeline", "web_pairs_raw", "web_pairs_he.json")   # web_pairs.py verify_he
 # Sefaria's category path per book, from its developer database dump (sefaria_pairs.py index)
 CATEGORIES = os.path.join(ROOT, "pipeline", "sefaria_dump", "index_categories.json")
@@ -36,6 +36,12 @@ SOURCE_NAMES = {
     "se_history": "stackexchange_history",
     "se_christianity": "stackexchange_christianity",
     "wikipedia_he": "wikipedia_he",
+    "miyodeya_comments": "mi_yodeya_comments",
+    "se_hermeneutics_comments": "stackexchange_hermeneutics_comments",
+    "se_history_comments": "stackexchange_history_comments",
+    "se_christianity_comments": "stackexchange_christianity_comments",
+    "wikiquote_en": "wikiquote_en",
+    "wiktionary_en": "wiktionary_en",
 }
 
 
@@ -53,6 +59,8 @@ def book_of(ref, titles):
 
 def rows_of(pairs, cats):
     for p in pairs:
+        if p["source"].startswith("cc_"):
+            raise SystemExit(f"a Common Crawl pair ({p['source']}) reached the export: its license isn't CC BY-SA")
         book = book_of(p["sefaria_ref"], cats) if cats else None
         yield {
             "citation": p["raw"],
