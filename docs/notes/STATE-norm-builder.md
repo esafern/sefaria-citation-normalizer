@@ -67,6 +67,11 @@ the draft note is in `private/` (gitignored). Don't raise it unless the owner do
 look-alikes kept apart (leading/final vowel, short-word vowel) and tractate names matched loosely
 against the 63 (Yuma, Kiddusin, Mesia).
 
+**Held-out set** (owner, 2026-11-30: are we fitting the test data?): `pipeline/holdout.py`
+built (76 new web pairs, 2,000 fresh Jastrow/linker citations; `pipeline/holdout/`, gitignored).
+Score it (`verify`, then `eval`, counts only) after the keep/revert decision on tonight's changes;
+never debug on it. Rule and wording in `docs/EVALUATION.md`.
+
 ## Next work, in order
 
 1. **Recover the 163 lost links safely** (first fixes in f87d833, measuring; not yet tried:

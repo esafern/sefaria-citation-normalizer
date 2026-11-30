@@ -55,3 +55,6 @@ pipeline/hp_review.csv
 
 # Sefaria developer database dump (2.7 GB; storage.googleapis.com/sefaria-mongo-backup)
 pipeline/sefaria_dump/
+
+# held-out set (rebuilt by pipeline/holdout.py build)
+pipeline/holdout/
