@@ -38,7 +38,7 @@ os.makedirs(DATA, exist_ok=True)
 os.environ.setdefault("CITENORM_CACHE", os.path.join(DATA, "citenorm"))
 
 from citenorm import __version__                       # noqa: E402
-from citenorm.resolve import _resolve_common, _convention_used  # noqa: E402
+from citenorm.resolve import _resolve_common, _convention_used, _TRACE  # noqa: E402
 
 DB = os.path.join(DATA, "demo.sqlite3")
 STATIC = os.path.join(HERE, "static")
@@ -55,6 +55,7 @@ def _db():
     con = sqlite3.connect(DB, timeout=10)
     con.execute("PRAGMA journal_mode=WAL")
     con.execute("CREATE TABLE IF NOT EXISTS answers (citation TEXT PRIMARY KEY, url TEXT, t REAL)")
+    con.execute("CREATE TABLE IF NOT EXISTS reasons (citation TEXT PRIMARY KEY, reason TEXT)")
     con.execute("CREATE TABLE IF NOT EXISTS rate (bucket TEXT, minute INTEGER, n INTEGER, "
                 "PRIMARY KEY (bucket, minute))")
     return con
@@ -126,6 +127,20 @@ def _static(start_response, name):
     return [body]
 
 
+# Show why a citation was left unlinked (from the resolver's own trace, as --explain gives it).
+# A visible change, so off until the reviewer's go: girsa-demo-operator sets CITENORM_DEMO_REASONS=1.
+SHOW_REASONS = os.environ.get("CITENORM_DEMO_REASONS") == "1"
+
+
+def _reason(steps):
+    """One line on why nothing was linked: an ambiguity first, else the first suggestion refused."""
+    for kind in ("ambiguous", "rejected", "convention", "server error"):
+        for st in steps:
+            if st.get("step") == kind:
+                return st["text"][:240]
+    return None
+
+
 def resolve_one(q, conventions, ip):
     q = re.sub(r"\s+", " ", q or "").strip()
     if not q:
@@ -141,16 +156,33 @@ def resolve_one(q, conventions, ip):
         cached = q in cache
         if not cached and not (_take(con, "new:" + who, PER_IP_NEW) and _take(con, "new:*", GLOBAL_NEW)):
             return {"error": "busy; please wait a minute"}, "429 Too Many Requests"
+        steps = []
+        token = _TRACE.set(steps) if SHOW_REASONS and not cached else None
         try:
             url = _resolve_common(q, cache=cache, polite=POLITE)
         except Exception:
             return {"citation": q, "status": "error",
                     "error": "Sefaria didn't answer; please try again shortly"}, "200 OK"
+        finally:
+            if token is not None:
+                _TRACE.reset(token)
+        reason = None
+        if SHOW_REASONS:
+            if not cached:
+                reason = _reason(steps)
+                con.execute("INSERT OR REPLACE INTO reasons VALUES (?,?)", (q, reason))
+                con.commit()
+            else:
+                row = con.execute("SELECT reason FROM reasons WHERE citation=?", (q,)).fetchone()
+                reason = row[0] if row else None
         conv = _convention_used(q, url) if url else None
         if url and conventions == "strict" and conv:
             return {"citation": q, "status": "unlinked", "convention": conv, "cached": cached}, "200 OK"
         if not url:
-            return {"citation": q, "status": "unlinked", "cached": cached}, "200 OK"
+            out = {"citation": q, "status": "unlinked", "cached": cached}
+            if reason:
+                out["reason"] = reason
+            return out, "200 OK"
         return {"citation": q, "status": "linked", "url": url, "ref": display_ref(url),
                 "convention": conv, "cached": cached}, "200 OK"
     finally:

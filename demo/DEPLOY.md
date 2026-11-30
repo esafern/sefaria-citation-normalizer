@@ -115,6 +115,15 @@ refuses them). It does name the GitHub repository, whose URL includes the accoun
 **Rollback:** stop or remove the Python app in cPanel; the home page link (if added) comes out
 with its own commit.
 
+## 7. Showing why a citation stayed unlinked (built, off; needs the reviewer's go)
+
+Today an unlinked citation shows one general sentence. With `CITENORM_DEMO_REASONS=1` in the app's
+environment, it shows the resolver's own reason instead, the first ambiguity or refused suggestion,
+e.g. "Sefaria suggested 'I Samuel' for 'Shmuel': rejected, it adds 'I'". The reason is stored with
+the cached answer (a `reasons` table in the same database), so later visitors see it too; answers
+cached before the switch show the general sentence until they're asked again. A visible change:
+turn it on only with the reviewer's go. Off, the page and the API behave exactly as before.
+
 ## 6. The home-page link (proposed; needs the reviewer's go)
 
 The reviewer wants a link that **doesn't distract from the video**. Proposal: one short item

@@ -132,6 +132,7 @@ Hilchos Eidus 4:1"></textarea>
       ans.appendChild(el("span", "mark", "\u2013 left unlinked"));
       li.appendChild(ans);
       li.appendChild(el("div", "why", r.convention ? WHY[r.convention] + " (strict)"
+        : r.reason ? r.reason
         : "It could mean more than one place, names no book, or isn't on Sefaria under a name the tool can match."));
       return;
     }

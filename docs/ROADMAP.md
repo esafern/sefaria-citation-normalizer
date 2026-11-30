@@ -46,8 +46,9 @@ Sketch:
 
 ### The demo (girsa.net/cite/)
 
-- Show the reason for each unlinked citation, from `explain()`. A visible change, so it needs
-  the reviewer's go under the demo's stability-first rule.
+- Show the reason for each unlinked citation, from the resolver's trace: **built, off by default**
+  (`CITENORM_DEMO_REASONS=1`, `demo/DEPLOY.md` section 7). A visible change, so it waits for the
+  reviewer's go under the demo's stability-first rule.
 
 ### Resolver
 

@@ -55,6 +55,25 @@ if not st.startswith("200") or h.get("Content-Type") != "image/png":
 if not call("/static/../app.py")[0].startswith("404"):
     fails.append("path traversal")
 
+# 5. the reason for an unlinked citation: off by default; with CITENORM_DEMO_REASONS=1 it is the
+#    resolver's own first refusal, and it is kept for the next visitor (answers come from the cache)
+from citenorm import resolve as R  # noqa: E402
+def fake_common(q, cache=None, polite=0):
+    R._note("rejected", "Sefaria suggested 'I Samuel' for 'Shmuel': rejected, it adds 'I'")
+    cache.set(q, None)
+    return None
+app._resolve_common = fake_common
+obj, _ = app.resolve_one("Shmuel 23:8", "common", "198.51.100.20")
+if "reason" in obj:
+    fails.append("a reason was shown with CITENORM_DEMO_REASONS off")
+app.SHOW_REASONS = True
+obj, _ = app.resolve_one("Shmuel 23:9", "common", "198.51.100.21")
+if "adds 'I'" not in obj.get("reason", ""):
+    fails.append(f"no reason with CITENORM_DEMO_REASONS on: {obj}")
+obj, _ = app.resolve_one("Shmuel 23:9", "common", "198.51.100.22")
+if not obj.get("cached") or "adds 'I'" not in obj.get("reason", ""):
+    fails.append(f"the reason was lost for a cached answer: {obj}")
+
 for f in fails:
     print("FAIL", f)
 print("demo offline checks:", "PASS" if not fails else f"{len(fails)} failed")
