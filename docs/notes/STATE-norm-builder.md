@@ -76,6 +76,13 @@ First scored 2026-11-30 (code 33fb894e14): web mangled n=189: 29% correct, 1.1% 
 48% unlinked (development: 38%, 1.3%, 33%); Jastrow 0 WRONG/1000, linker 1/1000. Wrong-link rate
 generalizes; coverage partly doesn't. Never debug on it. Rule and wording in `docs/EVALUATION.md`.
 
+**Measure Sefaria's linker (find-refs) directly** (new, 2026-11-30): its title data and English
+matching changed on 2026-11-30, and `/api/name` (what citenorm calls, backed by `Ref()`) may later be
+backed by the linker. To do: run find-refs on the full web set and the held-out set (paced, rate to
+be confirmed); rerun it on the linker's earlier failures we hold (`pipeline/hp_failures*.json`,
+`pipeline/miyodeya_failures.json`). Before any rerun that should see new Sefaria data: refresh the
+title list (`~/.cache/citenorm/titles.json`) and start a fresh API memo; both freeze old answers.
+
 ## Next work, in order
 
 1. **Recover the 163 lost links safely** (first fixes in f87d833, measuring; not yet tried:
