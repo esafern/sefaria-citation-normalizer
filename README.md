@@ -6,6 +6,8 @@ Turns citations of Jewish texts, as people actually write them in English, into 
 [Sefaria](https://www.sefaria.org). When it can't be sure, it leaves the citation unlinked
 rather than guessing.
 
+**Try it:** https://girsa.net/cite/ · **How it works:** [docs/METHOD.md](docs/METHOD.md)
+
 ```
 Berachos 5a                          -> https://www.sefaria.org/Berakhot.5a
 Hilchos Eidus 4:1                    -> https://www.sefaria.org/Mishneh_Torah,_Testimony.4.1
@@ -141,6 +143,7 @@ needs knowledge the rules don't have (English translations of titles, rare works
   [#1016](https://github.com/Sefaria/Sefaria-Project/issues/1016)); titles containing a hyphen
   can never resolve ([#4150](https://github.com/Sefaria/Sefaria-Project/issues/4150)); and some
   title-data errors.
+- **The method in one page:** [docs/METHOD.md](docs/METHOD.md).
 - **Research notes:** [docs/FINDINGS.md](docs/FINDINGS.md) (cross-corpus findings),
   [docs/notes/LESSONS.md](docs/notes/LESSONS.md) (what building this taught), and the working
   notes in `docs/notes/`.

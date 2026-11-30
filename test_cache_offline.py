@@ -94,6 +94,71 @@ R._get_json = lambda path, timeout=15: (_ for _ in ()).throw(OSError("down"))
 r = R.explain("Berachos 5a", polite=0)
 assert r["outcome"] == "unavailable" and r["steps"][-1]["step"] == "error", r
 ''',
+    "the API memo answers offline, never keeps a failure, and is off by default": r'''
+import importlib, io, urllib.request
+R = importlib.reload(R)                                   # the real _get_json, not the stand-in
+net = {"n": 0, "down": False}
+def urlopen(req, timeout=15):
+    net["n"] += 1
+    if net["down"]:
+        raise OSError("network down")
+    return io.BytesIO(json.dumps({"is_ref": True, "url": "Berakhot.5a"}).encode())
+urllib.request.urlopen = urlopen
+R._get_json("/api/name/Berakhot%205a"); R._get_json("/api/name/Berakhot%205a")
+assert net["n"] == 2, "without CITENORM_API_MEMO every call must ask Sefaria"
+memo = os.path.join(os.environ["CITENORM_CACHE"], "api_memo.json")
+os.environ["CITENORM_API_MEMO"] = memo
+R = importlib.reload(R); urllib.request.urlopen = urlopen
+R._get_json("/api/name/Berakhot%205a"); R.save_api_memo()
+R = importlib.reload(R); net["down"] = True; urllib.request.urlopen = urlopen
+assert R._get_json("/api/name/Berakhot%205a")["is_ref"] is True and net["n"] == 3, "not answered from the memo"
+try:
+    R._get_json("/api/name/Shabbat%202a")
+    raise SystemExit("expected the outage to raise")
+except OSError:
+    pass
+R.save_api_memo()
+with open(memo, encoding="utf-8") as f:
+    assert "/api/name/Shabbat%202a" not in json.load(f), "a failure was remembered"
+''',
+    "a 500 on one input while Sefaria answers is 'not a reference'; with Sefaria down, an outage": r'''
+import importlib, io, urllib.request, urllib.error
+R = importlib.reload(R)
+state = {"down": False}
+def urlopen(req, timeout=15):
+    url = req.full_url if hasattr(req, "full_url") else req
+    if state["down"]:
+        raise urllib.error.HTTPError(url, 500, "Internal Server Error", {}, None)
+    if "Genesis" in url and "Chizkuni" not in url:
+        return io.BytesIO(json.dumps({"is_ref": True, "url": "Genesis"}).encode())
+    if "Bereshis" in url and "38" in url:
+        raise urllib.error.HTTPError(url, 500, "Internal Server Error", {}, None)
+    return io.BytesIO(json.dumps({"is_ref": False, "completions": [], "completion_objects": []}).encode())
+urllib.request.urlopen = urlopen
+R._load_titles = lambda: FAKE["books"]
+assert R._name("Chizkuni, Bereshis 38:9") is None, "a 500 on one input should read as not a reference"
+c = R.Cache(os.path.join(os.environ["CITENORM_CACHE"], "a.json"))
+assert R.resolve("Chizkuni, Bereshis 38:9", cache=c, polite=0) is None
+state["down"] = True
+R._UP_CHECKED[:] = [0.0, False]
+try:
+    R._name("Chizkuni, Bereshis 38:9")
+    raise SystemExit("expected an outage to raise")
+except urllib.error.HTTPError:
+    pass
+''',
+    "numbered parts: 'Moreh Nevuchim 3:53:2' finds 'Moreh Nevukhim, Part 3', no other book's": r'''
+R._load_titles = lambda: FAKE["books"] + ["Moreh Nevukhim, Part 3", "Nefesh HaChayim, Gate I",
+                                          "Noda BiYehudah I", "Sefer Kuzari"]
+assert R._part_titles("Moreh Nevuchim", 3) == ["Moreh Nevukhim, Part 3"], R._part_titles("Moreh Nevuchim", 3)
+assert R._part_titles("Nefesh HaChayim", 1) == ["Nefesh HaChayim, Gate I"]
+assert R._part_titles("Moreh Nevuchim", 2) == [] and R._part_titles("Berakhot", 3) == []
+''',
+    "an author with responsa: 'Chatam Sofer OC 100' doesn't say responsa or notes, so no link": r'''
+R._load_titles = lambda: FAKE["books"] + ["Responsa Chatam Sofer, Orach Chayim", "Kaf HaChayim on Shulchan Arukh, Orach Chayim"]
+assert R._guess_reason("Chatam Sofer OC 100", "https://www.sefaria.org/Chatam_Sofer_on_Shulchan_Arukh,_Orach_Chayim.100")
+assert R._guess_reason("Kaf Hachayim OC 23:1", "https://www.sefaria.org/Kaf_HaChayim_on_Shulchan_Arukh,_Orach_Chayim.23.1") is None
+''',
     "the demo reports an outage and caches nothing": r'''
 os.environ["CITENORM_DEMO_DATA"] = os.environ["CITENORM_CACHE"]
 sys.path[:0] = [os.path.join(HERE, "demo"), HERE]       # the repository, or the demo archive

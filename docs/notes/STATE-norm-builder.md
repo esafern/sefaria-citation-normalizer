@@ -1,5 +1,15 @@
 # State: norm-builder
 
+## Merge status
+
+Merged into `main` (and pushed) through **69e1ce6** (merge 21a451b). Waiting on `norm-builder`:
+**69e1ce6..3279bba** (29 commits: resolver changes measured on the full set; Sefaria-dump test sets,
+held-out set, dataset v2 prep; METHOD.md, Yad Malachi removal, LICENSE, notes). Merge request
+handed to the owner 2026-11-30 (addressed to girsa-operator at the owner's word; this project's
+config names norm-operator). Also asked of the operator: discard the main clone's stale, uncommitted
+`data/web_pairs_scored.json` change and untracked `data/web_pairs_scored.meta.json` (a 2026-11-25
+sample run at code b938f50b68); the role guard keeps the main tree from norm-builder.
+
 ## Where things stand
 
 _Updated 2026-11-27 evening. Branch `norm-builder`, ahead of `main` by this session's commits;
@@ -19,12 +29,63 @@ nothing merged or pushed (norm-operator's)._
   `release_check.py` now (with `test_hp_review_offline.py` and `test_api_offline.py`).
 - **Halachipedia triage sheet ready:** `pipeline/hp_review.csv` (top 200 works, 65% of citations),
   waiting on the owner to fill in; `python3 pipeline/hp_review.py import` takes it back.
-- With the owner or other roles (not norm-builder's): demo deploy, Powered by Sefaria form, email
-  replies, where to deploy the API, posting the #1016 comment / PR, outreach.
+- With the owner or other roles (not norm-builder's): where to deploy the API; anything with
+  outside orgs.
+
+## Running now
+
+Full rescore of code d409de7f37 (f87d833: the fixes for items 1-2 below), started 2026-11-29,
+PID 87953 (caffeinate holds the laptop awake for its life), log
+`pipeline/web_pairs_raw/full_eval_d409de7f37.log`. Baseline to compare:
+`pipeline/web_pairs_raw/web_pairs_full_scored.b938f50b68.json`. It also fills the new API memo
+(`pipeline/web_pairs_raw/api_memo.json`), so later reruns take minutes, not hours. When it ends:
+compare, read every new WRONG, keep or revert each fix by its numbers.
+
+**Queued after it (one Sefaria job at a time):**
+- `python3 pipeline/sefaria_pairs.py eval`: 2,000 citations with Sefaria's own answers, from
+  Sefaria's developer database dump (2.7 GB, `pipeline/sefaria_dump/`, gitignored): 1,000 from
+  Jastrow's dictionary (96,691 linked citations, 1903 academic shorthand: `Y. Sabb. III, 6a`,
+  `Targ. Y. Gen. XIX, 6`) and 1,000 from Sefaria's linker output on its English library (485,670
+  spans). Labels are Sefaria's readings, partly machine-made: disagreements are mislink candidates.
+- Then the owner's review sheet of mislink candidates (owner, 2026-11-29: "mislinks - where the
+  text given doesn't align with the link given"): (A) the web-pair WRONGs (ours vs the writer's link,
+  which matches the text?), plus the Jastrow/linker disagreements; (B) Halachipedia links reached
+  by a guess-prone route (a suggestion, the title list, a convention), with the footnote for
+  context. Replaces the work-title sheet (`pipeline/hp_review.csv`, dropped: mostly non-decisions).
+- Also in the dump for later: 2.36M Hebrew linker spans (Hebrew-script citations), `webpages`
+  (outside sites citing Sefaria: where else to mine), Jastrow's abbreviation table
+  (Sefaria-Data `lexicon/jastrow_refs.txt`, 149 entries: a fixed list for the academic register).
+
+**Jastrow/linker sample scored** (2026-11-29, code d409de7f37; labels put in each book's main
+title, `sefaria_pairs.py rescore`): Jastrow n=1000: correct 585, coarser 174, finer 1, WRONG 9,
+unlinked 226, unavailable 5. Linker n=1000: correct 757, coarser 27, finer 1, WRONG 0, unlinked 214.
+All 9 WRONG are one pattern, ours: "<midrash> to <ch>, <v>" (`Ruth R. to II, 15`,
+`Midr. Till. to Ps. CXVIII, 20`): the numbers are the verse it comments on, not the midrash's own
+section. Fix next (abstain on "to" + numbers for a midrash), measured with the memo.
+
+**Dataset v2** (prepared a2a40a0; owner said yes 2026-11-29): Mi Yodeya refresh mined (39 new
+pairs since 2026-11-24), Wikipedia refresh mining; then, after the rescore and the Jastrow eval,
+`verify` + `verify_he` (Sefaria), `export_dataset.py`. The review verdicts column joins when the
+mislink sheet is done. Upload: the owner's Hugging Face login; tag `dataset-v2`: norm-operator.
+Jastrow: used internally (eval, review sheet), not published. Publishing it: on hold (owner);
+the draft note is in `private/` (gitignored). Don't raise it unless the owner does.
+
+**Resolver changes since the running rescore's code (d409de7f37), all unmeasured** (built
+2026-11-30 while it ran; offline cases pass; the next full run, fast with the memo, decides each):
+6d464bd "<midrash> to <verse>" rejected (Jastrow's 9); a 500 on one input = not a reference
+(#4186). 146e461 multi-part works ("Moreh Nevuchim 3:53:2" -> Guide, Part 3). 3bdb905 + 2ed312c
+look-alikes kept apart (leading/final vowel, short-word vowel) and tractate names matched loosely
+against the 63 (Yuma, Kiddusin, Mesia).
+
+**Held-out set** (owner, 2026-11-30: are we fitting the test data?): `pipeline/holdout.py`
+built (76 new web pairs, 2,000 fresh Jastrow/linker citations; `pipeline/holdout/`, gitignored).
+Score it (`verify`, then `eval`, counts only) after the keep/revert decision on tonight's changes;
+never debug on it. Rule and wording in `docs/EVALUATION.md`.
 
 ## Next work, in order
 
-1. **Recover the 163 lost links safely** (resolver; measure against the b938f50b68 baseline, whole
+1. **Recover the 163 lost links safely** (first fixes in f87d833, measuring; not yet tried:
+   Yuma/Yoma (u/o) and Kiddusin/Kiddushin (s/sh), perhaps for tractate names only) (resolver; measure against the b938f50b68 baseline, whole
    set, WRONG must not rise). By kind: 35 Shulchan Arukh sections (`yora daiya 240.17`,
    `SH"A Y"D 91:1`, `Shulhan Arukh O'h 101:2`), 29 Talmud dafim (`Yuma 87a`, `Kiddusin 30a`,
    `Baba Mesia 59a`), 20 Mishneh Torah (`Hilchos Nazirus 3:13`), 16 Tanakh (`Yirmiya 50:4`,
@@ -33,7 +94,7 @@ nothing merged or pushed (norm-operator's)._
    matcher rejects (u/o: Yuma; s/sh: Kiddusin; final -a/-ah). Keep Challah != Kallah,
    Deot != Deut, Kilayim != Kelim. Same work: `_words_match`'s loose pairs (Orach = Rokeach,
    Ohel = Hall, Tosfot = Tosefta, Rosh = Rash, Piskei = Pitchei).
-2. **Two scoring/resolver fixes from the rescore:**
+2. **Two scoring/resolver fixes from the rescore** (both done: 2a78e84 scoring, f87d833 alias):
    - 10 `Tosfos X 9a` -> Tosafot on X now count WRONG (were label noise): `_layer_noise` uses the
      stricter matcher, which no longer takes Tosfos for Tosafot. A scoring regression; our link is
      right. Fix the eval, not the resolver.
@@ -42,15 +103,20 @@ nothing merged or pushed (norm-operator's)._
 3. **Sefaria HTTP 500 on some inputs:** `/api/name/Chizkuni, Bereshis 38:9` (and `Midrash Aggadah,
    Bereshit 9:3`, `Yalkut Shimoni on Shemot 417:1`, ...) always answers 500; the resolver takes it
    for an outage, so 10 pairs can never resolve. Fix: before raising `ResolverUnavailable`, probe a
-   known-good name; if that works, treat the candidate as not a reference. Also an upstream report
-   (`docs/upstream/`), owner's call when to send.
+   known-good name; if that works, treat the candidate as not a reference. Upstream issue drafted:
+   `docs/upstream/issue-alt-struct-500.md` (cause: a parasha alt-struct node of depth 0 has no
+   `refs`, so `get_ref_from_sections` raises AttributeError; the reader page 500s too). Widened
+   2026-11-29: 1,107 indexes have such nodes (Psalms' books, Shulchan Arukh topics, Chizkuni, ...),
+   and on depth-1 nodes extra numbers are dropped silently: `Genesis, Noach 6:9` -> Genesis 9:18-10:32.
+   **Filed as #4186** (2026-11-29, by the owner).
 4. **Multi-part works** (ROADMAP): `Moreh Nevuchim 3:53:2` -> Guide, Part 3.
 5. **Halachipedia triage, networked part:** `pipeline/hp_reresolve.py` (not written) marks the
    strings today's resolver links, so the sheet shows what is still unresolved per work; then use
    the owner's decisions (a work -> title map) to label citations.
 6. **Bare tractate names that need a spelling correction** (`Kesubos`, `Mesechtas Berochos`):
    measure; a change is the owner's mislink-risk decision.
-7. **Hebrew-script citations** (ROADMAP), from the Hebrew Wikipedia pairs.
+7. **Hebrew-script citations** (ROADMAP), from the Hebrew Wikipedia pairs; start from
+   `pipeline/link_readiness.py` (in scope for Hebrew cites, owner 2026-11-29).
 8. **Demo: show the reason for unlinked citations** (ROADMAP). Prepare only; girsa-demo-operator.
 
 Lower priority (owner, 2026-11-27): offline mode (`--offline`); cache commands.
@@ -68,4 +134,4 @@ Before a long networked run: keep the laptop awake for its lifetime
 - API deployment, demo deployment, tags, pushes: norm-operator / girsa-demo-operator / owner.
 - Most-wanted list (HANDOFF 2): done; the Wikidata death-date check is worth rerunning
   periodically, no date set.
-- Contributions to Sefaria (HANDOFF 3): held for the owner's call.
+- Contributions to outside orgs (HANDOFF 3): the owner's.

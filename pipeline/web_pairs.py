@@ -163,7 +163,7 @@ def mine_stackexchange(site="judaism", source="miyodeya"):
     print(f"{source}: {n_posts} posts with sefaria links, {n_pairs} pairs")
 
 
-def mine_miyodeya_api(since=1712448000):
+def mine_miyodeya_api(since=1712448000, suffix=""):
     """Mi Yodeya posts after the archive.org dump (2024-04), via the public SE API.
     No key: pages stop at 25, so slide the fromdate window instead of paging on.
     ~120 requests for 2024-04 -> 2026-11; well inside the 300/day keyless quota."""
@@ -184,7 +184,9 @@ def mine_miyodeya_api(since=1712448000):
                 time.sleep(30 * (i + 1))
         raise SystemExit("giving up")
 
-    out = open(os.path.join(RAW, "miyodeya_api_pairs.jsonl"), "w")
+    # a refresh (suffix) writes its own file, so it adds to the earlier pairs instead of
+    # replacing them; verify() merges every *_pairs.jsonl and drops duplicates
+    out = open(os.path.join(RAW, f"miyodeya_api{suffix}_pairs.jsonl"), "w")
     seen, total, n_pairs, last, quota = set(), 0, 0, since, None
     while True:
         for page in range(1, 26):
@@ -236,7 +238,7 @@ _CITE = re.compile(r"\{\{\s*cite[^{}]*?\burl\s*=\s*(https?://[^\s|}]*sefaria\.or
 _TITLE = re.compile(r"\|\s*title\s*=\s*([^|}]+)", re.I)
 
 
-def mine_wikipedia(lang):
+def mine_wikipedia(lang, suffix=""):
     pages = set()
     for query in ("www.sefaria.org", "sefaria.org", "www.sefaria.org.il"):
         for proto in ("https", "http"):
@@ -250,7 +252,7 @@ def mine_wikipedia(lang):
                 cont = d["continue"]
     pages = sorted(pages)
     print(f"wikipedia/{lang}: {len(pages)} articles link to Sefaria")
-    out = open(os.path.join(RAW, f"wikipedia_{lang}_pairs.jsonl"), "w")
+    out = open(os.path.join(RAW, f"wikipedia_{lang}{suffix}_pairs.jsonl"), "w")
     n = 0
     for i in range(0, len(pages), 50):
         d = _wapi(lang, action="query", prop="revisions", rvprop="content", rvslots="main",
@@ -296,6 +298,80 @@ def _name(q, cache):
         if len(cache) % 50 == 0:
             json.dump(cache, open(NAME_CACHE, "w"), ensure_ascii=False)
     return cache[q]
+
+
+# ---------------------------------------------------------------- Hebrew
+
+_HEB_VAL = {c: v for c, v in zip("אבגדהוזחטיכלמנסעפצקרשת",
+                                 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 200, 300, 400])}
+_AMUD = {'ע"א': "a", 'ע"ב': "b", "ע\u05f4א": "a", "ע\u05f4ב": "b"}
+_HEB_LOCATOR = {"פרק", "פרקים", "משנה", "משניות", "הלכה", "דף", "עמוד", "סימן", "סימנים", "סעיף", "סעיפים",
+                "פסוק", "פסוקים", "שם", "ראו", "ראה", "וראה", "עיין", "עמ", "מסכת", "תלמוד", "בבלי", "ירושלמי",
+                "פרשת", "פרשה", "ספר", "חלק", "כרך", "אות", "הערה", "על", "של", "ב", "ו", "ל"}
+
+
+def gematria(tok):
+    """A Hebrew numeral's value, or None. Numerals take a geresh or gershayim and their letters
+    descend in value (קכ"ג = 123; ט"ו, ט"ז), with no final letters; abbreviations that use the
+    same mark don't (רמב"ם has a final mem, שו"ע goes up)."""
+    t = tok.replace("\u05f3", "'").replace("\u05f4", '"')
+    if not re.search(r"['\"]", t):
+        return None
+    letters = re.sub(r"['\"]", "", t)
+    if not letters or len(letters) > 4 or any(c not in _HEB_VAL for c in letters):
+        return None
+    vals = [_HEB_VAL[c] for c in letters]
+    if vals != sorted(vals, reverse=True) and letters not in ("טו", "טז"):
+        return None
+    return sum(vals)
+
+
+def consistent_he(raw, tref):
+    """consistent() for Hebrew-script anchors: every numeral (Hebrew or Arabic) must appear in
+    the href, and the anchor must name a work, not only locator words ('פרק ה\' משנה י"א')."""
+    toks = raw.replace("\u05f4", '"').replace("\u05f3", "'").split()
+    nums, words = [], []
+    for t in toks:
+        t = t.strip(".,;:()[]")
+        if t in _AMUD:
+            continue
+        g = gematria(t)
+        if g is not None:
+            nums.append(str(g))
+        elif re.fullmatch(r"\d+[ab]?", t):
+            nums.append(t)
+        elif re.search(r"[\u05d0-\u05ea]{2}", t) and re.sub(r"['\"]", "", t) not in _HEB_LOCATOR:
+            words.append(t)
+    if not nums or not words:
+        return False
+    sec = set(re.split(r"[.:\s,\-]+", re.sub(r"\b(I{1,3})\b", lambda m: str(len(m.group(1))), tref)))
+    return all(re.sub(r"[ab]$", "", n) in sec or n in sec for n in nums)
+
+
+def verify_he():
+    """Hebrew-script anchors (Hebrew Wikipedia) -> RAW/web_pairs_he.json, verified like verify()."""
+    cache = json.load(open(NAME_CACHE)) if os.path.exists(NAME_CACHE) else {}
+    rows = []
+    for fn in sorted(f for f in os.listdir(RAW) if f.startswith("wikipedia_he") and f.endswith("_pairs.jsonl")):
+        rows += [json.loads(line) for line in open(os.path.join(RAW, fn), encoding="utf-8")]
+    seen, out = set(), []
+    for r in rows:
+        r["tref"] = href_to_tref(r["href"])
+        k = (r["raw"], r["tref"])
+        if (not r["tref"] or k in seen or not re.search(r"[\u0590-\u05FF]", r["raw"])
+                or not consistent_he(r["raw"], r["tref"])):
+            continue
+        seen.add(k)
+        gold = _name(r["tref"], cache)
+        if not gold:
+            continue
+        r["sefaria_ref"], r["clean"] = gold, bool(_name(r["raw"], cache))
+        out.append(r)
+    json.dump(cache, open(NAME_CACHE, "w"), ensure_ascii=False)
+    path = os.path.join(RAW, "web_pairs_he.json")
+    json.dump({"source": "Hebrew Wikipedia anchor-text -> href pairs", "license": "CC BY-SA",
+               "pairs": out}, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"hebrew: {len(rows)} raw, {len(out)} kept -> {path}")
 
 
 def verify(per_source):
@@ -357,7 +433,7 @@ def _layer_noise(raw, url, gold):
     the commentary they were reading), not a mislink. If the raw DOES name the
     commentator ('Tosfot Avodah Zarah 11a') and we dropped it, it stays WRONG."""
     from benchmark import ref_tokens
-    from citenorm.resolve import _distinctive, _split_words, _matches_any
+    from citenorm.resolve import _distinctive, _split_words, _matches_any, _translit
     ours = " ".join(ref_tokens(url))
     g = " ".join(ref_tokens(gold))
     raw_words = _distinctive(_split_words(raw.replace('"', "").replace("\u201d", "")))  # Rash"i = Rashi
@@ -383,7 +459,14 @@ def _layer_noise(raw, url, gold):
         b2 = m.group(2)
         if not ((b2 + " ").startswith(base + " ") or (base + " ").startswith(b2 + " ")):
             continue
-        named = any(_matches_any(c, raw_words) for c in _distinctive(_split_words(m.group(1))))
+        # Did the writer name the commentator? Same consonants and first letter is enough
+        # here (Tosfos/Tosafot): this only decides how a link is scored, and the resolver's
+        # stricter matcher (which keeps Challah != Kallah) would call a correct
+        # "Tosfos Berachos 60b" -> Tosafot on Berakhot WRONG.
+        def said(c):
+            return _matches_any(c, raw_words) or any(
+                c[:1] == w[:1] and _translit(c)[0] == _translit(w)[0] for w in raw_words)
+        named = any(said(c) for c in _distinctive(_split_words(m.group(1))))
         # gold has a layer the writer never named -> label noise;
         # ours has a layer the writer DID name -> we're right, the link was coarse
         return (not named) if gold_is_layered else named
@@ -393,7 +476,10 @@ def _layer_noise(raw, url, gold):
 def evaluate():
     sys.path.insert(0, ROOT)
     from benchmark import classify
-    from citenorm.resolve import resolve, Cache, ResolverUnavailable
+    from citenorm.resolve import resolve, Cache, ResolverUnavailable, save_api_memo
+    # Sefaria's answers are memoized across runs (CITENORM_API_MEMO), so rescoring a changed
+    # resolver asks Sefaria only the questions it hasn't asked before.
+    os.environ.setdefault("CITENORM_API_MEMO", os.path.join(RAW, "api_memo.json"))
     # One resolver cache per output file: concurrent runs (a background full run and
     # a sample run) sharing one cache overwrite each other's entries on save, and a
     # cache filled by older code silently returns stale answers.
@@ -425,8 +511,10 @@ def evaluate():
             wrong.append((r["raw"], url, r["sefaria_ref"], r["where"]))
         if i % 25 == 0:
             cache.save()
+            save_api_memo()
             print(f"  {i}/{len(pairs)}", flush=True)
     cache.save()
+    save_api_memo()
     stamp = {"commit": commit, "code_fingerprint": fingerprint,
              "errors": dict(tally.get("errors", {}))}
     with open(OUT.replace(".json", "_scored.meta.json"), "w", encoding="utf-8") as f:
@@ -447,13 +535,25 @@ if __name__ == "__main__":
     if cmd == "miyodeya":
         mine_stackexchange()
     elif cmd == "miyodeya_api":
-        mine_miyodeya_api()
+        # web_pairs.py miyodeya_api [YYYY-MM-DD]: a refresh from that date, into its own file
+        if len(sys.argv) > 2:
+            import datetime
+            d = datetime.datetime.strptime(sys.argv[2], "%Y-%m-%d").replace(tzinfo=datetime.timezone.utc)
+            mine_miyodeya_api(int(d.timestamp()), suffix="_from_" + sys.argv[2].replace("-", ""))
+        else:
+            mine_miyodeya_api()
     elif cmd == "stackexchange":   # web_pairs.py stackexchange hermeneutics christianity ...
         for site in sys.argv[2:]:
             mine_stackexchange(site, f"se_{site}")
     elif cmd == "wikipedia":
         for lang in (sys.argv[2:] or ["en", "he"]):
             mine_wikipedia(lang)
+    elif cmd == "wikipedia_refresh":   # web_pairs.py wikipedia_refresh en he: today's links, own files
+        stamp = time.strftime("_%Y%m%d")
+        for lang in (sys.argv[2:] or ["en", "he"]):
+            mine_wikipedia(lang, suffix=stamp)
+    elif cmd == "verify_he":
+        verify_he()
     elif cmd == "verify":
         verify(int(sys.argv[2]) if len(sys.argv) > 2 else 300)
     elif cmd == "eval":

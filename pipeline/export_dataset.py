@@ -22,6 +22,9 @@ import shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "pipeline", "web_pairs_raw", "web_pairs_full.json")
+SRC_HE = os.path.join(ROOT, "pipeline", "web_pairs_raw", "web_pairs_he.json")   # web_pairs.py verify_he
+# Sefaria's category path per book, from its developer database dump (sefaria_pairs.py index)
+CATEGORIES = os.path.join(ROOT, "pipeline", "sefaria_dump", "index_categories.json")
 OUT = os.path.join(ROOT, "dist", "hf-dataset")
 CARD = os.path.join(ROOT, "docs", "DATASET.md")
 
@@ -32,26 +35,58 @@ SOURCE_NAMES = {
     "se_hermeneutics": "stackexchange_hermeneutics",
     "se_history": "stackexchange_history",
     "se_christianity": "stackexchange_christianity",
+    "wikipedia_he": "wikipedia_he",
 }
+
+
+def book_of(ref, titles):
+    """The book (index) a canonical Sefaria ref belongs to: the longest title that starts it
+    ("Kaf HaChayim on Shulchan Arukh, Orach Chayim 4:23" -> that commentary, not the Shulchan
+    Arukh)."""
+    parts = re.split(r"(?<=[\w')])(?=[ ,])", ref)
+    for k in range(len(parts), 0, -1):
+        t = "".join(parts[:k]).strip()
+        if t in titles:
+            return t
+    return None
+
+
+def rows_of(pairs, cats):
+    for p in pairs:
+        book = book_of(p["sefaria_ref"], cats) if cats else None
+        yield {
+            "citation": p["raw"],
+            "sefaria_ref": p["sefaria_ref"],
+            "sefaria_url": p["href"],
+            "resolves_as_written": p["clean"],
+            "categories": cats.get(book, []) if cats else [],
+            "source": SOURCE_NAMES.get(p["source"], p["source"]),
+            "source_url": p["where"],
+        }
 
 
 def main():
     pairs = json.load(open(SRC))["pairs"]
+    cats = json.load(open(CATEGORIES, encoding="utf-8")) if os.path.exists(CATEGORIES) else {}
+    if not cats:
+        print(f"warning: no {CATEGORIES}; `categories` left empty (run sefaria_pairs.py index)")
     os.makedirs(os.path.join(OUT, "data"), exist_ok=True)
     n = collections.Counter()
+    no_book = 0
     with open(os.path.join(OUT, "data", "test.jsonl"), "w", encoding="utf-8") as f:
-        for p in pairs:
-            row = {
-                "citation": p["raw"],
-                "sefaria_ref": p["sefaria_ref"],
-                "sefaria_url": p["href"],
-                "resolves_as_written": p["clean"],
-                "source": SOURCE_NAMES.get(p["source"], p["source"]),
-                "source_url": p["where"],
-            }
+        for p, row in zip(pairs, rows_of(pairs, cats)):
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
             n[row["source"]] += 1
             n["_mangled" if not p["clean"] else "_clean"] += 1
+            no_book += cats and not row["categories"]
+    if os.path.exists(SRC_HE):
+        he = json.load(open(SRC_HE, encoding="utf-8"))["pairs"]
+        with open(os.path.join(OUT, "data", "test_he.jsonl"), "w", encoding="utf-8") as f:
+            for row in rows_of(he, cats):
+                f.write(json.dumps(row, ensure_ascii=False) + "\n")
+        print(f"hebrew: {len(he)} pairs -> data/test_he.jsonl")
+    if cats:
+        print(f"categories: {no_book} rows whose book wasn't found in the index")
     card = open(CARD, encoding="utf-8").read()
     # the card in the repo has a front-matter block for Hugging Face between the two markers
     m = re.search(r"<!-- HF-CARD-START -->\n(.*?)<!-- HF-CARD-END -->", card, re.S)

@@ -33,6 +33,9 @@ As needed: `docs/EVALUATION.md`, `docs/API.md`, `docs/RELEASING.md` (tags and wh
   `prod`) are not this role's to set; see `docs/RELEASING.md`.
 - Deploys (the girsa.net demo, the REST API) are not this role's: prepare the archive, checks and
   instructions, then hand off (LESSONS 18).
+- This repository is public. Nothing about the owner's dealings with outside orgs goes into
+  it, in files or commit messages: record only the bare fact ("on hold (owner)"); drafts,
+  reasons and plans go in `private/` (gitignored).
 - The private blog repo (listed as foreign in `.mishmeret/config.json`) is not this role's:
   don't touch it, and don't name it in this public repo.
 
@@ -43,6 +46,29 @@ command, a file or a spreadsheet to a web page. If a UI is ever needed, it match
 "Quiet" look (`~/work/mishmeret/mishmeret/board_server.py`, the reviewer's Board #28) with
 `~/work/sefer-digitization-pipeline/review_frontend/STYLE.md` part B's rules. Other projects'
 repos are read-only references; check which one is current before copying from it.
+
+## Keeping work committed and merged (without being asked)
+
+- Commit each finished piece as soon as its tests pass; never end a reply with uncommitted work.
+- Keep "Merge status" at the top of `STATE-norm-builder.md` current: merged through which commit,
+  what's waiting (range and one line per part).
+- At every milestone (a measured resolver change, a finished feature or doc set, the end of a
+  working session) and at least once a day when anything is waiting: if the offline suites pass at
+  the branch head, put a ready-to-paste merge request for norm-operator in the reply's closing
+  summary, unasked. There is no board for this project's roles, so the owner relays it.
+- After the owner says it was merged, check `main` and `origin/main` contain the branch head, and
+  update "Merge status"; if not, say so.
+
+## Messages to other roles, and what the owner must do
+
+- Roles are separate: another role knows nothing of this role's work. A message for one (to be
+  pasted by the owner, or sent on a board this role belongs to) says exactly what to do, where and
+  why, standing on its own: the repository and branch, the commit range and what each part is, the
+  test status, what to watch for (uncommitted files that aren't this role's, a commit that fails
+  on its own), and what not to do (tags, other branches). Never "your work" or "the changes".
+- When the owner asks for a message to another role, write it; don't hedge ("if you want").
+- Anything the owner must do (paste a message, decide, send) goes in the closing summary of the
+  reply, under its own heading, so it doesn't scroll away mid-text.
 
 ## Before committing
 

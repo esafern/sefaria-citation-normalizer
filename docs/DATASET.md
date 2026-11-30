@@ -7,6 +7,19 @@ Sefaria reference they linked it to. Built for evaluating citation normalizers a
 2026-11-25, revision `12906d3e`; git tag `dataset-v1` marks the commit that built it).
 Rebuilt by `pipeline/export_dataset.py`. The section between the markers below is the dataset card.
 
+**v2 in preparation (not published):** a `categories` column, a small Hebrew part
+(`hebrew` config), and new pairs from Mi Yodeya and Wikipedia since 2026-11-24. To build it
+(networked steps gently, one at a time):
+
+```bash
+python3 pipeline/web_pairs.py miyodeya_api 2026-11-24      # new posts, own file
+python3 pipeline/web_pairs.py wikipedia_refresh en he       # today's links, own files
+WEB_PAIRS_OUT=$PWD/pipeline/web_pairs_raw/web_pairs_full.json python3 pipeline/web_pairs.py verify 1000000
+python3 pipeline/web_pairs.py verify_he
+python3 pipeline/sefaria_pairs.py index                     # categories, from Sefaria's database dump
+python3 pipeline/export_dataset.py
+```
+
 <!-- HF-CARD-START -->
 ---
 license: cc-by-sa-4.0
@@ -29,6 +42,10 @@ configs:
   data_files:
   - split: test
     path: data/test.jsonl
+- config_name: hebrew
+  data_files:
+  - split: test
+    path: data/test_he.jsonl
 ---
 
 # Torah citations linked to Sefaria
@@ -65,6 +82,7 @@ writer, not by an annotator or a model.
 | `citation` | The link text: the citation as written. |
 | `sefaria_ref` | The canonical Sefaria reference of the link target. |
 | `sefaria_url` | The link as the writer made it. |
+| `categories` | Sefaria's category path for the cited book, e.g. `["Talmud", "Bavli", "Seder Moed"]` (from Sefaria's index). For breaking results down by kind of text. |
 | `resolves_as_written` | `true` if Sefaria's `/api/name` already resolves `citation` as written (about 62%); `false` if it needs normalizing (about 38%, the interesting part). |
 | `source` | Where it came from (see above). |
 | `source_url` | The post or article, for attribution. |
@@ -82,8 +100,10 @@ writer, not by an annotator or a model.
   be the Shulchan Arukh or the Tur; "Shmuel 23:8" could be I or II Samuel).
 - **Verse numbering:** a few writers use Christian chapter/verse numbering (Genesis 32:32 vs
   Sefaria's 32:33).
-- English-language sources only. A small number of citations from Hebrew Wikipedia were
-  collected but are not included.
+- **Hebrew (`hebrew` config):** a small set from Hebrew Wikipedia, citations written in Hebrew
+  script (`רד"ק על תהלים פרק מ"ז פסוק א'`). Most Hebrew Wikipedia links name no work in their text
+  (`פרק ה' משנה י"א`), so few pass the filter: a seed, not a benchmark. Numbers in Hebrew letters
+  are read as numerals only when they look like one (`קכ"ג`, `ט"ו`), not abbreviations (`רמב"ם`).
 
 ## License and attribution
 

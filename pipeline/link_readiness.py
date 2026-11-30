@@ -14,13 +14,14 @@ plugs into this repo's fuller normalizer. Output: data/link-readiness-demo.md.
 
 Polite-guest API use: async results are cached to link_cache/; calls are paced.
 """
-import hashlib, json, os, re, time, urllib.request
+import hashlib, json, os, re, sys, time, urllib.request
 
 HERE = os.path.dirname(__file__)
 CACHE = os.path.join(HERE, "link_cache")
 os.makedirs(CACHE, exist_ok=True)
-UA = {"User-Agent": "citation-research/0.1 (Yad Malachi link-readiness)",
-      "Content-Type": "application/json"}
+sys.path.insert(0, os.path.dirname(HERE))
+from citenorm.resolve import USER_AGENT  # noqa: E402  identify ourselves, as the library does
+UA = {"User-Agent": USER_AGENT + " link-readiness", "Content-Type": "application/json"}
 
 # --- Sefaria linker (async), cached ------------------------------------------
 def find_refs(body):

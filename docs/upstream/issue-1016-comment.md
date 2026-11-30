@@ -1,5 +1,5 @@
-<!-- Draft comment for https://github.com/Sefaria/Sefaria-Project/issues/1016
-     Not posted. Permalinks pinned to master @ c18cf5a (2026-11-23). Re-check before posting. -->
+<!-- Comment on https://github.com/Sefaria/Sefaria-Project/issues/1016
+     POSTED 2026-11-24 (esafern). Permalinks pinned to master @ c18cf5a (2026-11-23). -->
 
 This is still happening, and it isn't specific to `/api/links` or to the search index. It's in `Ref()`'s title lookup, so every endpoint that builds a `Ref` is affected, **including the linker**.
 

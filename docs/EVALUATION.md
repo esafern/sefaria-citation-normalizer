@@ -67,6 +67,19 @@ scored: Sefaria's `/api/name` answers HTTP 500 for some "Commentator, Hebrew-boo
 inputs (`Chizkuni, Bereshis 38:9`; `Chizkuni, Genesis 38:9` is fine), which the resolver takes
 for an outage.
 
+## Development and held-out numbers
+
+The resolver is improved by reading its failures on the sets above, so their numbers are
+**development** numbers: fixes are measured on the data they were made from, and come out
+optimistic. Each fix is checked on the whole set, which guards against new mislinks, not
+against overfitting.
+
+A **held-out** set is kept apart (`pipeline/holdout.py`, since 2026-11-30): web pairs mined after
+2026-11-24 whose text isn't in the development set, and a second sample of 2,000 Jastrow and
+Sefaria-linker citations, none from the first. It's scored only at milestones and reported next to
+the development numbers. Its failures aren't read while developing; if one is fixed anyway, that row
+moves to development and a fresh held-out sample is drawn.
+
 ## Running it
 
 ```bash
