@@ -154,6 +154,11 @@ assert R._part_titles("Moreh Nevuchim", 3) == ["Moreh Nevukhim, Part 3"], R._par
 assert R._part_titles("Nefesh HaChayim", 1) == ["Nefesh HaChayim, Gate I"]
 assert R._part_titles("Moreh Nevuchim", 2) == [] and R._part_titles("Berakhot", 3) == []
 ''',
+    "an author with responsa: 'Chatam Sofer OC 100' doesn't say responsa or notes, so no link": r'''
+R._load_titles = lambda: FAKE["books"] + ["Responsa Chatam Sofer, Orach Chayim", "Kaf HaChayim on Shulchan Arukh, Orach Chayim"]
+assert R._guess_reason("Chatam Sofer OC 100", "https://www.sefaria.org/Chatam_Sofer_on_Shulchan_Arukh,_Orach_Chayim.100")
+assert R._guess_reason("Kaf Hachayim OC 23:1", "https://www.sefaria.org/Kaf_HaChayim_on_Shulchan_Arukh,_Orach_Chayim.23.1") is None
+''',
     "the demo reports an outage and caches nothing": r'''
 os.environ["CITENORM_DEMO_DATA"] = os.environ["CITENORM_CACHE"]
 sys.path[:0] = [os.path.join(HERE, "demo"), HERE]       # the repository, or the demo archive

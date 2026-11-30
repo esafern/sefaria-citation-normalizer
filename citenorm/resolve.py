@@ -531,13 +531,14 @@ def _guard_reason(source, canon):
         return f"drops {', '.join(repr(w) for w in dropped) or 'a word'}"
     # same order: "Aruch Hashulchan" -> "Shulchan Aruch" is a different book
     # (matched left to right, so a repeated word - "Kaf HaChayim ... Orach Chayim" - pairs
-    # with its own occurrence, not the first one)
+    # with its own occurrence, not the first one; two words for one thing - "Mishlei/Proverbs",
+    # "Midrash Tehillim to Psalms" - may share a position)
     at = 0
     for k in src:
         nxt = next((i for i in range(at, len(can)) if _matches_any(k, [can[i]])), None)
         if nxt is None:
             return "changes the word order"
-        at = nxt + 1
+        at = nxt
     # no added numbers: "..., part" -> "..., Part 1" picks a part
     extra = set(re.findall(r"\d+", canon)) - set(re.findall(r"\d+", source))
     if extra:
@@ -880,10 +881,13 @@ def _vocab_matches(head):
         for t in _title_index().get(k, []):
             if _keeps_all_words(head, t):
                 out.append(t)
-    for t in _rambam_section_matches(head):
-        if t not in out:
-            out.append(t)
+    if not out:          # the loose match is a fallback: "Keilim" strictly = Kelim, not also Kilayim
+        out = _rambam_section_matches(head)
     return out
+
+
+_CORPUS_WORDS = {"mishnah", "tosefta", "jerusalem", "talmud", "bavli", "yerushalmi", "mishneh", "torah",
+                 "rambam", "midrash", "rabbah", "shulchan", "arukh"}
 
 
 def _alias_picks_a_part(head, alias, url):
@@ -897,7 +901,9 @@ def _alias_picks_a_part(head, alias, url):
     hw = _distinctive(_split_words(head))
     if not aw or not all(_matches_any(a, tw) for a in aw):
         return False          # a different name altogether (an English title): not this case
-    extra = [w for w in tw if not _matches_any(w, aw) and not _matches_any(w, hw)]
+    # a corpus name is not a part ("Keilim" -> *Mishnah* Kelim, "Middos" -> Mishnah Middot)
+    extra = [w for w in tw if not _matches_any(w, aw) and not _matches_any(w, hw)
+             and w not in _CORPUS_WORDS]
     return bool(extra)
 
 
@@ -988,6 +994,22 @@ def _names_a_section(text):
     return bool(_SECTION_IN_TEXT.search(text) or SECTION_SPELLING_RE.search(text))
 
 
+_RESPONSA_NAMES = None
+
+
+def _has_responsa(author):
+    """Does Sefaria have responsa by `author` ("Responsa Chatam Sofer", "Teshuvot ...")? Then
+    "Chatam Sofer OC 100" may mean the responsa, not his notes on the Shulchan Arukh."""
+    global _RESPONSA_NAMES
+    if _RESPONSA_NAMES is None:
+        _RESPONSA_NAMES = []
+        for t in _load_titles():
+            mm = re.match(r"^(?:Responsa|Teshuvot|Shut|She'elot u'Teshuvot)\s+(.+?)(?:,.*)?$", t)
+            if mm:
+                _RESPONSA_NAMES.append(mm.group(1))
+    return any(_keeps_all_words(author, n) for n in _RESPONSA_NAMES)
+
+
 def _guess_reason(citation, url):
     """Sefaria (or one of its alt titles) filled in something the citation never
     said. Reject such results; choosing is guessing.
@@ -1006,6 +1028,9 @@ def _guess_reason(citation, url):
     # can take them as they are.
     if _TO_VERSE.search(citation) and "_on_" not in title:
         return "its numbers are the verse the work comments on, not the work's own"
+    m = re.match(r"^(.+?)_on_Shulchan_Arukh", title)
+    if m and not re.search(r"\bon\b|\bto\b|\bgloss|\bcomment", citation, re.I) and _has_responsa(m.group(1).replace("_", " ")):
+        return "the author's responsa are numbered by the same sections; the citation doesn't say which"
     return None
 
 
