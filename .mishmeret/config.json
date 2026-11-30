@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/esafern/mishmeret.git",
-  "mishmeret_commit": "57b87b256893705ba8ace5b03084605fa0c4764a",
+  "mishmeret_commit": "108599f505677efa93938b5d9a14995f1b99e33c",
   "project": "sefaria-citation-normalizer",
   "roles": [
     {
@@ -10,7 +10,8 @@
       "name": "norm-builder",
       "worktrees": [
         "~/work/sefaria-citation-normalizer-builder"
-      ]
+      ],
+      "runner": "pi"
     }
   ],
   "operator": "norm-operator",
