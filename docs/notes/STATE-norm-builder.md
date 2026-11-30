@@ -2,13 +2,14 @@
 
 ## Merge status
 
-Merged into `main` (and pushed) through **69e1ce6** (merge 21a451b). Waiting on `norm-builder`:
-**69e1ce6..3279bba** (29 commits: resolver changes measured on the full set; Sefaria-dump test sets,
-held-out set, dataset v2 prep; METHOD.md, Yad Malachi removal, LICENSE, notes). Merge request
-handed to the owner 2026-11-30 (addressed to girsa-operator at the owner's word; this project's
-config names norm-operator). Also asked of the operator: discard the main clone's stale, uncommitted
-`data/web_pairs_scored.json` change and untracked `data/web_pairs_scored.meta.json` (a 2026-11-25
-sample run at code b938f50b68); the role guard keeps the main tree from norm-builder.
+Merged into `main` (and pushed) through **69e1ce6** (merge 21a451b). `main` merged back into
+`norm-builder` 2026-11-30 (7d367c0: the operator's Mishmeret pin a3939e7), so the branch contains all
+of `main` and lands by fast-forward. Waiting: everything after 69e1ce6 on `norm-builder` (resolver
+changes measured on the full set; Sefaria-dump test sets, held-out set, dataset v2 prep; METHOD.md,
+Yad Malachi removal, LICENSE, notes, BRIEF rules). Merge request handed to the owner 2026-11-30.
+Also asked of the operator: discard the main clone's stale `data/web_pairs_scored.json` change and
+untracked `data/web_pairs_scored.meta.json` (a 2026-11-25 sample run; the guard keeps the main tree
+from norm-builder).
 
 ## Where things stand
 
