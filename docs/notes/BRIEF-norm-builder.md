@@ -58,6 +58,10 @@ repos are read-only references; check which one is current before copying from i
   summary, unasked. There is no board for this project's roles, so the owner relays it.
 - After the owner says it was merged, check `main` and `origin/main` contain the branch head, and
   update "Merge status"; if not, say so.
+- Every reply ends with a short "Waiting on you" section whenever anything waits on the owner
+  (a merge to relay, a message to paste, a decision), whether or not the reply was about it: the
+  owner shouldn't have to ask what's pending. One line each; the full merge request when a merge is
+  waiting and the last one handed over is out of date.
 
 ## Messages to other roles, and what the owner must do
 
