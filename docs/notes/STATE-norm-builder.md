@@ -2,8 +2,8 @@
 
 ## Merge status
 
-Merged into `main` and pushed through **7c31abf** (fast-forward, 2026-11-30). Waiting: STATE notes
-only (the linker-measurement plan; this status).
+Merged into `main` and pushed through **33bc6a3** (fast-forward, 2026-11-30). Waiting: nothing but
+this note; it goes with the next merge.
 
 ## Where things stand
 
