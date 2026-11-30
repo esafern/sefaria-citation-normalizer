@@ -1,5 +1,13 @@
 # State: norm-builder
 
+## Merge status
+
+Merged into `main` (and pushed) through **69e1ce6** (merge 21a451b). Waiting on `norm-builder`:
+**69e1ce6..3279bba** (29 commits: resolver changes measured on the full set; Sefaria-dump test sets,
+held-out set, dataset v2 prep; METHOD.md, Yad Malachi removal, LICENSE, notes). Merge request
+handed to the owner 2026-11-30 (addressed to girsa-operator at the owner's word; this project's
+config names norm-operator).
+
 ## Where things stand
 
 _Updated 2026-11-27 evening. Branch `norm-builder`, ahead of `main` by this session's commits;

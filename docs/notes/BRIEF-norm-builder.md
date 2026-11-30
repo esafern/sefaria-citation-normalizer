@@ -47,6 +47,18 @@ command, a file or a spreadsheet to a web page. If a UI is ever needed, it match
 `~/work/sefer-digitization-pipeline/review_frontend/STYLE.md` part B's rules. Other projects'
 repos are read-only references; check which one is current before copying from it.
 
+## Keeping work committed and merged (without being asked)
+
+- Commit each finished piece as soon as its tests pass; never end a reply with uncommitted work.
+- Keep "Merge status" at the top of `STATE-norm-builder.md` current: merged through which commit,
+  what's waiting (range and one line per part).
+- At every milestone (a measured resolver change, a finished feature or doc set, the end of a
+  working session) and at least once a day when anything is waiting: if the offline suites pass at
+  the branch head, put a ready-to-paste merge request for norm-operator in the reply's closing
+  summary, unasked. There is no board for this project's roles, so the owner relays it.
+- After the owner says it was merged, check `main` and `origin/main` contain the branch head, and
+  update "Merge status"; if not, say so.
+
 ## Messages to other roles, and what the owner must do
 
 - Roles are separate: another role knows nothing of this role's work. A message for one (to be
