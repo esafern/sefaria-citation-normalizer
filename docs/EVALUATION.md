@@ -93,6 +93,19 @@ Sefaria-linker citations, none from the first. It's scored only at milestones an
 the development numbers. Its failures aren't read while developing; if one is fixed anyway, that row
 moves to development and a fresh held-out sample is drawn.
 
+**First held-out scores** (2026-11-30, code 33fb894e14; failures not read):
+
+| | n | correct | coarser | WRONG | unresolved |
+|---|---|---|---|---|---|
+| web, mangled | 189 | 54 (29%) | 35 (19%) | 2 (1.1%) | 91 (48%) |
+| web, clean | 230 | 162 | 60 | 3 | 0 |
+| Jastrow | 1,000 | 592 | 154 | 0 | 254 |
+| Sefaria linker | 1,000 | 775 | 23 | 1 | 201 |
+
+Against development (mangled: 38% correct, 1.3% WRONG, 33% unresolved): the wrong-link rate holds
+on data never developed on; coverage doesn't fully (48% unresolved), partly overfitting and partly
+register (most held-out web pairs are Stack Exchange comments, terser than posts).
+
 ## Running it
 
 ```bash

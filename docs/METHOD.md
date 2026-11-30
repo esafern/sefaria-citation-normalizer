@@ -66,7 +66,8 @@ unlinked. Wrong is the number that matters. Two refinements kept the wrong list 
 ## Results
 
 On the 7,250 citations Sefaria does **not** resolve as written (full set, 2026-11-30;
-development numbers, see [EVALUATION.md](EVALUATION.md) for the held-out set):
+development numbers; on a held-out set never developed on, wrong links stay near 1% but more is
+left unlinked, see [EVALUATION.md](EVALUATION.md)):
 
 | correct | coarser | finer | label noise | wrong | unlinked |
 |---|---|---|---|---|---|

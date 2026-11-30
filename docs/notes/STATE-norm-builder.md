@@ -72,8 +72,9 @@ correct 2,773, coarser 1,741, WRONG 94, unlinked 2,376, no-answer 0; vs 2026-11-
 
 **Held-out set** (owner, 2026-11-30: are we fitting the test data?): `pipeline/holdout.py`
 built (76 new web pairs, 2,000 fresh Jastrow/linker citations; `pipeline/holdout/`, gitignored).
-Score it (`verify`, then `eval`, counts only) after the keep/revert decision on tonight's changes;
-never debug on it. Rule and wording in `docs/EVALUATION.md`.
+First scored 2026-11-30 (code 33fb894e14): web mangled n=189: 29% correct, 1.1% WRONG,
+48% unlinked (development: 38%, 1.3%, 33%); Jastrow 0 WRONG/1000, linker 1/1000. Wrong-link rate
+generalizes; coverage partly doesn't. Never debug on it. Rule and wording in `docs/EVALUATION.md`.
 
 ## Next work, in order
 
