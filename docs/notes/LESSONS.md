@@ -101,3 +101,16 @@ alongside `HANDOFF.md` ("Current status"). Each lesson names the incident that t
     role, a stability-first rule and a go that only the reviewer can give. An outside session
     prepares a self-contained archive, checks and a deploy guide, and hands off; it doesn't send
     messages under a role it doesn't hold, or touch that repository.
+
+19. **A message to another role must stand on its own.** Asked to have an operator "commit and
+    push", I offered "Commit and push your current work." The operator doesn't know this role's
+    work, so that message is useless: it needs the repository, branch, commit range, what's in it,
+    the test status and what to leave alone. And an action the owner must take belongs in the
+    reply's closing summary, not mid-text where it scrolls away.
+
+20. **Measure every rule against the whole set, then let the data remove rules too.** Tonight's
+    spelling rules were each motivated by one failure; the full run showed a short-word vowel rule
+    that blocked real spellings (Bovo, Odom) and prevented nothing, and a loose tractate match that
+    let an abbreviation (Makhsh.) pass for Makos. Rules made from failures fit the data they came
+    from; a held-out set (`pipeline/holdout.py`) is the check that they generalize.
+

@@ -47,6 +47,17 @@ command, a file or a spreadsheet to a web page. If a UI is ever needed, it match
 `~/work/sefer-digitization-pipeline/review_frontend/STYLE.md` part B's rules. Other projects'
 repos are read-only references; check which one is current before copying from it.
 
+## Messages to other roles, and what the owner must do
+
+- Roles are separate: another role knows nothing of this role's work. A message for one (to be
+  pasted by the owner, or sent on a board this role belongs to) says exactly what to do, where and
+  why, standing on its own: the repository and branch, the commit range and what each part is, the
+  test status, what to watch for (uncommitted files that aren't this role's, a commit that fails
+  on its own), and what not to do (tags, other branches). Never "your work" or "the changes".
+- When the owner asks for a message to another role, write it; don't hedge ("if you want").
+- Anything the owner must do (paste a message, decide, send) goes in the closing summary of the
+  reply, under its own heading, so it doesn't scroll away mid-text.
+
 ## Before committing
 
 - `python3 test_rules_offline.py`, `test_cache_offline.py`, `test_api_offline.py`,
