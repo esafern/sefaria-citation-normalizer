@@ -115,6 +115,34 @@ n, errors = hp_review.do_import(sheet)
 check("a title with a non-title decision, and an unknown decision, are refused", n == 0 and len(errors) == 2)
 check("status counts decided works and their citations", "3 of 3 works decided, covering 100/100" in hp_review.status())
 
+# --- the mislink review sheet (pipeline/mislink_review.py): same round trip, its own log
+import mislink_review as mr  # noqa: E402
+REAL_MR = mr.LOG
+mr_before = open(REAL_MR, "rb").read() if os.path.exists(REAL_MR) else None
+mr.LOG = os.path.join(tmp, "mislink.jsonl")
+fake = [{"source": "web", "citation": "Y\"D 289", "context": "https://x/a/1",
+         "our_link": "https://www.sefaria.org/Shulchan_Arukh,_Yoreh_De'ah.289",
+         "other_link": "https://www.sefaria.org/Tur,_Yoreh_De'ah.289.1", "other_is": "the writer's link",
+         "verdict": "", "note": "", "key": "k1"}]
+mr.rows = lambda: [dict(r) for r in fake]
+sheet2 = os.path.join(tmp, "mislink.csv")
+mr.export(sheet2)
+with open(sheet2, encoding="utf-8-sig", newline="") as f:
+    rr = list(csv.DictReader(f))
+rr[0]["verdict"] = "maybe"
+with open(sheet2, "w", encoding="utf-8-sig", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=mr.COLUMNS); w.writeheader(); w.writerows(rr)
+n, errors = mr.do_import(sheet2)
+check("mislink sheet: an unknown verdict is refused", n == 0 and errors)
+rr[0]["verdict"] = "Other"
+with open(sheet2, "w", encoding="utf-8-sig", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=mr.COLUMNS); w.writeheader(); w.writerows(rr)
+n, errors = mr.do_import(sheet2)
+n2, _ = mr.do_import(sheet2)
+check("mislink sheet: a verdict imports once, re-import writes nothing", n == 1 and not errors and n2 == 0)
+check("mislink sheet: the real log is untouched",
+      (open(REAL_MR, "rb").read() if os.path.exists(REAL_MR) else None) == mr_before)
+
 after = open(REAL_LOG, "rb").read() if os.path.exists(REAL_LOG) else None
 check("the real decisions log is untouched", after == real_before)
 

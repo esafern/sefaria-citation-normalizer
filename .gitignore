@@ -58,3 +58,5 @@ pipeline/sefaria_dump/
 
 # held-out set (rebuilt by pipeline/holdout.py build)
 pipeline/holdout/
+pipeline/mislink_review.csv
+pipeline/hp_check/
