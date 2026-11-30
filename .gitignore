@@ -60,3 +60,5 @@ pipeline/sefaria_dump/
 pipeline/holdout/
 pipeline/mislink_review.csv
 pipeline/hp_check/
+pipeline/linker_eval/
+pipeline/link_cache/
