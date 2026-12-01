@@ -179,6 +179,12 @@ assert r.returncode == 1 and "Berakhot.5a" in r.stdout and "Kesubos 30b\t?" in r
 assert "2 answers" in run("--cache-info").stdout
 assert "removed 1" in run("--cache-clear", "^berachos").stdout and "1 left" in run("--cache-info").stdout + "1 left"
 ''',
+    "the code fingerprint covers every file the resolver reads": r'''
+import inspect, citenorm
+src = inspect.getsource(citenorm.code_fingerprint)
+for f in ("rules.py", "resolve.py", "shared_dialect.py", "hebrew.py", "he_titles.json"):
+    assert f in src, f + " is not in the fingerprint: a change to it would reuse answers cached by older code"
+''',
     "the demo reports an outage and caches nothing": r'''
 os.environ["CITENORM_DEMO_DATA"] = os.environ["CITENORM_CACHE"]
 sys.path[:0] = [os.path.join(HERE, "demo"), HERE]       # the repository, or the demo archive

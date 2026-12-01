@@ -10,7 +10,8 @@ def code_fingerprint():
     import os
     h = hashlib.sha256()
     here = os.path.dirname(os.path.abspath(__file__))
-    for name in ("rules.py", "resolve.py", "shared_dialect.py"):
+    # every file the resolver reads: a change to any of them must start a fresh cache
+    for name in ("rules.py", "resolve.py", "shared_dialect.py", "hebrew.py", "he_titles.json"):
         with open(os.path.join(here, name), "rb") as f:
             h.update(f.read())
     return h.hexdigest()[:10]
