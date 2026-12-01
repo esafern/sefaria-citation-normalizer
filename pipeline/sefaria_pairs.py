@@ -20,6 +20,7 @@ ours or theirs, for a person to judge. They're not writer-chosen like the web pa
 
 Subcommands:
   extract       dump -> pipeline/sefaria_dump/{jastrow,linker}_pairs.json   (offline, bson needed)
+  extract_hebrew  dump -> pipeline/sefaria_dump/hebrew_{dict,linker}_pairs.json (offline, bson needed)
   index         dump -> pipeline/sefaria_dump/index_categories.json: each book's title -> its
                    Sefaria category path (for the dataset's `categories` column; needs index.bson:
                    tar xzf dump_small.tar.gz ./dump/sefaria/index.bson)
@@ -72,6 +73,41 @@ def extract():
                 linker.append({"raw": _clean(s.get("text") or ""), "sefaria_ref": s["ref"],
                                "where": d.get("ref"), "version": d.get("versionTitle")})
     for name, rows in (("jastrow", jastrow), ("linker", linker)):
+        with open(os.path.join(DUMP, f"{name}_pairs.json"), "w", encoding="utf-8") as f:
+            json.dump(rows, f, ensure_ascii=False)
+        print(f"{name}: {len(rows)} pairs, {len({r['raw'] for r in rows})} distinct texts")
+
+
+HEBREW_DICTS = ("Sefer HaShorashim", "Animadversions by Elias Levita on Sefer HaShorashim", "Krupnik Dictionary")
+# a dictionary's links to its own entries (or another dictionary's) are cross-references, not citations
+_DICT_REFS = ("A Dictionary of the Talmud", "Ben Yehuda Dictionary", "Kovetz Yesodot", "Jastrow", "Klein",
+              "BDB", "Sefer HaShorashim,", "Krupnik")
+
+
+def extract_hebrew():
+    """Hebrew-script citations with Sefaria's links: Radak's Sefer HaShorashim (and Levita's notes)
+    and Krupnik's Dictionary of the Talmud (lexicon_entry), and the Hebrew spans of Sefaria's linker
+    on its own library (marked_up_text_chunks). For testing only, like the Jastrow pairs."""
+    he = re.compile(r"[\u05d0-\u05ea]")
+    dicts = []
+    for d in _bson_docs("lexicon_entry.bson"):
+        if d.get("parent_lexicon") not in HEBREW_DICTS:
+            continue
+        t = json.dumps(d.get("content", {}), ensure_ascii=False).replace('\\"', '"')
+        for ref, txt in _LINK.findall(t):
+            txt = _clean(txt)
+            if he.search(txt) and not ref.startswith(_DICT_REFS) and re.search(r"\d", ref):
+                dicts.append({"raw": txt, "sefaria_ref": ref, "where": d.get("headword"),
+                              "source": "dict_" + d["parent_lexicon"].split()[0].lower()})
+    linker = []
+    for d in _bson_docs("marked_up_text_chunks.bson"):
+        if d.get("language") != "he":
+            continue
+        for sp in d.get("spans", []):
+            if sp.get("type") == "citation" and sp.get("ref"):
+                linker.append({"raw": _clean(sp.get("text") or ""), "sefaria_ref": sp["ref"],
+                               "where": d.get("ref"), "version": d.get("versionTitle"), "source": "linker_he"})
+    for name, rows in (("hebrew_dict", dicts), ("hebrew_linker", linker)):
         with open(os.path.join(DUMP, f"{name}_pairs.json"), "w", encoding="utf-8") as f:
             json.dump(rows, f, ensure_ascii=False)
         print(f"{name}: {len(rows)} pairs, {len({r['raw'] for r in rows})} distinct texts")
@@ -166,20 +202,32 @@ def worth_testing(raw, ref):
     return not r.startswith(title)
 
 
-def sample(n, seed=20261129):
+def worth_testing_he(raw, ref):
+    """A Hebrew citation worth resolving: Hebrew letters and a number (a digit, or Hebrew letters
+    with a geresh/gershayim), not "שם" (ibid: the work is named earlier), at least two words."""
+    r = raw.replace("\u05f4", '"').replace("\u05f3", "'")
+    if not re.search(r"[\u05d0-\u05ea]", r) or len(r.split()) < 2:
+        return False
+    if re.match(r"^\s*(?:ו?שם|ibid)\b", r):
+        return False
+    return bool(re.search(r"\d|[\u05d0-\u05ea]['\"]", r))
+
+
+def sample(n, seed=20261129, names=("jastrow", "linker"), out_name="sample.json", test=None):
+    test = test or worth_testing
     out = []
-    for name in ("jastrow", "linker"):
+    for name in names:
         with open(os.path.join(DUMP, f"{name}_pairs.json"), encoding="utf-8") as f:
             rows = json.load(f)
         first = {}
         for r in rows:                                     # one row per distinct text
-            if r["raw"] not in first and worth_testing(r["raw"], r["sefaria_ref"]):
-                first[r["raw"]] = dict(r, source=name)
+            if r["raw"] not in first and test(r["raw"], r["sefaria_ref"]):
+                first[r["raw"]] = dict(r, source=r.get("source") or name)
         pool = sorted(first.values(), key=lambda r: r["raw"])
         random.Random(seed).shuffle(pool)
         out += pool[: n // 2]
         print(f"{name}: {len(first)} distinct texts worth testing; sampled {min(n // 2, len(pool))}")
-    with open(os.path.join(DUMP, "sample.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(DUMP, out_name), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
 
 
@@ -188,9 +236,10 @@ def evaluate():
     os.environ.setdefault("CITENORM_API_MEMO", os.path.join(HERE, "web_pairs_raw", "api_memo.json"))
     from citenorm import code_fingerprint
     from citenorm.resolve import resolve, Cache, ResolverUnavailable, save_api_memo
-    with open(os.path.join(DUMP, "sample.json"), encoding="utf-8") as f:
+    name = os.environ.get("SEFARIA_SAMPLE", "sample")         # sample, or sample_he
+    with open(os.path.join(DUMP, f"{name}.json"), encoding="utf-8") as f:
         rows = json.load(f)
-    cache = Cache(os.path.join(DUMP, f"resolve_cache_sample.{code_fingerprint()}.json"))
+    cache = Cache(os.path.join(DUMP, f"resolve_cache_{name}.{code_fingerprint()}.json"))
     for i, r in enumerate(rows, 1):
         try:
             r["ours"] = resolve(r["raw"].translate(_SUPER), cache=cache, polite=0.3)
@@ -203,7 +252,7 @@ def evaluate():
     cache.save()
     save_api_memo()
     tally = _score(rows)
-    with open(os.path.join(DUMP, "sample_scored.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(DUMP, f"{name}_scored.json"), "w", encoding="utf-8") as f:
         json.dump(rows, f, ensure_ascii=False, indent=1)
     report(rows, tally)
 
@@ -212,10 +261,15 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "extract":
         extract()
+    elif cmd == "extract_hebrew":
+        extract_hebrew()
     elif cmd == "rescore":
         rescore()
     elif cmd == "index":
         index_categories()
+    elif cmd == "sample_he":
+        sample(int(sys.argv[2]) if len(sys.argv) > 2 else 2000, names=("hebrew_dict", "hebrew_linker"),
+               out_name="sample_he.json", test=worth_testing_he)
     elif cmd == "sample":
         sample(int(sys.argv[2]) if len(sys.argv) > 2 else 2000)
     elif cmd == "eval":

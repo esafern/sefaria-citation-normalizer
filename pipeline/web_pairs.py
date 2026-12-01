@@ -399,10 +399,12 @@ def consistent_he(raw, tref):
 
 
 def verify_he():
-    """Hebrew-script anchors (Hebrew Wikipedia) -> RAW/web_pairs_he.json, verified like verify()."""
+    """Hebrew-script anchors (any CC BY-SA source) -> RAW/web_pairs_he.json, verified like verify()."""
     cache = json.load(open(NAME_CACHE)) if os.path.exists(NAME_CACHE) else {}
     rows = []
-    for fn in sorted(f for f in os.listdir(RAW) if f.startswith("wikipedia_he") and f.endswith("_pairs.jsonl")):
+    # Hebrew-script anchors from every CC BY-SA source (Hebrew Wikipedia, Wikisource and Wiktionary,
+    # but also Mi Yodeya and English Wikipedia); Common Crawl pairs (cc_*) keep their own licenses
+    for fn in sorted(f for f in os.listdir(RAW) if f.endswith("_pairs.jsonl") and not f.startswith("cc_")):
         rows += [json.loads(line) for line in open(os.path.join(RAW, fn), encoding="utf-8")]
     seen, out = set(), []
     for r in rows:
