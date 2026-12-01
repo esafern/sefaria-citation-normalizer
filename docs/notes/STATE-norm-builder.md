@@ -58,12 +58,9 @@ All 9 WRONG are one pattern, ours: "<midrash> to <ch>, <v>" (`Ruth R. to II, 15`
 `Midr. Till. to Ps. CXVIII, 20`): the numbers are the verse it comments on, not the midrash's own
 section. Fix next (abstain on "to" + numbers for a midrash), measured with the memo.
 
-**Dataset v2** (prepared a2a40a0; owner said yes 2026-11-29): Mi Yodeya refresh mined (39 new
-pairs since 2026-11-24), Wikipedia refresh mining; then, after the rescore and the Jastrow eval,
-`verify` + `verify_he` (Sefaria), `export_dataset.py`. The review verdicts column joins when the
-mislink sheet is done. Upload: the owner's Hugging Face login; tag `dataset-v2`: norm-operator.
-Jastrow: used internally (eval, review sheet), not published. Publishing it: on hold (owner);
-the draft note is in `private/` (gitignored). Don't raise it unless the owner does.
+**Dataset v2 built** 2026-12-01 in `dist/hf-dataset/` (19,925 pairs, 7,625 mangled; Hebrew 63;
+categories on every row; Common Crawl pairs excluded by license). Not published: the owner's
+Hugging Face login, then `dataset-v2` (norm-operator). The review verdicts column can join later.
 
 **Resolver changes of 2026-11-29/30: measured and kept** (full set, code of c43c112: mangled
 correct 2,773, coarser 1,741, WRONG 94, unlinked 2,376, no-answer 0; vs 2026-11-27: +85 correct,
