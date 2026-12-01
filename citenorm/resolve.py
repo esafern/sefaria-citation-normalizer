@@ -1081,6 +1081,10 @@ def _convention_used(citation, url):
     return None
 
 
+class NotCached(Exception):
+    """online=False and the citation isn't in the cache: no answer, and none is saved."""
+
+
 def resolve(citation, cache=None, online=True, polite=0.2, conventions="common"):
     """Return a Sefaria URL for `citation`, or None.
 
@@ -1090,7 +1094,10 @@ def resolve(citation, cache=None, online=True, polite=0.2, conventions="common")
     miss); strict mode is applied on top, so one cache serves both.
 
     Raises ResolverUnavailable if Sefaria or its title list couldn't be reached;
-    nothing is cached then, so the citation is tried again next time."""
+    nothing is cached then, so the citation is tried again next time.
+
+    online=False answers from the cache only and never asks Sefaria; a citation not in the
+    cache raises NotCached (it is not taken, or saved, as "no link")."""
     if conventions not in CONVENTIONS:
         raise ValueError(f"conventions must be one of {CONVENTIONS}")
     url = _resolve_common(citation, cache=cache, online=online, polite=polite)
@@ -1135,6 +1142,8 @@ def _resolve_common(citation, cache=None, online=True, polite=0.2):
     if cache is not None and citation in cache:
         _note("cache", "answer from the cache")
         return cache.get(citation)
+    if not online:
+        raise NotCached(citation)
     url = None
     if online:
         cands = rules.candidates(citation)

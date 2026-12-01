@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- `--offline`: answers from the cache only, never asking Sefaria; an uncached citation prints `?`
+  (exit status 1) and is not saved as a miss (`resolve(..., online=False)` raises `NotCached`).
+- `--cache-info`, `--cache-clear [PATTERN]`.
+
 - REST API v1 (`citenorm/api.py`, `citenorm-api`): `/v1/resolve` (GET, batch POST), `/v1/explain`,
   `/v1/health`, `/v1/openapi.json`; limits, API keys, CORS, per-code-version cache. See `docs/API.md`.
 - `python3 -m citenorm` runs the CLI without installing.

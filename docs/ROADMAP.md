@@ -39,10 +39,8 @@ Sketch:
 - **Running text:** take an article or footnotes and return them with citations linked. Needs a
   detector: either Sefaria's `find-refs` (its ML linker finds spans; citenorm resolves the ones it
   can't), or a detector of our own trained on the web-pairs data.
-- **Offline mode:** answer from the cache only, no network (`--offline`), e.g. for a build
-  pipeline that must not call out.
-- **Cache commands:** `citenorm cache info` (size, code version, entries) and `citenorm cache
-  clear` (all, or entries matching a pattern).
+- ~~Offline mode~~: **done** (`--offline`; uncached citations print `?`, exit status 1).
+- ~~Cache commands~~: **done** (`--cache-info`, `--cache-clear [PATTERN]`).
 
 ### The demo (girsa.net/cite/)
 

@@ -159,6 +159,26 @@ R._load_titles = lambda: FAKE["books"] + ["Responsa Chatam Sofer, Orach Chayim",
 assert R._guess_reason("Chatam Sofer OC 100", "https://www.sefaria.org/Chatam_Sofer_on_Shulchan_Arukh,_Orach_Chayim.100")
 assert R._guess_reason("Kaf Hachayim OC 23:1", "https://www.sefaria.org/Kaf_HaChayim_on_Shulchan_Arukh,_Orach_Chayim.23.1") is None
 ''',
+    "offline: answers from the cache only; an uncached citation is NotCached, and not saved": r'''
+c = R.Cache(os.path.join(os.environ["CITENORM_CACHE"], "off.json"))
+c.set("Berachos 5a", "https://www.sefaria.org/Berakhot.5a"); c.set("Shmuel 23:8", None)
+assert R.resolve("Berachos 5a", cache=c, online=False).endswith("Berakhot.5a")
+assert R.resolve("Shmuel 23:8", cache=c, online=False) is None
+try:
+    R.resolve("Kesubos 30b", cache=c, online=False)
+    raise SystemExit("expected NotCached")
+except R.NotCached:
+    pass
+assert "Kesubos 30b" not in c, "an uncached citation was saved as a miss"
+import subprocess
+c.save()
+run = lambda *a: subprocess.run([sys.executable, "-m", "citenorm", "--cache", c.path, *a],
+                                capture_output=True, text=True, cwd=HERE)
+r = run("--offline", "Berachos 5a", "Kesubos 30b")
+assert r.returncode == 1 and "Berakhot.5a" in r.stdout and "Kesubos 30b\t?" in r.stdout, r
+assert "2 answers" in run("--cache-info").stdout
+assert "removed 1" in run("--cache-clear", "^berachos").stdout and "1 left" in run("--cache-info").stdout + "1 left"
+''',
     "the demo reports an outage and caches nothing": r'''
 os.environ["CITENORM_DEMO_DATA"] = os.environ["CITENORM_CACHE"]
 sys.path[:0] = [os.path.join(HERE, "demo"), HERE]       # the repository, or the demo archive

@@ -4,6 +4,11 @@ Prints one tab-separated line per citation: the citation, then the Sefaria URL,
 "-" when it can't be linked without guessing, or "?" when Sefaria couldn't be
 reached (not cached; exit status 1). --explain prints, for each citation, the spellings
 tried and every suggestion accepted or rejected, with the reason.
+
+--offline answers from the cache only, never asking Sefaria (for a build that must not call
+out): a citation not in the cache prints "?" and the exit status is 1. --cache-info and
+--cache-clear [PATTERN] show and empty the answer cache (after an upgrade, clear it: answers
+are kept from the code that made them).
 """
 import argparse
 import json
@@ -11,7 +16,9 @@ import os
 import sys
 
 from . import __version__
-from .resolve import Cache, resolve, explain, CONVENTIONS, ResolverUnavailable, _cache_dir
+import re
+
+from .resolve import Cache, resolve, explain, CONVENTIONS, ResolverUnavailable, NotCached, _cache_dir
 
 
 def main(argv=None):
@@ -30,8 +37,16 @@ def main(argv=None):
                     help="answer cache (default: ~/.cache/citenorm/resolve.json; '' to disable)")
     ap.add_argument("--polite", type=float, default=0.3,
                     help="seconds to wait between requests to Sefaria (default 0.3)")
+    ap.add_argument("--offline", action="store_true",
+                    help="answer from the cache only, never asking Sefaria; uncached citations print '?'")
+    ap.add_argument("--cache-info", action="store_true", help="show the answer cache's size and contents")
+    ap.add_argument("--cache-clear", nargs="?", const="", metavar="PATTERN",
+                    help="empty the answer cache, or only citations matching PATTERN (a regular "
+                         "expression, case-insensitive)")
     ap.add_argument("--version", action="version", version=f"citenorm {__version__}")
     a = ap.parse_args(argv)
+    if a.cache_info or a.cache_clear is not None:
+        return _cache_command(a)
 
     cits = a.citations or [line.strip() for line in sys.stdin if line.strip()]
     if a.explain:
@@ -41,11 +56,15 @@ def main(argv=None):
         failed = 0
         for c in cits:
             try:
-                url = resolve(c, cache=cache, polite=a.polite, conventions=a.conventions)
+                url = resolve(c, cache=cache, polite=a.polite, conventions=a.conventions,
+                              online=not a.offline)
                 err = None
             except ResolverUnavailable as e:
                 url, err, failed = None, str(e), failed + 1
                 print(f"citenorm: {c!r}: Sefaria unreachable ({e})", file=sys.stderr)
+            except NotCached:
+                url, err, failed = None, "not in the cache", failed + 1
+                print(f"citenorm: {c!r}: not in the cache (--offline)", file=sys.stderr)
             if a.json:
                 print(json.dumps({"citation": c, "url": url, **({"error": err} if err else {})},
                                  ensure_ascii=False))
@@ -106,3 +125,28 @@ def _explain_text(c, r, max_rejected=5):
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+def _cache_command(a):
+    if not a.cache:
+        print("citenorm: no cache (--cache '')", file=sys.stderr)
+        return 1
+    cache = Cache(a.cache)
+    if a.cache_clear is not None:
+        pat = re.compile(a.cache_clear, re.I) if a.cache_clear else None
+        gone = [k for k in list(cache.data) if pat is None or pat.search(k)]
+        for k in gone:
+            del cache.data[k]
+        cache._dirty = bool(gone)
+        cache.save()
+        print(f"removed {len(gone)} answer(s) from {a.cache}; {len(cache.data)} left")
+        return 0
+    from . import code_fingerprint
+    n = len(cache.data)
+    linked = sum(1 for v in cache.data.values() if v)
+    size = os.path.getsize(a.cache) if os.path.exists(a.cache) else 0
+    print(f"{a.cache}: {n} answers ({linked} linked, {n - linked} left unlinked), {size:,} bytes")
+    print(f"citenorm {__version__}, code {code_fingerprint()}: answers are kept from the code that made "
+          f"them; after an upgrade, --cache-clear")
+    return 0
+
