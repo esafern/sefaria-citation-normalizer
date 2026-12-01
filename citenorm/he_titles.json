@@ -1,0 +1,2622 @@
+{
+"Amos": {
+"he": [
+"עמוס"
+],
+"kind": "tanakh"
+},
+"Arakhin": {
+"he": [
+"ערכין"
+],
+"kind": "bavli"
+},
+"Aramaic Targum to Ecclesiastes": {
+"he": [
+"תרגום קהלת"
+],
+"kind": "targum"
+},
+"Aramaic Targum to Esther": {
+"he": [
+"תרגום אסתר"
+],
+"kind": "targum"
+},
+"Aramaic Targum to Job": {
+"he": [
+"תרגום איוב"
+],
+"kind": "targum"
+},
+"Aramaic Targum to Lamentations": {
+"he": [
+"תרגום איכה"
+],
+"kind": "targum"
+},
+"Aramaic Targum to Proverbs": {
+"he": [
+"תרגום משלי"
+],
+"kind": "targum"
+},
+"Aramaic Targum to Psalms": {
+"he": [
+"תרגום תהלים"
+],
+"kind": "targum"
+},
+"Aramaic Targum to Ruth": {
+"he": [
+"תרגום רות"
+],
+"kind": "targum"
+},
+"Aramaic Targum to Song of Songs": {
+"he": [
+"תרגום על שיר השירים"
+],
+"kind": "targum"
+},
+"Avodah Zarah": {
+"he": [
+"ע\"ז",
+"ע״ז",
+"ע”ז",
+"עבודה זרה"
+],
+"kind": "bavli"
+},
+"Bamidbar Rabbah": {
+"he": [
+"במ\"ר",
+"במ״ר",
+"במ”ר",
+"במדבר רבה"
+],
+"kind": "rabbah"
+},
+"Bava Batra": {
+"he": [
+"ב\"ב",
+"ב״ב",
+"ב”ב",
+"בבא בתרא"
+],
+"kind": "bavli"
+},
+"Bava Kamma": {
+"he": [
+"ב\"ק",
+"ב״ק",
+"ב”ק",
+"בבא קמא"
+],
+"kind": "bavli"
+},
+"Bava Metzia": {
+"he": [
+"ב\"מ",
+"ב״מ",
+"בבא מציע'",
+"בבא מציע׳",
+"בב' מציע'",
+"בב׳ מציע׳",
+"ב”מ",
+"בבא מציעא"
+],
+"kind": "bavli"
+},
+"Beitzah": {
+"he": [
+"ביצה"
+],
+"kind": "bavli"
+},
+"Bekhorot": {
+"he": [
+"בכורות"
+],
+"kind": "bavli"
+},
+"Berakhot": {
+"he": [
+"בְּרָכוֹת",
+"ברכו'",
+"ברכות"
+],
+"kind": "bavli"
+},
+"Bereshit Rabbah": {
+"he": [
+"ב\"ר",
+"מדרש רבה בראשית",
+"ב״ר",
+"בר\"ר",
+"בר״ר",
+"ב”ר",
+"בר”ר",
+"בראשית רבה"
+],
+"kind": "rabbah"
+},
+"Chagigah": {
+"he": [
+"חגיגה"
+],
+"kind": "bavli"
+},
+"Chiddushei HaRadal on Bamidbar Rabbah": {
+"he": [
+"חידושי הרד״ל על במדבר רבה"
+],
+"kind": "rabbah"
+},
+"Chiddushei HaRadal on Devarim Rabbah": {
+"he": [
+"חידושי הרד״ל על דברים רבה"
+],
+"kind": "rabbah"
+},
+"Chiddushei HaRadal on Eikhah Rabbah": {
+"he": [
+"חידושי הרד״ל על איכה רבה"
+],
+"kind": "rabbah"
+},
+"Chiddushei HaRadal on Esther Rabbah": {
+"he": [
+"חידושי הרד״ל על אסתר רבה"
+],
+"kind": "rabbah"
+},
+"Chiddushei HaRadal on Kohelet Rabbah": {
+"he": [
+"חידושי הרד״ל על קהלת רבה"
+],
+"kind": "rabbah"
+},
+"Chiddushei HaRadal on Ruth Rabbah": {
+"he": [
+"חידושי הרד״ל על רות רבה"
+],
+"kind": "rabbah"
+},
+"Chiddushei HaRadal on Shir HaShirim Rabbah": {
+"he": [
+"חידושי הרד״ל על שיר השירים רבה"
+],
+"kind": "rabbah"
+},
+"Chiddushei HaRadal on Vayikra Rabbah": {
+"he": [
+"חידושי הרד״ל על ויקרא רבה"
+],
+"kind": "rabbah"
+},
+"Chidushei HaRadal on Bereshit Rabbah": {
+"he": [
+"חידושי הרד״ל על בראשית רבה"
+],
+"kind": "rabbah"
+},
+"Chidushei HaRadal on Shemot Rabbah": {
+"he": [
+"חידושי הרד״ל על שמות רבה"
+],
+"kind": "rabbah"
+},
+"Chullin": {
+"he": [
+"חולין"
+],
+"kind": "bavli"
+},
+"Daniel": {
+"he": [
+"דניאל"
+],
+"kind": "tanakh"
+},
+"Deuteronomy": {
+"he": [
+"דברי'",
+"דברי׳",
+"דבר'",
+"דברים"
+],
+"kind": "tanakh"
+},
+"Devarim Rabbah": {
+"he": [
+"דב\"ר",
+"דב״ר",
+"דב”ר",
+"דברים רבה"
+],
+"kind": "rabbah"
+},
+"Ecclesiastes": {
+"he": [
+"קוהלת",
+"קהלת"
+],
+"kind": "tanakh"
+},
+"Eikhah Rabbah": {
+"he": [
+"איכ\"ר",
+"במדרש רבה איכה",
+"איכ״ר",
+"מדרש איכה רבה",
+"איכ”ר",
+"איכה רבה"
+],
+"kind": "rabbah"
+},
+"Eruvin": {
+"he": [
+"ערובין",
+"עירובין"
+],
+"kind": "bavli"
+},
+"Esther": {
+"he": [
+"מגילת אסתר",
+"אסתר"
+],
+"kind": "tanakh"
+},
+"Esther Rabbah": {
+"he": [
+"אסת\"ר",
+"אסת״ר",
+"אסת”ר",
+"אסתר רבה"
+],
+"kind": "rabbah"
+},
+"Etz Yosef on Bamidbar Rabbah": {
+"he": [
+"עץ יוסף על במדבר רבה"
+],
+"kind": "rabbah"
+},
+"Etz Yosef on Bereishit Rabbah": {
+"he": [
+"עץ יוסף על בראשית רבה"
+],
+"kind": "rabbah"
+},
+"Etz Yosef on Devarim Rabbah": {
+"he": [
+"עץ יוסף על דברים רבה"
+],
+"kind": "rabbah"
+},
+"Etz Yosef on Eichah Rabbah": {
+"he": [
+"עץ יוסף על איכה רבה"
+],
+"kind": "rabbah"
+},
+"Etz Yosef on Esther Rabbah": {
+"he": [
+"עץ יוסף על אסתר רבה"
+],
+"kind": "rabbah"
+},
+"Etz Yosef on Kohelet Rabbah": {
+"he": [
+"עץ יוסף על קהלת רבה"
+],
+"kind": "rabbah"
+},
+"Etz Yosef on Ruth Rabbah": {
+"he": [
+"עץ יוסף על רות רבה"
+],
+"kind": "rabbah"
+},
+"Etz Yosef on Shemot Rabbah": {
+"he": [
+"עץ יוסף על שמות רבה"
+],
+"kind": "rabbah"
+},
+"Etz Yosef on Shir HaShirim Rabbah": {
+"he": [
+"עץ יוסף על שיר השירים רבה"
+],
+"kind": "rabbah"
+},
+"Etz Yosef on Vayikra Rabbah": {
+"he": [
+"עץ יוסף על ויקרא רבה"
+],
+"kind": "rabbah"
+},
+"Exodus": {
+"he": [
+"שמות"
+],
+"kind": "tanakh"
+},
+"Ezekiel": {
+"he": [
+"יחז'",
+"יחזקאל"
+],
+"kind": "tanakh"
+},
+"Ezra": {
+"he": [
+"עזרא"
+],
+"kind": "tanakh"
+},
+"Genesis": {
+"he": [
+"ברא'",
+"בר'",
+"בר׳",
+"ברא׳",
+"בְּרֵאשִׁית",
+"בראשית"
+],
+"kind": "tanakh"
+},
+"Gittin": {
+"he": [
+"גיטין"
+],
+"kind": "bavli"
+},
+"Habakkuk": {
+"he": [
+"חבקוק"
+],
+"kind": "tanakh"
+},
+"Haggai": {
+"he": [
+"חגי"
+],
+"kind": "tanakh"
+},
+"Horayot": {
+"he": [
+"הוריות"
+],
+"kind": "bavli"
+},
+"Hosea": {
+"he": [
+"הושע"
+],
+"kind": "tanakh"
+},
+"I Chronicles": {
+"he": [
+"דברי הימים א׳",
+"דברי הימים א'",
+"דה\"א",
+"דה״א",
+"דהי''א",
+"דהי\"א",
+"דהי״א",
+"דה”א",
+"דהי”א",
+"דה״י א'",
+"דה\"י א'",
+"דברי הימים א",
+"דה”י א'"
+],
+"kind": "tanakh"
+},
+"I Kings": {
+"he": [
+"מלכים א׳",
+"מלכים א'",
+"מל\"א",
+"מל״א",
+"מל”א",
+"מלכים א"
+],
+"kind": "tanakh"
+},
+"I Samuel": {
+"he": [
+"ש״א",
+"ש\"א",
+"שמואל א׳",
+"שמואל א'",
+"שמ״א",
+"שמ\"א",
+"שמואל־א",
+"ש”א",
+"שמ”א",
+"שמואל א"
+],
+"kind": "tanakh"
+},
+"II Chronicles": {
+"he": [
+"דברי הימים ב׳",
+"דברי הימים ב'",
+"דה\"ב",
+"דה״ב",
+"דהי״ב",
+"דהי\"ב",
+"דהי''ב",
+"דה”ב",
+"דהי”ב",
+"דה״י ב'",
+"דה\"י ב'",
+"דברי הימים ב",
+"דה”י ב'"
+],
+"kind": "tanakh"
+},
+"II Kings": {
+"he": [
+"מלכים ב׳",
+"מלכים ב'",
+"מל\"ב",
+"מל״ב",
+"מל”ב",
+"מלכים-ב",
+"מלכים ב"
+],
+"kind": "tanakh"
+},
+"II Samuel": {
+"he": [
+"ש״ב",
+"ש\"ב",
+"שמואל ב׳",
+"שמואל ב'",
+"שמ\"ב",
+"שמ״ב",
+"שמואל־ב",
+"ש”ב",
+"שמ”ב",
+"שמואל ב"
+],
+"kind": "tanakh"
+},
+"Isaiah": {
+"he": [
+"ישעיה",
+"ישעי׳",
+"ישעי'",
+"ישע׳",
+"ישעיהו"
+],
+"kind": "tanakh"
+},
+"Jeremiah": {
+"he": [
+"ירמיה",
+"ירמי׳",
+"ירמי'",
+"ירמ׳",
+"ירמיהו"
+],
+"kind": "tanakh"
+},
+"Jerusalem Talmud Avodah Zarah": {
+"he": [
+"ירושלמי עבודה זרה",
+"תלמוד ירושלמי עבודה זרה"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Bava Batra": {
+"he": [
+"ירושלמי בבא בתרא",
+"ירושלמי, בבא בתרא",
+"תלמוד ירושלמי, בבא בתרא",
+"ירושלמי, ב\"ב",
+"תלמוד ירושלמי, ב\"ב",
+"ירושלמי ב\"ב",
+"ירו' ב\"ב",
+"ירוש' ב\"ב",
+"ירו' בבא בתרא",
+"ירוש' בבא בתרא",
+"ירושלמי, ב״ב",
+"ירושלמי, ב”ב",
+"תלמוד ירושלמי, ב״ב",
+"תלמוד ירושלמי, ב”ב",
+"ירושלמי ב״ב",
+"ירושלמי ב”ב",
+"ירו' ב״ב",
+"ירו' ב”ב",
+"ירוש' ב״ב",
+"ירוש' ב”ב",
+"תלמוד ירושלמי בבא בתרא"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Bava Kamma": {
+"he": [
+"ירושלמי בבא קמא",
+"ירוש' ב\"ק",
+"ירו' ב\"ק",
+"ירושלמי ב\"ק",
+"תלמוד ירושלמי ב\"ק",
+"ירושלמי, בבא קמא",
+"ירושלמי, ב\"ק",
+"ירוש' בבא קמא",
+"ירו' בבא קמא",
+"ירוש' ב״ק",
+"ירוש' ב”ק",
+"ירו' ב״ק",
+"ירו' ב”ק",
+"ירושלמי ב״ק",
+"ירושלמי ב”ק",
+"תלמוד ירושלמי ב״ק",
+"תלמוד ירושלמי ב”ק",
+"ירושלמי, ב״ק",
+"ירושלמי, ב”ק",
+"תלמוד ירושלמי בבא קמא"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Bava Metzia": {
+"he": [
+"ירושלמי בבא מציעא",
+"ירושלמי, ב\"מ",
+"ירושלמי, בבא מציעא",
+"ירושלמי ב\"מ",
+"ירוש' ב\"מ",
+"ירו' ב\"מ",
+"תלמוד ירושלמי, ב\"מ",
+"תלמוד ירושלמי, בבא מציעא",
+"ירוש' בבא מציעא",
+"ירו' בבא מציעא",
+"ירושלמי, ב״מ",
+"ירושלמי, ב”מ",
+"ירושלמי ב״מ",
+"ירושלמי ב”מ",
+"ירוש' ב״מ",
+"ירוש' ב”מ",
+"ירו' ב״מ",
+"ירו' ב”מ",
+"תלמוד ירושלמי, ב״מ",
+"תלמוד ירושלמי, ב”מ",
+"תלמוד ירושלמי בבא מציעא"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Beitzah": {
+"he": [
+"ירושלמי ביצה",
+"תלמוד ירושלמי ביצה"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Berakhot": {
+"he": [
+"ירושלמי ברכות",
+"ירו' ברכות",
+"ירוש' ברכות",
+"תלמוד ירושלמי ברכות"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Bikkurim": {
+"he": [
+"ירושלמי בכורים",
+"ירושלמי ביכורים",
+"תלמוד ירושלמי ביכורים",
+"תלמוד ירושלמי בכורים"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Chagigah": {
+"he": [
+"ירושלמי חגיגה",
+"תלמוד ירושלמי חגיגה"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Challah": {
+"he": [
+"ירושלמי חלה",
+"תלמוד ירושלמי חלה"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Demai": {
+"he": [
+"ירושלמי דמאי",
+"תלמוד ירושלמי דמאי"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Eruvin": {
+"he": [
+"ירושלמי עירובין",
+"ירושלמי ערובין",
+"תלמוד ירושלמי ערובין",
+"ירוש' ערובין",
+"ירוש' עירובין",
+"ירו' עירובין",
+"ירו' ערובין",
+"תלמוד ירושלמי עירובין"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Gittin": {
+"he": [
+"ירושלמי גיטין",
+"תלמוד ירושלמי גיטין"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Horayot": {
+"he": [
+"ירושלמי הוריות",
+"תלמוד ירושלמי הוריות"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Ketubot": {
+"he": [
+"ירושלמי כתובות",
+"תלמוד ירושלמי כתובות"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Kiddushin": {
+"he": [
+"ירושלמי קידושין",
+"תלמוד ירושלמי קידושין"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Kilayim": {
+"he": [
+"ירושלמי כלאים",
+"ירושלמי כלאיים",
+"תלמוד ירושלמי כלאיים",
+"ירושלמי, כלאים",
+"ירושלמי, כלאיים",
+"תלמוד ירושלמי, כלאים",
+"תלמוד ירושלמי, כלאיים",
+"ירוש' כלאים",
+"ירו' כלאים",
+"ירוש' כלאיים",
+"ירו' כלאיים",
+"ירוש', כלאיים",
+"ירוש', כלאים",
+"ירו', כלאים",
+"ירו', כלאיים",
+"תלמוד ירושלמי כלאים"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Maaser Sheni": {
+"he": [
+"ירושלמי מעשר שני",
+"ירושלמי, מעשר שני",
+"תלמוד ירושלמי, מעשר שני",
+"ירושלמי מ\"ש",
+"ירוש' מ\"ש",
+"ירו' מ\"ש",
+"ירושלמי, מ\"ש",
+"ירוש', מ\"ש",
+"ירו', מ\"ש",
+"ירוש' מעשר שני",
+"ירו' מעשר שני",
+"ירושלמי מ״ש",
+"ירושלמי מ”ש",
+"ירוש' מ״ש",
+"ירוש' מ”ש",
+"ירו' מ״ש",
+"ירו' מ”ש",
+"ירושלמי, מ״ש",
+"ירושלמי, מ”ש",
+"ירוש', מ״ש",
+"ירוש', מ”ש",
+"ירו', מ״ש",
+"ירו', מ”ש",
+"תלמוד ירושלמי מעשר שני"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Maasrot": {
+"he": [
+"ירושלמי מעשרות",
+"תלמוד ירושלמי מעשרות"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Makkot": {
+"he": [
+"ירושלמי מכות",
+"תלמוד ירושלמי מכות"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Megillah": {
+"he": [
+"ירושלמי מגילה",
+"תלמוד ירושלמי מגילה"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Moed Katan": {
+"he": [
+"ירושלמי מועד קטן",
+"תלמוד ירושלמי מועד קטן"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Nazir": {
+"he": [
+"ירושלמי נזיר",
+"תלמוד ירושלמי נזיר"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Nedarim": {
+"he": [
+"ירושלמי נדרים",
+"תלמוד ירושלמי נדרים"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Niddah": {
+"he": [
+"ירושלמי נדה",
+"תלמוד ירושלמי נדה"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Orlah": {
+"he": [
+"ירושלמי ערלה",
+"תלמוד ירושלמי ערלה"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Peah": {
+"he": [
+"ירושלמי פאה",
+"ירוש' פאה",
+"ירו' פאה",
+"ירושלמי פיאה",
+"תלמוד ירושלמי פיאה",
+"ירוש' פיאה",
+"ירו' פיאה",
+"תלמוד ירושלמי פאה"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Pesachim": {
+"he": [
+"ירושלמי פסחים",
+"תלמוד ירושלמי פסחים"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Rosh Hashanah": {
+"he": [
+"ירושלמי ראש השנה",
+"ירושלמי, ראש השנה",
+"תלמוד ירושלמי, ראש השנה",
+"ירושלמי ר\"ה",
+"ירושלמי, ר\"ה",
+"תלמוד ירושלמי, ר\"ה",
+"ירו' ר\"ה",
+"ירו' ראש השנה",
+"ירו', ראש השנה",
+"ירו', ר\"ה",
+"ירוש', ר\"ה",
+"ירוש', ראש השנה",
+"ירוש' ראש השנה",
+"ירושלמי ר״ה",
+"ירושלמי ר”ה",
+"ירושלמי, ר״ה",
+"ירושלמי, ר”ה",
+"תלמוד ירושלמי, ר״ה",
+"תלמוד ירושלמי, ר”ה",
+"ירו' ר״ה",
+"ירו' ר”ה",
+"ירו', ר״ה",
+"ירו', ר”ה",
+"ירוש', ר״ה",
+"ירוש', ר”ה",
+"תלמוד ירושלמי ראש השנה"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Sanhedrin": {
+"he": [
+"ירושלמי סנהדרין",
+"תלמוד ירושלמי סנהדרין"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Shabbat": {
+"he": [
+"ירושלמי שבת",
+"תלמוד ירושלמי שבת"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Shekalim": {
+"he": [
+"ירושלמי שקלים",
+"ירו' שקלים",
+"ירוש' שקלים",
+"בבלי שקלים",
+"ירושלמי, שקלים",
+"תלמוד ירושלמי, שקלים",
+"תלמוד ירושלמי שקלים"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Sheviit": {
+"he": [
+"ירושלמי שביעית",
+"תלמוד ירושלמי שביעית"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Shevuot": {
+"he": [
+"ירושלמי שבועות",
+"תלמוד ירושלמי שבועות"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Sotah": {
+"he": [
+"ירושלמי סוטה",
+"ירוש' סוטה",
+"ירו' סוטה",
+"ירושלמי, סוטה",
+"תלמוד ירושלמי, סוטה",
+"ירוש', סוטה",
+"ירו', סוטה",
+"תלמוד ירושלמי סוטה"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Sukkah": {
+"he": [
+"ירושלמי סוכה",
+"תלמוד ירושלמי סוכה"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Taanit": {
+"he": [
+"ירושלמי תענית",
+"ירושלמי תעניות",
+"ירוש' תעניות",
+"ירו' תעניות",
+"ירו' תענית",
+"ירוש' תענית",
+"ירושלמי, תענית",
+"תלמוד ירושלמי, תעניות",
+"תלמוד ירושלמי, תענית",
+"ירושלמי תענ'",
+"ירושלמי תעני'",
+"ירו' תעני'",
+"ירוש' תעני'",
+"ירוש' תענ'",
+"ירושלמי, תעניות",
+"ירוש', תענית",
+"ירוש', תעניות",
+"ירו', תענית",
+"ירו', תעניות",
+"תלמוד ירושלמי תענית"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Terumot": {
+"he": [
+"ירושלמי תרומות",
+"תלמוד ירושלמי תרומות"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Yevamot": {
+"he": [
+"ירושלמי יבמות",
+"תלמוד ירושלמי יבמות"
+],
+"kind": "yerushalmi"
+},
+"Jerusalem Talmud Yoma": {
+"he": [
+"ירושלמי יומא",
+"תלמוד ירושלמי יומא"
+],
+"kind": "yerushalmi"
+},
+"Job": {
+"he": [
+"איוב"
+],
+"kind": "tanakh"
+},
+"Joel": {
+"he": [
+"יואל"
+],
+"kind": "tanakh"
+},
+"Jonah": {
+"he": [
+"יונה"
+],
+"kind": "tanakh"
+},
+"Joshua": {
+"he": [
+"יהושוע",
+"יהושע"
+],
+"kind": "tanakh"
+},
+"Judges": {
+"he": [
+"שופטים"
+],
+"kind": "tanakh"
+},
+"Keritot": {
+"he": [
+"כריתות"
+],
+"kind": "bavli"
+},
+"Ketubot": {
+"he": [
+"כתובו'",
+"כתובו׳",
+"כתובות"
+],
+"kind": "bavli"
+},
+"Kiddushin": {
+"he": [
+"קדושין",
+"קדושי'",
+"קידושי'",
+"קידושי׳",
+"קדושי׳",
+"קידושין"
+],
+"kind": "bavli"
+},
+"Kohelet Rabbah": {
+"he": [
+"קה\"ר",
+"קה״ר",
+"קהלת רבה",
+"קה”ר",
+"קוהלת רבה"
+],
+"kind": "rabbah"
+},
+"Lamentations": {
+"he": [
+"איכה"
+],
+"kind": "tanakh"
+},
+"Leviticus": {
+"he": [
+"ויקרא"
+],
+"kind": "tanakh"
+},
+"Maharzu Hakatzar on Bereshit Rabbah": {
+"he": [
+"מהרז\"ו הקצר על בראשית רבה"
+],
+"kind": "rabbah"
+},
+"Makkot": {
+"he": [
+"מכות"
+],
+"kind": "bavli"
+},
+"Malachi": {
+"he": [
+"מלאכי"
+],
+"kind": "tanakh"
+},
+"Matnot Kehunah on Bamidbar Rabbah": {
+"he": [
+"מתנות כהונה על במדבר רבה"
+],
+"kind": "rabbah"
+},
+"Matnot Kehunah on Bereshit Rabbah": {
+"he": [
+"מתנות כהונה על בראשית רבה"
+],
+"kind": "rabbah"
+},
+"Matnot Kehunah on Devarim Rabbah": {
+"he": [
+"מתנות כהונה על דברים רבה"
+],
+"kind": "rabbah"
+},
+"Matnot Kehunah on Eichah Rabbah": {
+"he": [
+"מתנות כהונה על איכה רבה"
+],
+"kind": "rabbah"
+},
+"Matnot Kehunah on Esther Rabbah": {
+"he": [
+"מתנות כהונה על אסתר רבה"
+],
+"kind": "rabbah"
+},
+"Matnot Kehunah on Kohelet Rabbah": {
+"he": [
+"מתנות כהונה על קהלת רבה"
+],
+"kind": "rabbah"
+},
+"Matnot Kehunah on Ruth Rabbah": {
+"he": [
+"מתנות כהונה על רות רבה"
+],
+"kind": "rabbah"
+},
+"Matnot Kehunah on Shemot Rabbah": {
+"he": [
+"מתנות כהונה על שמות רבה"
+],
+"kind": "rabbah"
+},
+"Matnot Kehunah on Shir HaShirim Rabbah": {
+"he": [
+"מתנות כהונה על שיר השירים רבה"
+],
+"kind": "rabbah"
+},
+"Matnot Kehunah on Vayikra Rabbah": {
+"he": [
+"מתנות כהונה על ויקרא רבה"
+],
+"kind": "rabbah"
+},
+"Megillah": {
+"he": [
+"מגלה",
+"מגילה"
+],
+"kind": "bavli"
+},
+"Meilah": {
+"he": [
+"מעילה"
+],
+"kind": "bavli"
+},
+"Menachot": {
+"he": [
+"מנחות"
+],
+"kind": "bavli"
+},
+"Micah": {
+"he": [
+"מיכ'",
+"מיכה"
+],
+"kind": "tanakh"
+},
+"Mishnah Arakhin": {
+"he": [
+"משנה ערכין"
+],
+"kind": "mishnah"
+},
+"Mishnah Avodah Zarah": {
+"he": [
+"משנה עבודה זרה"
+],
+"kind": "mishnah"
+},
+"Mishnah Bava Batra": {
+"he": [
+"משנה בבא בתרא"
+],
+"kind": "mishnah"
+},
+"Mishnah Bava Kamma": {
+"he": [
+"משנה בבא קמא"
+],
+"kind": "mishnah"
+},
+"Mishnah Bava Metzia": {
+"he": [
+"משנה בבא מציעא"
+],
+"kind": "mishnah"
+},
+"Mishnah Beitzah": {
+"he": [
+"משנה ביצה"
+],
+"kind": "mishnah"
+},
+"Mishnah Bekhorot": {
+"he": [
+"משנה בכורות"
+],
+"kind": "mishnah"
+},
+"Mishnah Berakhot": {
+"he": [
+"משנה ברכות"
+],
+"kind": "mishnah"
+},
+"Mishnah Bikkurim": {
+"he": [
+"ביכורים",
+"משנה ביכורים"
+],
+"kind": "mishnah"
+},
+"Mishnah Chagigah": {
+"he": [
+"משנה חגיגה"
+],
+"kind": "mishnah"
+},
+"Mishnah Challah": {
+"he": [
+"חלה",
+"משנה חלה"
+],
+"kind": "mishnah"
+},
+"Mishnah Chullin": {
+"he": [
+"משנה חולין"
+],
+"kind": "mishnah"
+},
+"Mishnah Demai": {
+"he": [
+"דמאי",
+"משנה דמאי"
+],
+"kind": "mishnah"
+},
+"Mishnah Eduyot": {
+"he": [
+"משנה עדויות",
+"עדיות",
+"עדויות",
+"משנה עדיות"
+],
+"kind": "mishnah"
+},
+"Mishnah Eruvin": {
+"he": [
+"משנה עירובין"
+],
+"kind": "mishnah"
+},
+"Mishnah Gittin": {
+"he": [
+"משנה גיטין"
+],
+"kind": "mishnah"
+},
+"Mishnah Horayot": {
+"he": [
+"משנה הוריות"
+],
+"kind": "mishnah"
+},
+"Mishnah Kelim": {
+"he": [
+"כלים",
+"משנה כלים"
+],
+"kind": "mishnah"
+},
+"Mishnah Keritot": {
+"he": [
+"משנה כריתות"
+],
+"kind": "mishnah"
+},
+"Mishnah Ketubot": {
+"he": [
+"משנה מסכת כתובות",
+"משנה כתובות"
+],
+"kind": "mishnah"
+},
+"Mishnah Kiddushin": {
+"he": [
+"משנה קידושין"
+],
+"kind": "mishnah"
+},
+"Mishnah Kilayim": {
+"he": [
+"כלאים",
+"משנה כלאים"
+],
+"kind": "mishnah"
+},
+"Mishnah Kinnim": {
+"he": [
+"קינים",
+"קנים",
+"משנה קנים",
+"משנה קינים"
+],
+"kind": "mishnah"
+},
+"Mishnah Maaser Sheni": {
+"he": [
+"מעשר שני",
+"משנה מעשר שני"
+],
+"kind": "mishnah"
+},
+"Mishnah Maasrot": {
+"he": [
+"מעשרות",
+"משנה מעשרות"
+],
+"kind": "mishnah"
+},
+"Mishnah Makhshirin": {
+"he": [
+"מכשירין",
+"משנה מכשירין"
+],
+"kind": "mishnah"
+},
+"Mishnah Makkot": {
+"he": [
+"משנה מכות"
+],
+"kind": "mishnah"
+},
+"Mishnah Megillah": {
+"he": [
+"משנה מגילה"
+],
+"kind": "mishnah"
+},
+"Mishnah Meilah": {
+"he": [
+"משנה מעילה"
+],
+"kind": "mishnah"
+},
+"Mishnah Menachot": {
+"he": [
+"מש' מנחות",
+"משנה, מנחות",
+"משנה מסכת מנחות",
+"משנה, מסכת מנחות",
+"משנ' מנחות",
+"משנה מנחות"
+],
+"kind": "mishnah"
+},
+"Mishnah Middot": {
+"he": [
+"מדות",
+"מידות",
+"משנה מידות",
+"משנה מדות"
+],
+"kind": "mishnah"
+},
+"Mishnah Mikvaot": {
+"he": [
+"מקואות",
+"מקוואות",
+"משנה מקואות"
+],
+"kind": "mishnah"
+},
+"Mishnah Moed Katan": {
+"he": [
+"משנה מועד קטן"
+],
+"kind": "mishnah"
+},
+"Mishnah Nazir": {
+"he": [
+"משנה נזיר"
+],
+"kind": "mishnah"
+},
+"Mishnah Nedarim": {
+"he": [
+"משנה נדרים"
+],
+"kind": "mishnah"
+},
+"Mishnah Negaim": {
+"he": [
+"נגעים",
+"משנה נגעים"
+],
+"kind": "mishnah"
+},
+"Mishnah Niddah": {
+"he": [
+"משנה נידה",
+"משנה נדה"
+],
+"kind": "mishnah"
+},
+"Mishnah Oholot": {
+"he": [
+"אהלות",
+"משנה אהלות"
+],
+"kind": "mishnah"
+},
+"Mishnah Oktzin": {
+"he": [
+"עוקצים",
+"עוקצין",
+"משנה עוקצין",
+"משנה עוקצים"
+],
+"kind": "mishnah"
+},
+"Mishnah Orlah": {
+"he": [
+"ערלה",
+"משנה ערלה"
+],
+"kind": "mishnah"
+},
+"Mishnah Parah": {
+"he": [
+"פרה",
+"משנה פרה"
+],
+"kind": "mishnah"
+},
+"Mishnah Peah": {
+"he": [
+"פאה",
+"משנה פיאה",
+"משנה פאה"
+],
+"kind": "mishnah"
+},
+"Mishnah Pesachim": {
+"he": [
+"משנה פסחים"
+],
+"kind": "mishnah"
+},
+"Mishnah Rosh Hashanah": {
+"he": [
+"משנה ראש השנה"
+],
+"kind": "mishnah"
+},
+"Mishnah Sanhedrin": {
+"he": [
+"משנה סנהדרין"
+],
+"kind": "mishnah"
+},
+"Mishnah Shabbat": {
+"he": [
+"משנה שבת"
+],
+"kind": "mishnah"
+},
+"Mishnah Shekalim": {
+"he": [
+"שקלים",
+"משנה שקלים"
+],
+"kind": "mishnah"
+},
+"Mishnah Sheviit": {
+"he": [
+"שביעית",
+"מסכת שביעית",
+"משנה שביעית"
+],
+"kind": "mishnah"
+},
+"Mishnah Shevuot": {
+"he": [
+"משנה שבועות"
+],
+"kind": "mishnah"
+},
+"Mishnah Sotah": {
+"he": [
+"משנה סוטה"
+],
+"kind": "mishnah"
+},
+"Mishnah Sukkah": {
+"he": [
+"משנה סוכה"
+],
+"kind": "mishnah"
+},
+"Mishnah Ta'anit": {
+"he": [
+"משנה תענית"
+],
+"kind": "mishnah"
+},
+"Mishnah Tahorot": {
+"he": [
+"טהרות",
+"משנה טהרות"
+],
+"kind": "mishnah"
+},
+"Mishnah Tamid": {
+"he": [
+"משנה תמיד"
+],
+"kind": "mishnah"
+},
+"Mishnah Temurah": {
+"he": [
+"משנה תמורה"
+],
+"kind": "mishnah"
+},
+"Mishnah Terumot": {
+"he": [
+"תרומות",
+"משנה תרומות"
+],
+"kind": "mishnah"
+},
+"Mishnah Tevul Yom": {
+"he": [
+"טבול יום",
+"משנה טבול יום"
+],
+"kind": "mishnah"
+},
+"Mishnah Yadayim": {
+"he": [
+"ידים",
+"משנה ידיים",
+"משנה ידים"
+],
+"kind": "mishnah"
+},
+"Mishnah Yevamot": {
+"he": [
+"משנה יבמות"
+],
+"kind": "mishnah"
+},
+"Mishnah Yoma": {
+"he": [
+"משנה יומא"
+],
+"kind": "mishnah"
+},
+"Mishnah Zavim": {
+"he": [
+"זבים",
+"משנה זבים"
+],
+"kind": "mishnah"
+},
+"Mishnah Zevachim": {
+"he": [
+"משנה זבחים"
+],
+"kind": "mishnah"
+},
+"Mishnat DeRabbi Eliezer on Bereshit Rabbah": {
+"he": [
+"משנת דרבי אליעזר על בראשית רבה"
+],
+"kind": "rabbah"
+},
+"Mishnat DeRabbi Eliezer on Eichah Rabbah": {
+"he": [
+"משנת דרבי אליעזר על איכה רבה"
+],
+"kind": "rabbah"
+},
+"Mishnat DeRabbi Eliezer on Esther Rabbah": {
+"he": [
+"משנת דרבי אליעזר על אסתר רבה"
+],
+"kind": "rabbah"
+},
+"Mishnat DeRabbi Eliezer on Kohelet Rabbah": {
+"he": [
+"משנת דרבי אליעזר על קהלת רבה"
+],
+"kind": "rabbah"
+},
+"Mishnat DeRabbi Eliezer on Ruth Rabbah": {
+"he": [
+"משנת דרבי אליעזר על רות רבה"
+],
+"kind": "rabbah"
+},
+"Moed Katan": {
+"he": [
+"מ\"ק",
+"מו״ק",
+"מ״ק",
+"מו\"ק",
+"מ”ק",
+"מו”ק",
+"מועד קטן"
+],
+"kind": "bavli"
+},
+"Nahum": {
+"he": [
+"נחום"
+],
+"kind": "tanakh"
+},
+"Nazir": {
+"he": [
+"נזיר"
+],
+"kind": "bavli"
+},
+"Nedarim": {
+"he": [
+"נדרים"
+],
+"kind": "bavli"
+},
+"Nehemiah": {
+"he": [
+"נחמיה"
+],
+"kind": "tanakh"
+},
+"Niddah": {
+"he": [
+"נידה",
+"נדה"
+],
+"kind": "bavli"
+},
+"Numbers": {
+"he": [
+"במדבר"
+],
+"kind": "tanakh"
+},
+"Obadiah": {
+"he": [
+"עובדיה"
+],
+"kind": "tanakh"
+},
+"Onkelos Deuteronomy": {
+"he": [
+"תרגום אונקלוס דברים",
+"אונקלוס דברים",
+"אונקלוס, דברים",
+"תרגום אונקלוס על דברים"
+],
+"kind": "targum"
+},
+"Onkelos Exodus": {
+"he": [
+"תרגום אונקלוס שמות",
+"אונקלוס שמות",
+"אונקלוס, שמות",
+"תרגום אונקלוס על שמות"
+],
+"kind": "targum"
+},
+"Onkelos Genesis": {
+"he": [
+"תרגום אונקלוס בראשית",
+"אונקלוס בראשית",
+"אונקלוס, בראשית",
+"תרגום אונקלוס על בראשית"
+],
+"kind": "targum"
+},
+"Onkelos Leviticus": {
+"he": [
+"תרגום אונקלוס ויקרא",
+"אונקלוס ויקרא",
+"אונקלוס, ויקרא",
+"תרגום אונקלוס על ויקרא"
+],
+"kind": "targum"
+},
+"Onkelos Numbers": {
+"he": [
+"תרגום אונקלוס במדבר",
+"אונקלוס במדבר",
+"אונקלוס, במדבר",
+"תרגום אונקלוס על במדבר"
+],
+"kind": "targum"
+},
+"Perush Maharzu on Bamidbar Rabbah": {
+"he": [
+"פירוש מהרז״ו על במדבר רבה"
+],
+"kind": "rabbah"
+},
+"Perush Maharzu on Bereshit Rabbah": {
+"he": [
+"פירוש מהרז״ו על בראשית רבה"
+],
+"kind": "rabbah"
+},
+"Perush Maharzu on Devarim Rabbah": {
+"he": [
+"פירוש מהרז״ו על דברים רבה"
+],
+"kind": "rabbah"
+},
+"Perush Maharzu on Eichah Rabbah": {
+"he": [
+"פירוש מהרז״ו על איכה רבה"
+],
+"kind": "rabbah"
+},
+"Perush Maharzu on Esther Rabbah": {
+"he": [
+"פירוש מהרז״ו על אסתר רבה"
+],
+"kind": "rabbah"
+},
+"Perush Maharzu on Kohelet Rabbah": {
+"he": [
+"פירוש מהרז״ו על קהלת רבה"
+],
+"kind": "rabbah"
+},
+"Perush Maharzu on Ruth Rabbah": {
+"he": [
+"פירוש מהרז״ו על רות רבה"
+],
+"kind": "rabbah"
+},
+"Perush Maharzu on Shemot Rabbah": {
+"he": [
+"פירוש מהרז״ו על שמות רבה"
+],
+"kind": "rabbah"
+},
+"Perush Maharzu on Shir HaShirim Rabbah": {
+"he": [
+"פירוש מהרז״ו על שיר השירים רבה"
+],
+"kind": "rabbah"
+},
+"Perush Maharzu on Vayikra Rabbah": {
+"he": [
+"פירוש מהרז״ו על ויקרא רבה"
+],
+"kind": "rabbah"
+},
+"Pesachim": {
+"he": [
+"פסחי'",
+"פסחי׳",
+"פסחים"
+],
+"kind": "bavli"
+},
+"Pirkei Avot": {
+"he": [
+"אבות",
+"פרקי אבות",
+"משנה אבות"
+],
+"kind": "mishnah"
+},
+"Proverbs": {
+"he": [
+"משלי"
+],
+"kind": "tanakh"
+},
+"Psalms": {
+"he": [
+"תהלים",
+"תְּהִלִּים",
+"תילים",
+"תהילות",
+"תהילי'",
+"תהילי׳",
+"תהלי׳",
+"תהלי'",
+"תהל'",
+"תהל׳",
+"תלים",
+"תה׳",
+"תהי'",
+"תהילים"
+],
+"kind": "tanakh"
+},
+"Rashi on Bereshit Rabbah": {
+"he": [
+"רש״י על בראשית רבה",
+"רש”י על בראשית רבה",
+"רש\"י על בראשית רבה"
+],
+"kind": "rabbah"
+},
+"Rosh Hashanah": {
+"he": [
+"ר\"ה",
+"ר״ה",
+"ר”ה",
+"ראש השנה"
+],
+"kind": "bavli"
+},
+"Ruth": {
+"he": [
+"רות"
+],
+"kind": "tanakh"
+},
+"Ruth Rabbah": {
+"he": [
+"רות רבה"
+],
+"kind": "rabbah"
+},
+"Ruth Rabbah (Lerner)": {
+"he": [
+"רות רבה (לרנר)"
+],
+"kind": "rabbah"
+},
+"Sanhedrin": {
+"he": [
+"סנהד'",
+"סנהד׳",
+"סנה'",
+"סנהדרין"
+],
+"kind": "bavli"
+},
+"Shabbat": {
+"he": [
+"שבת"
+],
+"kind": "bavli"
+},
+"Shemot Rabbah": {
+"he": [
+"שמו\"ר",
+"מדרש רבה שמות",
+"שמו''ר",
+"שמו״ר",
+"שמ\"ר",
+"שמ״ר",
+"שמו”ר",
+"שמ”ר",
+"שמות רבה"
+],
+"kind": "rabbah"
+},
+"Shevuot": {
+"he": [
+"שבועו'",
+"שבועו׳",
+"שבועות"
+],
+"kind": "bavli"
+},
+"Shir HaShirim Rabbah": {
+"he": [
+"שהש\"ר",
+"מדרש רבה שיר השירים",
+"שהש״ר",
+"שהש”ר",
+"שיר השירים רבה"
+],
+"kind": "rabbah"
+},
+"Song of Songs": {
+"he": [
+"שה\"ש",
+"שיר",
+"שה״ש",
+"שה''ש",
+"שיה\"ש",
+"שיה״ש",
+"שה”ש",
+"שיה”ש",
+"שה״‎ש",
+"שה\"‎ש",
+"שה”‎ש",
+"שיר השירים"
+],
+"kind": "tanakh"
+},
+"Sotah": {
+"he": [
+"סוטה"
+],
+"kind": "bavli"
+},
+"Sukkah": {
+"he": [
+"סוכה"
+],
+"kind": "bavli"
+},
+"Taanit": {
+"he": [
+"תענית"
+],
+"kind": "bavli"
+},
+"Tafsir Rasag": {
+"he": [
+"תפסיר תורה",
+"תפסיר רס״ג",
+"תפסיר רס”ג",
+"תפסיר רס\"ג"
+],
+"kind": "targum"
+},
+"Tamid": {
+"he": [
+"תמיד"
+],
+"kind": "bavli"
+},
+"Targum Jerusalem": {
+"he": [
+"תרגום ירושלמי"
+],
+"kind": "targum"
+},
+"Targum Jonathan on Amos": {
+"he": [
+"תרגום יונתן על עמוס"
+],
+"kind": "targum"
+},
+"Targum Jonathan on Deuteronomy": {
+"he": [
+"תרגום יונתן דברים",
+"תרגום יונתן על דברים"
+],
+"kind": "targum"
+},
+"Targum Jonathan on Exodus": {
+"he": [
+"תרגום יונתן שמות",
+"תרגום יונתן על שמות"
+],
+"kind": "targum"
+},
+"Targum Jonathan on Ezekiel": {
+"he": [
+"תרגום יונתן על יחזקאל"
+],
+"kind": "targum"
+},
+"Targum Jonathan on Genesis": {
+"he": [
+"תרגום יונתן בראשית",
+"תרגום יונתן על בראשית"
+],
+"kind": "targum"
+},
+"Targum Jonathan on Habakkuk": {
+"he": [
+"תרגום יונתן על חבקוק"
+],
+"kind": "targum"
+},
+"Targum Jonathan on Haggai": {
+"he": [
+"תרגום יונתן על חגי"
+],
+"kind": "targum"
+},
+"Targum Jonathan on Hosea": {
+"he": [
+"תרגום יונתן על הושע"
+],
+"kind": "targum"
+},
+"Targum Jonathan on I Kings": {
+"he": [
+"תרגום יונתן על מלכים א"
+],
+"kind": "targum"
+},
+"Targum Jonathan on I Samuel": {
+"he": [
+"תרגום יונתן על שמואל א"
+],
+"kind": "targum"
+},
+"Targum Jonathan on II Kings": {
+"he": [
+"תרגום יונתן על מלכים ב"
+],
+"kind": "targum"
+},
+"Targum Jonathan on II Samuel": {
+"he": [
+"תרגום יונתן על שמואל ב"
+],
+"kind": "targum"
+},
+"Targum Jonathan on Isaiah": {
+"he": [
+"תרגום יונתן על ישעיהו"
+],
+"kind": "targum"
+},
+"Targum Jonathan on Jeremiah": {
+"he": [
+"תרגום יונתן על ירמיהו"
+],
+"kind": "targum"
+},
+"Targum Jonathan on Joel": {
+"he": [
+"תרגום יונתן על יואל"
+],
+"kind": "targum"
+},
+"Targum Jonathan on Jonah": {
+"he": [
+"תרגום יונתן על יונה"
+],
+"kind": "targum"
+},
+"Targum Jonathan on Joshua": {
+"he": [
+"תרגום יונתן על יהושע"
+],
+"kind": "targum"
+},
+"Targum Jonathan on Judges": {
+"he": [
+"תרגום יונתן על שופטים"
+],
+"kind": "targum"
+},
+"Targum Jonathan on Leviticus": {
+"he": [
+"תרגום יונתן ויקרא",
+"תרגום יונתן על ויקרא"
+],
+"kind": "targum"
+},
+"Targum Jonathan on Malachi": {
+"he": [
+"תרגום יונתן על מלאכי"
+],
+"kind": "targum"
+},
+"Targum Jonathan on Micah": {
+"he": [
+"תרגום יונתן על מיכה"
+],
+"kind": "targum"
+},
+"Targum Jonathan on Nahum": {
+"he": [
+"תרגום יונתן על נחום"
+],
+"kind": "targum"
+},
+"Targum Jonathan on Numbers": {
+"he": [
+"תרגום יונתן במדבר",
+"תרגום יונתן על במדבר"
+],
+"kind": "targum"
+},
+"Targum Jonathan on Obadiah": {
+"he": [
+"תרגום יונתן על עובדיה"
+],
+"kind": "targum"
+},
+"Targum Jonathan on Zechariah": {
+"he": [
+"תרגום יונתן על זכריה"
+],
+"kind": "targum"
+},
+"Targum Jonathan on Zephaniah": {
+"he": [
+"תרגום יונתן על צפניה"
+],
+"kind": "targum"
+},
+"Targum Neofiti": {
+"he": [
+"תרגום נאופיטי",
+"תרגום ניאופיטי"
+],
+"kind": "targum"
+},
+"Targum Sheni on Esther": {
+"he": [
+"תרגום שני על אסתר"
+],
+"kind": "targum"
+},
+"Targum of I Chronicles": {
+"he": [
+"תרגום דברי הימים א"
+],
+"kind": "targum"
+},
+"Targum of II Chronicles": {
+"he": [
+"תרגום דברי הימים ב"
+],
+"kind": "targum"
+},
+"Temurah": {
+"he": [
+"תמורה"
+],
+"kind": "bavli"
+},
+"Tosefta Arakhin": {
+"he": [
+"תוספתא ערכין"
+],
+"kind": "tosefta"
+},
+"Tosefta Avodah Zarah": {
+"he": [
+"תוספתא עבודה זרה"
+],
+"kind": "tosefta"
+},
+"Tosefta Bava Batra": {
+"he": [
+"תוספתא בבא בתרא"
+],
+"kind": "tosefta"
+},
+"Tosefta Bava Kamma": {
+"he": [
+"תוספתא בבא קמא"
+],
+"kind": "tosefta"
+},
+"Tosefta Bava Metzia": {
+"he": [
+"תוספתא בבא מציעא"
+],
+"kind": "tosefta"
+},
+"Tosefta Beitzah": {
+"he": [
+"תוספתא יום טוב",
+"תוספתא ביצה"
+],
+"kind": "tosefta"
+},
+"Tosefta Bekhorot": {
+"he": [
+"תוספתא בכורות"
+],
+"kind": "tosefta"
+},
+"Tosefta Berakhot": {
+"he": [
+"תוספתא ברכות"
+],
+"kind": "tosefta"
+},
+"Tosefta Bikkurim": {
+"he": [
+"תוספתא ביכורים"
+],
+"kind": "tosefta"
+},
+"Tosefta Chagigah": {
+"he": [
+"תוספתא חגיגה"
+],
+"kind": "tosefta"
+},
+"Tosefta Challah": {
+"he": [
+"תוספתא חלה"
+],
+"kind": "tosefta"
+},
+"Tosefta Chullin": {
+"he": [
+"תוספתא חולין"
+],
+"kind": "tosefta"
+},
+"Tosefta Demai": {
+"he": [
+"תוספתא דמאי"
+],
+"kind": "tosefta"
+},
+"Tosefta Eduyot": {
+"he": [
+"תוספתא עדויות"
+],
+"kind": "tosefta"
+},
+"Tosefta Eruvin": {
+"he": [
+"תוספתא עירובין"
+],
+"kind": "tosefta"
+},
+"Tosefta Gittin": {
+"he": [
+"תוספתא גיטין"
+],
+"kind": "tosefta"
+},
+"Tosefta Horayot": {
+"he": [
+"תוספתא הוריות"
+],
+"kind": "tosefta"
+},
+"Tosefta Kelim Batra": {
+"he": [
+"תוספתא כלים בבא בתרא",
+"תוספתא כלים בתרא"
+],
+"kind": "tosefta"
+},
+"Tosefta Kelim Kamma": {
+"he": [
+"תוספתא כלים",
+"תוספתא כלים בבא קמא",
+"תוספתא כלים קמא"
+],
+"kind": "tosefta"
+},
+"Tosefta Kelim Metzia": {
+"he": [
+"תוספתא כלים בבא מציעא",
+"תוספתא כלים מציעא"
+],
+"kind": "tosefta"
+},
+"Tosefta Keritot": {
+"he": [
+"תוספתא כריתות"
+],
+"kind": "tosefta"
+},
+"Tosefta Ketubot": {
+"he": [
+"תוספתא כתובות"
+],
+"kind": "tosefta"
+},
+"Tosefta Kiddushin": {
+"he": [
+"תוספתא קידושין"
+],
+"kind": "tosefta"
+},
+"Tosefta Kilayim": {
+"he": [
+"תוספתא כלאים"
+],
+"kind": "tosefta"
+},
+"Tosefta Maaser Sheni": {
+"he": [
+"תוספתא מעשר שני"
+],
+"kind": "tosefta"
+},
+"Tosefta Maasrot": {
+"he": [
+"תוספתא מעשרות"
+],
+"kind": "tosefta"
+},
+"Tosefta Makhshirin": {
+"he": [
+"תוספתא מכשירין"
+],
+"kind": "tosefta"
+},
+"Tosefta Makkot": {
+"he": [
+"תוספתא מכות"
+],
+"kind": "tosefta"
+},
+"Tosefta Megillah": {
+"he": [
+"תוספתא מגילה"
+],
+"kind": "tosefta"
+},
+"Tosefta Meilah": {
+"he": [
+"תוספתא מעילה"
+],
+"kind": "tosefta"
+},
+"Tosefta Menachot": {
+"he": [
+"תוספתא מנחות"
+],
+"kind": "tosefta"
+},
+"Tosefta Mikvaot": {
+"he": [
+"תוספתא מקוואות"
+],
+"kind": "tosefta"
+},
+"Tosefta Moed Katan": {
+"he": [
+"תוספתא מועד קטן"
+],
+"kind": "tosefta"
+},
+"Tosefta Nazir": {
+"he": [
+"תוספתא נזיר"
+],
+"kind": "tosefta"
+},
+"Tosefta Nedarim": {
+"he": [
+"תוספתא נדרים"
+],
+"kind": "tosefta"
+},
+"Tosefta Negaim": {
+"he": [
+"תוספתא נגעים"
+],
+"kind": "tosefta"
+},
+"Tosefta Niddah": {
+"he": [
+"תוספתא נדה"
+],
+"kind": "tosefta"
+},
+"Tosefta Oholot": {
+"he": [
+"תוספתא אהלות"
+],
+"kind": "tosefta"
+},
+"Tosefta Oktsin": {
+"he": [
+"תוספתא עוקצין"
+],
+"kind": "tosefta"
+},
+"Tosefta Orlah": {
+"he": [
+"תוספתא ערלה"
+],
+"kind": "tosefta"
+},
+"Tosefta Parah": {
+"he": [
+"תוספתא פרה"
+],
+"kind": "tosefta"
+},
+"Tosefta Peah": {
+"he": [
+"תוספתא פאה"
+],
+"kind": "tosefta"
+},
+"Tosefta Pesachim": {
+"he": [
+"תוספתא פסחים"
+],
+"kind": "tosefta"
+},
+"Tosefta Rosh Hashanah": {
+"he": [
+"תוספתא ראש השנה"
+],
+"kind": "tosefta"
+},
+"Tosefta Sanhedrin": {
+"he": [
+"תוספתא סנהדרין"
+],
+"kind": "tosefta"
+},
+"Tosefta Shabbat": {
+"he": [
+"תוספתא שבת"
+],
+"kind": "tosefta"
+},
+"Tosefta Shekalim": {
+"he": [
+"תוספתא שקלים"
+],
+"kind": "tosefta"
+},
+"Tosefta Sheviit": {
+"he": [
+"תוספתא שביעית"
+],
+"kind": "tosefta"
+},
+"Tosefta Shevuot": {
+"he": [
+"תוספתא שבועות"
+],
+"kind": "tosefta"
+},
+"Tosefta Sotah": {
+"he": [
+"תוספתא סוטה"
+],
+"kind": "tosefta"
+},
+"Tosefta Sukkah": {
+"he": [
+"תוספתא סוכה"
+],
+"kind": "tosefta"
+},
+"Tosefta Ta'anit": {
+"he": [
+"תוספתא תענית"
+],
+"kind": "tosefta"
+},
+"Tosefta Tahorot": {
+"he": [
+"תוספתא טהרות"
+],
+"kind": "tosefta"
+},
+"Tosefta Temurah": {
+"he": [
+"תוספתא תמורה"
+],
+"kind": "tosefta"
+},
+"Tosefta Terumot": {
+"he": [
+"תוספתא תרומות"
+],
+"kind": "tosefta"
+},
+"Tosefta Tevul Yom": {
+"he": [
+"תוספתא טבול יום"
+],
+"kind": "tosefta"
+},
+"Tosefta Yadayim": {
+"he": [
+"תוספתא ידיים",
+"תוספתא ידים"
+],
+"kind": "tosefta"
+},
+"Tosefta Yevamot": {
+"he": [
+"תוספתא יבמות"
+],
+"kind": "tosefta"
+},
+"Tosefta Yoma": {
+"he": [
+"תוספתא יומא"
+],
+"kind": "tosefta"
+},
+"Tosefta Zavim": {
+"he": [
+"תוספתא זבים"
+],
+"kind": "tosefta"
+},
+"Tosefta Zevachim": {
+"he": [
+"תוספתא זבחים"
+],
+"kind": "tosefta"
+},
+"Vayikra Rabbah": {
+"he": [
+"ויק\"ר",
+"ויק״ר",
+"ויק”ר",
+"וי\"ר",
+"וי″ר",
+"וי“ר",
+"וי”ר",
+"וי״ר",
+"ויקרא רבה"
+],
+"kind": "rabbah"
+},
+"Yedei Moshe on Bamidbar Rabbah": {
+"he": [
+"ידי משה על במדבר רבה"
+],
+"kind": "rabbah"
+},
+"Yedei Moshe on Bereshit Rabbah": {
+"he": [
+"ידי משה על בראשית רבה"
+],
+"kind": "rabbah"
+},
+"Yedei Moshe on Devarim Rabbah": {
+"he": [
+"ידי משה על דברים רבה"
+],
+"kind": "rabbah"
+},
+"Yedei Moshe on Kohelet Rabbah": {
+"he": [
+"ידי משה על קהלת רבה"
+],
+"kind": "rabbah"
+},
+"Yedei Moshe on Shemot Rabbah": {
+"he": [
+"ידי משה על שמות רבה"
+],
+"kind": "rabbah"
+},
+"Yedei Moshe on Shir HaShirim Rabbah": {
+"he": [
+"ידי משה על שיר השירים רבה"
+],
+"kind": "rabbah"
+},
+"Yedei Moshe on Vayikra Rabbah": {
+"he": [
+"ידי משה על ויקרא רבה"
+],
+"kind": "rabbah"
+},
+"Yefeh Anaf on Eichah Rabbah": {
+"he": [
+"יפה ענף על איכה רבה"
+],
+"kind": "rabbah"
+},
+"Yefeh Anaf on Esther Rabbah": {
+"he": [
+"יפה ענף על אסתר רבה"
+],
+"kind": "rabbah"
+},
+"Yefeh Anaf on Ruth Rabbah": {
+"he": [
+"יפה ענף על רות רבה"
+],
+"kind": "rabbah"
+},
+"Yefeh Kol on Shir HaShirim Rabbah": {
+"he": [
+"יפה קול על שיר השירים רבה"
+],
+"kind": "rabbah"
+},
+"Yefeh To'ar on Bamidbar Rabbah": {
+"he": [
+"יפה תואר על במדבר רבה"
+],
+"kind": "rabbah"
+},
+"Yefeh To'ar on Bereshit Rabbah": {
+"he": [
+"יפה תואר על בראשית רבה"
+],
+"kind": "rabbah"
+},
+"Yefeh To'ar on Devarim Rabbah": {
+"he": [
+"יפה תואר על דברים רבה"
+],
+"kind": "rabbah"
+},
+"Yefeh To'ar on Kohelet Rabbah": {
+"he": [
+"יפה תואר על קהלת רבה"
+],
+"kind": "rabbah"
+},
+"Yefeh To'ar on Shemot Rabbah": {
+"he": [
+"יפה תואר על שמות רבה"
+],
+"kind": "rabbah"
+},
+"Yefeh To'ar on Vayikra Rabbah": {
+"he": [
+"יפה תואר על ויקרא רבה"
+],
+"kind": "rabbah"
+},
+"Yevamot": {
+"he": [
+"יבמות"
+],
+"kind": "bavli"
+},
+"Yoma": {
+"he": [
+"יומא"
+],
+"kind": "bavli"
+},
+"Zechariah": {
+"he": [
+"זכרי'",
+"זכריה"
+],
+"kind": "tanakh"
+},
+"Zephaniah": {
+"he": [
+"צפניה"
+],
+"kind": "tanakh"
+},
+"Zevachim": {
+"he": [
+"זבחים"
+],
+"kind": "bavli"
+}
+}

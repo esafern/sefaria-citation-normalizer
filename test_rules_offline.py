@@ -101,6 +101,15 @@ GUARD = [
 
 # (raw, string that MUST be among candidates, or None) and (raw, string that must NOT be)
 MUST = [
+    # Hebrew script (citenorm/hebrew.py)
+    ("גיט׳ ס״ג ע״ב", "Gittin 63b"),
+    ("כלא׳ פ״ז מ״ב", "Mishnah Kilayim 7:2"),
+    ("בר׳ פ״ט מ״ב", "Mishnah Berakhot 9:2"),
+    ("בר׳ כ״ד ע״ב", "Berakhot 24b"),
+    ("ב״ר מ״ד", "Bereshit Rabbah 44"),
+    ("תרג׳ יב״ע בר׳ י״ח א׳", "Targum Jonathan on Genesis 18:1"),
+    ("שמואל ב׳ ח, ד", "II Samuel 8:4"),
+    ("ירוש׳ שקל׳ פ״ה ה״ח", "Jerusalem Talmud Shekalim 5:8"),
     ('EH"E 21', 'E"H 21'),
     ('Shu"A EH"E 177', 'Shulchan Arukh, Even HaEzer 177'),
     ("yora daiya 240.17", "Yoreh Deah 240:17"),
@@ -133,6 +142,9 @@ MUST = [
     ("Mishnah of Tractate Chagigah", "Mishnah Chagigah"),
 ]
 MUST_NOT = [
+    ("בר׳ י״ח א׳", "Berakhot 18a", "Berakhot 18a or Genesis 18:1: abstain"),
+    ("בר׳ י״ח א׳", "Genesis 18:1", "Berakhot 18a or Genesis 18:1: abstain"),
+    ("ב״ר מ״ד", "Genesis 44", "ב\"ר is Bereshit Rabbah"),
     ("Mishnah of Tractate Chagigah", "Chagigah", "dropping 'Mishnah' linked the Bavli"),
     ("Yalkut Shimoni 1046", "Yalkut Shimoni", "only number stripped -> Sefaria picks a volume"),
     ("Vayigash 5", "Vayigash", "only number stripped -> parasha range"),

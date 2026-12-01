@@ -31,7 +31,7 @@ def main():
              ("demo/DEPLOY.md", "DEPLOY.md")]
     files += [(f"demo/static/{f}", f"static/{f}") for f in sorted(os.listdir(os.path.join(ROOT, "demo", "static")))]
     files += [(f"citenorm/{f}", f"citenorm/{f}") for f in sorted(os.listdir(os.path.join(ROOT, "citenorm")))
-              if f.endswith(".py")]
+              if f.endswith((".py", ".json")) and not f.startswith(".")]   # .json: he_titles.json
     version = os.path.join(ROOT, "dist", "VERSION")
     open(version, "w").write(f"citenorm {__version__}, commit {sha}\n")
     with tarfile.open(out, "w:gz") as tar:

@@ -35,5 +35,8 @@ Issues = "https://github.com/esafern/sefaria-citation-normalizer/issues"
 [tool.setuptools]
 packages = ["citenorm"]
 
+[tool.setuptools.package-data]
+citenorm = ["he_titles.json"]   # Hebrew titles of the core corpora (from Sefaria's index), for hebrew.py
+
 [tool.setuptools.dynamic]
 version = { attr = "citenorm.__version__" }

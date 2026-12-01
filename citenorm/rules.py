@@ -142,6 +142,11 @@ def candidates(citation):
             out.append(s)
 
     add(citation)
+    # Hebrew script: read the work and its structure (citenorm/hebrew.py); its English reference,
+    # if it can be read without ambiguity, is tried right after the citation as written
+    from . import hebrew
+    for h in hebrew.candidates(citation):
+        add(h)
     # Stray brackets inside a locator ("I Chronicles 1:]43-54"): clean them up
     # front so the precise form is tried before any truncated one.
     if re.search(r"[\[\]{}]", citation):
