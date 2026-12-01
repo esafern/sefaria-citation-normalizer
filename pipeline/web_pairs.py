@@ -293,9 +293,21 @@ def mine_wikipedia(lang, suffix="", source=None):
     host = lang if "." in lang else f"{lang}.wikipedia.org"
     out = open(os.path.join(RAW, f"{source}{suffix}_pairs.jsonl"), "w")
     n = 0
-    for i in range(0, len(pages), 50):
+    # up to 50 titles a request, fewer when they're long: long Hebrew titles made a URL the
+    # server refused (Hebrew Wikisource)
+    batches, cur = [], []
+    for t in pages:
+        if cur and (len(cur) == 50 or len(urllib.parse.quote("|".join(cur + [t]))) > 6000):
+            batches.append(cur)
+            cur = []
+        cur.append(t)
+    if cur:
+        batches.append(cur)
+    done = 0
+    for batch in batches:
+        done += len(batch)
         d = _wapi(lang, action="query", prop="revisions", rvprop="content", rvslots="main",
-                  titles="|".join(pages[i:i + 50]))
+                  titles="|".join(batch))
         for p in d["query"]["pages"]:
             try:
                 text = p["revisions"][0]["slots"]["main"]["content"]
@@ -316,7 +328,7 @@ def mine_wikipedia(lang, suffix="", source=None):
                                           "where": f"https://{host}/wiki/"
                                                    + urllib.parse.quote(p["title"].replace(" ", "_"))},
                                          ensure_ascii=False) + "\n")
-        print(f"  {min(i + 50, len(pages))}/{len(pages)} articles, {n} pairs", flush=True)
+        print(f"  {done}/{len(pages)} articles, {n} pairs", flush=True)
 
 
 # ---------------------------------------------------------------- verify + eval
