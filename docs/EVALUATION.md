@@ -106,6 +106,25 @@ Against development (mangled: 38% correct, 1.3% WRONG, 33% unresolved): the wron
 on data never developed on; coverage doesn't fully (48% unresolved), partly overfitting and partly
 register (most held-out web pairs are Stack Exchange comments, terser than posts).
 
+## Hebrew
+
+Citations in Hebrew script, labeled by Sefaria (its links in Radak's Sefer HaShorashim and Krupnik's
+dictionary of the Talmud, and its linker's Hebrew spans on its own library; `pipeline/sefaria_pairs.py`
+`extract_hebrew`). Development sample 2,000, held-out 2,000 (no overlap), code dc3c381114:
+
+| | correct | coarser | WRONG | unresolved |
+|---|---|---|---|---|
+| Krupnik, development (846) | 321 | 252 | 1 | 272 (32%) |
+| Krupnik, held-out (839) | 289 | 254 | 4 (0.5%) | 292 (35%) |
+| Radak, development / held-out | 150 of 154 / 159 of 161 | 0 | 0 | 4 / 2 |
+| Sefaria linker, development (1,000) | 177 | 118 | 1 | 704 (70%) |
+| Sefaria linker, held-out (1,000) | 165 | 130 | 4 (0.4%) | 700 (70%) |
+
+Before the Hebrew rules (`citenorm/hebrew.py`), Krupnik was 88% unresolved with 7 WRONG: Sefaria
+reads some Hebrew as written into nonsense (Berakhot 24b as "Genesis 24:72"), which the Hebrew
+structure checks now refuse. Much of what the linker sample leaves unresolved needs context
+(`שם`, `כדלקמן`, a tractate named earlier).
+
 ## Running it
 
 ```bash

@@ -88,6 +88,12 @@ sites (1.56M pages, 4,041 sites): page-level linker labels, used by `hp_check.py
 Jewish Encyclopedia (26k pages, public domain, linker labels per page): needs citation detection
 in running text (find-refs), so after the rate answer.
 
+**Hebrew** (2026-12-01): `citenorm/hebrew.py` (work by Sefaria's Hebrew titles, acronyms,
+abbreviations; structure picks the corpus; ambiguity abstains) plus Hebrew structure guards. Held-out:
+Krupnik 35% unresolved, 0.5% WRONG; linker spans 70% unresolved (context), 0.4% WRONG (EVALUATION.md).
+Writer-labeled Hebrew for the dataset: ~700 pairs pass the check plus Hebrew Wiktionary 270 raw and
+Wikisource (mining, low yield); then verify_he and rebuild dataset v2's Hebrew part.
+
 ## Next work, in order
 
 1. **Recover the 163 lost links safely** (first fixes in f87d833, measuring; not yet tried:
