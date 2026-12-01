@@ -986,8 +986,8 @@
   "where": "https://judaism.stackexchange.com/a/61296",
   "sefaria_ref": "Mishnah Berakhot 3:3",
   "clean": false,
-  "ours": null,
-  "outcome": "unresolved"
+  "ours": "https://www.sefaria.org/Mishnah_Berakhot.3.3",
+  "outcome": "correct"
  },
  {
   "raw": "Haamek Sheilah on Sheiltot d'Rav Achai Gaon, Kidmat HaEmek, Part I 13:1",
@@ -1943,8 +1943,8 @@
   "where": "https://judaism.stackexchange.com/a/137056",
   "sefaria_ref": "Guide for the Perplexed, Part 3 53:2",
   "clean": false,
-  "ours": null,
-  "outcome": "unresolved"
+  "ours": "https://www.sefaria.org/Guide_for_the_Perplexed,_Part_3.53.2",
+  "outcome": "correct"
  },
  {
   "raw": "Tur Yoreh De'ah 331",
@@ -3967,8 +3967,8 @@
   "where": "https://judaism.stackexchange.com/a/98025",
   "sefaria_ref": "Kaf HaChayim on Shulchan Arukh, Orach Chayim 581:95:1",
   "clean": false,
-  "ours": null,
-  "outcome": "unresolved"
+  "ours": "https://www.sefaria.org/Kaf_HaChayim_on_Shulchan_Arukh,_Orach_Chayim.581.95",
+  "outcome": "coarser"
  },
  {
   "raw": "Tosfos Sanhedrin 59b",
@@ -4122,7 +4122,7 @@
   "sefaria_ref": "Taanit 9a:1",
   "clean": false,
   "ours": "https://www.sefaria.org/Tosafot_on_Taanit.9a",
-  "outcome": "WRONG"
+  "outcome": "label_noise"
  },
  {
   "raw": "Kiddushin 82a",
@@ -6189,8 +6189,8 @@
   "where": "https://en.wikipedia.org/wiki/Sefer_HaIkkarim",
   "sefaria_ref": "Sefer HaIkkarim, Maamar 1 23:8",
   "clean": false,
-  "ours": null,
-  "outcome": "unresolved"
+  "ours": "https://www.sefaria.org/Sefer_HaIkkarim,_Maamar_1.23",
+  "outcome": "coarser"
  },
  {
   "raw": "Taanit 21b",
@@ -16199,8 +16199,8 @@
   "where": "https://judaism.stackexchange.com/a/141884",
   "sefaria_ref": "Beur HaGra on Shulchan Arukh, Orach Chayim 473:6:6",
   "clean": false,
-  "ours": null,
-  "outcome": "unresolved"
+  "ours": "https://www.sefaria.org/Beur_HaGra_on_Shulchan_Arukh,_Orach_Chayim.473.6",
+  "outcome": "coarser"
  },
  {
   "raw": "Gittin 36b",
@@ -16892,8 +16892,8 @@
   "where": "https://hermeneutics.stackexchange.com/a/73758",
   "sefaria_ref": "Kiddushin 72b",
   "clean": false,
-  "ours": null,
-  "outcome": "unresolved"
+  "ours": "https://www.sefaria.org/Kiddushin.72b",
+  "outcome": "correct"
  },
  {
   "raw": "Circumcision 1:1",
