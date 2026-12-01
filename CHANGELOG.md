@@ -1,7 +1,21 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-12-01)
 
+On the 7,250 web citations not in Sefaria's own form: correct 2,688 -> 2,776, unlinked 2,516 ->
+2,370, wrong 94 (unchanged), none left without an answer (was 18). On a held-out set never developed
+on, wrong links stay near 1% (docs/EVALUATION.md).
+
+- Resolver: more spellings matched through fixed lists only - Tanakh book names (Yirmiya =
+  Yirmiyahu), Mishneh Torah sections ("Hilchos Nazirus"), tractate names (Yuma, Kiddusin, Mesia),
+  section names (yora daiya, Orah Hayyim, O'h, SH"A, Shu"A, EH"E); "X OC n" may add "on Shulchan
+  Arukh"; multi-part works cited as plain numbers ("Moreh Nevuchim 3:53:2" -> Guide, Part 3).
+- Resolver: new refusals - an alias that stands for one part of a work (Tosefta Kelim Kamma), a
+  midrash cited "to <verse>" (Jastrow's form), "X OC n" when Sefaria also has X's responsa,
+  look-alikes by a leading or final vowel (Orach/Rokeach, Tosfot/Tosefta); a quoted acronym is one
+  word (S"A is no longer Song of Songs).
+- A Sefaria HTTP 500 on one input while Sefaria otherwise answers means "not a reference"
+  (Sefaria-Project #4186), not an outage.
 - `--offline`: answers from the cache only, never asking Sefaria; an uncached citation prints `?`
   (exit status 1) and is not saved as a miss (`resolve(..., online=False)` raises `NotCached`).
 - `--cache-info`, `--cache-clear [PATTERN]`.
