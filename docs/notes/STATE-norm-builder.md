@@ -2,9 +2,8 @@
 
 ## Merge status
 
-Merged into `main` and pushed through **33bc6a3**. Waiting: everything after it, ending in the
-0.2.0 version bump (ea25d38); `release_check.py` passes there (code c582ba3e73). Release request
-(merge, tag v0.2.0, GitHub release, known-good) handed to the owner 2026-12-01.
+**Released 0.2.0** (2026-12-01): `main` and `origin/main` at aa7f552, tag `v0.2.0` (annotated), GitHub
+release published, `known-good` moved to aa7f552, CI green. Waiting: this note and the Hebrew work.
 
 ## Where things stand
 

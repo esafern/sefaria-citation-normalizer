@@ -349,12 +349,12 @@ _HEB_LOCATOR = {"פרק", "פרקים", "משנה", "משניות", "הלכה", 
                 "פרשת", "פרשה", "ספר", "חלק", "כרך", "אות", "הערה", "על", "של", "ב", "ו", "ל"}
 
 
-def gematria(tok):
+def gematria(tok, marked=True):
     """A Hebrew numeral's value, or None. Numerals take a geresh or gershayim and their letters
     descend in value (קכ"ג = 123; ט"ו, ט"ז), with no final letters; abbreviations that use the
     same mark don't (רמב"ם has a final mem, שו"ע goes up)."""
     t = tok.replace("\u05f3", "'").replace("\u05f4", '"')
-    if not re.search(r"['\"]", t):
+    if marked and not re.search(r"['\"]", t):
         return None
     letters = re.sub(r"['\"]", "", t)
     if not letters or len(letters) > 4 or any(c not in _HEB_VAL for c in letters):
@@ -368,23 +368,34 @@ def gematria(tok):
 def consistent_he(raw, tref):
     """consistent() for Hebrew-script anchors: every numeral (Hebrew or Arabic) must appear in
     the href, and the anchor must name a work, not only locator words ('פרק ה\' משנה י"א')."""
-    toks = raw.replace("\u05f4", '"').replace("\u05f3", "'").split()
-    nums, words = [], []
+    toks = re.split(r"[\s,.:;()\[\]\-\u2013]+", raw.replace("\u05f4", '"').replace("\u05f3", "'"))
+    sec = set(re.split(r"[.:\s,\-]+", re.sub(r"\b(I{1,3})\b", lambda m: str(len(m.group(1))), tref)))
+    sec |= {re.sub(r"[ab]$", "", x) for x in sec}
+
+    def found(n):
+        return n in sec or re.sub(r"[ab]$", "", n) in sec
+    nums, words, loose = [], [], 0
     for t in toks:
-        t = t.strip(".,;:()[]")
-        if t in _AMUD:
+        t = t.strip("'\"")  if t.endswith(("'", '"')) and gematria(t) is None else t
+        if not t or t in _AMUD:
             continue
         g = gematria(t)
         if g is not None:
             nums.append(str(g))
         elif re.fullmatch(r"\d+[ab]?", t):
             nums.append(t)
-        elif re.search(r"[\u05d0-\u05ea]{2}", t) and re.sub(r"['\"]", "", t) not in _HEB_LOCATOR:
-            words.append(t)
-    if not nums or not words:
+        elif re.search(r"[\u05d0-\u05ea]", t):
+            # a short Hebrew word without a mark may be a number written plainly ("ברכות יז"):
+            # it counts as one only if that number is in the link (so a word that happens to
+            # spell a number can't make a pair pass)
+            g2 = gematria(t, marked=False) if len(t) <= 3 else None
+            if g2 is not None and found(str(g2)):
+                loose += 1
+            elif len(t) >= 2 and re.sub(r"['\"]", "", t) not in _HEB_LOCATOR:
+                words.append(t)
+    if (not nums and not loose) or not words:
         return False
-    sec = set(re.split(r"[.:\s,\-]+", re.sub(r"\b(I{1,3})\b", lambda m: str(len(m.group(1))), tref)))
-    return all(re.sub(r"[ab]$", "", n) in sec or n in sec for n in nums)
+    return all(found(n) for n in nums)
 
 
 def verify_he():
