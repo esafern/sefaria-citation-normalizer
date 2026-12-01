@@ -157,6 +157,13 @@ ALIAS_PART = [
 ]
 
 GUESSED = [
+    # Hebrew structure marks (Sefaria read these as written into Genesis)
+    ("בר׳ כ״ד ע״ב", "https://www.sefaria.org/Genesis.24.72", True),
+    ("בר׳ פ״ט מ״ב", "https://www.sefaria.org/Genesis.9.42", True),
+    ("ברכות כ״ד ע״ב", "https://www.sefaria.org/Berakhot.24b", False),
+    ("ירוש׳ כלא׳ פ״א כ״ז ע״א", "https://www.sefaria.org/Jerusalem_Talmud_Kilayim.1.3.2", False),
+    ("ברכות פ״ט מ״ב", "https://www.sefaria.org/Mishnah_Berakhot.9.2", False),
+    ("מ״ב סימן א", "https://www.sefaria.org/Mishnah_Berurah.1", False),
     # "<midrash> to <verse>": the numbers are the verse, not the midrash's section (Jastrow)
     ("Ruth R. to II, 15", "https://www.sefaria.org/Ruth_Rabbah.2.15", True),
     ("Midr. Till. to Ps. CXVIII, 20", "https://www.sefaria.org/Midrash_Tehillim.118.20", True),

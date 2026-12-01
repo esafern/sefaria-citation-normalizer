@@ -990,6 +990,10 @@ _SECTION_IN_TEXT = re.compile(
 
 # Jastrow's form: a Roman chapter, a comma, a verse ("to II, 15", "to Ps. CXVIII, 20"); not
 # "on II Samuel 8:4" or "Biur Halachah to 553:2" (laid out by the Shulchan Arukh's numbers)
+_G = "[\"”״']"                                       # gershayim or geresh, however typed
+_HE_AMUD = re.compile(r"(?<![\u05d0-\u05ea])ע" + _G + "[אב](?![\u05d0-\u05ea])")
+_HE_PEREK = re.compile(r"(?<![\u05d0-\u05ea])פ[\u05d0-\u05ea]?" + _G + "[\u05d0-\u05ea](?![\u05d0-\u05ea])")
+_HE_MISHNAH = re.compile(r"(?<![\u05d0-\u05ea])מ[\u05d0-\u05ea]?" + _G + "[\u05d0-\u05ea](?![\u05d0-\u05ea])")
 _TO_VERSE = re.compile(r"\b(?:to|on)\s+(?:[A-Z][a-z]{0,4}\.\s+)?[IVXLC]+,\s*\d")
 # midrashim Sefaria lays out by the verse they comment on: the verse numbers fit as they are
 _BY_VERSE = re.compile(r"^(?:Kohelet_Rabbah|Shir_HaShirim_Rabbah)\b")
@@ -1024,7 +1028,8 @@ def _guess_reason(citation, url):
       - a Shulchan Arukh section: "Kaf HaHayim 92:8" -> the Orach Chayim volume,
         though Kaf HaChayim also covers Yoreh De'ah (the citation names no section)"""
     path = urllib.parse.unquote(url.split("sefaria.org/", 1)[-1])
-    if re.search(r"\.\d+[ab](?:[.\-]|$)", path) and not re.search(r"\d\s*[ab]\b|\bdaf\b|\bamud\b", citation, re.I):
+    if (re.search(r"\.\d+[ab](?:[.\-]|$)", path) and not re.search(r"\d\s*[ab]\b|\bdaf\b|\bamud\b", citation, re.I)
+            and not _HE_AMUD.search(citation)):
         return "it picks a side of the Talmud page (a or b) the citation doesn't give"
     title = path.split(".")[0]
     if _SECTION_NAMES.search(title) and not _names_a_section(citation):
@@ -1032,6 +1037,14 @@ def _guess_reason(citation, url):
     # "Ruth R. to II, 15", "Midr. Till. to Ps. CXVIII, 20": the numbers are the verse the
     # midrash comments on, not its own section; only a work laid out by that verse ("X on Y")
     # can take them as they are.
+    # Hebrew structure marks the answer must agree with (Sefaria reads some Hebrew as written into
+    # nonsense: "בר׳ כ״ד ע״ב", Berakhot 24b, came back Genesis 24:72 - the amud mark as a number;
+    # "בר׳ פ״ט מ״ב", Mishnah Berakhot 9:2, came back Genesis 9:42)
+    if _HE_AMUD.search(citation) and not re.search(r"\.\d+[ab]", path) and not title.startswith("Jerusalem_Talmud"):
+        return "the citation gives a Talmud page side (ע״א/ע״ב), the answer isn't a Talmud page"
+    if _HE_PEREK.search(citation) and _HE_MISHNAH.search(citation) and not re.match(
+            r"^(?:Mishnah_|Tosefta_|Jerusalem_Talmud_)", title):
+        return "the citation gives a chapter and mishnah (פ״…מ״…), the answer isn't a Mishnah"
     if _TO_VERSE.search(citation) and "_on_" not in title and not _BY_VERSE.match(title):
         return "its numbers are the verse the work comments on, not the work's own"
     m = re.match(r"^(.+?)_on_Shulchan_Arukh", title)
