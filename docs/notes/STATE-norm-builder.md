@@ -2,8 +2,9 @@
 
 ## Merge status
 
-Merged into `main` and pushed through **33bc6a3** (fast-forward, 2026-11-30). Waiting: nothing but
-this note; it goes with the next merge.
+Merged into `main` and pushed through **33bc6a3**. Waiting: everything after it, ending in the
+0.2.0 version bump (ea25d38); `release_check.py` passes there (code c582ba3e73). Release request
+(merge, tag v0.2.0, GitHub release, known-good) handed to the owner 2026-12-01.
 
 ## Where things stand
 
