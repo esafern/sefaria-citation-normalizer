@@ -112,6 +112,8 @@ MUST = [
     ("ירוש׳ שקל׳ פ״ה ה״ח", "Jerusalem Talmud Shekalim 5:8"),
     ("בזבחים ד' פ\"ז ע\"א", "Zevachim 87a"),
     ("משנה כלאים פ\"ז", "Mishnah Kilayim 7"),
+    ("תרג׳ תה׳ ד׳ א׳", "Aramaic Targum to Psalms 4:1"),
+    ("קוה״ר ד׳ א׳", "Kohelet Rabbah 4:1"),
     ('EH"E 21', 'E"H 21'),
     ('Shu"A EH"E 177', 'Shulchan Arukh, Even HaEzer 177'),
     ("yora daiya 240.17", "Yoreh Deah 240:17"),

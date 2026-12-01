@@ -174,9 +174,10 @@ def _structure(tokens, side_letters=True):
     for i, t in enumerate(tokens):
         if t in ('ע"ג', 'ע"ד'):
             return None             # a Venice column (the Yerushalmi's pages): no mapping to halachot
-        if t in ("דף", "ד'", "דף:"):
-            daf_next = True         # "ד' פ"ז" is daf 87, not daf 4 and perek 7
-            continue
+        side_follows = any(x in ('ע"א', 'ע"ב') or re.fullmatch(r".+[.:]", x) for x in tokens[i + 1:])
+        if t in ("דף", "דף:") or (t == "ד'" and side_follows):
+            daf_next = True         # "ד' פ"ז ע"א" is daf 87a, not daf 4 and perek 7; but ד' without a page
+            continue                # side is the number 4 ("תרג׳ תה׳ ד׳ א׳", Targum to Psalms 4:1)
         if daf_next:
             daf_next = False
             n = number(t)
