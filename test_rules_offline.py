@@ -110,6 +110,8 @@ MUST = [
     ("תרג׳ יב״ע בר׳ י״ח א׳", "Targum Jonathan on Genesis 18:1"),
     ("שמואל ב׳ ח, ד", "II Samuel 8:4"),
     ("ירוש׳ שקל׳ פ״ה ה״ח", "Jerusalem Talmud Shekalim 5:8"),
+    ("בזבחים ד' פ\"ז ע\"א", "Zevachim 87a"),
+    ("משנה כלאים פ\"ז", "Mishnah Kilayim 7"),
     ('EH"E 21', 'E"H 21'),
     ('Shu"A EH"E 177', 'Shulchan Arukh, Even HaEzer 177'),
     ("yora daiya 240.17", "Yoreh Deah 240:17"),
@@ -142,6 +144,9 @@ MUST = [
     ("Mishnah of Tractate Chagigah", "Mishnah Chagigah"),
 ]
 MUST_NOT = [
+    ("ירוש׳ בר׳ פ״ב ה׳ ע״ג", "Jerusalem Talmud Berakhot 2:73", "a Venice column, not halacha 73"),
+    ("בזבחים ד' פ\"ז ע\"א", "Zevachim 4a", "ד' is daf: 87a"),
+    ("בבבלי בסנהדרין פ\"ז", "Mishnah Sanhedrin 7", "a chapter alone is as often the Bavli's"),
     ("בר׳ י״ח א׳", "Berakhot 18a", "Berakhot 18a or Genesis 18:1: abstain"),
     ("בר׳ י״ח א׳", "Genesis 18:1", "Berakhot 18a or Genesis 18:1: abstain"),
     ("ב״ר מ״ד", "Genesis 44", "ב\"ר is Bereshit Rabbah"),

@@ -170,7 +170,20 @@ def _structure(tokens, side_letters=True):
     """(kind of structure, numbers): 'daf' (n, side or None), 'mishnah' (perek, mishnah),
     'plain' (numbers), or None."""
     side, perek, mishnah, nums = None, None, None, []
+    daf_next = False
     for i, t in enumerate(tokens):
+        if t in ('ע"ג', 'ע"ד'):
+            return None             # a Venice column (the Yerushalmi's pages): no mapping to halachot
+        if t in ("דף", "ד'", "דף:"):
+            daf_next = True         # "ד' פ"ז" is daf 87, not daf 4 and perek 7
+            continue
+        if daf_next:
+            daf_next = False
+            n = number(t)
+            if n is None:
+                return None
+            nums.append(n)
+            continue
         if t in ('ע"א', 'ע"ב'):
             side = "a" if t.endswith("א") else "b"
             continue
@@ -207,7 +220,7 @@ def _structure(tokens, side_letters=True):
         return ("mishnah", (perek, mishnah))
     if perek is not None and mishnah is None and not nums and side is None:
         return ("perek", (perek,))
-    if side is not None and len(nums) == 1:
+    if side is not None and len(nums) == 1 and perek is None and mishnah is None:
         return ("daf", (nums[0], side))
     if nums and perek is None and mishnah is None and side is None and len(nums) <= 3:
         return ("plain", tuple(nums))
@@ -253,7 +266,9 @@ def candidates(citation):
 
 def _refs(readings, st, hints, targum):
     kind, nums = st
-    want = {"daf": {"bavli"}, "mishnah": {"mishnah"}, "perek": {"mishnah"},
+    # a chapter alone ("בסנהדרין פ"ז") is as often the Bavli's chapter as the Mishnah's: only
+    # when the citation says משנה
+    want = {"daf": {"bavli"}, "mishnah": {"mishnah"}, "perek": {"mishnah"} if "mishnah" in hints else set(),
             "plain": {"tanakh", "rabbah", "bavli", "targum"}}[kind]
     if "yerushalmi" in hints:
         want = {"yerushalmi"} if kind in ("mishnah", "perek", "plain") else set()
