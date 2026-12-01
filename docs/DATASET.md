@@ -8,7 +8,7 @@ Sefaria reference they linked it to. Built for evaluating citation normalizers a
 Rebuilt by `pipeline/export_dataset.py`. The section between the markers below is the dataset card.
 
 **v2 built 2026-12-01, not published:** 19,925 pairs (7,625 needing normalization), a `categories`
-column, a small Hebrew part (`hebrew` config, 63 pairs), and new sources: Stack Exchange comments,
+column, a Hebrew part (`hebrew` config, 504 pairs), and new sources: Stack Exchange comments,
 English Wikiquote and Wiktionary, Mi Yodeya posts since 2026-11-24. Built in `dist/hf-dataset/`;
 publishing needs the owner's Hugging Face login, and the tag `dataset-v2` is norm-operator's. To build it
 (networked steps gently, one at a time):
@@ -106,8 +106,8 @@ writer, not by an annotator or a model.
   be the Shulchan Arukh or the Tur; "Shmuel 23:8" could be I or II Samuel).
 - **Verse numbering:** a few writers use Christian chapter/verse numbering (Genesis 32:32 vs
   Sefaria's 32:33).
-- **Hebrew (`hebrew` config):** a small set from Hebrew Wikipedia, citations written in Hebrew
-  script (`רד"ק על תהלים פרק מ"ז פסוק א'`). Most Hebrew Wikipedia links name no work in their text
+- **Hebrew (`hebrew` config):** citations written in Hebrew script, from Hebrew Wikipedia,
+  Wiktionary and Wikisource, and the Hebrew links on Mi Yodeya and English Wikipedia (`רד"ק על תהלים פרק מ"ז פסוק א'`). Most Hebrew Wikipedia links name no work in their text
   (`פרק ה' משנה י"א`), so few pass the filter: a seed, not a benchmark. Numbers in Hebrew letters
   are read as numerals only when they look like one (`קכ"ג`, `ט"ו`), not abbreviations (`רמב"ם`).
 
