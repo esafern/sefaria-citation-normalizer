@@ -2,9 +2,8 @@
 
 ## Merge status
 
-Merged into `main` and pushed through **1690d26** (the Hebrew work, 2026-12-01). Waiting: the
-English coverage rules of 2026-12-02 (Shulchan Arukh by siman range, the Rema, works with their own
-numbering) and notes; merge request after release_check.py passes.
+Merged into `main` and pushed through **a4fe487** (English coverage rules and held-out numbers,
+2026-12-02). Waiting: this note.
 
 ## Where things stand
 
