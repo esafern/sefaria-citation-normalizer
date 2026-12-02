@@ -1,0 +1,60 @@
+Halachipedia citations: what does each one point to?
+====================================================
+
+The file hp_hand_labels.csv has one row per citation, taken from footnotes on Halachipedia
+pages. For each row, write in "answer" the place on Sefaria the footnote is citing. The answers
+become a test set: they measure how well citation tools read Halachipedia-style citations.
+
+
+The columns
+
+  page        The Halachipedia page (a link).
+  footnote    The footnote the citation comes from, as plain text.
+  citation    The citation as picked out of the footnote. The picking is automatic, so it can
+              be cut short or include an extra word; answer for what the footnote means there.
+  answer      YOUR ANSWER - see below.
+  note        Optional: anything that explains the answer.
+  key         An internal id. Do not change it.
+
+
+What to write in "answer"
+
+  A Sefaria reference, the most exact one you can find:
+      Mishnah Berurah 309:18
+      Shulchan Arukh, Orach Chayim 279:1
+      Tosafot on Shabbat 51a
+      Rashba on Shabbat 51a
+  The simplest way: open the place on sefaria.org and paste the address from the browser, e.g.
+      https://www.sefaria.org/Mishnah_Berurah.309.18
+  Both forms are fine.
+
+  Or one of these words:
+      not_on_sefaria   The work isn't on Sefaria (many modern books, e.g. Orchot Shabbat).
+      not_a_citation   The picked text isn't a citation (a date, a count, a page of a book
+                       that is cited elsewhere in the row ...).
+      unsure           You can't tell. Always an acceptable answer.
+
+
+Examples
+
+  citation   Tosfot 51a
+  footnote   "Baal Hameor Shabbat 23b s.v. vha, Tosfot 51a s.v. oh, ..."
+  -> The tractate comes from earlier in the footnote: Tosafot on Shabbat 51a.
+
+  citation   Chaye Adam 67:8
+  footnote   about muktzeh on Shabbat
+  -> Sefaria has two parts of Chayei Adam; this one is about Shabbat:
+     Chayei Adam, Shabbat and Festivals 67:8 (check that it says what the footnote says).
+
+  citation   Igrot Moshe OC 4:72
+  -> If Sefaria has it, the reference; if not: not_on_sefaria.
+
+
+Please
+
+  - Change only "answer" and "note". Leave every other column as it is, especially "key".
+  - Partial work is fine: blank rows are skipped, and the sheet can be sent back more than once.
+  - Don't look at what any citation tool links the citation to; the point is an independent
+    answer.
+  - Save as CSV (UTF-8) under a new name - in Excel: File > Save As > "CSV UTF-8" - and send
+    the file back.
