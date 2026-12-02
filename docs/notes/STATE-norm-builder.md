@@ -153,3 +153,16 @@ Before a long networked run: keep the laptop awake for its lifetime
 - Most-wanted list (HANDOFF 2): done; the Wikidata death-date check is worth rerunning
   periodically, no date set.
 - Contributions to outside orgs (HANDOFF 3): the owner's.
+
+**Mislink review, first pass by norm-builder** (2026-12-02): suggestions only, in
+~/Downloads/mislink_review_suggested.csv (columns suggested_verdict, suggested_note; verdict left
+blank, so import records nothing until a person fills it). Web rows (94): other 65, ours 15, both 7,
+cant_tell 6, neither 1. Most "other" rows name a commentary outside the citation span ("the Tur
+(Y"D 289)"): context the resolver doesn't see. Resolver bugs found, to fix and measure on the dev set:
+- "<tractate> Chapter N" read as daf N (Yoma.2, Zevachim.5, Bava_Kamma.8; 8 rows);
+- "Ber N[.M]" read as Berakhot / Mishnah Berakhot; writers meant Bereshit (5 rows);
+- "Likutei Moharan II:N" read as Likutei Moharan 2:N (no text);
+- links to references with no text (Chayyei_Adam.135, Midrash_Tanchuma,_Vaetchanan.2.2,
+  Bekhorot.1): a general existence check;
+- Chayei Adam and Nishmat Adam: bare numbers go to the first part, on Shabbat pages wrong (hp 2 rows).
+
