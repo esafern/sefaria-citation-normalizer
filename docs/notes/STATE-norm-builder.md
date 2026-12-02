@@ -58,7 +58,8 @@ All 9 WRONG are one pattern, ours: "<midrash> to <ch>, <v>" (`Ruth R. to II, 15`
 `Midr. Till. to Ps. CXVIII, 20`): the numbers are the verse it comments on, not the midrash's own
 section. Fix next (abstain on "to" + numbers for a midrash), measured with the memo.
 
-**Dataset v2 built** 2026-12-01 in `dist/hf-dataset/` (19,925 pairs, 7,625 mangled; Hebrew 63;
+**Dataset v2 PUBLISHED** 2026-12-02 (revision 67d6031e, built at a513266; tag dataset-v2 requested of
+norm-operator). Was: built 2026-12-01 in `dist/hf-dataset/` (19,925 pairs, 7,625 mangled; Hebrew 63;
 categories on every row; Common Crawl pairs excluded by license). Not published: the owner's
 Hugging Face login, then `dataset-v2` (norm-operator). The review verdicts column can join later.
 
