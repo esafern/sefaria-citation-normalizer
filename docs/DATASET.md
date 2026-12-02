@@ -29,6 +29,7 @@ DATASET_SRC=$PWD/pipeline/web_pairs_raw/web_pairs_v2.json python3 pipeline/expor
 license: cc-by-sa-4.0
 language:
 - en
+- he
 pretty_name: Torah citations linked to Sefaria
 size_categories:
 - 10K<n<100K
