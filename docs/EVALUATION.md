@@ -79,6 +79,12 @@ single inputs no longer leave citations without an answer (0, was 18). The one n
 (`Shach in Yore Dea 242:13` -> Siftei Kohen) is right: Shach is Siftei Kohen's acronym, which the
 scorer doesn't know.
 
+**2026-12-02 (code of 148cc52 and its fixes, development):** mangled correct 2,875, coarser 1,759,
+WRONG 95 (one spliced number, fixed since), unresolved 2,253; against 2026-12-01: +99 correct, -117
+unresolved, none lost, clean rows unchanged. From bounded rules for works with their own numbering
+(Sefer HaChinukh, Sefer HaMitzvot parts, Midrash Rabbah by book, the Guide's parts, the Kitzur), a
+Shulchan Arukh siman past 427 read as Orach Chayim, and the Rema read as the Shulchan Arukh.
+
 ## Development and held-out numbers
 
 The resolver is improved by reading its failures on the sets above, so their numbers are

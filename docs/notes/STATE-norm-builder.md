@@ -2,8 +2,9 @@
 
 ## Merge status
 
-**Released 0.2.0** (2026-12-01): `main` and `origin/main` at aa7f552, tag `v0.2.0` (annotated), GitHub
-release published, `known-good` moved to aa7f552, CI green. Waiting: this note and the Hebrew work.
+Merged into `main` and pushed through **1690d26** (the Hebrew work, 2026-12-01). Waiting: the
+English coverage rules of 2026-12-02 (Shulchan Arukh by siman range, the Rema, works with their own
+numbering) and notes; merge request after release_check.py passes.
 
 ## Where things stand
 
