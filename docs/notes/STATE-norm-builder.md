@@ -166,3 +166,14 @@ cant_tell 6, neither 1. Most "other" rows name a commentary outside the citation
   Bekhorot.1): a general existence check;
 - Chayei Adam and Nishmat Adam: bare numbers go to the first part, on Shabbat pages wrong (hp 2 rows).
 
+**Halachipedia labels, both ways** (owner 2026-12-02: "both"; `pipeline/hp_labels.py`):
+- Agreement set: citenorm's reading among the linker's page references (current views only,
+  `refs` from the dump: 2,410 titles). Running on the 250 cached development pages (18,663 spans,
+  15,090 distinct; about 8 hours; log pipeline/hp_labels/agree.log, resumable).
+- Hand sample: 300 citations from the 262 articles under 2,500 bytes (never mined: held out).
+  Blocked: halachipedia.com answered 403 to a 50-page content request and then stopped answering
+  (2026-12-02); `fetch` is now 20 titles per GET, 3 s apart, resumable. Retry later, gently.
+- Halachipedia declares no license: text stays in pipeline/hp_labels/ (gitignored) and ~/Downloads.
+- Hebrew Wikipedia templates mined: 2,580 pairs (pipeline/web_pairs_raw/hewiki_templates_pairs.jsonl);
+  not yet checked live or scored.
+
