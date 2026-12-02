@@ -84,7 +84,11 @@ title list (`~/.cache/citenorm/titles.json`) and start a fresh API memo; both fr
 Wiktionary (23): into the held-out set (715 web pairs now). Common Crawl per site
 (`pipeline/cc_pairs.py`): low yield - most Torah sites link through Sefaria's plugin, in the
 browser (thetorah.com 1/40 pages, Lehrhaus 1/30). Sefaria's `webpages` record is a list of plugin
-sites (1.56M pages, 4,041 sites): page-level linker labels, used by `hp_check.py`. GitHub Markdown:
+sites (1.56M pages, 4,041 sites): page-level linker labels, used by `hp_check.py`.
+Halachipedia in `webpages` (counted 2026-12-02): 202,359 of 1.56M records and 5.82M of 12.04M
+references (48%, first of 4,041 sites), but nearly all are old revisions and diff views
+(`oldid=`, `diff=`, `mobileaction=`) of 2,107 page titles; one record per title: 51,344 distinct
+references, below etzion.org.il (623k), jewishencyclopedia.com (522k), yutorah.org (235k). GitHub Markdown:
 2,940 files mention sefaria.org (search capped at 1,000/query, licenses per repo) - not mined.
 Jewish Encyclopedia (26k pages, public domain, linker labels per page): needs citation detection
 in running text (find-refs), so after the rate answer.
