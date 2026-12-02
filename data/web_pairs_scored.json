@@ -1723,8 +1723,8 @@
   "where": "https://judaism.stackexchange.com/a/117701",
   "sefaria_ref": "Arukh HaShulchan, Orach Chaim 529:4",
   "clean": false,
-  "ours": null,
-  "outcome": "unresolved"
+  "ours": "https://www.sefaria.org/Arukh_HaShulchan,_Orach_Chaim.529.4",
+  "outcome": "correct"
  },
  {
   "raw": "Exodus 20:10",
@@ -2438,8 +2438,8 @@
   "where": "https://judaism.stackexchange.com/a/127059",
   "sefaria_ref": "Sefer HaChinukh 253",
   "clean": false,
-  "ours": null,
-  "outcome": "unresolved"
+  "ours": "https://www.sefaria.org/Sefer_HaChinukh.253",
+  "outcome": "correct"
  },
  {
   "raw": "Devarim 33:12",
@@ -3076,8 +3076,8 @@
   "where": "https://judaism.stackexchange.com/a/106323",
   "sefaria_ref": "Shulchan Arukh, Orach Chayim 554:19",
   "clean": false,
-  "ours": null,
-  "outcome": "unresolved"
+  "ours": "https://www.sefaria.org/Shulchan_Arukh,_Orach_Chayim.554.19",
+  "outcome": "correct"
  },
  {
   "raw": "Nega'im 13:4",
@@ -3351,8 +3351,8 @@
   "where": "https://judaism.stackexchange.com/a/36407",
   "sefaria_ref": "Shulchan Arukh, Orach Chayim 690:17",
   "clean": false,
-  "ours": null,
-  "outcome": "unresolved"
+  "ours": "https://www.sefaria.org/Shulchan_Arukh,_Orach_Chayim.690.17",
+  "outcome": "correct"
  },
  {
   "raw": "Exodus 12:12",
@@ -3516,8 +3516,8 @@
   "where": "https://judaism.stackexchange.com/a/125879",
   "sefaria_ref": "Kitzur Shulchan Arukh 128:13",
   "clean": false,
-  "ours": null,
-  "outcome": "unresolved"
+  "ours": "https://www.sefaria.org/Kitzur_Shulchan_Arukh.128.13",
+  "outcome": "correct"
  },
  {
   "raw": "Yehoshua 21:32",
@@ -3538,8 +3538,8 @@
   "where": "https://judaism.stackexchange.com/a/136010",
   "sefaria_ref": "Guide for the Perplexed, Part 3 41:2",
   "clean": false,
-  "ours": null,
-  "outcome": "unresolved"
+  "ours": "https://www.sefaria.org/Guide_for_the_Perplexed,_Part_3.41",
+  "outcome": "coarser"
  },
  {
   "raw": "Bava Metzia 83b",
@@ -13504,8 +13504,8 @@
   "where": "https://judaism.stackexchange.com/a/144341",
   "sefaria_ref": "Arukh HaShulchan, Orach Chaim 551:22",
   "clean": false,
-  "ours": null,
-  "outcome": "unresolved"
+  "ours": "https://www.sefaria.org/Arukh_HaShulchan,_Orach_Chaim.551.22",
+  "outcome": "correct"
  },
  {
   "raw": "Bereshis 27:42",
@@ -15165,8 +15165,8 @@
   "where": "https://judaism.stackexchange.com/a/148794",
   "sefaria_ref": "Arukh HaShulchan, Orach Chaim 444:6",
   "clean": false,
-  "ours": null,
-  "outcome": "unresolved"
+  "ours": "https://www.sefaria.org/Arukh_HaShulchan,_Orach_Chaim.444.6",
+  "outcome": "correct"
  },
  {
   "raw": "Bavli Shabbat 96b",
@@ -15264,8 +15264,8 @@
   "where": "https://judaism.stackexchange.com/a/155872",
   "sefaria_ref": "Sefer HaChinukh 48:1",
   "clean": false,
-  "ours": null,
-  "outcome": "unresolved"
+  "ours": "https://www.sefaria.org/Sefer_HaChinukh.48",
+  "outcome": "coarser"
  },
  {
   "raw": "Beha'alosekha 11:4",
