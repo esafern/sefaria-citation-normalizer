@@ -391,7 +391,7 @@ def _words_match(a, b):
 # that adds "Introduction" or "Volume" has picked a section.)
 # ("Sefer" is NOT here: "Sefer Yesodei HaTorah" is a different book from the
 # Rambam's "Yesodei HaTorah".)
-_CANON_MAY_ADD = {"of", "the", "on", "to", "and", "in", "a", "talmud", "bavli"}
+_CANON_MAY_ADD = {"of", "the", "on", "to", "and", "in", "a", "for", "talmud", "bavli"}   # "Guide to/for the Perplexed"
 
 
 def _distinctive(words):

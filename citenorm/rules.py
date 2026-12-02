@@ -457,7 +457,63 @@ def candidates(citation):
     if m:
         _also("Rambam, Hilchot " + m.group(1))
 
+    # --- named works with their own numbering (bounded; from the development set's misses) ---
+    # Sefer HaChinukh by mitzvah number: "Chinuch 253", "Sefer ha-Chinuch, precept 538"
+    m = re.match(r"^\s*(?:Sefer\s+)?(?:ha-?\s?)?Chinu(?:ch|kh)\b\W*(?:in\s+)?(?:mitzv\w*|precept|"
+                 r"(?:positive|negative)\s+commandment)?\s*#?\s*(\d+)\b", citation, re.I)
+    if m:
+        add(f"Sefer HaChinukh {m.group(1)}")
+    # Sefer HaMitzvot with its part named (a bare number could be positive or negative: no reading)
+    m = re.match(r"^\s*(?:(?:Rambam|Maimonides)[,']?s?\s*)?Sefer\s+Ha-?Mitzv(?:os|ot|oth)\b\W*(?P<part>"
+                 r"Shoresh|Shorashim|Root|Prohibition|Negative(?:\s+Commandment)?|Lav|Lo\s+Ta'?aseh|"
+                 r"Positive(?:\s+Commandment)?|Aseh|Mitzvat\s+Aseh)\W*(?P<n>\d+)", citation, re.I)
+    if m:
+        part = m.group("part").lower()
+        kind = ("Shorashim" if part.startswith(("shoresh", "shorashim", "root")) else
+                "Positive Commandments" if part.startswith(("positive", "aseh", "mitzvat")) else
+                "Negative Commandments")
+        add(f"Sefer HaMitzvot, {kind} {m.group('n')}")
+    # "Midrash Rabbah" + a book: that book's Rabbah ("Midrash Rabba Gen. 56:3")
+    m = re.match(r"^\s*(?:Midrash|Medrash)\s+Rabb?ah?\s+(?:on\s+)?(?P<book>[A-Za-z' ]+?)\.?\s+(?P<loc>\d[\d:.,\s]*)$",
+                 citation, re.I)
+    if m:
+        b = m.group("book").lower().replace("'", "")
+        rabbah = next((r for keys, r in _RABBAH_BOOKS if any(b.startswith(k) for k in keys)), None)
+        if rabbah:
+            add(_numbers_to_colon(f"{rabbah} {m.group('loc').strip()}"))
+    # a part numbered in Roman numerals or written out: "Moreh Nevukhim I:18", "Part 3, 32", "3;41"
+    p2 = re.sub(r"\bPart\s+(I{1,3}|IV|\d+)\s*[,:]\s*(?=\d)", lambda m: f"{_roman_to_int(m.group(1)) or m.group(1)}:", citation)
+    p2 = re.sub(r"(?<=\s)(I{1,3})\s*[:,]\s*(?=\d)", lambda m: f"{_roman_to_int(m.group(1))}:", p2)
+    p2 = re.sub(r"(\d)\s*;\s*(\d)", r"\1:\2", p2)
+    p2 = re.sub(r"\(\s*(?=\d)", "", p2)
+    if p2 != citation:
+        add(p2.strip())
+    # the Kitzur Shulchan Arukh: "KSA 139:7", "Kitzur SHU"A 128:13", "Kitzur 196:9"
+    m = re.match(r"^\s*(?:KSA|K\.S\.A\.|Kitzur(?:\s+(?:SHU\"A|Sh\"A|S\"A|SA|Shulchan\s+Aru(?:ch|kh)))?)\s*,?\s*\(?\s*(\d+(?::\d+)?)\b",
+                 citation, re.I)
+    if m:
+        add(f"Kitzur Shulchan Arukh {m.group(1)}")
+    # "chapter 10, Halacha 9" / "chapter 3, Law 6" -> 10:9, 3:6
+    p3 = re.sub(r"\b[Cc]hapter\s+(\d+)\s*[,~]?\s*(?:Law|Halacha|Halakhah|Halachah|Halakha)\s+(\d+)", r"\1:\2", citation)
+    if p3 != citation:
+        add(re.sub(r"\s*~\s*", " ", p3).strip())
+
     return _specific_first(out)
+
+
+# Midrash Rabbah by book: the words a writer uses for the book -> Sefaria's title (bounded)
+_RABBAH_BOOKS = [
+    (("gen", "bereishis", "bereshit", "bereishit", "bereshis"), "Bereshit Rabbah"),
+    (("ex", "shemos", "shemot"), "Shemot Rabbah"),
+    (("lev", "vayikra"), "Vayikra Rabbah"),
+    (("num", "bamidbar", "bemidbar"), "Bamidbar Rabbah"),
+    (("deut", "devarim", "dvarim"), "Devarim Rabbah"),
+    (("ruth", "rus"), "Ruth Rabbah"),
+    (("esther", "esth"), "Esther Rabbah"),
+    (("lam", "eichah", "eicha", "echah"), "Eikhah Rabbah"),
+    (("eccl", "kohelet", "koheles", "qoh"), "Kohelet Rabbah"),
+    (("song", "shir"), "Shir HaShirim Rabbah"),
+]
 
 
 def _specific_first(cands):

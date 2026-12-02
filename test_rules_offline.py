@@ -101,6 +101,15 @@ GUARD = [
 
 # (raw, string that MUST be among candidates, or None) and (raw, string that must NOT be)
 MUST = [
+    # works with their own numbering (2026-12-02)
+    ("Chinuch 253", "Sefer HaChinukh 253"),
+    ("Sefer HaMitzvoth, Prohibition 10", "Sefer HaMitzvot, Negative Commandments 10"),
+    ("Sefer HaMitzvos, Shoresh 2", "Sefer HaMitzvot, Shorashim 2"),
+    ("Midrash Rabba Gen. 56:3", "Bereshit Rabbah 56:3"),
+    ("Moreh Nevukhim I:18", "Moreh Nevukhim 1:18"),
+    ("More Nevuhim 3;41", "More Nevuhim 3:41"),
+    ("KSA 139:7", "Kitzur Shulchan Arukh 139:7"),
+    ("Mishneh Torah, Laws of Kings, chapter 3, Law 6", "Mishneh Torah, Laws of Kings, 3:6"),
     # a siman past 427 can only be Orach Chayim; the Rema is the Shulchan Arukh's text
     ("Rama 690:17", "Shulchan Arukh, Orach Chayim 690:17"),
     ("Shulchan Aruch 608.2", "Shulchan Arukh, Orach Chayim 608:2"),
@@ -151,6 +160,7 @@ MUST = [
     ("Mishnah of Tractate Chagigah", "Mishnah Chagigah"),
 ]
 MUST_NOT = [
+    ("Sefer Hamitzvos #301", "Sefer HaMitzvot, Negative Commandments 301", "no part named: positive or negative?"),
     ("Shulchan Aruch 294:2", "Shulchan Arukh, Orach Chayim 294:2", "294 is in every section: no inference"),
     ("ירוש׳ בר׳ פ״ב ה׳ ע״ג", "Jerusalem Talmud Berakhot 2:73", "a Venice column, not halacha 73"),
     ("בזבחים ד' פ\"ז ע\"א", "Zevachim 4a", "ד' is daf: 87a"),
