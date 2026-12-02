@@ -112,6 +112,16 @@ Against development (mangled: 38% correct, 1.3% WRONG, 33% unresolved): the wron
 on data never developed on; coverage doesn't fully (48% unresolved), partly overfitting and partly
 register (most held-out web pairs are Stack Exchange comments, terser than posts).
 
+**Held-out scores, 2026-12-02** (code 24007191ac; the web part grew to 382 mangled pairs with Stack
+Exchange comments and Wikiquote, so it isn't directly comparable with the first scoring):
+
+| | n | correct | coarser | WRONG | unresolved |
+|---|---|---|---|---|---|
+| web, mangled | 382 | 197 (52%) | 72 (19%) | 2 (0.5%) | 104 (27%) |
+| web, clean | 296 | 226 | 61 | 4 | 0 |
+| Jastrow | 1,000 | 642 | 154 | 0 | 204 |
+| Sefaria linker | 1,000 | 785 | 24 | 1 | 190 |
+
 ## Hebrew
 
 Citations in Hebrew script, labeled by Sefaria (its links in Radak's Sefer HaShorashim and Krupnik's
