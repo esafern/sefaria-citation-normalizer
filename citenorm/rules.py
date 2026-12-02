@@ -460,7 +460,7 @@ def candidates(citation):
     # --- named works with their own numbering (bounded; from the development set's misses) ---
     # Sefer HaChinukh by mitzvah number: "Chinuch 253", "Sefer ha-Chinuch, precept 538"
     m = re.match(r"^\s*(?:Sefer\s+)?(?:ha-?\s?)?Chinu(?:ch|kh)\b\W*(?:in\s+)?(?:mitzv\w*|precept|"
-                 r"(?:positive|negative)\s+commandment)?\s*#?\s*(\d+)\b", citation, re.I)
+                 r"(?:positive|negative)\s+commandment)?\s*#?\s*(\d+(?::\d+)?)\b", citation, re.I)
     if m:
         add(f"Sefer HaChinukh {m.group(1)}")
     # Sefer HaMitzvot with its part named (a bare number could be positive or negative: no reading)
@@ -485,7 +485,7 @@ def candidates(citation):
     p2 = re.sub(r"\bPart\s+(I{1,3}|IV|\d+)\s*[,:]\s*(?=\d)", lambda m: f"{_roman_to_int(m.group(1)) or m.group(1)}:", citation)
     p2 = re.sub(r"(?<=\s)(I{1,3})\s*[:,]\s*(?=\d)", lambda m: f"{_roman_to_int(m.group(1))}:", p2)
     p2 = re.sub(r"(\d)\s*;\s*(\d)", r"\1:\2", p2)
-    p2 = re.sub(r"\(\s*(?=\d)", "", p2)
+    p2 = re.sub(r"(?<=\s)\(\s*(?=\d)", "", p2)        # "(Part 2, 30:2" - never "6:5(6" -> "6:56"
     if p2 != citation:
         add(p2.strip())
     # the Kitzur Shulchan Arukh: "KSA 139:7", "Kitzur SHU"A 128:13", "Kitzur 196:9"

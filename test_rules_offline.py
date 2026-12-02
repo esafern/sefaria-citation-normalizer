@@ -103,6 +103,7 @@ GUARD = [
 MUST = [
     # works with their own numbering (2026-12-02)
     ("Chinuch 253", "Sefer HaChinukh 253"),
+    ("Sefer HaChinukh in 243:1", "Sefer HaChinukh 243:1"),
     ("Sefer HaMitzvoth, Prohibition 10", "Sefer HaMitzvot, Negative Commandments 10"),
     ("Sefer HaMitzvos, Shoresh 2", "Sefer HaMitzvot, Shorashim 2"),
     ("Midrash Rabba Gen. 56:3", "Bereshit Rabbah 56:3"),
@@ -160,6 +161,7 @@ MUST = [
     ("Mishnah of Tractate Chagigah", "Mishnah Chagigah"),
 ]
 MUST_NOT = [
+    ("Vayikra Rabba 6:5(6", "Vayikra Rabba 6:56", "never splice two numbers"),
     ("Sefer Hamitzvos #301", "Sefer HaMitzvot, Negative Commandments 301", "no part named: positive or negative?"),
     ("Shulchan Aruch 294:2", "Shulchan Arukh, Orach Chayim 294:2", "294 is in every section: no inference"),
     ("ירוש׳ בר׳ פ״ב ה׳ ע״ג", "Jerusalem Talmud Berakhot 2:73", "a Venice column, not halacha 73"),
