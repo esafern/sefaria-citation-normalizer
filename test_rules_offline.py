@@ -101,6 +101,11 @@ GUARD = [
 
 # (raw, string that MUST be among candidates, or None) and (raw, string that must NOT be)
 MUST = [
+    # a siman past 427 can only be Orach Chayim; the Rema is the Shulchan Arukh's text
+    ("Rama 690:17", "Shulchan Arukh, Orach Chayim 690:17"),
+    ("Shulchan Aruch 608.2", "Shulchan Arukh, Orach Chayim 608:2"),
+    ("Aruch Hashulchan 529:4", "Arukh HaShulchan, Orach Chaim 529:4"),
+    ("Rama Yoreh De'ah 2:5", "Shulchan Aruch Yoreh Deah 2:5"),
     # Hebrew script (citenorm/hebrew.py)
     ("גיט׳ ס״ג ע״ב", "Gittin 63b"),
     ("כלא׳ פ״ז מ״ב", "Mishnah Kilayim 7:2"),
@@ -146,6 +151,7 @@ MUST = [
     ("Mishnah of Tractate Chagigah", "Mishnah Chagigah"),
 ]
 MUST_NOT = [
+    ("Shulchan Aruch 294:2", "Shulchan Arukh, Orach Chayim 294:2", "294 is in every section: no inference"),
     ("ירוש׳ בר׳ פ״ב ה׳ ע״ג", "Jerusalem Talmud Berakhot 2:73", "a Venice column, not halacha 73"),
     ("בזבחים ד' פ\"ז ע\"א", "Zevachim 4a", "ד' is daf: 87a"),
     ("בבבלי בסנהדרין פ\"ז", "Mishnah Sanhedrin 7", "a chapter alone is as often the Bavli's"),
@@ -176,6 +182,8 @@ ALIAS_PART = [
 ]
 
 GUESSED = [
+    ("Rama 690:17", "https://www.sefaria.org/Shulchan_Arukh,_Orach_Chayim.690.17", False),
+    ("Shulchan Aruch 294:2", "https://www.sefaria.org/Shulchan_Arukh,_Orach_Chayim.294.2", True),
     # Hebrew structure marks (Sefaria read these as written into Genesis)
     ("בר׳ כ״ד ע״ב", "https://www.sefaria.org/Genesis.24.72", True),
     ("בר׳ פ״ט מ״ב", "https://www.sefaria.org/Genesis.9.42", True),

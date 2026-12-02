@@ -116,6 +116,17 @@ SECTION_SPELLINGS = [
 SECTION_SPELLING_RE = re.compile("|".join(p.pattern for p, _ in SECTION_SPELLINGS[:3]), re.I)
 
 
+# The Shulchan Arukh's sections differ in length (Orach Chayim 697 simanim, Choshen Mishpat 427,
+# Yoreh De'ah 403, Even HaEzer 178, on Sefaria), so a siman from 428 to 697 can only be in Orach
+# Chayim: a fact, not a convention. resolve._guess_reason accepts a section inferred this way.
+OC_ONLY = range(428, 698)
+_SA_WORK = re.compile(r"^\s*(?:the\s+)?(?P<work>Shulchan\s+Aruch|Shulchan\s+Arukh|Shulhan\s+Arukh|S\"A|SA|S\.A\.|"
+                      r"Rem[\"']?a|Rama|Ramah|Remah|Rema's\s+gloss|"
+                      r"Aruch\s+Ha-?Shulchan|Arukh\s+Ha-?Shulchan|Arukh\s+HaShulkhan|A\"H)\b", re.I)
+_SA_SECTION_NAME = re.compile(r"\b(?:Orach|Orah|O\.?\s?C|OC|O\"C|Yoreh|Y\.?\s?D|YD|Y\"D|Even|E\.?\s?H|EH|E\"H|"
+                              r"Choshen|Hoshen|C\.?\s?M|CM|C\"M)\b", re.I)
+
+
 def _strip_tail(s):
     """Strip editorial tails (notes, s.v., footnote numbers), but never the
     only number: "Megillah 15b 4" -> "Megillah 15b", while "Yalkut Shimoni
@@ -221,6 +232,23 @@ def candidates(citation):
     if respelled != citation:
         add(_numbers_to_colon(respelled))
         citation = respelled
+
+    # The Rema's glosses are part of the Shulchan Arukh's text: "Rema to Shulchan Aruch Orach Chaim
+    # 554:19", "Rama Yoreh De'ah 2:5" -> the Shulchan Arukh there. And with no section named, a siman
+    # past 427 can only be Orach Chayim ("Rama 690:17", "Shulchan Aruch 608.2", "Aruch Hashulchan 529:4").
+    m_sa = _SA_WORK.match(citation)
+    if m_sa:
+        rest = citation[m_sa.end():]
+        rest = re.sub(r"^\s*(?:to|on|in|,)\s*(?:the\s+)?(?:Shulchan\s+Aru(?:ch|kh)|S\"A)?\s*,?\s*", " ", rest, flags=re.I)
+        arukh_hashulchan = bool(re.match(r"A(?:ru|r)(?:ch|kh)\s+Ha|A\"H", m_sa.group("work"), re.I))
+        base = "Arukh HaShulchan" if arukh_hashulchan else "Shulchan Arukh"
+        if not _SA_SECTION_NAME.search(rest):
+            nm = re.match(r"^\s*\(?\s*(\d+)(?:\s*[.:,]\s*(\d+))?", rest)
+            if nm and int(nm.group(1)) in OC_ONLY:
+                sec = "Orach Chaim" if arukh_hashulchan else "Orach Chayim"
+                add(f"{base}, {sec} {nm.group(1)}" + (f":{nm.group(2)}" if nm.group(2) else ""))
+        elif not arukh_hashulchan:
+            add(_numbers_to_colon("Shulchan Aruch " + rest.strip()))
 
     # Shulchan Aruch section abbreviations (O.Ch., Y.D., E.H., C.M.)
     for pat, full in shared_dialect.SECTIONS:

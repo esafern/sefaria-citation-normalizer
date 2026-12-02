@@ -1020,6 +1020,16 @@ def _has_responsa(author):
     return any(_keeps_all_words(author, n) for n in _RESPONSA_NAMES)
 
 
+def _oc_by_range(citation, title):
+    """The section isn't named, but the siman decides it: past 427 only Orach Chayim has one
+    (rules.OC_ONLY). True when the answer is that section and the citation's first number fits."""
+    from .rules import OC_ONLY, _SA_WORK
+    if not re.search(r"Orach_Ch", title) or not _SA_WORK.match(citation):
+        return False
+    m = re.search(r"\d+", citation)
+    return bool(m) and int(m.group(0)) in OC_ONLY
+
+
 def _guess_reason(citation, url):
     """Sefaria (or one of its alt titles) filled in something the citation never
     said. Reject such results; choosing is guessing.
@@ -1032,7 +1042,7 @@ def _guess_reason(citation, url):
             and not _HE_AMUD.search(citation)):
         return "it picks a side of the Talmud page (a or b) the citation doesn't give"
     title = path.split(".")[0]
-    if _SECTION_NAMES.search(title) and not _names_a_section(citation):
+    if _SECTION_NAMES.search(title) and not _names_a_section(citation) and not _oc_by_range(citation, title):
         return "it picks a section of the Shulchan Arukh the citation doesn't name"
     # "Ruth R. to II, 15", "Midr. Till. to Ps. CXVIII, 20": the numbers are the verse the
     # midrash comments on, not its own section; only a work laid out by that verse ("X on Y")
