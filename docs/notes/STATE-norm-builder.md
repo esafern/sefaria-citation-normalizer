@@ -196,7 +196,8 @@ records, need live find-refs on the footnotes instead. SEFARIA-MOST-WANTED reche
    rerun `python3 pipeline/linker_eval.py dev`; when done, results in pipeline/linker_eval/dev.json.
    Skipped batches (HTTP 500 three times each) are listed in dev_run.log: split them to find the
    citations that crash find-refs, and report the crash upstream.
-2. Confidence table: group dev answers by debug features (options considered, context used, parts
+2. Confidence table: `python3 pipeline/linker_confidence.py dev` after the run (written and tried
+   on the 500-citation pilot); it groups dev answers by debug features (options considered, context used, parts
    rewritten, part classes, matched title vs canonical), count right/wrong per group; flag answers
    whose context came from another line. Send the table and data to the linker's developers.
 3. Replace the webpages records with live find-refs on the Halachipedia footnotes (319 pages in
