@@ -219,4 +219,8 @@ citations, skipped after HTTP 500 three times each - list in pipeline/linker_eva
   from another line of the batch in 87 of them (a batch artifact). Matched the canonical title
   97.7%; another title 96.4%. Best group: one option, no context, canonical title, 99.1% (7,179/7,246).
 Next: isolate the citations that crash find-refs (the skipped batches); send the table upstream.
+Context crosses lines regardless of separator (newline, blank line, ruled line all give IBID from
+the line before). Rerunning the 137 context answers one per request: pipeline/linker_eval/context_alone.json
+(script /tmp/ctx_alone.py; if lost: linker_eval.link(cites, batch=1, pause=10) on dev answers whose
+debug has a context_type).
 
