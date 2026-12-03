@@ -181,3 +181,13 @@ cant_tell 6, neither 1. Most "other" rows name a commentary outside the citation
 - Hebrew Wikipedia templates mined: 2,580 pairs (pipeline/web_pairs_raw/hewiki_templates_pairs.jsonl);
   not yet checked live or scored.
 
+**Linker run** (2026-12-03): find-refs confirmed as the linker API; started on the dev set
+(17,435 distinct citations, 25 per request, 2 s apart; log pipeline/linker_eval/dev_run.log).
+Answers keep the debug record (find-refs?debug=1: options considered, matched parts, context
+used). Pilot of 500: one option, no context: right 395 of 403; two options: wrong 4 of 5.
+Context crosses lines in a batch (IBID from the line before): flag those answers. Live find-refs
+on the "Bosis" footnotes: no mislinks; it declines Igrot Moshe and Chut Shani (not on Sefaria) and
+misses Rashba, Meiri and Tosafot on Shabbat, Beit Yosef OC 309:4, Shulchan Arukh HaRav 309:9. The
+wrong references in the webpages records are old, so the agreement set and hp_check, which use those
+records, need live find-refs on the footnotes instead. SEFARIA-MOST-WANTED rechecked: all 71 still absent.
+
