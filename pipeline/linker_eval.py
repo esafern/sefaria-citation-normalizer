@@ -45,7 +45,16 @@ def link(citations, batch=25, pause=1.5):
         lines = [c.replace("\n", " ") for c in citations[i:i + batch]]
         body = "\n".join(lines)
         cached = os.path.exists(os.path.join(CACHE, "dbg-" + __import__("hashlib").md5(body.encode()).hexdigest() + ".json"))
-        ans = find_refs_debug(body)
+        for attempt in range(4):
+            try:
+                ans = find_refs_debug(body)
+                break
+            except Exception as e:                       # a slow or failed answer: wait, ask again
+                print(f"  retry {attempt + 1} after {e}", flush=True)
+                time.sleep(30 * (attempt + 1))
+        else:
+            print(f"  skipped lines {i + 1}-{i + len(lines)}: no answer after 4 tries", flush=True)
+            continue
         res = ans["results"]
         for r, dbg in zip(res, ans["debug"]):
             r["debug"] = dbg
