@@ -14,6 +14,8 @@ cached (pipeline/link_cache/, by batch text), so a rerun asks only for batches n
   python3 pipeline/linker_eval.py failures [--limit N]  # citations the linker failed on when
                                                         # mined (2026-07/08): how many it links now
 Options: --batch 25 (citations per request), --pause 1.5 (seconds between requests).
+Each answer keeps the linker's debug record (find-refs?debug=1): the options it considered, the
+parts it matched, any context it used - the features for confidence by kind of answer.
 Results: pipeline/linker_eval/<set>.json (per citation), and a summary printed.
 """
 import collections
@@ -37,13 +39,16 @@ def _url(ref):
 
 def link(citations, batch=25, pause=1.5):
     """{citation: {"refs": [...] or None, "failed": bool}} - None for a line the linker found nothing in."""
-    from link_readiness import find_refs, CACHE
+    from link_readiness import find_refs_debug, CACHE
     out = {}
     for i in range(0, len(citations), batch):
         lines = [c.replace("\n", " ") for c in citations[i:i + batch]]
         body = "\n".join(lines)
-        cached = os.path.exists(os.path.join(CACHE, __import__("hashlib").md5(body.encode()).hexdigest() + ".json"))
-        res = find_refs(body) or []
+        cached = os.path.exists(os.path.join(CACHE, "dbg-" + __import__("hashlib").md5(body.encode()).hexdigest() + ".json"))
+        ans = find_refs_debug(body)
+        res = ans["results"]
+        for r, dbg in zip(res, ans["debug"]):
+            r["debug"] = dbg
         starts, pos = [], 0
         for line in lines:
             starts.append((pos, pos + len(line)))
@@ -52,8 +57,9 @@ def link(citations, batch=25, pause=1.5):
             spans = [r for r in res if r.get("startChar", -1) >= a and r.get("endChar", -1) <= b
                      and r.get("type") in (None, "citation")]
             got = [s for s in spans if s.get("refs") and not s.get("linkFailed")]
-            out[c] = ({"refs": got[0]["refs"], "failed": False, "spans": len(spans)} if got
-                      else {"refs": None, "failed": bool(spans), "spans": len(spans)})
+            out[c] = ({"refs": got[0]["refs"], "failed": False, "spans": len(spans), "debug": got[0].get("debug")}
+                      if got else {"refs": None, "failed": bool(spans), "spans": len(spans),
+                                   "debug": spans[0].get("debug") if spans else None})
         print(f"  {min(i + batch, len(citations))}/{len(citations)}", flush=True)
         if not cached:
             time.sleep(pause)
@@ -80,6 +86,7 @@ def score(rows, answers):
             if len(a["refs"]) > 1:
                 tally[kind]["multiple_refs"] += 1
             r["linker_ref"] = a["refs"]
+        r["linker_debug"] = a.get("debug")
         r["linker_outcome"] = k
         tally[kind][k] += 1
     return tally

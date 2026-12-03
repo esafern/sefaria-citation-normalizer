@@ -44,6 +44,29 @@ def find_refs(body):
     return out or []
 
 
+def find_refs_debug(body):
+    """find-refs with debug=1: {"results": [...], "debug": [...]} (one debug list per result: the
+    options the linker considered, with the parts it matched and any context it used).
+    Cached apart from plain find_refs answers."""
+    key = os.path.join(CACHE, "dbg-" + hashlib.md5(body.encode()).hexdigest() + ".json")
+    if os.path.exists(key):
+        return json.load(open(key))
+    req = urllib.request.Request("https://www.sefaria.org/api/find-refs?debug=1",
+        data=json.dumps({"text": {"title": "", "body": body}}).encode(), headers=UA)
+    tid = json.loads(urllib.request.urlopen(req, timeout=30).read())["task_id"]
+    for _ in range(60):
+        time.sleep(1.0)
+        d = json.loads(urllib.request.urlopen(
+            "https://www.sefaria.org/api/async/" + tid, timeout=30).read())
+        if d.get("ready"):
+            b = d["result"]["body"]
+            out = {"results": b.get("results") or [], "debug": b.get("debugData") or []}
+            json.dump(out, open(key, "w"), ensure_ascii=False)
+            time.sleep(0.4)
+            return out
+    raise RuntimeError("find-refs: no answer in 60 s")
+
+
 # --- tiny, transparent candidate generator -----------------------------------
 TRACTATES = {  # Hebrew tractate name -> canonical (enough for the demo)
     "ברכות": "Berakhot", "שבת": "Shabbat", "עירובין": "Eruvin", "פסחים": "Pesachim",
