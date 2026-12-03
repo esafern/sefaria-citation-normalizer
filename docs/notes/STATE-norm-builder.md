@@ -173,7 +173,7 @@ cant_tell 6, neither 1. Most "other" rows name a commentary outside the citation
 - Hand sample: from articles under 2,500 bytes (held out). Fetch reached 319 pages (86 small)
   before Halachipedia stopped answering again (2026-12-03, after the 2026-12-02 block): 188
   held-out citations so far, sheet ~/Downloads/hp_hand_labels.csv (not sent; it grows when the
-  rest is fetched). No more fetching until Halachipedia answers the owner's note.
+  rest is fetched). No more fetching for now (owner).
 - Halachipedia:Copyrights: no copying to other sites without permission (support@halachipedia.com).
   Text stays in pipeline/hp_labels/ (gitignored) and ~/Downloads.
 - Site (2026-12-03): 374 edits in the last 90 days (latest 2026-12-01), MediaWiki 1.39.3 (2023),
@@ -191,3 +191,16 @@ misses Rashba, Meiri and Tosafot on Shabbat, Beit Yosef OC 309:4, Shulchan Arukh
 wrong references in the webpages records are old, so the agreement set and hp_check, which use those
 records, need live find-refs on the footnotes instead. SEFARIA-MOST-WANTED rechecked: all 71 still absent.
 
+**Resume here (2026-12-03):**
+1. Linker run on the dev set: running in the background, resumable (cached per batch). If stopped,
+   rerun `python3 pipeline/linker_eval.py dev`; when done, results in pipeline/linker_eval/dev.json.
+   Skipped batches (HTTP 500 three times each) are listed in dev_run.log: split them to find the
+   citations that crash find-refs, and report the crash upstream.
+2. Confidence table: group dev answers by debug features (options considered, context used, parts
+   rewritten, part classes, matched title vs canonical), count right/wrong per group; flag answers
+   whose context came from another line. Send the table and data to the linker's developers.
+3. Replace the webpages records with live find-refs on the Halachipedia footnotes (319 pages in
+   pipeline/hp_labels/pages.json) for the agreement set and hp_check (the records are stale; LESSONS 21).
+4. Resolver bugs from the mislink review (above): "<tractate> Chapter N", "Ber N", "Likutei Moharan
+   II:N", links to references with no text, Chayei Adam / Nishmat Adam parts. Measure on the dev set.
+5. Hebrew Wikipedia template pairs (2,580): check live, score, then a v3 dataset part.
