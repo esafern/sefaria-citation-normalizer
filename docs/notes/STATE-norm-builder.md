@@ -223,4 +223,11 @@ Context crosses lines regardless of separator (newline, blank line, ruled line a
 the line before). Rerunning the 137 context answers one per request: pipeline/linker_eval/context_alone.json
 (script /tmp/ctx_alone.py; if lost: linker_eval.link(cites, batch=1, pause=10) on dev answers whose
 debug has a context_type).
+Sefaria-Project linker code (read 2026-12-03, sefaria/helper/linker/linker.py,
+sefaria/model/linker/ref_resolver.py): find-refs debugData = orig/final/resolved part strings,
+types and classes, context_ref/context_type, range sections; one entry per reading (an ambiguous
+answer lists all). Python only: ResolvedRef.order_key (explicitly matched parts; ranks readings),
+disqualification_reason, dibbur hamatchil matches, thoroughness (API uses NORMAL). Ibid history keeps
+the last 3 titles/refs across the whole request and resets only when a citation fails - why context
+crosses lines.
 
