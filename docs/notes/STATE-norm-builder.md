@@ -2,7 +2,7 @@
 
 ## Merge status
 
-Merged into `main` and pushed through **b04d8c8** (polite linker run, lesson 21, 2026-12-03); tag
+Merged into `main` and pushed through **9f33b29** (resume list, 2026-12-03); tag
 `dataset-v2` at a513266. Waiting: this note.
 
 ## Where things stand
