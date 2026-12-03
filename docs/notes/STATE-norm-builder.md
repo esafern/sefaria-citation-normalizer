@@ -2,8 +2,8 @@
 
 ## Merge status
 
-Merged into `main` and pushed through **8eed68b** (Hebrew Wikipedia template miner, 2026-12-03);
-tag `dataset-v2` at a513266. Waiting: Halachipedia labels (hp_labels.py), STATE notes.
+Merged into `main` and pushed through **5655f0e** (Halachipedia labels, 2026-12-03); tag
+`dataset-v2` at a513266. Waiting: this note.
 
 ## Where things stand
 
