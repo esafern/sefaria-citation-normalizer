@@ -114,3 +114,15 @@ alongside `HANDOFF.md` ("Current status"). Each lesson names the incident that t
     let an abbreviation (Makhsh.) pass for Makos. Rules made from failures fit the data they came
     from; a held-out set (`pipeline/holdout.py`) is the check that they generalize.
 
+
+21. **Ask the live system what it does; a stored record says what it did once.** We said Sefaria's
+    linker read "Igrot Moshe OC 4:72" as Shulchan Arukh OC 4:72. The evidence was a reference in
+    Sefaria's webpages records for that Halachipedia page, matched to the footnote because "4:72"
+    appears nowhere else on it. Two inferences, neither checked: that the records show the current
+    linker (they gather references from older linker versions and older page texts; a recent
+    `lastUpdated` doesn't make every reference recent), and that this footnote produced that
+    reference. We checked the consequence instead (siman 4 has 23 se'ifim) and called it verified.
+    One live find-refs call on the footnote would have shown the linker declining to link it.
+    *Now:* any claim about what another system does gets reproduced against that system, live,
+    before it's reported; derived data carries its date and source, and checks test the claim
+    itself, not what would follow from it.
