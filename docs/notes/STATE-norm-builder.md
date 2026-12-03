@@ -205,3 +205,18 @@ records, need live find-refs on the footnotes instead. SEFARIA-MOST-WANTED reche
 4. Resolver bugs from the mislink review (above): "<tractate> Chapter N", "Ber N", "Likutei Moharan
    II:N", links to references with no text, Chayei Adam / Nishmat Adam parts. Measure on the dev set.
 5. Hebrew Wikipedia template pairs (2,580): check live, score, then a v3 dataset part.
+
+**Linker run on the dev set, done** (2026-12-03; 17,435 distinct citations; 23 batches, 575
+citations, skipped after HTTP 500 three times each - list in pipeline/linker_eval/dev_run.log):
+- Mangled n=6,924: correct 2,807, coarser 1,586, finer 15, label noise 242, WRONG 229, unresolved
+  2,045. Clean n=11,693: WRONG 260, unresolved 57.
+- citenorm vs linker on mangled (ours, linker): both right 4,004; only citenorm 661; only the
+  linker 629; neither 1,356; linker wrong where citenorm was right 46, citenorm wrong where the
+  linker was right 17.
+- Confidence by kind of answer (`pipeline/linker_confidence.py dev`, table in
+  pipeline/linker_eval/dev_confidence.csv): one option considered 97.8% right (15,970/16,334);
+  two options 31.6% (54/171); three or more 2/10. Context used: 46% right (63/137), with context
+  from another line of the batch in 87 of them (a batch artifact). Matched the canonical title
+  97.7%; another title 96.4%. Best group: one option, no context, canonical title, 99.1% (7,179/7,246).
+Next: isolate the citations that crash find-refs (the skipped batches); send the table upstream.
+
