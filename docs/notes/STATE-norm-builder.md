@@ -230,4 +230,7 @@ answer lists all). Python only: ResolvedRef.order_key (explicitly matched parts;
 disqualification_reason, dibbur hamatchil matches, thoroughness (API uses NORMAL). Ibid history keeps
 the last 3 titles/refs across the whole request and resets only when a citation fails - why context
 crosses lines.
+Context rerun stopped (2026-12-03): the first three citations sent alone each got HTTP 500 three
+times; nothing answered yet. Resume later with the same call (answers cache per citation), then
+recompute the context rows of the confidence table.
 
