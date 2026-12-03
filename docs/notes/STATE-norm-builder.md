@@ -167,13 +167,17 @@ cant_tell 6, neither 1. Most "other" rows name a commentary outside the citation
 - Chayei Adam and Nishmat Adam: bare numbers go to the first part, on Shabbat pages wrong (hp 2 rows).
 
 **Halachipedia labels, both ways** (owner 2026-12-02: "both"; `pipeline/hp_labels.py`):
-- Agreement set: citenorm's reading among the linker's page references (current views only,
-  `refs` from the dump: 2,410 titles). Running on the 250 cached development pages (18,663 spans,
-  15,090 distinct; about 8 hours; log pipeline/hp_labels/agree.log, resumable).
-- Hand sample: 300 citations from the 262 articles under 2,500 bytes (never mined: held out).
-  Blocked: halachipedia.com answered 403 to a 50-page content request and then stopped answering
-  (2026-12-02); `fetch` is now 20 titles per GET, 3 s apart, resumable. Retry later, gently.
-- Halachipedia declares no license: text stays in pipeline/hp_labels/ (gitignored) and ~/Downloads.
+- Agreement run done on the 250 cached development pages (code at 0b94738): 16,285 distinct
+  (page, citation): agree 3,793; citenorm unlinked 10,757; linked but not exactly among the page's
+  references 1,036 (mislink candidates, ours or the linker's misses); page not in records 699.
+- Hand sample: from articles under 2,500 bytes (held out). Fetch reached 319 pages (86 small)
+  before Halachipedia stopped answering again (2026-12-03, after the 2026-12-02 block): 188
+  held-out citations so far, sheet ~/Downloads/hp_hand_labels.csv (not sent; it grows when the
+  rest is fetched). No more fetching until Halachipedia answers the owner's note.
+- Halachipedia:Copyrights: no copying to other sites without permission (support@halachipedia.com).
+  Text stays in pipeline/hp_labels/ (gitignored) and ~/Downloads.
+- Site (2026-12-03): 374 edits in the last 90 days (latest 2026-12-01), MediaWiki 1.39.3 (2023),
+  policy pages from 2013, Copyrights 2019, About 2023.
 - Hebrew Wikipedia templates mined: 2,580 pairs (pipeline/web_pairs_raw/hewiki_templates_pairs.jsonl);
   not yet checked live or scored.
 
