@@ -54,17 +54,18 @@ def find_refs_debug(body):
     req = urllib.request.Request("https://www.sefaria.org/api/find-refs?debug=1",
         data=json.dumps({"text": {"title": "", "body": body}}).encode(), headers=UA)
     tid = json.loads(urllib.request.urlopen(req, timeout=30).read())["task_id"]
-    for _ in range(60):
-        time.sleep(1.0)
+    waited = 0
+    for wait in (3, 3, 4, 5, 5, 10, 10, 10, 15, 15, 20, 20):   # polls spaced out: ~2 minutes, 12 polls at most
+        time.sleep(wait)
+        waited += wait
         d = json.loads(urllib.request.urlopen(
             "https://www.sefaria.org/api/async/" + tid, timeout=30).read())
         if d.get("ready"):
             b = d["result"]["body"]
             out = {"results": b.get("results") or [], "debug": b.get("debugData") or []}
             json.dump(out, open(key, "w"), ensure_ascii=False)
-            time.sleep(0.4)
             return out
-    raise RuntimeError("find-refs: no answer in 60 s")
+    raise RuntimeError(f"find-refs: no answer in {waited} s")
 
 
 # --- tiny, transparent candidate generator -----------------------------------

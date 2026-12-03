@@ -13,7 +13,10 @@ cached (pipeline/link_cache/, by batch text), so a rerun asks only for batches n
   python3 pipeline/linker_eval.py holdout [--limit N]   # the held-out web pairs (counts only)
   python3 pipeline/linker_eval.py failures [--limit N]  # citations the linker failed on when
                                                         # mined (2026-07/08): how many it links now
-Options: --batch 25 (citations per request), --pause 1.5 (seconds between requests).
+Options: --batch 25 (citations per request), --pause 10 (seconds between requests).
+Polite by default: one request at a time, 10 s apart, answers polled at widening intervals (3 s up
+to 20 s); a slow answer waits 2, then 4 minutes; HTTP 403/429 or three batches in a row without an
+answer end the run. Everything received is cached, so a rerun resumes.
 Each answer keeps the linker's debug record (find-refs?debug=1): the options it considered, the
 parts it matched, any context it used - the features for confidence by kind of answer.
 Results: pipeline/linker_eval/<set>.json (per citation), and a summary printed.
@@ -37,23 +40,38 @@ def _url(ref):
     return "https://www.sefaria.org/" + title.replace(" ", "_") + ("." + sec.replace(":", ".") if sec else "")
 
 
-def link(citations, batch=25, pause=1.5):
+class Refused(Exception):
+    """Sefaria asked us to slow down or stop (HTTP 429 or 403): end the run, don't retry."""
+
+
+def link(citations, batch=25, pause=10.0):
     """{citation: {"refs": [...] or None, "failed": bool}} - None for a line the linker found nothing in."""
     from link_readiness import find_refs_debug, CACHE
-    out = {}
+    import urllib.error
+    out, misses = {}, 0
     for i in range(0, len(citations), batch):
         lines = [c.replace("\n", " ") for c in citations[i:i + batch]]
         body = "\n".join(lines)
         cached = os.path.exists(os.path.join(CACHE, "dbg-" + __import__("hashlib").md5(body.encode()).hexdigest() + ".json"))
-        for attempt in range(4):
+        for attempt in range(3):
             try:
                 ans = find_refs_debug(body)
+                misses = 0
                 break
-            except Exception as e:                       # a slow or failed answer: wait, ask again
+            except urllib.error.HTTPError as e:
+                if e.code in (403, 429):
+                    raise Refused(f"Sefaria answered {e.code} at lines {i + 1}-{i + len(lines)}; stopped. "
+                                  "Answers so far are cached; rerun later to resume.")
                 print(f"  retry {attempt + 1} after {e}", flush=True)
-                time.sleep(30 * (attempt + 1))
+                time.sleep(120 * (attempt + 1))
+            except Exception as e:                       # a slow or failed answer: wait well, ask again
+                print(f"  retry {attempt + 1} after {e}", flush=True)
+                time.sleep(120 * (attempt + 1))
         else:
-            print(f"  skipped lines {i + 1}-{i + len(lines)}: no answer after 4 tries", flush=True)
+            misses += 1
+            print(f"  skipped lines {i + 1}-{i + len(lines)}: no answer after 3 tries", flush=True)
+            if misses >= 3:
+                raise Refused("three batches in a row without an answer; stopped. Rerun later to resume.")
             continue
         res = ans["results"]
         for r, dbg in zip(res, ans["debug"]):
@@ -137,7 +155,7 @@ def main(argv):
         if "limit" in opt:
             __import__("random").Random(20261130).shuffle(cites)
             cites = cites[:int(opt["limit"])]
-        ans = link(cites, int(opt.get("batch", 25)), opt.get("pause", 1.5))
+        ans = link(cites, int(opt.get("batch", 25)), opt.get("pause", 10.0))
         n_linked = sum(1 for a in ans.values() if a["refs"])
         json.dump(ans, open(os.path.join(OUT, "failures.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print(f"earlier linker failures: {len(ans)} sent, {n_linked} linked now ({100 * n_linked / max(1, len(ans)):.0f}%)")
@@ -148,7 +166,7 @@ def main(argv):
     rows = data if isinstance(data, list) else data["pairs"]
     if "limit" in opt:
         rows = rows[:int(opt["limit"])]
-    ans = link(sorted({r["raw"].replace("\n", " ") for r in rows}), int(opt.get("batch", 25)), opt.get("pause", 1.5))
+    ans = link(sorted({r["raw"].replace("\n", " ") for r in rows}), int(opt.get("batch", 25)), opt.get("pause", 10.0))
     tally = score(rows, ans)
     json.dump(rows, open(os.path.join(OUT, f"{which}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     _print(tally)
@@ -158,4 +176,7 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except Refused as e:
+        sys.exit(str(e))
