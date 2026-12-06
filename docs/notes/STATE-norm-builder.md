@@ -230,7 +230,17 @@ answer lists all). Python only: ResolvedRef.order_key (explicitly matched parts;
 disqualification_reason, dibbur hamatchil matches, thoroughness (API uses NORMAL). Ibid history keeps
 the last 3 titles/refs across the whole request and resets only when a citation fails - why context
 crosses lines.
-Context rerun stopped (2026-12-03): the first three citations sent alone each got HTTP 500 three
-times; nothing answered yet. Resume later with the same call (answers cache per citation), then
-recompute the context rows of the confidence table.
+Context rerun stopped (2026-12-03): sent alone, citations 2, 7, 8 and 9 each got HTTP 500 three
+times while 1 and 3-6 answered (log: pipeline/linker_eval/context_alone.2026-12-03.log). So these are
+crashes of single citations, not an outage, and the three-in-a-row stop ended the run on a cluster.
+
+**Running now (2026-12-06):** `linker_eval.py` tells a crash from an outage (HTTP 500 twice, then a
+known-good probe; if the probe answers, the text is recorded as crashing in
+`pipeline/linker_eval/<set>_crashes.jsonl` and the run goes on). New subcommands, run one after the
+other in the background (runner PID in /tmp/linker_runs.pid, caffeinate on it):
+`python3 pipeline/linker_eval.py context` (the 137 context answers, one per request; log
+context_run.log, result context_alone.json), then `python3 pipeline/linker_eval.py isolate` (the 575
+citations of the 23 skipped batches, one per request; log isolate_run.log, crashes in
+isolate_crashes.jsonl). Both resume from the cache if stopped. After them: recompute the context rows of
+the confidence table; resume item 3 (live find-refs on the cached Halachipedia footnotes).
 

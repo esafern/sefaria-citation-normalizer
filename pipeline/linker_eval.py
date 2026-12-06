@@ -13,10 +13,15 @@ cached (pipeline/link_cache/, by batch text), so a rerun asks only for batches n
   python3 pipeline/linker_eval.py holdout [--limit N]   # the held-out web pairs (counts only)
   python3 pipeline/linker_eval.py failures [--limit N]  # citations the linker failed on when
                                                         # mined (2026-07/08): how many it links now
+  python3 pipeline/linker_eval.py context               # after dev: resend the answers that used
+                                                        # context, one citation per request
+  python3 pipeline/linker_eval.py isolate               # after dev: resend the citations of the
+                                                        # batches skipped in dev_run.log, one per request
 Options: --batch 25 (citations per request), --pause 10 (seconds between requests).
 Polite by default: one request at a time, 10 s apart, answers polled at widening intervals (3 s up
 to 20 s); a slow answer waits 2, then 4 minutes; HTTP 403/429 or three batches in a row without an
-answer end the run. Everything received is cached, so a rerun resumes.
+answer end the run. A batch that gets HTTP 500 while a known-good probe answers is a crash of that
+text, not an outage: it is recorded (<set>_crashes.jsonl) and the run goes on. Everything received is cached, so a rerun resumes.
 Each answer keeps the linker's debug record (find-refs?debug=1): the options it considered, the
 parts it matched, any context it used - the features for confidence by kind of answer.
 Results: pipeline/linker_eval/<set>.json (per citation), and a summary printed.
@@ -44,8 +49,33 @@ class Refused(Exception):
     """Sefaria asked us to slow down or stop (HTTP 429 or 403): end the run, don't retry."""
 
 
-def link(citations, batch=25, pause=10.0):
-    """{citation: {"refs": [...] or None, "failed": bool}} - None for a line the linker found nothing in."""
+PROBE = "Genesis 1:1"
+
+
+def _alive():
+    """True if find-refs answers a known-good line now (not cached): an HTTP 500 on our text is
+    then the text's own crash, not an outage."""
+    import urllib.request
+    from link_readiness import UA
+    try:
+        req = urllib.request.Request("https://www.sefaria.org/api/find-refs",
+            data=json.dumps({"text": {"title": "", "body": PROBE}}).encode(), headers=UA)
+        tid = json.loads(urllib.request.urlopen(req, timeout=30).read())["task_id"]
+        for wait in (3, 3, 4, 5, 5, 10, 10, 10, 15, 15, 20, 20):
+            time.sleep(wait)
+            d = json.loads(urllib.request.urlopen("https://www.sefaria.org/api/async/" + tid, timeout=30).read())
+            if d.get("ready"):
+                return True
+    except Exception:
+        pass
+    return False
+
+
+def link(citations, batch=25, pause=10.0, crash_log=None):
+    """{citation: {"refs": [...] or None, "failed": bool}} - None for a line the linker found nothing in.
+    A batch that gets HTTP 500 twice while a known-good probe answers is recorded as crashing
+    ({"crashed": True} for each of its lines, and one line in crash_log) and the run goes on; only
+    failures with the probe also failing count toward the three-in-a-row stop."""
     from link_readiness import find_refs_debug, CACHE
     import urllib.error
     out, misses = {}, 0
@@ -53,6 +83,7 @@ def link(citations, batch=25, pause=10.0):
         lines = [c.replace("\n", " ") for c in citations[i:i + batch]]
         body = "\n".join(lines)
         cached = os.path.exists(os.path.join(CACHE, "dbg-" + __import__("hashlib").md5(body.encode()).hexdigest() + ".json"))
+        crashed, errors500, ans = False, 0, None
         for attempt in range(3):
             try:
                 ans = find_refs_debug(body)
@@ -63,11 +94,25 @@ def link(citations, batch=25, pause=10.0):
                     raise Refused(f"Sefaria answered {e.code} at lines {i + 1}-{i + len(lines)}; stopped. "
                                   "Answers so far are cached; rerun later to resume.")
                 print(f"  retry {attempt + 1} after {e}", flush=True)
-                time.sleep(120 * (attempt + 1))
+                errors500 += e.code == 500
+                time.sleep(pause * 6)
+                if errors500 >= 2 and _alive():
+                    crashed = True
+                    break
+                time.sleep(120 * attempt)
             except Exception as e:                       # a slow or failed answer: wait well, ask again
                 print(f"  retry {attempt + 1} after {e}", flush=True)
                 time.sleep(120 * (attempt + 1))
-        else:
+        if crashed:
+            print(f"  crashed lines {i + 1}-{i + len(lines)}: HTTP 500 while the probe answers", flush=True)
+            for c in lines:
+                out[c] = {"refs": None, "failed": False, "crashed": True, "spans": 0, "debug": None}
+            if crash_log:
+                with open(crash_log, "a") as f:
+                    f.write(json.dumps({"lines": lines}, ensure_ascii=False) + "\n")
+            time.sleep(pause)
+            continue
+        if ans is None:
             misses += 1
             print(f"  skipped lines {i + 1}-{i + len(lines)}: no answer after 3 tries", flush=True)
             if misses >= 3:
@@ -103,7 +148,9 @@ def score(rows, answers):
         if a is None:
             continue
         kind = "clean" if r.get("clean") else "mangled"
-        if not a["refs"]:
+        if a.get("crashed"):
+            k = "crashed"
+        elif not a["refs"]:
             k = "unresolved"
         else:
             url = _url(a["refs"][0])
@@ -136,17 +183,20 @@ def _print(tally):
     for kind, c in tally.items():
         print(f"{kind:8} n={sum(v for k, v in c.items() if k != 'multiple_refs')}: " + ", ".join(
             f"{k} {c[k]}" for k in ("correct", "coarser", "finer", "label_noise", "WRONG", "unresolved",
-                                    "multiple_refs")))
+                                    "crashed", "multiple_refs")))
 
 
 def main(argv):
     sys.path[:0] = [ROOT, HERE]
-    if not argv or argv[0] not in ("dev", "holdout", "failures"):
+    if not argv or argv[0] not in ("dev", "holdout", "failures", "context", "isolate"):
         print(__doc__)
         return 2
     which = argv[0]
     opt = {k: float(argv[argv.index(f"--{k}") + 1]) for k in ("limit", "batch", "pause") if f"--{k}" in argv}
     os.makedirs(OUT, exist_ok=True)
+    crash_log = os.path.join(OUT, f"{which}_crashes.jsonl")
+    if which in ("context", "isolate"):
+        return _alone(which, opt, crash_log)
     if which == "failures":
         strs = set()
         for fn in glob.glob(os.path.join(HERE, "hp_failures*.json")) + [os.path.join(HERE, "miyodeya_failures.json")]:
@@ -155,7 +205,7 @@ def main(argv):
         if "limit" in opt:
             __import__("random").Random(20261130).shuffle(cites)
             cites = cites[:int(opt["limit"])]
-        ans = link(cites, int(opt.get("batch", 25)), opt.get("pause", 10.0))
+        ans = link(cites, int(opt.get("batch", 25)), opt.get("pause", 10.0), crash_log)
         n_linked = sum(1 for a in ans.values() if a["refs"])
         json.dump(ans, open(os.path.join(OUT, "failures.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print(f"earlier linker failures: {len(ans)} sent, {n_linked} linked now ({100 * n_linked / max(1, len(ans)):.0f}%)")
@@ -166,12 +216,43 @@ def main(argv):
     rows = data if isinstance(data, list) else data["pairs"]
     if "limit" in opt:
         rows = rows[:int(opt["limit"])]
-    ans = link(sorted({r["raw"].replace("\n", " ") for r in rows}), int(opt.get("batch", 25)), opt.get("pause", 10.0))
+    ans = link(sorted({r["raw"].replace("\n", " ") for r in rows}), int(opt.get("batch", 25)), opt.get("pause", 10.0),
+               crash_log)
     tally = score(rows, ans)
     json.dump(rows, open(os.path.join(OUT, f"{which}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     _print(tally)
     if which == "dev":
         print("citenorm vs linker, mangled (ours, linker):", dict(compare(rows)))
+    return 0
+
+
+def _alone(which, opt, crash_log):
+    """Resend dev citations one per request, so no other line can lend context or crash the batch.
+    context: the dev answers whose debug record shows context used (in a batch, that context could
+    come from another line). isolate: the citations of the batches dev_run.log lists as skipped."""
+    import re
+    rows = json.load(open(os.path.join(OUT, "dev.json"), encoding="utf-8"))
+    if which == "context":
+        cites = sorted({r["raw"].replace("\n", " ") for r in rows if r.get("linker_ref")
+                        and any(x.get("context_type") for x in (r.get("linker_debug") or []))})
+    else:
+        dev = sorted({r["raw"].replace("\n", " ") for r in rows})
+        log = open(os.path.join(OUT, "dev_run.log"), encoding="utf-8").read()
+        cites = [c for a, b in re.findall(r"skipped lines (\d+)-(\d+)", log) for c in dev[int(a) - 1:int(b)]]
+    if "limit" in opt:
+        cites = cites[:int(opt["limit"])]
+    print(f"{which}: {len(cites)} citations, one per request", flush=True)
+    ans = link(cites, 1, opt.get("pause", 10.0), crash_log)
+    json.dump(ans, open(os.path.join(OUT, f"{which}_alone.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    n = collections.Counter("crashed" if a.get("crashed") else "linked" if a["refs"] else "unlinked" for a in ans.values())
+    print(dict(n))
+    if which == "context":
+        by = {r["raw"].replace("\n", " "): r for r in rows}
+        sub = [dict(by[c]) for c in ans]
+        for r in sub:
+            r.pop("linker_ref", None)
+        _print(score(sub, ans))
+        print("in the batch run:", dict(collections.Counter(by[c]["linker_outcome"] for c in ans)))
     return 0
 
 
