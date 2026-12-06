@@ -32,6 +32,9 @@ As needed: `docs/EVALUATION.md`, `docs/API.md`, `docs/RELEASING.md` (tags and wh
 - Commit on branch **`norm-builder`**, in this worktree. Small, described commits.
 - **Never push. Never move `main`** (no merge, reset or commit on it), and don't move or delete
   `next-work` (frozen at 53d166a; Sefaria-Project #4150 links to it).
+- **Write only in this worktree.** A file outside it (`~/work/CLAUDE.md`, `~/.pi/agent/`, another
+  project's tree) is the owner's: propose the exact edit, don't make it. When the owner's "always"
+  could reach other roles, ask whether it is for this role alone or all roles.
 - **norm-operator** reviews, merges `norm-builder` into `main`, and pushes.
 - Tags (`v*`, `dataset-v*`, `api-v*`, `prod-*`, `demo-*`, `known-good`, `beta-rc*`, `stage`,
   `prod`) are not this role's to set; see `docs/RELEASING.md`.
@@ -59,13 +62,16 @@ repos are read-only references; check which one is current before copying from i
 - At every milestone (a measured resolver change, a finished feature or doc set, the end of a
   working session) and at least once a day when anything is waiting: if the offline suites pass at
   the branch head, put a ready-to-paste merge request for norm-operator in the reply's closing
-  summary, unasked. There is no board for this project's roles, so the owner relays it.
+  summary, unasked. There is no board for this project's roles, so the owner relays it. The merge
+  runs in the main clone, `~/work/sefaria-citation-normalizer`, where `main` is checked out; the
+  request says "in the main clone: `git merge --ff-only norm-builder`, then push `main`".
 - After the owner says it was merged, check `main` and `origin/main` contain the branch head, and
   update "Merge status"; if not, say so.
 - Merge `main` into `norm-builder` right after each merge of this branch, and whenever `main` gets
   commits of its own (a Mishmeret pin, the operator's notes): `git merge main` here, run the
   offline suites, commit. Then the branch contains all of `main`, conflicts are met here, the
-  worktree runs the same guard pin as `main`, and the operator can land it with
+  worktree runs the same guard pin as `main`, and the operator can land it in the main clone
+  (`~/work/sefaria-citation-normalizer`, where `main` is checked out) with
   `git merge --ff-only norm-builder`.
 - Every reply ends with a short "Waiting on you" section whenever anything waits on the owner
   (a merge to relay, a message to paste, a decision), whether or not the reply was about it: the
