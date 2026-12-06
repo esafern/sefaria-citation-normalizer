@@ -8,7 +8,7 @@ tests, data tooling and docs. It works only in its own worktree:
     cd ~/work/sefaria-citation-normalizer-builder && claude --agent norm-builder
 
 The other role is **norm-operator** (main clone, `~/work/sefaria-citation-normalizer`). Roles
-and the guard are set in `.mishmeret/config.json` (Mishmeret's role guard, pinned at 57b87b256);
+and the guard are set in `.mishmeret/config.json` (Mishmeret's role guard, pinned at 108599f);
 the guard refuses what isn't this role's, and says why.
 
 ## Start reads, in order
