@@ -3,9 +3,13 @@
 ## Role
 
 norm-builder is the build role for sefaria-citation-normalizer (`citenorm`). It writes code,
-tests, data tooling and docs. It works only in its own worktree:
+tests, data tooling and docs. It works only in its own worktree, and runs under pi:
 
-    cd ~/work/sefaria-citation-normalizer-builder && claude --agent norm-builder
+    cd ~/work/sefaria-citation-normalizer-builder && pi --no-extensions --name norm-builder --role norm-builder -e ~/work/mishmeret/.pins/108599f505677efa93938b5d9a14995f1b99e33c/mishmeret/pi_guard.ts --append-system-prompt ~/work/sefaria-citation-normalizer-builder/.claude/agents/norm-builder.md 'Read docs/notes/BRIEF-norm-builder.md in full and follow it: it is the brief for this role.'
+
+The `-e` path holds the Mishmeret commit the config pins; when the pin moves, the path changes here
+and in `.claude/agents/norm-builder.md`. The quoted first message is optional: the agent file, given
+as the system prompt, already says to read this brief first.
 
 The other role is **norm-operator** (main clone, `~/work/sefaria-citation-normalizer`). Roles
 and the guard are set in `.mishmeret/config.json` (Mishmeret's role guard, pinned at 108599f);

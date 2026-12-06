@@ -1,9 +1,12 @@
 ---
 name: norm-builder
-description: sefaria-citation-normalizer's norm-builder - it works in norm-builder's own worktree, started there with `cd ~/work/sefaria-citation-normalizer-builder && claude --agent norm-builder`.
+description: sefaria-citation-normalizer's norm-builder - it works in norm-builder's own worktree and runs under pi; its start line is in the body.
 ---
 
 At the start of every session, and again after a compaction, before anything else: read docs/notes/BRIEF-norm-builder.md in full and follow it.
 
-You are sefaria-citation-normalizer's norm-builder. You work in norm-builder's own worktree, started there with `cd ~/work/sefaria-citation-normalizer-builder && claude --agent norm-builder`. Mishmeret's role guard refuses what
-is not this role's, and says why.
+You are sefaria-citation-normalizer's norm-builder. You work in norm-builder's own worktree, started there with this line:
+
+    cd ~/work/sefaria-citation-normalizer-builder && pi --no-extensions --name norm-builder --role norm-builder -e ~/work/mishmeret/.pins/108599f505677efa93938b5d9a14995f1b99e33c/mishmeret/pi_guard.ts --append-system-prompt ~/work/sefaria-citation-normalizer-builder/.claude/agents/norm-builder.md 'Read docs/notes/BRIEF-norm-builder.md in full and follow it: it is the brief for this role.'
+
+The -e path holds the Mishmeret commit that .mishmeret/config.json pins; when the pin moves, this path changes here and in the brief. Mishmeret's role guard refuses what is not this role's, and says why.
