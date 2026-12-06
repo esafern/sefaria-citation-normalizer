@@ -2,8 +2,9 @@
 
 ## Merge status
 
-Merged into `main` and pushed through **9f33b29** (resume list, 2026-12-03); tag
-`dataset-v2` at a513266. Waiting: this note.
+Merged into `main` and pushed through **ab9dfc2** (linker_eval crash/outage probe, 2026-12-06); tag
+`dataset-v2` at a513266. Waiting: e7268b8 and 83637d0 (agent file reads the brief first; start
+line under pi; guard pin 108599f in the brief), and this note.
 
 ## Where things stand
 
