@@ -2,9 +2,8 @@
 
 ## Merge status
 
-Merged into `main` and pushed through **73c5428** (norm-builder starts under pi, 2026-12-06); tag
-`dataset-v2` at a513266. Waiting: the brief's standing rules (write only in this worktree; merge
-requests name the main clone), and this note.
+Merged into `main` and pushed through **59bdc1e** (brief's standing rules, 2026-12-06); tag
+`dataset-v2` at a513266. Waiting: this note.
 
 ## Where things stand
 
@@ -245,3 +244,19 @@ citations of the 23 skipped batches, one per request; log isolate_run.log, crash
 isolate_crashes.jsonl). Both resume from the cache if stopped. After them: recompute the context rows of
 the confidence table; resume item 3 (live find-refs on the cached Halachipedia footnotes).
 
+
+**Context rerun done** (2026-12-06; the 137 dev answers whose batch answer used context, now sent
+one per request; result pipeline/linker_eval/context_alone.json):
+- Alone: linked 18 (right 17, WRONG 1), unlinked 110, crashed 9. In the batch run the same 137 were
+  right 63, WRONG 74. So nearly all context answers came from neighbouring lines: of the 74 batch
+  WRONGs, 69 are unlinked alone, 3 crash, 1 right, 1 still WRONG (`Tosafos Yom Tov beginning of perek
+  4 in Menachos` -> Mishnah Beitzah 4); of the 63 batch rights, 16 stay right, 41 unlinked, 6 crash.
+- The confidence table's "context used" row (46% right, 63/137) measures the batch artifact, not
+  the linker on a page; alone, a linked context answer was right 17 of 18. Ten alone answers still
+  used context, from earlier in the same line.
+- All 9 crashes (HTTP 500 alone, while a probe answers) have an unclosed parenthesis:
+  `Aruch Hashulchan (154:5`, `Rashi (to 25:19`, `Kaf HaChayim (264:38`, `Alshich (39:2`,
+  `his commentary to (7:9`, `... the first section of the Tanya (Likkutei Amarim`.
+  pipeline/linker_eval/context_crashes.jsonl. Check whether the isolate run's crashes share it.
+Isolate run (575 citations of the skipped batches, one per request) started after it; log
+pipeline/linker_eval/isolate_run.log, crashes in isolate_crashes.jsonl.
