@@ -289,3 +289,9 @@ requests of up to 8,000 characters, the 41 footnotes with an unclosed "(" alone.
 pipeline/hp_labels/page_refs_live.json (page -> references), per request hp_live.jsonl. Resumable.
 Then: rerun the agreement set and hp_check against the live references instead of the webpages
 records, and compare.
+Bug found: pages.json holds 336 distinct pages, not 353: 17 are there twice, once from `seed`
+(the cached development page, key with the apostrophe turned to "_", no revid) and once from
+`fetch` (e.g. `A_Delayed_Hearing_of_a_Relative_s_Passing` and `...Relative's_Passing`), with the
+same text. The live run costs nothing extra for them (same request text, cached), but spans,
+agreement and the hand sheet may count those pages twice. Fix in hp_labels.py (one key per page)
+after the run, then recount.
