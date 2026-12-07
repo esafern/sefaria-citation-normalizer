@@ -297,3 +297,5 @@ agreement and the hand sheet may count those pages twice. Fix in hp_labels.py (o
 after the run, then recount.
 After the run, before the crash issue is filed (docs/upstream/issue-find-refs-unclosed-paren-500.md,
 waiting on these): the crashing lines without debug=1, and `(7:13` alone.
+Narrowed: the run's first 18 lone footnotes with an unclosed "(" all answered (more words follow
+the "("); every crash ends the text right after the reference. Third check: `Ezekiel (7:13 says`.

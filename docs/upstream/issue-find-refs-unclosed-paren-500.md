@@ -5,6 +5,10 @@
      All requests were made with ?debug=1. To check before filing, once no other job is
      talking to Sefaria: the same lines without debug=1; "(7:13" alone; the cause in the code
      (the linker's span detection or part splitting on an unmatched "(").
+     Narrowed 2026-12-07: in the hp_live run, 18 whole Halachipedia footnotes with an unclosed "("
+     all answered (none crashed); there the "(" is followed by more words. Every crash so far ends
+     the text right after the reference ("Ezekiel (7:13"). Third check: the same citation with words
+     after it ("Ezekiel (7:13 says"). Until then the title and "Why it matters" overstate the scope.
      Post everything below this comment. -->
 
 **Title:** find-refs answers HTTP 500 for any text containing a citation with an unclosed parenthesis, e.g. `Ezekiel (7:13`
