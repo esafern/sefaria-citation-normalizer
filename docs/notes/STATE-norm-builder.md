@@ -252,6 +252,12 @@ one per request; result pipeline/linker_eval/context_alone.json):
   right 63, WRONG 74. So nearly all context answers came from neighboring lines: of the 74 batch
   WRONGs, 69 are unlinked alone, 3 crash, 1 right, 1 still WRONG (`Tosafos Yom Tov beginning of perek
   4 in Menachos` -> Mishnah Beitzah 4); of the 63 batch rights, 16 stay right, 41 unlinked, 6 crash.
+- Why the batch linked more: the dev list was sorted, so the line before usually named the same
+  work (42 of the 47 right-in-batch-only, 66 of the 74 WRONG). These citations are fragments
+  (`Aruch Hashulchan 212:2`: no section; `Alshich 3:13`: no book); the linker filled the gap from
+  the line before - right when it was the same section, wrong when not (`Aruch Hashulchan 242:42`
+  after an Orach Chaim line; the writer meant Yoreh De'ah). Context on a real page (the writer's
+  own earlier citations) is still unmeasured.
 - The confidence table's "context used" row (46% right, 63/137) measures the batch artifact, not
   the linker on a page; alone, a linked context answer was right 17 of 18. Ten alone answers still
   used context, from earlier in the same line.
