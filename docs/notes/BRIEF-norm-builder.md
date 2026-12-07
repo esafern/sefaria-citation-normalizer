@@ -62,7 +62,9 @@ repos are read-only references; check which one is current before copying from i
 - At every milestone (a measured resolver change, a finished feature or doc set, the end of a
   working session) and at least once a day when anything is waiting: if the offline suites pass at
   the branch head, put a ready-to-paste merge request for norm-operator in the reply's closing
-  summary, unasked. There is no board for this project's roles, so the owner relays it. The merge
+  summary, unasked. There is no board for this project's roles, so the owner relays it. Not after
+  each commit: every merge request is work for the owner, so batch, and let STATE-only notes ride
+  with the next milestone. The merge
   runs in the main clone, `~/work/sefaria-citation-normalizer`, where `main` is checked out; the
   request says "in the main clone: `git merge --ff-only norm-builder`, then push `main`".
 - After the owner says it was merged, check `main` and `origin/main` contain the branch head, and
