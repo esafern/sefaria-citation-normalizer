@@ -2,8 +2,8 @@
 
 ## Merge status
 
-Merged into `main` and pushed through **59bdc1e** (brief's standing rules, 2026-12-06); tag
-`dataset-v2` at a513266. Waiting: this note.
+Merged into `main` and pushed through **0c76c9d** (context rerun results, 2026-12-06); tag
+`dataset-v2` at a513266. Waiting: 24ab194 (isolate run; crash cause), and this note.
 
 ## Where things stand
 
@@ -248,7 +248,7 @@ the confidence table; resume item 3 (live find-refs on the cached Halachipedia f
 **Context rerun done** (2026-12-06; the 137 dev answers whose batch answer used context, now sent
 one per request; result pipeline/linker_eval/context_alone.json):
 - Alone: linked 18 (right 17, WRONG 1), unlinked 110, crashed 9. In the batch run the same 137 were
-  right 63, WRONG 74. So nearly all context answers came from neighbouring lines: of the 74 batch
+  right 63, WRONG 74. So nearly all context answers came from neighboring lines: of the 74 batch
   WRONGs, 69 are unlinked alone, 3 crash, 1 right, 1 still WRONG (`Tosafos Yom Tov beginning of perek
   4 in Menachos` -> Mishnah Beitzah 4); of the 63 batch rights, 16 stay right, 41 unlinked, 6 crash.
 - The confidence table's "context used" row (46% right, 63/137) measures the batch artifact, not

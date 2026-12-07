@@ -6,7 +6,7 @@ the same writer-labeled citations citenorm is measured on, and compares the two 
 
 Citations are sent in batches, one per line (25 per request by default), so a run of ~19,000
 needs ~800 requests rather than one per citation. Caveat: lines in a batch are unrelated, but the
-linker reads context, so a neighbouring line can occasionally sway it. Requests are paced and
+linker reads context, so a neighboring line can occasionally sway it. Requests are paced and
 cached (pipeline/link_cache/, by batch text), so a rerun asks only for batches not seen before.
 
   python3 pipeline/linker_eval.py dev [--limit N]       # the 19,227 development pairs
