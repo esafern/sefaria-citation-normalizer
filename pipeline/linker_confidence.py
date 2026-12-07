@@ -15,6 +15,8 @@ Features per answer:
 
   python3 pipeline/linker_confidence.py [dev]     # reads pipeline/linker_eval/<set>.json
       -> pipeline/linker_eval/<set>_confidence.csv and a summary printed
+  python3 pipeline/linker_confidence.py dev_alone # the same, with the answers resent one per
+                                                  # request (linker_eval.py merge) in place of batch ones
 """
 import collections
 import csv
@@ -52,9 +54,12 @@ def main(which="dev"):
     rows = [r for r in json.load(open(os.path.join(HERE, "linker_eval", f"{which}.json"), encoding="utf-8"))
             if "linker_outcome" in r]
     groups = collections.defaultdict(collections.Counter)
-    unlinked = collections.Counter()
+    unlinked, crashed = collections.Counter(), collections.Counter()
     for r in rows:
         kind = "mangled" if not r.get("clean") else "clean"
+        if r["linker_outcome"] == "crashed":
+            crashed[kind] += 1
+            continue
         if not r.get("linker_ref"):
             unlinked[kind] += 1
             continue
@@ -71,7 +76,7 @@ def main(which="dev"):
             n = c["right"] + c["wrong"]
             w.writerow(list(key) + [n, c["right"], c["wrong"], f"{100 * c['right'] / n:.1f}", c["mangled"]])
     linked = sum(c["right"] + c["wrong"] for c in groups.values())
-    print(f"{len(rows)} labeled citations: {linked} linked, unlinked {dict(unlinked)}")
+    print(f"{len(rows)} labeled citations: {linked} linked, unlinked {dict(unlinked)}, crashed {dict(crashed)}")
     for feat, idx in (("options", 0), ("context", 1), ("rewritten", 2), ("title", 3)):
         t = collections.defaultdict(collections.Counter)
         for key, c in groups.items():

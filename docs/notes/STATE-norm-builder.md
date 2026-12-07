@@ -2,8 +2,8 @@
 
 ## Merge status
 
-Merged into `main` and pushed through **0c76c9d** (context rerun results, 2026-12-06); tag
-`dataset-v2` at a513266. Waiting: 24ab194 (isolate run; crash cause), and this note.
+Merged into `main` and pushed through **b2bd2c6** (spelling; merge status, 2026-12-07); tag
+`dataset-v2` at a513266. Waiting: this note.
 
 ## Where things stand
 
@@ -268,5 +268,16 @@ only 4 have one, each with words after the "(" that aren't a number (`Rif (12b i
 (Moed Katan 21b, Ezekiel 7:13, Mishnah Oholot 7:6 link; `Rashi (21:11)` and `Moreh Nevuchim (3:49)`
 don't). Report upstream with the list. Our own dev pairs carry these cut-off parentheses from
 mining (the writer's ")" fell outside the link text).
-Next: recompute the confidence table with the alone answers (context and skipped rows), then
-resume item 3 (live find-refs on the cached Halachipedia footnotes).
+**Confidence table recomputed** (2026-12-07; `linker_eval.py merge` -> dev_alone.json, the 747
+citations answered alone in place of their batch answers; `linker_confidence.py dev_alone` ->
+dev_alone_confidence.csv). Now all 19,227 dev citations, none skipped:
+- Mangled n=7,250: correct 2,839, coarser 1,638, finer 15, label noise 240, WRONG 161 (was 229),
+  unresolved 2,276, crashed 81. Clean n=11,977: WRONG 263, unresolved 61.
+- One option considered: 98.1% right (16,343/16,661); two: 27.9% (41/147); three or more: 1/1.
+- Context used (alone, so from the same line): 9 of 10 right; the batch run's 46% was the artifact.
+  (The table's "other line" means a context title not found in the line's text; alone, that is
+  still the same line.)
+- Matched the canonical title 98.2%, another title 96.9%.
+- citenorm vs linker on mangled: both right 4,099; only citenorm 759; only the linker 616; linker
+  wrong where citenorm right 44; citenorm wrong where the linker right 17.
+Next: item 3 (live find-refs on the cached Halachipedia footnotes).

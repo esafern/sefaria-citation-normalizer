@@ -17,6 +17,8 @@ cached (pipeline/link_cache/, by batch text), so a rerun asks only for batches n
                                                         # context, one citation per request
   python3 pipeline/linker_eval.py isolate               # after dev: resend the citations of the
                                                         # batches skipped in dev_run.log, one per request
+  python3 pipeline/linker_eval.py merge                 # after both: dev.json with those answers sent
+                                                        # alone in place of the batch ones -> dev_alone.json
 Options: --batch 25 (citations per request), --pause 10 (seconds between requests).
 Polite by default: one request at a time, 10 s apart, answers polled at widening intervals (3 s up
 to 20 s); a slow answer waits 2, then 4 minutes; HTTP 403/429 or three batches in a row without an
@@ -188,7 +190,7 @@ def _print(tally):
 
 def main(argv):
     sys.path[:0] = [ROOT, HERE]
-    if not argv or argv[0] not in ("dev", "holdout", "failures", "context", "isolate"):
+    if not argv or argv[0] not in ("dev", "holdout", "failures", "context", "isolate", "merge"):
         print(__doc__)
         return 2
     which = argv[0]
@@ -197,6 +199,8 @@ def main(argv):
     crash_log = os.path.join(OUT, f"{which}_crashes.jsonl")
     if which in ("context", "isolate"):
         return _alone(which, opt, crash_log)
+    if which == "merge":
+        return _merge()
     if which == "failures":
         strs = set()
         for fn in glob.glob(os.path.join(HERE, "hp_failures*.json")) + [os.path.join(HERE, "miyodeya_failures.json")]:
@@ -253,6 +257,32 @@ def _alone(which, opt, crash_log):
             r.pop("linker_ref", None)
         _print(score(sub, ans))
         print("in the batch run:", dict(collections.Counter(by[c]["linker_outcome"] for c in ans)))
+    return 0
+
+
+def _merge():
+    """dev.json with the answers sent alone (context_alone.json, isolate_alone.json) in place of the
+    batch answers for those citations; each row's linker_mode says which (batch / alone)."""
+    rows = json.load(open(os.path.join(OUT, "dev.json"), encoding="utf-8"))
+    alone = {}
+    for name in ("context_alone.json", "isolate_alone.json"):
+        alone.update(json.load(open(os.path.join(OUT, name), encoding="utf-8")))
+    sub = [r for r in rows if r["raw"].replace("\n", " ") in alone]
+    for r in sub:
+        for k in ("linker_ref", "linker_debug", "linker_outcome"):
+            r.pop(k, None)
+        r["linker_mode"] = "alone"
+    score(sub, alone)
+    for r in rows:
+        r.setdefault("linker_mode", "batch" if "linker_outcome" in r else None)
+    json.dump(rows, open(os.path.join(OUT, "dev_alone.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    tally = collections.defaultdict(collections.Counter)
+    for r in rows:
+        if "linker_outcome" in r:
+            tally["clean" if r.get("clean") else "mangled"][r["linker_outcome"]] += 1
+    _print(tally)
+    print("citenorm vs linker, mangled (ours, linker):", dict(compare(rows)))
+    print(f"-> {os.path.join(OUT, 'dev_alone.json')} ({len(sub)} rows answered alone)")
     return 0
 
 
