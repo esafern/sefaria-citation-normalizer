@@ -280,4 +280,12 @@ dev_alone_confidence.csv). Now all 19,227 dev citations, none skipped:
 - Matched the canonical title 98.2%, another title 96.9%.
 - citenorm vs linker on mangled: both right 4,099; only citenorm 759; only the linker 616; linker
   wrong where citenorm right 44; citenorm wrong where the linker right 17.
-Next: item 3 (live find-refs on the cached Halachipedia footnotes).
+
+**Running now (2026-12-07): live find-refs on the Halachipedia footnotes** (resume item 3).
+`python3 pipeline/hp_live.py run` (PID in /tmp/hp_live.pid, caffeinate on it; log
+pipeline/hp_labels/hp_live_run.log): the 353 pages in pipeline/hp_labels/pages.json (9,057
+footnotes, 2.15M characters; nothing fetched from Halachipedia), each page's footnotes together in
+requests of up to 8,000 characters, the 41 footnotes with an unclosed "(" alone. Result
+pipeline/hp_labels/page_refs_live.json (page -> references), per request hp_live.jsonl. Resumable.
+Then: rerun the agreement set and hp_check against the live references instead of the webpages
+records, and compare.
