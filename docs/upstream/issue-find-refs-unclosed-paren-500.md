@@ -1,4 +1,4 @@
-<!-- DRAFT, not filed. Owner files it (Sefaria/Sefaria-Project).
+<!-- DRAFT, not filed: waits for the two checks below (after the hp_live run). Owner files it (Sefaria/Sefaria-Project).
      Found by citenorm's linker evaluation, 2026-12-06/07: 81 of 19,227 real citations, sent alone to
      find-refs, answer HTTP 500; all 81 have an unclosed parenthesis. Full list:
      pipeline/linker_eval/context_crashes.jsonl and isolate_crashes.jsonl (gitignored).

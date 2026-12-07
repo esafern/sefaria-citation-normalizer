@@ -295,3 +295,5 @@ Bug found: pages.json holds 336 distinct pages, not 353: 17 are there twice, onc
 same text. The live run costs nothing extra for them (same request text, cached), but spans,
 agreement and the hand sheet may count those pages twice. Fix in hp_labels.py (one key per page)
 after the run, then recount.
+After the run, before the crash issue is filed (docs/upstream/issue-find-refs-unclosed-paren-500.md,
+waiting on these): the crashing lines without debug=1, and `(7:13` alone.
