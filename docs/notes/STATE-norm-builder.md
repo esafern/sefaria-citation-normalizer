@@ -258,5 +258,15 @@ one per request; result pipeline/linker_eval/context_alone.json):
   `Aruch Hashulchan (154:5`, `Rashi (to 25:19`, `Kaf HaChayim (264:38`, `Alshich (39:2`,
   `his commentary to (7:9`, `... the first section of the Tanya (Likkutei Amarim`.
   pipeline/linker_eval/context_crashes.jsonl. Check whether the isolate run's crashes share it.
-Isolate run (575 citations of the skipped batches, one per request) started after it; log
-pipeline/linker_eval/isolate_run.log, crashes in isolate_crashes.jsonl.
+**Isolate run done** (2026-12-07 04:15; the 575 citations of the 23 batches skipped in the dev run,
+one per request; pipeline/linker_eval/isolate_alone.json, isolate_crashes.jsonl): linked 378,
+unlinked 125, crashed 72.
+**Crash cause found:** all 81 crashes (72 + the 9 of the context rerun) have an unclosed
+parenthesis (`Ezekiel (7:13`, `Moed katan (21b`, `Mishnah (Oholot 7:6`); of the 503 that answered,
+only 4 have one, each with words after the "(" that aren't a number (`Rif (12b in Dafei HaRif`,
+`Shulchan Aruch O.C. 143:4 (Mechaber`). Checked live: 5 crashing citations with ")" added all answer
+(Moed Katan 21b, Ezekiel 7:13, Mishnah Oholot 7:6 link; `Rashi (21:11)` and `Moreh Nevuchim (3:49)`
+don't). Report upstream with the list. Our own dev pairs carry these cut-off parentheses from
+mining (the writer's ")" fell outside the link text).
+Next: recompute the confidence table with the alone answers (context and skipped rows), then
+resume item 3 (live find-refs on the cached Halachipedia footnotes).
