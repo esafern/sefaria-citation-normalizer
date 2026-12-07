@@ -2,8 +2,9 @@
 
 ## Merge status
 
-Merged into `main` and pushed through **b2bd2c6** (spelling; merge status, 2026-12-07); tag
-`dataset-v2` at a513266. Waiting: this note.
+Merged into `main` and pushed through **f42cfe6** (crash pattern narrowed, 2026-12-07); tag
+`dataset-v2` at a513266. Waiting: 74a3d72 (brief: batch merge requests), the Halachipedia live run
+and comparison, the duplicate-pages fix, the crash checks and the rewritten issue draft, this note.
 
 ## Where things stand
 
@@ -281,21 +282,26 @@ dev_alone_confidence.csv). Now all 19,227 dev citations, none skipped:
 - citenorm vs linker on mangled: both right 4,099; only citenorm 759; only the linker 616; linker
   wrong where citenorm right 44; citenorm wrong where the linker right 17.
 
-**Running now (2026-12-07): live find-refs on the Halachipedia footnotes** (resume item 3).
-`python3 pipeline/hp_live.py run` (PID in /tmp/hp_live.pid, caffeinate on it; log
-pipeline/hp_labels/hp_live_run.log): the 353 pages in pipeline/hp_labels/pages.json (9,057
-footnotes, 2.15M characters; nothing fetched from Halachipedia), each page's footnotes together in
-requests of up to 8,000 characters, the 41 footnotes with an unclosed "(" alone. Result
-pipeline/hp_labels/page_refs_live.json (page -> references), per request hp_live.jsonl. Resumable.
-Then: rerun the agreement set and hp_check against the live references instead of the webpages
-records, and compare.
-Bug found: pages.json holds 336 distinct pages, not 353: 17 are there twice, once from `seed`
-(the cached development page, key with the apostrophe turned to "_", no revid) and once from
-`fetch` (e.g. `A_Delayed_Hearing_of_a_Relative_s_Passing` and `...Relative's_Passing`), with the
-same text. The live run costs nothing extra for them (same request text, cached), but spans,
-agreement and the hand sheet may count those pages twice. Fix in hp_labels.py (one key per page)
-after the run, then recount.
-After the run, before the crash issue is filed (docs/upstream/issue-find-refs-unclosed-paren-500.md,
-waiting on these): the crashing lines without debug=1, and `(7:13` alone.
-Narrowed: the run's first 18 lone footnotes with an unclosed "(" all answered (more words follow
-the "("); every crash ends the text right after the reference. Third check: `Ezekiel (7:13 says`.
+**Live find-refs on the Halachipedia footnotes: done** (2026-12-07; resume item 3;
+`pipeline/hp_live.py run`, then `compare`, offline). 353 page entries, 336 distinct pages (9,057
+footnotes; nothing fetched from Halachipedia): 4,753 references; 3 requests crashed (below).
+- On the 274 pages also in the webpages records: references in both 4,147, only in the records
+  1,344, only live 401. The records cover whole pages and old revisions; the live run sent footnotes
+  only, so "records only" is not all staleness.
+- citenorm's readings on those pages (15,586 (page, citation)): agree 3,625 against the records,
+  3,758 against live; not on the page 1,132 -> 1,006. 202 went from "not on page" to agree; 68 the
+  other way.
+- hp_check's 41 results, rescored offline against live references: flagged (guess-prone route,
+  not on the page) 26 -> 23.
+- Bug fixed: pages.json held 17 pages twice (seeded under the file name, fetched under the title);
+  `hp_labels.load_pages()` keeps the fetched one, and `spans` uses it: 19,037 spans (was 19,879) in
+  336 pages; the held-out sample is unchanged (204 spans, 40 pages: all 17 were development pages).
+- Next: whether to switch `hp_labels.py agree`/`score` and `hp_check.py` to the live references
+  (owner's call: footnotes only vs whole page).
+
+**find-refs crash, pinned down** (2026-12-07, `pipeline/find_refs_crash_checks.py`, live): HTTP 500
+when a line ends inside an unclosed "(" after a title (`Ezekiel (7:13`, `See Ezekiel (7:13`,
+`Shach (Yoreh Deah 141:35`), with or without debug=1; `Ezekiel (7:13)` and `Ezekiel (7:13 says`
+link, `(7:13` gives no link and no error. On Halachipedia: 3 of 9,057 footnotes end this way. Of the
+41 footnotes with an unclosed "(", the 38 with words after it answered. Issue drafted, not filed:
+docs/upstream/issue-find-refs-unclosed-paren-500.md (owner).

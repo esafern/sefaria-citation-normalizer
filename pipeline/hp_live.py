@@ -14,6 +14,8 @@ probe also failing end the run; answers cached (pipeline/link_cache/), so a reru
 
   python3 pipeline/hp_live.py run [--limit N]   # -> pipeline/hp_labels/page_refs_live.json,
                                                 #    hp_live.jsonl (one line per request)
+  python3 pipeline/hp_live.py compare           # offline: live references vs the webpages records,
+                                                #    and citenorm's agreement against each
 """
 import json
 import os
@@ -123,7 +125,65 @@ def run(limit=None, pause=10.0):
     return 0
 
 
+def _norm(key):
+    return re.sub(r"[^a-z0-9]", "", key.lower())
+
+
+def compare():
+    """Pages in both: references only in the records, only live, in both. Then citenorm's readings
+    (agreement.jsonl) scored against each: agree (an exact match among the page's references),
+    near (coarser or finer), not on page."""
+    import collections
+    sys.path[:0] = [os.path.dirname(HERE), HERE]
+    from benchmark import classify
+    live = json.load(open(LIVE, encoding="utf-8"))
+    rec = json.load(open(os.path.join(OUT, "page_refs.json"), encoding="utf-8"))
+    rec_n = {_norm(k): v for k, v in rec.items()}
+    live_n = {}
+    for k, v in live.items():                      # one entry per page (pages.json holds 17 twice)
+        live_n.setdefault(_norm(k), v)
+    both = [k for k in live_n if k in rec_n]
+    print(f"pages: {len(live_n)} distinct live, {len(both)} also in the records")
+    c = collections.Counter()
+    for k in both:
+        a, b = set(rec_n[k]), set(live_n[k]["refs"])
+        c["both"] += len(a & b)
+        c["records only"] += len(a - b)
+        c["live only"] += len(b - a)
+    print(f"references on those pages (exact strings): {dict(c)}")
+    ours = {}
+    for line in open(os.path.join(OUT, "agreement.jsonl"), encoding="utf-8"):
+        d = json.loads(line)
+        ours[d["citation"]] = d["ours"]
+    spans = json.load(open(os.path.join(OUT, "spans.json"), encoding="utf-8"))
+
+    def kind(url, refs):
+        if not url:
+            return "unlinked"
+        ks = {classify(url, r) for r in refs}
+        return "agree" if "correct" in ks else "near" if ks & {"coarser", "finer"} else "not on page"
+    seen, ct = set(), collections.Counter()
+    for sp in spans:
+        k = _norm(sp["page"])
+        if k not in both or sp["citation"] not in ours or (k, sp["citation"]) in seen:
+            continue
+        seen.add((k, sp["citation"]))
+        url = ours[sp["citation"]]
+        ct[(kind(url, rec_n[k]), kind(url, live_n[k]["refs"]))] += 1
+    print(f"citenorm's readings on those pages, {len(seen)} (page, citation): records -> live")
+    for (a, b), n in sorted(ct.items(), key=lambda kv: -kv[1]):
+        print(f"  {a:12} -> {b:12} {n}")
+    for which, idx in (("records", 0), ("live", 1)):
+        t = collections.Counter()
+        for key, n in ct.items():
+            t[key[idx]] += n
+        print(f"  against {which}: {dict(t)}")
+    return 0
+
+
 def main(argv):
+    if argv and argv[0] == "compare":
+        return compare()
     if not argv or argv[0] != "run":
         print(__doc__)
         return 2

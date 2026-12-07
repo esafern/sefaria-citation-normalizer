@@ -203,8 +203,21 @@ def find_spans(note):
     return out
 
 
-def spans():
+def load_pages():
+    """pages.json, one entry per page: a page seeded from the cache under its file name
+    ("Cutting_One_s_Nails") and fetched under its title ("Cutting_One's_Nails") is kept once,
+    the fetched one."""
     pages = json.load(open(PAGES, encoding="utf-8"))
+    best = {}
+    for key, p in pages.items():
+        n = re.sub(r"[^a-z0-9]", "", key.lower())
+        if n not in best or (p.get("revid") and not pages[best[n]].get("revid")):
+            best[n] = key
+    return {k: pages[k] for k in best.values()}
+
+
+def spans():
+    pages = load_pages()
     out = []
     for key, p in pages.items():
         for note in re.findall(r"<ref[^>/]*>(.*?)</ref>", p["text"], re.S):
