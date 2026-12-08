@@ -32,8 +32,8 @@ request) done; the answer to norm-builder sent on the Board.
 
 ## Open, the reviewer's
 
-- Whether to ask Mishmeret's operator why norm-builder's start line has the push-and-pin skill,
-  and to measure the newer guard on this project's command record.
+- Whether to measure the newer guard on this project's command record. (Why norm-builder's start
+  line has the push-and-pin skill: Mishmeret's operator already knows, the reviewer, 2026-12-09.)
 - board.py's `send` to a pi role says "the watch rings it into norm-builder's session"; this
   project has no watch (no sessions part). Reported to Mishmeret's operator through the reviewer.
   Until fixed: after each send, the reviewer says "inbox" to norm-builder.
