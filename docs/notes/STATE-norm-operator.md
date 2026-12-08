@@ -4,10 +4,10 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 
 ## Main and pushes
 
-- Pushed through 8ead6e7 (this role's brief and state file), 2026-12-08.
-- Not pushed: 55d94ed (Mishmeret's pin moved to eafb678) and this file's commit after it.
+- Pushed through this file's commit, 2026-12-08: this role's brief (8ead6e7), the pin move
+  (55d94ed), this file (55a70cf and the commit after it).
 - norm-builder's branch at 49b8545, one commit past e5c18cc (a STATE note); no merge request
-  pending. It has not yet merged `main`'s two commits of this role's.
+  pending. It has not yet merged `main`'s commits of this role's.
 
 ## Tags
 
@@ -25,7 +25,6 @@ project's command record.
 
 ## Waiting on the reviewer
 
-- The push of `main` (55d94ed and this file's commit).
 - The message to norm-builder: merge `main`, take eafb678's start line; then its restart.
 
 ## Resume
