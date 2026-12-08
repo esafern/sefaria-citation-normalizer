@@ -312,7 +312,8 @@ footnotes; nothing fetched from Halachipedia): 4,753 references; 3 requests cras
   copy (~/Downloads/mislink_review_suggested.csv) still covers the old 120. For the helper:
   give him the plain sheet, not the suggested copy (owner: fine to send Halachipedia footnotes).
 - Resolver bug, from the new web row: `Vayikra Rabba 6:5(6` -> Vayikra Rabbah 6:56 (the writer:
-  6:5). Digits after "(" are glued onto the section. Fix with the other mislink-review bugs.
+  6:5). Already fixed on 2026-12-02 in df7ca90 (the sheet was exported from scores of the code
+  before it, 5610c54585).
 
 **find-refs crash, pinned down** (2026-12-07, `pipeline/find_refs_crash_checks.py`, live): HTTP 500
 when a line ends inside an unclosed "(" after a title (`Ezekiel (7:13`, `See Ezekiel (7:13`,
@@ -324,3 +325,25 @@ the span for the ")" without bounding it by the text's length -> IndexError. Fix
 f0fd17dd6 (#4048, 2026-11-26); not in the newest production tag v7.19.0-prod.1 (2026-11-30). So no
 issue to file (the draft, docs/upstream/issue-find-refs-unclosed-paren-500.md, says so); recheck
 `Ezekiel (7:13` after Sefaria's next release.
+
+**Structure checks (2026-12-08; the mislink review's resolver bugs; uncommitted until measured).**
+`resolve._structure_reason`, run on every answer after `_guess_reason`; it asks Sefaria's
+`/api/shape/<title>` and `/api/v2/raw/index/<book>` once per work (memoized) and rejects:
+- a place with no text (`Ber 2.25` -> Mishnah Berakhot 2:25, `Tanchuma Va'etchanan 2:2`,
+  `Bekhoroth 1` -> daf 1, `chayei adam 135`, `Likutei Moharan II:25` -> 2:25);
+- "Chapter N" / "perek N" read as daf N of a Talmud tractate (`Yoma Chapter 2`);
+- a work's unnamed default part when a sibling part is numbered alike and named by subject
+  (Chayei Adam / Nishmat Adam: Shabbat and Festivals); a sibling only numbered (Likutei Moharan,
+  Part II) leaves the default as part I unless the citation names the later part (`II:5`).
+Offline cases: NO_TEXT, PART, CHAPTER_DAF in test_rules_offline.py (222/222).
+Baseline at the code before it (24007191ac, commit 94825b4; scores in
+pipeline/web_pairs_raw/web_pairs_full_scored.24007191ac.json): mangled n=7,250: correct 2,876,
+coarser 1,759, finer 11, label noise 257, WRONG 94, unresolved 2,253; clean n=11,977: correct
+8,085, coarser 3,425, WRONG 183, unresolved 20.
+**Running now:** full development run of the new code (b1c36ed1b3), PID 29011 (caffeinate on it),
+log pipeline/web_pairs_raw/full_eval_b1c36ed1b3.log. When it ends: compare with the baseline pair by
+pair, read every lost correct link, then `benchmark.py --strict`; keep or drop each check by its
+numbers. Expected cost from the 5610c54585 scores: Chayei Adam's default part loses ~6 links the
+writers call correct to prevent ~4 WRONG (an owner decision, with the numbers).
+Not changed: `Ber N` -> Berakhot when Berakhot has that daf (`Ber 9`, `Ber 47`): the short_alias
+convention, the owner's (5 review rows meant Bereshit).
