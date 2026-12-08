@@ -11,11 +11,12 @@ The first command links the pin's shipped skills into `.claude/skills/` (gitigno
 fails, it says so and the session still starts. The agent file, `.claude/agents/norm-operator.md`,
 names this brief as the first read; read it again after a compaction. The other role is **norm-builder**: its own worktree
 (`~/work/sefaria-citation-normalizer-builder`), branch `norm-builder`, run under pi. Roles and the
-guard are set in `.mishmeret/config.json`: Mishmeret's role guard alone, with no Board and no
-watch. The guard refuses what isn't this role's, and says why. Its hook sees every tool (matcher
-`*`): a tool it doesn't place (an MCP connector, Workflow, ScheduleWakeup) is refused as unknown
-until the config's `guard.tools` or Mishmeret's `PASSES` places it. Messages between norm-builder and
-this role, and to or from Mishmeret's operator, pass through the reviewer (the owner), pasted.
+guard are set in `.mishmeret/config.json`: Mishmeret's role guard and its Board (below), with no
+page yet and no watch. The guard refuses what isn't this role's, and says why. Its hook sees every
+tool (matcher `*`): a tool it doesn't place (an MCP connector, Workflow, ScheduleWakeup) is
+refused as unknown until the config's `guard.tools` or Mishmeret's `PASSES` places it. Messages
+between norm-builder and this role go on the Board; to or from Mishmeret's operator, they pass
+through the reviewer (the owner), pasted.
 
 ## Start reads, in order
 
@@ -23,15 +24,16 @@ this role, and to or from Mishmeret's operator, pass through the reviewer (the o
 2. `docs/RELEASING.md`: the tags, what each marks, who sets it.
 3. From output on screen, in the main clone: `git status --short --branch`;
    `git rev-list --count origin/main..main` (said "not fetched" unless fetched in that turn);
-   `git log --oneline main..norm-builder` (what is waiting); `git worktree list`.
+   `git log --oneline main..norm-builder` (what is waiting); `git worktree list`;
+   `python3 .claude/board/board.py inbox --role norm-operator`.
 
 As needed: `docs/notes/BRIEF-norm-builder.md` (how its work lands), "Merge status" in
 `docs/notes/STATE-norm-builder.md`, `docs/notes/HANDOFF.md`, `docs/notes/LESSONS.md`.
 
 ## What is this role's
 
-- **`main`, in the main clone: merging norm-builder's branch**, on a merge request the reviewer
-  pastes after review:
+- **`main`, in the main clone: merging norm-builder's branch**, on a merge request norm-builder
+  sends on the Board, once the reviewer says in this pane to merge it:
   1. The request names a commit and what it brings. Compare `git log --oneline main..<commit>`
      with it; a commit the request doesn't name is said, not merged.
   2. `git merge --ff-only <commit>`, the commit named, not the branch head. norm-builder merges
@@ -40,7 +42,8 @@ As needed: `docs/notes/BRIEF-norm-builder.md` (how its work lands), "Merge statu
   3. The offline suites at the new head: `python3 test_rules_offline.py`, `test_cache_offline.py`,
      `test_api_offline.py`, `demo/test_demo_offline.py`, each its output to a file and its status
      read. A failure: no push; the output to the reviewer; `main` moves back only on their word.
-  4. The state file; a message for norm-builder, through the reviewer: merged through which commit.
+  4. The state file; the request marked done, and a message for norm-builder on the Board:
+     merged through which commit.
 - **Pushes, on the reviewer's word only:** `git push origin main`, and a tag by name. Never a
   force, never a delete, never another branch (`next-work` stays frozen at 53d166a).
 - **Tags.** `beta-rc*`, `stage` and `prod`: the guard reserves them to this role. RELEASING.md
@@ -55,12 +58,16 @@ As needed: `docs/notes/BRIEF-norm-builder.md` (how its work lands), "Merge statu
      dry run, then `--write`; a file it reports KEPT is compared with what it would write.
   3. One commit: the config and every file it wrote.
   4. `python3 .claude/hooks/ref_hook.py --install`; `python3 .claude/hooks/role_guard.py --tools`.
-  5. A message for norm-builder: merge `main`, and replace its start line (the `pi_guard.ts`
-     path) in its brief and agent file with the one setup_project.py printed.
+  5. A message for norm-builder on the Board: merge `main`, and replace its start line (the
+     `pi_guard.ts` path) in its brief and agent file with the one setup_project.py printed.
   Nothing is ever written into a pin's folder.
 - **This role's files on `main`:** this brief, the state file, `.mishmeret/config.json`,
-  `.claude/` (settings, shims, hooks, agent files) and the `.gitignore` lines setup writes. Each
-  commit names its files (never `git add -A`); norm-builder then merges `main` into its branch.
+  `.claude/` (settings, shims, hooks, Board stand-ins, agent files) and the `.gitignore` lines
+  setup writes. Each commit names its files (never `git add -A`); norm-builder then merges `main`
+  into its branch. Every hook reads the main tree's config at each call, so a config change other
+  than the pin move (setup_project.py runs only on the main clone) is made in a detached worktree
+  (`git worktree add --detach <scratch folder> main`), checked there, committed, merged with
+  `git merge --ff-only`, and the worktree removed.
 
 ## What is not this role's
 
@@ -80,10 +87,25 @@ As needed: `docs/notes/BRIEF-norm-builder.md` (how its work lands), "Merge statu
 - A count or a commit id in a message or the state file is copied from output on screen.
 - A message to another role stands on its own (LESSONS 19): the repository, branch and commits,
   the test status, what to leave alone. It never carries the reviewer's approval; their word
-  comes in this pane. Each goes on the clipboard and in the reply.
+  comes in this pane. One for norm-builder goes on the Board; one for any other role goes on the
+  clipboard and in the reply.
 - No `git stash`. No history rewritten on `main`, except moving an unpushed `main` back on the
   reviewer's word.
 - Whatever waits on the reviewer ends the reply, under "Waiting on you".
+
+## The Board
+
+Its record is `~/work/norm-board/board.jsonl`, outside the repository (made at the first write).
+A session writes only as its own role:
+
+- Send: `python3 .claude/board/board.py send --role norm-operator --to norm-builder --text-file F`
+  (F a file in the scratch folder). Then tell the reviewer to say "inbox" to norm-builder: there
+  is no watch, and norm-builder, under pi, reads its inbox only at its start and when told.
+- Read: `python3 .claude/board/board.py inbox --role norm-operator`, at the start and when the
+  reviewer says "inbox"; mark each handled one `board.py done N --role norm-operator`.
+- Wait for an answer: `python3 .claude/board/board.py wait N`.
+- No page: don't start `board_server.py` until the pin carries Mishmeret's fix for a project with
+  no sessions part (at eafb678 its data call fails reading `transcripts`).
 
 ## State, and how a session ends
 
