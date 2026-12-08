@@ -4,11 +4,11 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 
 ## Main and pushes
 
-- Pushed through b86c4d5 (2026-12-09, on the reviewer's word): the Board (a8a9da6) and
+- Pushed through 53a01e5 (2026-12-09, on the reviewer's word): the Board (a8a9da6) and
   norm-builder's branch through 256de1a, merged on Board message #1 and the reviewer's word.
   Offline suites passed at 256de1a (rules 197/197, cache 14/14, api, demo). Its issue draft was
   read for the public repo.
-- Not pushed: this file's commits after b86c4d5 (this file only); they go out with the next push.
+- Not pushed: this file's commits after 53a01e5 (this file only); they go out with the next push.
 - norm-builder's branch is at 94825b4 (its state note; `main` merged in at 67d55c0). No merge
   request for it on the Board.
 
