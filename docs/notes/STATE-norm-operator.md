@@ -4,9 +4,10 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 
 ## Main and pushes
 
-- `main` at e5c18cc, equal to `origin/main` as of the last fetch (not fetched 2026-12-08).
-- norm-builder's branch at 49b8545, one commit past `main` (a STATE note); no merge request
-  pending.
+- Pushed through 8ead6e7 (this role's brief and state file), 2026-12-08.
+- Not pushed: 55d94ed (Mishmeret's pin moved to eafb678) and this file's commit after it.
+- norm-builder's branch at 49b8545, one commit past e5c18cc (a STATE note); no merge request
+  pending. It has not yet merged `main`'s two commits of this role's.
 
 ## Tags
 
@@ -15,14 +16,19 @@ dataset-v2 (a513266). No `beta-rc*`, `stage` or `prod` tag yet.
 
 ## Mishmeret pin
 
-At 108599f. Move to eafb678 asked by Mishmeret's operator (2026-12-08), each step on the
-reviewer's word: not started. The ref hook (`.git/hooks/reference-transaction`) is installed.
+At eafb678 on `main` (55d94ed), moved from 108599f on Mishmeret's operator's word and the
+reviewer's (2026-12-08). setup_project.py at eafb678: rc 0; it wrote `.claude/link_skills.py`,
+`.claude/check.py` and the `.gitignore` line; it keeps both agent files as the project's own.
+The guard's hook matcher is now `*` (every tool; unplaced tools refused). Ref hook installed
+again (rc 0); `role_guard.py --tools` rc 0. Not measured: the newer guard's decisions on this
+project's command record.
 
 ## Waiting on the reviewer
 
-- The brief and this file: committed on their word.
-- The pin move, step by step.
+- The push of `main` (55d94ed and this file's commit).
+- The message to norm-builder: merge `main`, take eafb678's start line; then its restart.
 
 ## Resume
 
-Read the brief; then the pin move from its first step not done above.
+Read the brief. Then, when norm-builder's merge request arrives, check that it includes `main`
+and that its brief and agent file give eafb678's start line.
