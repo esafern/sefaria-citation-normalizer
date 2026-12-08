@@ -309,5 +309,9 @@ footnotes; nothing fetched from Halachipedia): 4,753 references; 3 requests cras
 when a line ends inside an unclosed "(" after a title (`Ezekiel (7:13`, `See Ezekiel (7:13`,
 `Shach (Yoreh Deah 141:35`), with or without debug=1; `Ezekiel (7:13)` and `Ezekiel (7:13 says`
 link, `(7:13` gives no link and no error. On Halachipedia: 3 of 9,057 footnotes end this way. Of the
-41 footnotes with an unclosed "(", the 38 with words after it answered. Issue drafted, not filed:
-docs/upstream/issue-find-refs-unclosed-paren-500.md (owner).
+41 footnotes with an unclosed "(", the 38 with words after it answered. Cause found in
+Sefaria's code: `ResolvedRef._get_pretty_end_paren_span` scans `range(curr_end, curr_end + 5)` past
+the span for the ")" without bounding it by the text's length -> IndexError. Fixed on master in
+f0fd17dd6 (#4048, 2026-11-26); not in the newest production tag v7.19.0-prod.1 (2026-11-30). So no
+issue to file (the draft, docs/upstream/issue-find-refs-unclosed-paren-500.md, says so); recheck
+`Ezekiel (7:13` after Sefaria's next release.

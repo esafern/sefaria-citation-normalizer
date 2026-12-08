@@ -1,4 +1,12 @@
-<!-- DRAFT, not filed. Owner files it (Sefaria/Sefaria-Project). Checks done 2026-12-07 (live):
+<!-- DO NOT FILE: already fixed upstream, not yet released (checked 2026-12-07).
+     Cause: ResolvedRef._get_pretty_end_paren_span (sefaria/model/linker/ref_resolver.py) looks up to
+     5 characters past a span with an unclosed "(" or "[" for the closing one, with
+     range(curr_end, curr_end + 5) and no bound on the text's length: a span ending less than 5
+     characters before the end of the text raises IndexError. Fixed on master in f0fd17dd6 (#4048,
+     2026-11-26: min(curr_end + 5, len(text))); the newest production tag, v7.19.0-prod.1
+     (2026-11-30), still has the old line. That the tag is what production runs, and that each line is
+     its own text (why a mid-request line crashes), are inferences.
+     Kept as the record of the checks. Checks done 2026-12-07 (live):
      with and without debug=1; with text before and after; a bare "(7:13".
      Found by citenorm's linker evaluation: 81 of 19,227 real citations, sent alone, answered 500;
      on Halachipedia, 3 of 9,057 footnotes. Lists: pipeline/linker_eval/context_crashes.jsonl,

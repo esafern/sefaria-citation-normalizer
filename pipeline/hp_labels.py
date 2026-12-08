@@ -7,7 +7,8 @@ Wikipedia did. Two ways to label them:
 
   agreement   citenorm and Sefaria's linker, working separately, give the same reference: the
               citation's reference as citenorm reads it is one of the references the linker plugin
-              recorded for that page (Sefaria's webpages collection). Cheap; holds mostly the easy
+              recorded for that page (Sefaria's webpages collection; since 2026-12-07 today's linker
+              on the page's footnotes where we hold the page, pipeline/hp_live.py). Cheap; holds mostly the easy
               cases, and the two share Sefaria's title tables, so a shared mistake can agree.
               A separate, machine-agreed set: never mixed with writer-labeled pairs.
   hand        a random sample labeled by a person: the reference the footnote means, or
@@ -203,6 +204,12 @@ def find_spans(note):
     return out
 
 
+def _page_refs():
+    """The live answers where we hold the page, else the webpages records (hp_live.PageRefs)."""
+    from hp_live import PageRefs
+    return PageRefs(REFS)
+
+
 def load_pages():
     """pages.json, one entry per page: a page seeded from the cache under its file name
     ("Cutting_One_s_Nails") and fetched under its title ("Cutting_One's_Nails") is kept once,
@@ -238,7 +245,7 @@ def agree():
     from citenorm.resolve import resolve, save_api_memo
     from benchmark import classify
     sp = json.load(open(SPANS, encoding="utf-8"))
-    page_refs = json.load(open(REFS, encoding="utf-8"))
+    page_refs = _page_refs()
     seen, urls = set(), {}
     done = {}
     if os.path.exists(AGREE):
@@ -292,7 +299,7 @@ def agreement_rows():
     for line in open(AGREE, encoding="utf-8"):
         d = json.loads(line)
         ours[d["citation"]] = d["ours"]
-    page_refs = json.load(open(REFS, encoding="utf-8"))
+    page_refs = _page_refs()
     rows = {}
     for s in json.load(open(SPANS, encoding="utf-8")):
         c = s["citation"]
@@ -301,7 +308,7 @@ def agreement_rows():
         url, prs = ours[c], page_refs.get(s["page"])
         kinds = {classify(url, r) for r in prs} if (url and prs) else set()
         rows[(s["page"], c)] = {"page": s["page"], "citation": c, "held_out": s["held_out"], "ours": url,
-                                "agree": "correct" in kinds}
+                                "agree": "correct" in kinds, "refs_source": page_refs.source(s["page"])}
     return rows
 
 
@@ -393,7 +400,7 @@ def score():
     sys.path[:0] = [ROOT, HERE]
     from benchmark import classify
     labels = [d for d in _read_labels().values()]
-    page_refs = json.load(open(REFS, encoding="utf-8"))
+    page_refs = _page_refs()
     agr = agreement_rows() if os.path.exists(AGREE) else {}
     from citenorm.resolve import resolve
     t_ours, t_linker, t_agree = collections.Counter(), collections.Counter(), collections.Counter()

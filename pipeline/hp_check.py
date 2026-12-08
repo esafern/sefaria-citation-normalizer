@@ -7,6 +7,8 @@ it for the 250 cached pages). That's a page-level label: not which footnote cite
 references the page contains. So when we link a footnote's citation by a guess-prone route - a
 Sefaria suggestion, the title list, or a convention - and our reference isn't among the page's,
 it's a likely mislink (ours, or a miss of the linker's): a row for the review sheet.
+Since 2026-12-07 the page references are today's linker on the page's footnotes
+(hp_labels/page_refs_live.json, pipeline/hp_live.py) where we hold the page, else the records.
 
 Inputs (read only): the cached page texts (pipeline/hp_cache, in the main clone), the citation
 strings Sefaria's linker couldn't resolve (hp_failures.json), the page references.
@@ -38,7 +40,8 @@ def _cache_dir():
 
 def citations():
     """(raw, page key, footnote) for each unresolved citation string found in a footnote."""
-    refs = json.load(open(PAGE_REFS, encoding="utf-8"))
+    from hp_live import PageRefs                    # live answers where held, else the records
+    refs = PageRefs(PAGE_REFS)
     fails = {s.strip() for s in json.load(open(os.path.join(HERE, "hp_failures.json"), encoding="utf-8"))
              if isinstance(s, str) and len(s.strip()) > 3}
     out, seen = [], set()
@@ -89,7 +92,7 @@ def main(n=600):
         tally[("risky" if risky else "safe") + (" agrees" if agrees else " not on page")] += 1
         at = note.find(raw)
         results.append({"raw": raw, "page": key, "ours": url, "via": via, "convention": conv,
-                        "agrees": agrees, "page_refs": refs[key],
+                        "agrees": agrees, "page_refs": refs[key], "refs_source": refs.source(key),
                         "context": f"https://halachipedia.com/index.php?title={key} - footnote: "
                                    + re.sub(r"\s+", " ", note[max(0, at - 120):at + len(raw) + 120]).strip()})
         if i % 50 == 0:

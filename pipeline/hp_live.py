@@ -129,6 +129,39 @@ def _norm(key):
     return re.sub(r"[^a-z0-9]", "", key.lower())
 
 
+class PageRefs:
+    """Page references for the agreement set and hp_check (owner, 2026-12-07): the live answers
+    (page_refs_live.json: today's linker on the page's footnotes) where we hold the page, else the
+    webpages records (old revisions, whole page), marked by source(). Keys are matched loosely
+    ("Cutting_One_s_Nails" = "Cutting_One's_Nails")."""
+
+    def __init__(self, records_path):
+        self.live, self.rec = {}, {}
+        if os.path.exists(LIVE):
+            for k, v in json.load(open(LIVE, encoding="utf-8")).items():
+                if v.get("complete"):
+                    self.live.setdefault(_norm(k), v["refs"])
+        if os.path.exists(records_path):
+            for k, v in json.load(open(records_path, encoding="utf-8")).items():
+                self.rec.setdefault(_norm(k), v)
+
+    def source(self, key):
+        n = _norm(key)
+        return "live" if n in self.live else "records" if n in self.rec else None
+
+    def get(self, key, default=None):
+        n = _norm(key)
+        return self.live.get(n, self.rec.get(n, default))
+
+    def __contains__(self, key):
+        return self.source(key) is not None
+
+    def __getitem__(self, key):
+        if key not in self:
+            raise KeyError(key)
+        return self.get(key)
+
+
 def compare():
     """Pages in both: references only in the records, only live, in both. Then citenorm's readings
     (agreement.jsonl) scored against each: agree (an exact match among the page's references),
