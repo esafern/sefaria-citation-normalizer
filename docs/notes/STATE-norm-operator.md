@@ -4,10 +4,10 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 
 ## Main and pushes
 
-- Pushed through this file's commit, 2026-12-08: this role's brief (8ead6e7), the pin move
-  (55d94ed), this file (55a70cf and the commit after it).
-- norm-builder's branch at 49b8545, one commit past e5c18cc (a STATE note); no merge request
-  pending. It has not yet merged `main`'s commits of this role's.
+- Pushed through 7d8c0a7 (the pin move and this file), 2026-12-08.
+- Not pushed: this file's commit, which adds the Board (config, stand-ins, the brief).
+- norm-builder has merged `main` through 7d8c0a7 and taken eafb678's start line (4f60363,
+  3133ce6); its branch is four commits past `main`, with no merge request yet.
 
 ## Tags
 
@@ -16,18 +16,24 @@ dataset-v2 (a513266). No `beta-rc*`, `stage` or `prod` tag yet.
 
 ## Mishmeret pin
 
-At eafb678 on `main` (55d94ed), moved from 108599f on Mishmeret's operator's word and the
-reviewer's (2026-12-08). setup_project.py at eafb678: rc 0; it wrote `.claude/link_skills.py`,
-`.claude/check.py` and the `.gitignore` line; it keeps both agent files as the project's own.
-The guard's hook matcher is now `*` (every tool; unplaced tools refused). Ref hook installed
-again (rc 0); `role_guard.py --tools` rc 0. Not measured: the newer guard's decisions on this
-project's command record.
+At eafb678 (55d94ed). The guard's hook matcher is `*`. Not measured: the newer guard's decisions
+on this project's command record.
+
+## Board
+
+Added on Mishmeret's operator's word and the reviewer's (2026-12-08): the config's board part
+(`~/work/norm-board`, port 8452) and page keys, `.claude/board/board.py` and `board_server.py`.
+Checked in a worktree: the config loads under eafb678 (rc 0); `inbox --role norm-operator`
+"0 open". No page: the server's data call fails at eafb678 for a project with no sessions part
+(Mishmeret's builder has it); don't start it until the pin carries the fix. No watch.
 
 ## Waiting on the reviewer
 
-- The message to norm-builder: merge `main`, take eafb678's start line; then its restart.
+- The push of `main` (this commit).
+- norm-builder: merge `main` again for the Board, and say in its brief that it reads its inbox at
+  its start and on "inbox" (the message on the clipboard; the Board can't reach it before the merge).
 
 ## Resume
 
-Read the brief. Then, when norm-builder's merge request arrives, check that it includes `main`
-and that its brief and agent file give eafb678's start line.
+Read the brief and the inbox. When norm-builder's merge request arrives on the Board, check it
+includes `main`.

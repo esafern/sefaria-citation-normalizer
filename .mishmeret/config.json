@@ -2,12 +2,33 @@
   "repository": "https://github.com/esafern/mishmeret.git",
   "mishmeret_commit": "eafb6785c48c0dd0ec0d1acc6c540895ae787379",
   "project": "sefaria-citation-normalizer",
+  "board_dir": "~/work/norm-board",
+  "board_port": 8452,
+  "page_order": [
+    "operator",
+    "builder"
+  ],
+  "budget": {
+    "warn_percent": 80
+  },
   "roles": [
     {
-      "name": "norm-operator"
+      "name": "norm-operator",
+      "short": "operator",
+      "colour": "",
+      "page_light": "#6d28d9",
+      "page_dark": "#a78bfa",
+      "corner": true,
+      "tmux": false
     },
     {
       "name": "norm-builder",
+      "short": "builder",
+      "colour": "",
+      "page_light": "#3d8590",
+      "page_dark": "#73aab2",
+      "corner": true,
+      "tmux": false,
       "worktrees": [
         "~/work/sefaria-citation-normalizer-builder"
       ],
