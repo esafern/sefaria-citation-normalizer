@@ -8,10 +8,11 @@
      its own text (why a mid-request line crashes), are inferences.
      Kept as the record of the checks. Checks done 2026-12-07 (live):
      with and without debug=1; with text before and after; a bare "(7:13".
-     Found by citenorm's linker evaluation: 81 of 19,227 real citations, sent alone, answered 500;
+     Found by citenorm's linker evaluation: of 19,227 real citations (sent 25 per request; the 712
+     in failed requests or with context answers then sent alone), 81 answered 500 alone;
      on Halachipedia, 3 of 9,057 footnotes. Lists: pipeline/linker_eval/context_crashes.jsonl,
      isolate_crashes.jsonl, crash_checks.log (made by pipeline/find_refs_crash_checks.py); pipeline/hp_labels/hp_live.jsonl (gitignored).
-     Cause in the code not traced. Post everything below this comment. -->
+     The text below was the draft as it stood before the cause was found. -->
 
 **Title:** find-refs answers HTTP 500 when a line ends inside an unclosed parenthesis after a title, e.g. `Ezekiel (7:13`
 
@@ -29,7 +30,7 @@
 
 So it takes a title, an opening parenthesis with a reference inside, and the end of the line before any closing parenthesis. Words before the citation don't matter; any words after it, or the `)`, avoid the error.
 
-**How often:** of 19,227 citations taken from pages that link to Sefaria, each sent alone, 81 answered 500, all of this shape (`Aruch Hashulchan (154:5`, `Bereishis Rabbah (6,6`, `Gemara Berachos (40a`, `Midrash Tanchuma (Balak 16`, `Mishna berura (442:42-44`, `Rashi (to 25:19`, ...). On Halachipedia, 3 of 9,057 footnotes end this way, for example a footnote ending `... Shach (Yoreh Deah 141:35`.
+**How often:** of 19,227 citations taken from pages that link to Sefaria (sent 25 per request, then the 712 in failed requests or with context answers one by one), 81 answered 500 alone, all of this shape (`Aruch Hashulchan (154:5`, `Bereishis Rabbah (6,6`, `Gemara Berachos (40a`, `Midrash Tanchuma (Balak 16`, `Mishna berura (442:42-44`, `Rashi (to 25:19`, ...). On Halachipedia, 3 of 9,057 footnotes end this way, for example a footnote ending `... Shach (Yoreh Deah 141:35`.
 
 **Why it matters:** the error takes the whole request with it, not just the one citation. Sending 25 citations per request, one per line, 23 of about 700 requests answered 500 and none of their 575 lines got an answer; sent one by one, 503 of those 575 answered. So the line doesn't have to end the text: a line ending this way anywhere in a request is enough. A page with one such footnote would presumably get no links at all (inferred from the batches; not tested on a page).
 

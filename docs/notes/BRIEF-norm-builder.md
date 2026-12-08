@@ -61,13 +61,12 @@ repos are read-only references; check which one is current before copying from i
   what's waiting (range and one line per part).
 - At every milestone (a measured resolver change, a finished feature or doc set, the end of a
   working session) and at least once a day when anything is waiting: if the offline suites pass at
-  the branch head, put a ready-to-paste merge request for norm-operator in the reply's closing
-  summary, unasked. There is no board for this project's roles, so the owner relays it. Not after
-  each commit: every merge request is work for the owner, so batch, and let STATE-only notes ride
-  with the next milestone. The merge
+  the branch head, send norm-operator a merge request on the Board (below), unasked, and say so in
+  the reply's closing summary. Not after each commit: every merge request is work for the owner
+  and the operator, so batch, and let STATE-only notes ride with the next milestone. The merge
   runs in the main clone, `~/work/sefaria-citation-normalizer`, where `main` is checked out; the
   request says "in the main clone: `git merge --ff-only norm-builder`, then push `main`".
-- After the owner says it was merged, check `main` and `origin/main` contain the branch head, and
+- After norm-operator (on the Board) or the owner says it was merged, check `main` and `origin/main` contain the branch head, and
   update "Merge status"; if not, say so.
 - Merge `main` into `norm-builder` right after each merge of this branch, and whenever `main` gets
   commits of its own (a Mishmeret pin, the operator's notes): `git merge main` here, run the
@@ -76,14 +75,24 @@ repos are read-only references; check which one is current before copying from i
   (`~/work/sefaria-citation-normalizer`, where `main` is checked out) with
   `git merge --ff-only norm-builder`.
 - Every reply ends with a short "Waiting on you" section whenever anything waits on the owner
-  (a merge to relay, a message to paste, a decision), whether or not the reply was about it: the
-  owner shouldn't have to ask what's pending. One line each; the full merge request when a merge is
-  waiting and the last one handed over is out of date.
+  (saying "inbox" to norm-operator after a send, the word to merge, a message to paste to a role
+  not on the Board, a decision), whether or not the reply was about it: the owner shouldn't have
+  to ask what's pending. One line each.
 
 ## Messages to other roles, and what the owner must do
 
-- Roles are separate: another role knows nothing of this role's work. A message for one (to be
-  pasted by the owner, or sent on a board this role belongs to) says exactly what to do, where and
+- **The Board** (`.claude/board/board.py`; the record is outside every repository) carries
+  messages between norm-builder and norm-operator, merge requests included:
+  - Send: `python3 .claude/board/board.py send --role norm-builder --to norm-operator --text-file F`.
+  - Read the inbox at the start of every session and whenever the owner says "inbox":
+    `python3 .claude/board/board.py inbox --role norm-builder`; mark each handled message:
+    `python3 .claude/board/board.py done N --role norm-builder`.
+  - There is no watch: after a send, tell the owner to say "inbox" to norm-operator.
+  - The owner still gives the word to merge, in norm-operator's pane; a Board message never
+    carries it.
+  - Don't start `board_server.py`: the page doesn't work yet at this pin.
+- Roles are separate: another role knows nothing of this role's work. A message for one (sent on the
+  Board, or pasted by the owner for a role not on it) says exactly what to do, where and
   why, standing on its own: the repository and branch, the commit range and what each part is, the
   test status, what to watch for (uncommitted files that aren't this role's, a commit that fails
   on its own), and what not to do (tags, other branches). Never "your work" or "the changes".

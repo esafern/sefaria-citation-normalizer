@@ -3,9 +3,10 @@
 ## Merge status
 
 Merged into `main` and pushed through **e5c18cc** (Halachipedia live references, 2026-12-07); `main`
-merged in at 7d8c0a7 (Mishmeret pin eafb678, the operator's brief); tag `dataset-v2` at a513266.
-Waiting: 49b8545 and 1fc5bf9 (why the batch linked more; crash cause, fixed upstream), the merge of
-`main`, the start line at pin eafb678, this note.
+merged in at 968a014 (the Board; before it 7d8c0a7, pin eafb678); tag `dataset-v2` at a513266.
+Waiting: 49b8545, 1fc5bf9, 3133ce6, 1246d52 (context explained; crash cause, fixed upstream; start
+line at eafb678; Halachipedia on live references, mislink sheet rebuilt), the merges of `main`, the
+brief's Board section, the issue draft's header, this note. Merge requests go on the Board.
 
 ## Where things stand
 
