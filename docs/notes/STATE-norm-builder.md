@@ -303,8 +303,17 @@ footnotes; nothing fetched from Halachipedia): 4,753 references; 3 requests cras
 - Bug fixed: pages.json held 17 pages twice (seeded under the file name, fetched under the title);
   `hp_labels.load_pages()` keeps the fetched one, and `spans` uses it: 19,037 spans (was 19,879) in
   336 pages; the held-out sample is unchanged (204 spans, 40 pages: all 17 were development pages).
-- Next: whether to switch `hp_labels.py agree`/`score` and `hp_check.py` to the live references
-  (owner's call: footnotes only vs whole page).
+- Switched (owner, 2026-12-07): `hp_labels.py` (agree rows, score) and `hp_check.py` read page
+  references through `hp_live.PageRefs`: the live answers where we hold the page, else the records,
+  each row marked `refs_source`. Agreement set: 3,758 (page, citation) agree of 15,592 (9 on held-out
+  pages); every page in it is live. hp_check rerun (2026-12-08; it now samples from all pages we
+  hold, so a different 600): linked 61 (was 41), flagged 33 (was 26), all live.
+- Mislink review sheet re-exported (pipeline/mislink_review.csv, 128 rows: web 95, hp 33; none
+  answered). The hp rows are new (1 citation in common with the old 26); the suggested-verdicts
+  copy (~/Downloads/mislink_review_suggested.csv) still covers the old 120. For the helper:
+  give him the plain sheet, not the suggested copy (owner: fine to send Halachipedia footnotes).
+- Resolver bug, from the new web row: `Vayikra Rabba 6:5(6` -> Vayikra Rabbah 6:56 (the writer:
+  6:5). Digits after "(" are glued onto the section. Fix with the other mislink-review bugs.
 
 **find-refs crash, pinned down** (2026-12-07, `pipeline/find_refs_crash_checks.py`, live): HTTP 500
 when a line ends inside an unclosed "(" after a title (`Ezekiel (7:13`, `See Ezekiel (7:13`,

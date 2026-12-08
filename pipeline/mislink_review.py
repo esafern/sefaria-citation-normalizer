@@ -67,7 +67,7 @@ def rows():
     if os.path.exists(HP):
         for r in json.load(open(HP, encoding="utf-8")):
             out.append(("hp", r["raw"], r["context"], r["ours"], " | ".join(r["page_refs"][:8]),
-                        "refs Sefaria's linker found on the page"))
+                        "refs Sefaria's linker finds in the page's footnotes"))
     return [dict(zip(COLUMNS, list(r) + ["", "", _key(r[1], r[3], r[4])])) for r in out]
 
 

@@ -3,7 +3,7 @@ Instructions for mislink_review.csv
 
 What this is
 
-  A spreadsheet of 120 citations of Jewish texts (Talmud, Tanakh, Mishnah, Midrash, halachic
+  A spreadsheet of 128 citations of Jewish texts (Talmud, Tanakh, Mishnah, Midrash, halachic
   works), as people wrote them online. For each one, two links to Sefaria (www.sefaria.org)
   disagree. One of them may point to the wrong text. Your job is to say which link matches what
   the text actually cites.
@@ -16,15 +16,15 @@ The columns
 
   source      Where the citation comes from:
                 web  a post on Mi Yodeya (Judaism Stack Exchange) or a Wikipedia article,
-                     where the writer added their own link (94 rows)
-                hp   a footnote on Halachipedia (26 rows)
+                     where the writer added their own link (95 rows)
+                hp   a footnote on Halachipedia (33 rows)
   citation    The citation exactly as it was written.
   context     For web rows: the post or article it came from - open it to read the sentence.
               For hp rows: the Halachipedia page, then the footnote text around the citation.
   our_link    One candidate Sefaria page.
   other_link  For web rows: the link the writer put on the citation.
-              For hp rows: a list of the references Sefaria's own linker found anywhere on that
-              Halachipedia page (not a link for this citation in particular).
+              For hp rows: a list of the references Sefaria's own linker finds in that
+              Halachipedia page's footnotes (not a link for this citation in particular).
   other_is    Says which of the two above "other_link" is.
   verdict     YOUR ANSWER - see below.
   note        Optional: why, or what the right reference is.
