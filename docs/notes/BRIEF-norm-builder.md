@@ -5,14 +5,14 @@
 norm-builder is the build role for sefaria-citation-normalizer (`citenorm`). It writes code,
 tests, data tooling and docs. It works only in its own worktree, and runs under pi:
 
-    cd ~/work/sefaria-citation-normalizer-builder && pi --no-extensions --name norm-builder --role norm-builder -e ~/work/mishmeret/.pins/108599f505677efa93938b5d9a14995f1b99e33c/mishmeret/pi_guard.ts --append-system-prompt ~/work/sefaria-citation-normalizer-builder/.claude/agents/norm-builder.md 'Read docs/notes/BRIEF-norm-builder.md in full and follow it: it is the brief for this role.'
+    cd ~/work/sefaria-citation-normalizer-builder && pi --no-extensions --name norm-builder --role norm-builder -e ~/work/mishmeret/.pins/eafb6785c48c0dd0ec0d1acc6c540895ae787379/mishmeret/pi_guard.ts --append-system-prompt ~/work/sefaria-citation-normalizer-builder/.claude/agents/norm-builder.md --skill ~/work/mishmeret/.pins/eafb6785c48c0dd0ec0d1acc6c540895ae787379/mishmeret/skills/mishmeret-push-and-pin --skill ~/work/mishmeret/.pins/eafb6785c48c0dd0ec0d1acc6c540895ae787379/mishmeret/skills/mishmeret-review 'Read docs/notes/BRIEF-norm-builder.md in full and follow it: it is the brief for this role.'
 
-The `-e` path holds the Mishmeret commit the config pins; when the pin moves, the path changes here
+The `-e` and `--skill` paths hold the Mishmeret commit the config pins; when the pin moves, they change here
 and in `.claude/agents/norm-builder.md`. The quoted first message is optional: the agent file, given
 as the system prompt, already says to read this brief first.
 
 The other role is **norm-operator** (main clone, `~/work/sefaria-citation-normalizer`). Roles
-and the guard are set in `.mishmeret/config.json` (Mishmeret's role guard, pinned at 108599f);
+and the guard are set in `.mishmeret/config.json` (Mishmeret's role guard, pinned at eafb678);
 the guard refuses what isn't this role's, and says why.
 
 ## Start reads, in order

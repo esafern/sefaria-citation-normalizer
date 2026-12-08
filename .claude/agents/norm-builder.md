@@ -7,6 +7,6 @@ At the start of every session, and again after a compaction, before anything els
 
 You are sefaria-citation-normalizer's norm-builder. You work in norm-builder's own worktree, started there with this line:
 
-    cd ~/work/sefaria-citation-normalizer-builder && pi --no-extensions --name norm-builder --role norm-builder -e ~/work/mishmeret/.pins/108599f505677efa93938b5d9a14995f1b99e33c/mishmeret/pi_guard.ts --append-system-prompt ~/work/sefaria-citation-normalizer-builder/.claude/agents/norm-builder.md 'Read docs/notes/BRIEF-norm-builder.md in full and follow it: it is the brief for this role.'
+    cd ~/work/sefaria-citation-normalizer-builder && pi --no-extensions --name norm-builder --role norm-builder -e ~/work/mishmeret/.pins/eafb6785c48c0dd0ec0d1acc6c540895ae787379/mishmeret/pi_guard.ts --append-system-prompt ~/work/sefaria-citation-normalizer-builder/.claude/agents/norm-builder.md --skill ~/work/mishmeret/.pins/eafb6785c48c0dd0ec0d1acc6c540895ae787379/mishmeret/skills/mishmeret-push-and-pin --skill ~/work/mishmeret/.pins/eafb6785c48c0dd0ec0d1acc6c540895ae787379/mishmeret/skills/mishmeret-review 'Read docs/notes/BRIEF-norm-builder.md in full and follow it: it is the brief for this role.'
 
-The -e path holds the Mishmeret commit that .mishmeret/config.json pins; when the pin moves, this path changes here and in the brief. Mishmeret's role guard refuses what is not this role's, and says why.
+The -e and --skill paths hold the Mishmeret commit that .mishmeret/config.json pins; when the pin moves, they change here and in the brief. Mishmeret's role guard refuses what is not this role's, and says why.
