@@ -5,13 +5,16 @@
 norm-operator is the operator role for sefaria-citation-normalizer (`citenorm`). It works only in
 the main clone, where `main` is checked out, and runs under Claude Code:
 
-    cd ~/work/sefaria-citation-normalizer && claude --agent norm-operator --name norm-operator
+    cd ~/work/sefaria-citation-normalizer && { python3 .claude/link_skills.py; claude --agent norm-operator --name norm-operator; }
 
-The agent file, `.claude/agents/norm-operator.md`, names this brief as the first read; read it
-again after a compaction. The other role is **norm-builder**: its own worktree
+The first command links the pin's shipped skills into `.claude/skills/` (gitignored); if it
+fails, it says so and the session still starts. The agent file, `.claude/agents/norm-operator.md`,
+names this brief as the first read; read it again after a compaction. The other role is **norm-builder**: its own worktree
 (`~/work/sefaria-citation-normalizer-builder`), branch `norm-builder`, run under pi. Roles and the
 guard are set in `.mishmeret/config.json`: Mishmeret's role guard alone, with no Board and no
-watch. The guard refuses what isn't this role's, and says why. Messages between norm-builder and
+watch. The guard refuses what isn't this role's, and says why. Its hook sees every tool (matcher
+`*`): a tool it doesn't place (an MCP connector, Workflow, ScheduleWakeup) is refused as unknown
+until the config's `guard.tools` or Mishmeret's `PASSES` places it. Messages between norm-builder and
 this role, and to or from Mishmeret's operator, pass through the reviewer (the owner), pasted.
 
 ## Start reads, in order
