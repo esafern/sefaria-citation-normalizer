@@ -5,9 +5,12 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 ## Main and pushes
 
 - Pushed through 7d8c0a7 (the pin move and this file), 2026-12-08.
-- Not pushed: this file's commit, which adds the Board (config, stand-ins, the brief).
+- Not pushed: a8a9da6, which adds the Board (config, stand-ins, the brief), and this file's
+  commit after it.
 - norm-builder has merged `main` through 7d8c0a7 and taken eafb678's start line (4f60363,
-  3133ce6); its branch is four commits past `main`, with no merge request yet.
+  3133ce6). Its merge request for 1246d52 (five commits past e5c18cc, pasted 2026-12-08) did not
+  merge: no fast-forward, since `main` gained a8a9da6. It is asked to merge `main` and send the
+  request again on the Board. Its issue draft was read for the public repo: fine.
 
 ## Tags
 
@@ -29,9 +32,9 @@ Checked in a worktree: the config loads under eafb678 (rc 0); `inbox --role norm
 
 ## Waiting on the reviewer
 
-- The push of `main` (this commit).
-- norm-builder: merge `main` again for the Board, and say in its brief that it reads its inbox at
-  its start and on "inbox" (the message on the clipboard; the Board can't reach it before the merge).
+- The push of `main`: with norm-builder's merge, or alone if the reviewer wants it sooner.
+- norm-builder: merge `main` for the Board, put the Board in its brief, send its merge request
+  again on the Board (the message pasted by the reviewer; the Board can't reach it before the merge).
 
 ## Resume
 
