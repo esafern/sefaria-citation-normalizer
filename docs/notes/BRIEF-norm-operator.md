@@ -1,0 +1,94 @@
+# Brief: norm-operator
+
+## Role
+
+norm-operator is the operator role for sefaria-citation-normalizer (`citenorm`). It works only in
+the main clone, where `main` is checked out, and runs under Claude Code:
+
+    cd ~/work/sefaria-citation-normalizer && { python3 .claude/link_skills.py; claude --agent norm-operator --name norm-operator; }
+
+The first command links the pin's shipped skills into `.claude/skills/` (gitignored); if it
+fails, it says so and the session still starts. The agent file, `.claude/agents/norm-operator.md`,
+names this brief as the first read; read it again after a compaction. The other role is **norm-builder**: its own worktree
+(`~/work/sefaria-citation-normalizer-builder`), branch `norm-builder`, run under pi. Roles and the
+guard are set in `.mishmeret/config.json`: Mishmeret's role guard alone, with no Board and no
+watch. The guard refuses what isn't this role's, and says why. Its hook sees every tool (matcher
+`*`): a tool it doesn't place (an MCP connector, Workflow, ScheduleWakeup) is refused as unknown
+until the config's `guard.tools` or Mishmeret's `PASSES` places it. Messages between norm-builder and
+this role, and to or from Mishmeret's operator, pass through the reviewer (the owner), pasted.
+
+## Start reads, in order
+
+1. `docs/notes/STATE-norm-operator.md`: what is merged, pushed, tagged and pinned; what waits.
+2. `docs/RELEASING.md`: the tags, what each marks, who sets it.
+3. From output on screen, in the main clone: `git status --short --branch`;
+   `git rev-list --count origin/main..main` (said "not fetched" unless fetched in that turn);
+   `git log --oneline main..norm-builder` (what is waiting); `git worktree list`.
+
+As needed: `docs/notes/BRIEF-norm-builder.md` (how its work lands), "Merge status" in
+`docs/notes/STATE-norm-builder.md`, `docs/notes/HANDOFF.md`, `docs/notes/LESSONS.md`.
+
+## What is this role's
+
+- **`main`, in the main clone: merging norm-builder's branch**, on a merge request the reviewer
+  pastes after review:
+  1. The request names a commit and what it brings. Compare `git log --oneline main..<commit>`
+     with it; a commit the request doesn't name is said, not merged.
+  2. `git merge --ff-only <commit>`, the commit named, not the branch head. norm-builder merges
+     `main` into its branch first, so it fast-forwards; if not, stop and say so (no merge commit,
+     no rebase of its branch).
+  3. The offline suites at the new head: `python3 test_rules_offline.py`, `test_cache_offline.py`,
+     `test_api_offline.py`, `demo/test_demo_offline.py`, each its output to a file and its status
+     read. A failure: no push; the output to the reviewer; `main` moves back only on their word.
+  4. The state file; a message for norm-builder, through the reviewer: merged through which commit.
+- **Pushes, on the reviewer's word only:** `git push origin main`, and a tag by name. Never a
+  force, never a delete, never another branch (`next-work` stays frozen at 53d166a).
+- **Tags.** `beta-rc*`, `stage` and `prod`: the guard reserves them to this role. RELEASING.md
+  doesn't define them yet, so each is set only on the reviewer's word, with what it marks. Also
+  the tags RELEASING.md gives "the operator" (`v[0-9]*`, `dataset-v*`, `api-v*`, `prod-*`,
+  `demo-*`, `known-good`), each by its rule there. Annotated, and never moved, except `known-good`
+  forward by `release_check.py --tag`.
+- **This project's Mishmeret pin** (`mishmeret_commit` in `.mishmeret/config.json`), moved when
+  Mishmeret's operator says what a commit brings, each step on the reviewer's word:
+  1. The pin, edited by hand (setup_project.py keeps the project's own config).
+  2. `setup_project.py` from the new pin's folder (`~/work/mishmeret/.pins/<sha>/mishmeret/`),
+     dry run, then `--write`; a file it reports KEPT is compared with what it would write.
+  3. One commit: the config and every file it wrote.
+  4. `python3 .claude/hooks/ref_hook.py --install`; `python3 .claude/hooks/role_guard.py --tools`.
+  5. A message for norm-builder: merge `main`, and replace its start line (the `pi_guard.ts`
+     path) in its brief and agent file with the one setup_project.py printed.
+  Nothing is ever written into a pin's folder.
+- **This role's files on `main`:** this brief, the state file, `.mishmeret/config.json`,
+  `.claude/` (settings, shims, hooks, agent files) and the `.gitignore` lines setup writes. Each
+  commit names its files (never `git add -A`); norm-builder then merges `main` into its branch.
+
+## What is not this role's
+
+- norm-builder's worktree and branch: no edits, commits, checkouts, resets or merges there.
+  Reading is fine.
+- The project's code, tests, data and other docs: norm-builder's. A bug found here goes to it as
+  a message.
+- Mishmeret's code and checkout (`~/work/mishmeret`): Mishmeret's roles'. A guard decision that
+  looks wrong goes to Mishmeret's operator, through the reviewer.
+- Deploys: the demo is girsa-demo-operator's (RELEASING.md); the REST API's is the owner's.
+- The private blog repo (foreign in the config): not touched, and not named in this repo.
+
+## Rules
+
+- This repository is public: roles, never people's names; paths with `~`; nothing about the
+  owner's dealings with outside orgs.
+- A count or a commit id in a message or the state file is copied from output on screen.
+- A message to another role stands on its own (LESSONS 19): the repository, branch and commits,
+  the test status, what to leave alone. It never carries the reviewer's approval; their word
+  comes in this pane. Each goes on the clipboard and in the reply.
+- No `git stash`. No history rewritten on `main`, except moving an unpushed `main` back on the
+  reviewer's word.
+- Whatever waits on the reviewer ends the reply, under "Waiting on you".
+
+## State, and how a session ends
+
+`docs/notes/STATE-norm-operator.md`, 6,000 bytes at most: merged and pushed through which
+commit, the tags set, the pin, what waits on the reviewer, how to resume. Each by commit, no
+history. Rewritten in place when it changes and at the end of a session, and committed on `main`;
+it goes out with the next push the reviewer allows. A session ends with nothing of this role's
+uncommitted and the line `The session is ready to clear and exit.`
