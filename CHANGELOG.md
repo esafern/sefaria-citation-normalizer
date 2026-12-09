@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Resolver: answers are checked against the text's structure on Sefaria (`/api/shape` and the
+  index, once per work; Sefaria's text API confirms "no text"). Left unlinked now: a place with no
+  text (`Ber 2.25` -> Mishnah Berakhot 2:25), a chapter read as a daf (`Yoma Chapter 2`), one of
+  two like-numbered parts (`Chaye Adam 67:8`), the first part when a later one is named
+  (`Likutei Moharan II:5`). On the 7,250 web citations not in Sefaria's form: wrong 94 -> 65.
+
 ## 0.2.0 (2026-12-01)
 
 On the 7,250 web citations not in Sefaria's own form: correct 2,688 -> 2,776, unlinked 2,516 ->

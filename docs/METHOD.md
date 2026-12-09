@@ -39,6 +39,17 @@ became an explicit check. A suggestion is rejected if it:
   `Kilayim` is not `Kelim`): spellings are compared by Hebrew transliteration rules, not by
   string similarity
 
+An answer Sefaria accepts as a reference is also checked against the text's structure (its
+`/api/shape` and index, once per work). It is rejected if it:
+
+- **points where there is no text** (`Ber 2.25` is not *Mishnah Berakhot 2:25*: that chapter has
+  8 mishnayot; confirmed with Sefaria's text API, since some works number paragraphs straight
+  through a book)
+- **reads a chapter as a daf** (`Yoma Chapter 2` is not *Yoma 2*)
+- **picks one of two like-numbered parts** (`Chaye Adam 67:8`: the first part, or *Shabbat and
+  Festivals*, which is larger and has a 67:8 too?), or the first part when the citation names a
+  later one (`Likutei Moharan II:5`)
+
 Canonicalizing may change spelling and casing, never meaning. When the text doesn't make the
 choice (`Shmuel 23:8`: I or II Samuel?), the citation stays unlinked.
 

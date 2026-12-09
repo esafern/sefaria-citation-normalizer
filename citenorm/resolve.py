@@ -1068,6 +1068,210 @@ def _guessed_something(citation, url):
     return _guess_reason(citation, url) is not None
 
 
+# --------------------------------------------------------------------------
+# Checks against the text's structure on Sefaria (2026-12-08, from the mislink review): an answer
+# Sefaria accepts as a reference may still point where there is no text, or at one part of a work
+# with two parts numbered alike. Sefaria's /api/shape (how many segments each section holds) and
+# the index's schema decide; both are asked once per work. Pure functions take the fetched data,
+# so they are tested offline; _structure_reason fetches it.
+
+_CHAPTER_WORD = re.compile(r"\b(?:chapter|chap\.|ch\.|perek|pereq)\s*\d", re.I)
+# a numbered later part ("Part II", "Likutei Moharan Tinyana"): the unnamed default is part I
+_NUMBERED_PART = re.compile(r"^(?:Part|Volume|Vol\.|Chelek|Helek|Book)\s+(?:[IVX]+|\d+)$|\bTin(?:y)?ana\b", re.I)
+# a citation that names a later part: "Likutei Moharan II:25", "Part 2", "Tinyana 7"
+_LATER_PART = re.compile(r"(?<![A-Za-z])(?:II|III|IV)(?![A-Za-z])|\btin(?:y)?ana\b|"
+                         r"\b(?:part|vol(?:ume)?|chelek|helek)\.?\s*(?:[2-9]|ii|iii|iv|bet|beis)\b", re.I)
+
+
+def _url_title_sections(url):
+    """'https://www.sefaria.org/Berakhot.11a.13-14' -> ('Berakhot', ['11a', '13'])
+    (the start of a range only)."""
+    path = urllib.parse.unquote(url.split("sefaria.org/", 1)[-1]).split("?", 1)[0]
+    parts = re.split(r"\.(?=\d)", path, maxsplit=1)
+    title = parts[0]
+    secs = parts[1].split("-", 1)[0].split(".") if len(parts) > 1 else []
+    return title, [s for s in secs if s]
+
+
+def _no_text_reason(url, shape, talmud=False):
+    """Why `url` points where `shape` (one entry of /api/shape) has no text, or None.
+    talmud: the first number is a daf (shape counts amudim: 1a, 1b, 2a, ...)."""
+    _, secs = _url_title_sections(url)
+    if not secs or not isinstance(shape, dict) or shape.get("isComplex"):
+        return None
+    cur = shape.get("chapters")
+    if cur is None:
+        return None
+    first = secs[0]
+    m = re.fullmatch(r"(\d+)([ab]?)", first)
+    if not m:
+        return None
+    if talmud or m.group(2):
+        if not isinstance(cur, list):
+            return None
+        daf = int(m.group(1))
+        amudim = [2 * daf - 2 + (m.group(2) == "b")] if m.group(2) else [2 * daf - 2, 2 * daf - 1]
+        if daf < 1 or all(i >= len(cur) or not cur[i] for i in amudim):
+            return f"Sefaria has no text at daf {first}"
+        if len(amudim) > 1:
+            return None         # a whole daf: the segment numbers below belong to one amud
+        cur = cur[amudim[0]]
+        shown, rest = [first], secs[1:]
+    else:
+        shown, rest = [], secs
+    for s in rest:
+        if not s.isdigit():
+            return None
+        n = int(s)
+        shown.append(s)
+        if isinstance(cur, list):
+            if n < 1 or n > len(cur) or not cur[n - 1]:
+                return f"Sefaria has no text at {':'.join(shown)}"
+            cur = cur[n - 1]
+        elif isinstance(cur, int):
+            if n < 1 or n > cur:
+                return f"Sefaria has no text at {':'.join(shown)}"
+            cur = None
+        else:
+            return None
+    return None
+
+
+def _part_reason(citation, url, schema, sibling_shape=lambda name: None, default_length=None):
+    """The answer is a work's unnamed default part, but another part numbered the same way, and
+    at least as large (as many sections), has the same place: "Chaye Adam 67:8"
+    (Chayei Adam has 69 klalim, its Shabbat and Festivals 155, with a 67:8 too; a Shabbat page
+    meant that one). A smaller part (Pesikta Rabbati's Supplement A: 4 sections against 47;
+    Sippurei Maasiyot's Additional Tales: 7 against 13) or a part that lacks the place leaves the
+    default as the work. A later part that is only
+    numbered (Likutei Moharan, Part II) leaves the default as part I, unless the citation names
+    the later part ("II:25").
+    sibling_shape(name): that part's /api/shape entry, or None if unknown (then it doesn't count)."""
+    if not isinstance(schema, dict):
+        return None
+    nodes = schema.get("nodes") or []
+    default = next((n for n in nodes if n.get("default")), None)
+    if not default:
+        return None
+
+    def name(n):
+        return next((t["text"] for t in n.get("titles", []) if t.get("primary") and t.get("lang") == "en"),
+                    n.get("key", ""))
+    alike = [n for n in nodes if n is not default and n.get("depth") == default.get("depth")
+             and n.get("addressTypes") == default.get("addressTypes")]
+    named = [name(n) for n in alike if name(n) and not _NUMBERED_PART.search(name(n))]
+
+    def has_place(nm):
+        sh = sibling_shape(nm)
+        if not isinstance(sh, dict) or _no_text_reason(url, sh) is not None:
+            return False
+        n = sh.get("length")
+        return not default_length or (isinstance(n, int) and n >= default_length)
+    named = [nm for nm in named if has_place(nm)]
+    if named:
+        return (f"the work has another part numbered the same way ({named[0]}); "
+                f"the citation doesn't say which")
+    numbered = [name(n) for n in alike]
+    if numbered and _LATER_PART.search(re.split(r"\d", citation, maxsplit=1)[0] + " "):
+        return f"the citation names a later part ({numbered[0]}); the answer is the first"
+    return None
+
+
+def _chapter_daf_reason(citation, schema):
+    """"Yoma Chapter 2" read as daf 2: the Talmud is numbered by daf, the citation gives a
+    chapter (the writer meant the Mishnah's or the Gemara's chapter)."""
+    if (isinstance(schema, dict) and (schema.get("addressTypes") or [None])[0] == "Talmud"
+            and _CHAPTER_WORD.search(citation)
+            and not re.search(r"\d\s*[ab]\b|\bdaf\b|\bamud\b", citation, re.I)):
+        return "the Talmud is numbered by daf, and the citation gives a chapter"
+    return None
+
+
+def _fetch_or_none(path, polite=0.2):
+    """_get_json, but an answer Sefaria refuses (4xx, or a 500 while it otherwise answers) is
+    None: the structure check then has nothing to say. An outage raises ResolverUnavailable."""
+    try:
+        d = _get_json(path)
+        _pause(polite)
+    except urllib.error.HTTPError as e:
+        _pause(polite)
+        if 400 <= e.code < 500 or (e.code == 500 and _sefaria_up()):
+            return None
+        raise ResolverUnavailable(str(e)) from e
+    except Exception as e:
+        raise ResolverUnavailable(str(e)) from e
+    return None if isinstance(d, dict) and d.get("error") else d
+
+
+def _structure_reason(citation, url, polite=0.2):
+    """Why the answer's place in the text's structure is wrong (see above), or None."""
+    title, secs = _url_title_sections(url)
+    if not secs:
+        return None
+    shape = _fetch_or_none("/api/shape/" + urllib.parse.quote(title, safe=",_'"), polite)
+    shape = shape[0] if isinstance(shape, list) and shape else None
+    if not isinstance(shape, dict):
+        return None
+    schema = None
+    book = shape.get("book")
+    if book and book == shape.get("title"):          # the whole work, or its default part
+        raw = _fetch_or_none("/api/v2/raw/index/" + urllib.parse.quote(book.replace(" ", "_"), safe=",_'"), polite)
+        schema = raw.get("schema") if isinstance(raw, dict) else None
+    talmud = isinstance(schema, dict) and (schema.get("addressTypes") or [None])[0] == "Talmud"
+
+    def sibling_shape(name):
+        sh = _fetch_or_none("/api/shape/" + urllib.parse.quote(f"{book}, {name}".replace(" ", "_"), safe=",_'"),
+                            polite)
+        return sh[0] if isinstance(sh, list) and sh and isinstance(sh[0], dict) else None
+    why = _chapter_daf_reason(citation, schema) or _part_reason(citation, url, schema, sibling_shape,
+                                                                  shape.get("length"))
+    if why:
+        return why
+    why = _no_text_reason(url, shape, talmud=talmud)
+    # The shape is a screen: some works number segments straight through a book (the Zohar's
+    # paragraphs), so its per-chapter counts don't fit. Sefaria's text API has the last word.
+    if why and _has_text(url, polite):
+        return None
+    return why
+
+
+def _has_text(url, polite=0.2):
+    """Does Sefaria's text API return text for the answer's reference? Remembered in the memo
+    as a yes/no only (the full answer is large). An outage raises ResolverUnavailable."""
+    global _API_MEMO_DIRTY, _LAST_FETCH_WAS_NETWORK
+    ref = urllib.parse.unquote(url.split("sefaria.org/", 1)[-1]).split("?", 1)[0]
+    path = "/api/v3/texts/" + urllib.parse.quote(ref, safe=",_'.:-") + "?return_format=text_only"
+    key = path + "#has_text"
+    memo = _api_memo()
+    if memo is not None and key in memo:
+        _LAST_FETCH_WAS_NETWORK = False
+        return memo[key]
+    _LAST_FETCH_WAS_NETWORK = True
+    req = urllib.request.Request(BASE + path, headers={"User-Agent": USER_AGENT})
+    try:
+        d = json.loads(urllib.request.urlopen(req, timeout=30).read())
+    except urllib.error.HTTPError as e:
+        if 400 <= e.code < 500:
+            try:
+                d = json.loads(e.read())
+            except ValueError:
+                d = {"error": f"HTTP {e.code}"}
+        elif e.code == 500 and _sefaria_up():
+            d = {"error": "HTTP 500"}
+        else:
+            raise ResolverUnavailable(str(e)) from e
+    except Exception as e:
+        raise ResolverUnavailable(str(e)) from e
+    finally:
+        _pause(polite)
+    # only Sefaria's own "We have no text for ..." counts; any other error leaves the answer be
+    ok = not (isinstance(d, dict) and "no text" in str(d.get("error", "")).lower())
+    if memo is not None:
+        memo[key] = ok
+        _API_MEMO_DIRTY = True
+    return ok
+
+
 CONVENTIONS = ("common", "strict")
 
 _BARE_SECTION = re.compile(
@@ -1193,6 +1397,8 @@ def _resolve_common(citation, cache=None, online=True, polite=0.2):
                   reason="ambiguous Hilchot")
             url = None
         why = _guess_reason(citation, url) if url else None
+        if url and not why:
+            why = _structure_reason(citation, url, polite)
         if why:
             _note("rejected", f"{_short(url)}: rejected, {why}", reason=why)
             url = None

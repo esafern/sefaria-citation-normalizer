@@ -232,6 +232,69 @@ CONVENTION = [
     ('B"M 59b', "https://www.sefaria.org/Bava_Metzia.59b", None),
     ("Berakhot 9a", "https://www.sefaria.org/Berakhot.9a", None),
 ]
+# Structure checks (resolve._no_text_reason, _part_reason, _chapter_daf_reason), from the
+# 2026-12-02 mislink review; shapes and schemas cut down from Sefaria's answers of 2026-12-08
+_SHAPE_MB = {"title": "Mishnah Berakhot", "book": "Mishnah Berakhot", "chapters": [5, 8, 6, 7, 5, 8, 5, 8, 5]}
+_SHAPE_TANCHUMA = {"title": "Midrash Tanchuma, Vaetchanan", "book": "Midrash Tanchuma", "chapters": [1, 1, 1, 1, 1, 1]}
+_SHAPE_BEKHOROT = {"title": "Bekhorot", "book": "Bekhorot", "chapters": [0, 0, 12, 22, 19]}
+_SHAPE_LM = {"title": "Likutei Moharan", "book": "Likutei Moharan",
+             "chapters": [[3, 11, 4], [4, 2, 3, 5, 3, 2, 4, 15, 7]]}
+NO_TEXT = [
+    ("https://www.sefaria.org/Mishnah_Berakhot.2.25", _SHAPE_MB, False, "Sefaria has no text at 2:25"),
+    ("https://www.sefaria.org/Mishnah_Berakhot.2.8", _SHAPE_MB, False, None),
+    ("https://www.sefaria.org/Mishnah_Berakhot.2.4-25", _SHAPE_MB, False, None),   # the start decides
+    ("https://www.sefaria.org/Midrash_Tanchuma,_Vaetchanan.2.2", _SHAPE_TANCHUMA, False, "Sefaria has no text at 2:2"),
+    ("https://www.sefaria.org/Bekhorot.1", _SHAPE_BEKHOROT, True, "Sefaria has no text at daf 1"),
+    ("https://www.sefaria.org/Bekhorot.2", _SHAPE_BEKHOROT, True, None),
+    ("https://www.sefaria.org/Bekhorot.2b.22", _SHAPE_BEKHOROT, True, None),
+    ("https://www.sefaria.org/Bekhorot.2b.23", _SHAPE_BEKHOROT, True, "Sefaria has no text at 2b:23"),
+    ("https://www.sefaria.org/Likutei_Moharan.2.25", _SHAPE_LM, False, "Sefaria has no text at 2:25"),
+    ("https://www.sefaria.org/Likutei_Moharan.2.8.15", _SHAPE_LM, False, None),
+    ("https://www.sefaria.org/Likutei_Moharan.1.3.5", _SHAPE_LM, False, "Sefaria has no text at 1:3:5"),
+    ("https://www.sefaria.org/Mishnah_Berakhot.2.25", {"isComplex": True, "chapters": []}, False, None),
+]
+
+
+def _node(title, depth, types, default=False):
+    n = {"titles": [{"lang": "en", "text": title, "primary": True}], "depth": depth, "addressTypes": types}
+    if default:
+        n = {"default": True, "key": "default", "depth": depth, "addressTypes": types}
+    return n
+
+
+_SCHEMA_CA = {"nodes": [_node("Author's Introduction", 1, ["Integer"]), _node("", 2, ["Integer", "Siman"], True),
+                        _node("Shabbat and Festivals", 2, ["Integer", "Siman"])]}
+_SCHEMA_LM = {"nodes": [_node("Introduction", 1, ["Integer"]), _node("", 3, ["Integer"] * 3, True),
+                        _node("Part II", 3, ["Integer"] * 3), _node("Additions from Manuscript", 2, ["Integer"] * 2)]}
+_SCHEMA_MESILAT = {"nodes": [_node("Introduction", 1, ["Integer"]), _node("", 2, ["Chapter", "Integer"], True)]}
+_SCHEMA_PR = {"nodes": [_node("", 2, ["Integer", "Section"], True), _node("Supplement A", 2, ["Integer", "Section"]),
+                        _node("Supplement B", 1, ["Integer"])]}
+# sibling shapes: Chayei Adam's Shabbat and Festivals (155 klalim; the default has 69), Pesikta
+# Rabbati's Supplement A (4 sections; the default has 47)
+_SIBLINGS = {"Shabbat and Festivals": {"length": 155, "chapters": [12, 9, 27, 5, 23] + [8] * 150},
+             "Supplement A": {"length": 4, "chapters": [5, 12, 7, 8]}}
+# (raw, url, schema, default part's length, rejected?)
+PART = [
+    ("Chaye Adam 67:8", "https://www.sefaria.org/Chayyei_Adam.67.8", _SCHEMA_CA, 69, True),
+    ("Nishmas Adam 20:2", "https://www.sefaria.org/Nishmat_Adam.20.2", _SCHEMA_CA, 68, True),
+    ("Chaye Adam 67:9", "https://www.sefaria.org/Chayyei_Adam.67.9", _SCHEMA_CA, 69, False),   # Shabbat 67 has 8
+    ("Chaye Adam 67:8", "https://www.sefaria.org/Chayyei_Adam.67.8", _SCHEMA_CA, 200, False),  # a smaller sibling
+    ("Pesikta Rabbati 3:1", "https://www.sefaria.org/Pesikta_Rabbati.3.1", _SCHEMA_PR, 47, False),
+    ("Likutei Moharan 2:6", "https://www.sefaria.org/Likutei_Moharan.2.6", _SCHEMA_LM, 286, False),
+    ("Likutei Moharan II:5", "https://www.sefaria.org/Likutei_Moharan.2.5", _SCHEMA_LM, 286, True),
+    ("Likutei Moharan Tinyana 5", "https://www.sefaria.org/Likutei_Moharan.5", _SCHEMA_LM, 286, True),
+    ("Mesilat Yesharim 3", "https://www.sefaria.org/Mesilat_Yesharim.3", _SCHEMA_MESILAT, 27, False),
+    ("Genesis 1:1", "https://www.sefaria.org/Genesis.1.1", {"depth": 2, "addressTypes": ["Perek", "Pasuk"]}, 50, False),
+]
+_SCHEMA_TALMUD = {"depth": 2, "addressTypes": ["Talmud", "Integer"]}
+CHAPTER_DAF = [
+    ("Yoma Chapter 2", _SCHEMA_TALMUD, True),
+    ("Bava Kama Chapter 8", _SCHEMA_TALMUD, True),
+    ("Shabbos perek 2", _SCHEMA_TALMUD, True),
+    ("Berakhot chapter 1, 2a", _SCHEMA_TALMUD, False),
+    ("Yoma 2", _SCHEMA_TALMUD, False),
+    ("Mishnah Yoma Chapter 2", {"depth": 2, "addressTypes": ["Perek", "Mishnah"]}, False),
+]
 # --explain: the reasons given in plain words
 REASONS = [
     (_guard_reason, ("Kaf Hachaim Palagi", "Kaf HaChaim"), "drops 'Palagi'"),
@@ -286,6 +349,17 @@ def main():
     for raw, url, want in GUESSED:
         if _guessed_something(raw, url) != want:
             fails.append(f"GUESSED {raw!r} -> {url}: expected {want}")
+    from citenorm.resolve import _no_text_reason, _part_reason, _chapter_daf_reason
+    for url, shape, talmud, want in NO_TEXT:
+        got = _no_text_reason(url, shape, talmud=talmud)
+        if got != want:
+            fails.append(f"NO_TEXT {url}: expected {want!r}, got {got!r}")
+    for raw, url, schema, n, want in PART:
+        if bool(_part_reason(raw, url, schema, _SIBLINGS.get, n)) != want:
+            fails.append(f"PART {raw!r} -> {url}: expected {want}")
+    for raw, schema, want in CHAPTER_DAF:
+        if bool(_chapter_daf_reason(raw, schema)) != want:
+            fails.append(f"CHAPTER_DAF {raw!r}: expected {want}")
     for fn, args, want in REASONS:
         if fn(*args) != want:
             fails.append(f"REASON {fn.__name__}{args}: expected {want!r}, got {fn(*args)!r}")
@@ -302,7 +376,7 @@ def main():
             fails.append(f"SCORE {url} vs {label!r}: expected {want}")
     if _book_group("bereishis") != "genesis" or _book_group("shoftim") is not None:
         fails.append("BOOKS: bereishis->genesis, shoftim excluded")
-    total = len(GUARD) + len(MUST) + len(MUST_NOT) + len(ORDER) + len(GUESSED) + len(CONVENTION) + len(REASONS) + len(SCORE) + len(LAYER) + len(ALIAS_PART) + 1
+    total = len(GUARD) + len(MUST) + len(MUST_NOT) + len(ORDER) + len(GUESSED) + len(CONVENTION) + len(REASONS) + len(SCORE) + len(LAYER) + len(ALIAS_PART) + 1 + len(NO_TEXT) + len(PART) + len(CHAPTER_DAF)
     for f in fails:
         print("FAIL", f)
     print(f"{total - len(fails)}/{total} passed")

@@ -85,6 +85,10 @@ def api(path, timeout=15):
         if q == "Berachot 5a":
             return {"is_ref": True, "url": "Berakhot.5a", "ref": "Berakhot 5a"}
         return {"is_ref": False, "completions": [], "completion_objects": []}
+    if path == "/api/shape/Berakhot":
+        return [{"title": "Berakhot", "book": "Berakhot", "length": 126, "chapters": [0, 0] + [10] * 124}]
+    if path == "/api/v2/raw/index/Berakhot":
+        return {"title": "Berakhot", "schema": {"depth": 2, "addressTypes": ["Talmud", "Integer"]}}
     raise OSError("unexpected " + path)
 R._get_json = api
 r = R.explain("Berachos 5a", polite=0)
@@ -93,6 +97,39 @@ assert any(st["step"] == "matched" for st in r["steps"]), r["steps"]
 R._get_json = lambda path, timeout=15: (_ for _ in ()).throw(OSError("down"))
 r = R.explain("Berachos 5a", polite=0)
 assert r["outcome"] == "unavailable" and r["steps"][-1]["step"] == "error", r
+''',
+    "the structure check: no text is unlinked and cached; its outage is unavailable": r'''
+shape_up = {"v": True}
+def api(path, timeout=15):
+    if path == "/api/index/titles":
+        return FAKE
+    if path.startswith("/api/name/"):
+        q = __import__("urllib.parse").parse.unquote(path[len("/api/name/"):]).split("?")[0]
+        if q in ("Bekhorot 1", "Bekhorot 2a"):
+            return {"is_ref": True, "url": q.replace(" ", "."), "ref": q}
+        return {"is_ref": False, "completions": [], "completion_objects": []}
+    if path == "/api/shape/Bekhorot":
+        if not shape_up["v"]:
+            raise OSError("network down")
+        return [{"title": "Bekhorot", "book": "Bekhorot", "length": 121, "chapters": [0, 0, 12, 22]}]
+    if path == "/api/v2/raw/index/Bekhorot":
+        return {"title": "Bekhorot", "schema": {"depth": 2, "addressTypes": ["Talmud", "Integer"]}}
+    raise OSError("unexpected " + path)
+R._get_json = api
+has = {"n": 0}
+def has_text(url, polite=0.2):
+    has["n"] += 1
+    return False                     # Sefaria's text API: "We have no text for Bekhorot 1"
+R._has_text = has_text
+c = R.Cache(os.path.join(os.environ["CITENORM_CACHE"], "answers.json"))
+assert R.resolve("Bekhorot 1", cache=c, polite=0) is None and "Bekhorot 1" in c and has["n"] == 1
+assert R.resolve("Bekhorot 2a", cache=c, polite=0).endswith("Bekhorot.2a") and has["n"] == 1
+shape_up["v"] = False
+try:
+    R.resolve("Bekhorot 2a", cache=R.Cache(None), polite=0)
+    raise SystemExit("expected ResolverUnavailable")
+except R.ResolverUnavailable:
+    pass
 ''',
     "the API memo answers offline, never keeps a failure, and is off by default": r'''
 import importlib, io, urllib.request

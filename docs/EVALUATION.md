@@ -85,6 +85,22 @@ unresolved, none lost, clean rows unchanged. From bounded rules for works with t
 (Sefer HaChinukh, Sefer HaMitzvot parts, Midrash Rabbah by book, the Guide's parts, the Kitzur), a
 Shulchan Arukh siman past 427 read as Orach Chayim, and the Rema read as the Shulchan Arukh.
 
+**2026-12-08, structure checks (code bb036c6c1f against 24007191ac, development, whole set):**
+
+| | n | correct | coarser | finer | label noise | WRONG | unresolved |
+|---|---|---|---|---|---|---|---|
+| mangled | 7,250 | 2,871 | 1,756 | 11 | 252 | **65** (was 94) | 2,295 |
+| clean | 11,977 | 8,077 | 3,424 | 18 | 241 | 142 (was 183) | 75 |
+
+An answer pointing where Sefaria has no text, a chapter read as a daf, or one of two like-numbered
+parts is now left unlinked (METHOD.md). 70 WRONG answers became unlinked; so did 10 label-noise
+rows and 17 links the scorer counted right: 11 to places Sefaria's text API says have no text (the
+writer linked an empty page, as we did: `Tosefta Sotah 4:7`, `Seder Olam Rabba 2:2`, `Yoreh Deah
+195:20`), one bogus range (`Likutey Moharan III-17` -> Likutei Moharan 3-17), and 5 by the
+like-numbered-parts check (Chayei Adam, Nishmat Adam, Shivchei HaRan, whose second parts are as
+large as the first; it prevented 2 WRONG here and 2 in the Halachipedia review). The benchmark:
+WRONG 0; `Avot D'Rabbi Natan 7:17a` (finer before) is unlinked, as 7:17 has no text.
+
 ## Development and held-out numbers
 
 The resolver is improved by reading its failures on the sets above, so their numbers are

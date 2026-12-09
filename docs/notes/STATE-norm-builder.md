@@ -326,24 +326,27 @@ f0fd17dd6 (#4048, 2026-11-26); not in the newest production tag v7.19.0-prod.1 (
 issue to file (the draft, docs/upstream/issue-find-refs-unclosed-paren-500.md, says so); recheck
 `Ezekiel (7:13` after Sefaria's next release.
 
-**Structure checks (2026-12-08; the mislink review's resolver bugs; uncommitted until measured).**
+**Structure checks: measured and committed (2026-12-08; the mislink review's resolver bugs).**
 `resolve._structure_reason`, run on every answer after `_guess_reason`; it asks Sefaria's
 `/api/shape/<title>` and `/api/v2/raw/index/<book>` once per work (memoized) and rejects:
-- a place with no text (`Ber 2.25` -> Mishnah Berakhot 2:25, `Tanchuma Va'etchanan 2:2`,
-  `Bekhoroth 1` -> daf 1, `chayei adam 135`, `Likutei Moharan II:25` -> 2:25);
+- a place with no text (`Ber 2.25`, `Tanchuma Va'etchanan 2:2`, `Bekhoroth 1`, `chayei adam 135`,
+  `Likutei Moharan II:25`); the shape is only a screen, `/api/v3/texts` confirms (the Zohar numbers
+  paragraphs through the book, so its shape said "no text" for 30 right answers);
 - "Chapter N" / "perek N" read as daf N of a Talmud tractate (`Yoma Chapter 2`);
-- a work's unnamed default part when a sibling part is numbered alike and named by subject
-  (Chayei Adam / Nishmat Adam: Shabbat and Festivals); a sibling only numbered (Likutei Moharan,
-  Part II) leaves the default as part I unless the citation names the later part (`II:5`).
-Offline cases: NO_TEXT, PART, CHAPTER_DAF in test_rules_offline.py (222/222).
-Baseline at the code before it (24007191ac, commit 94825b4; scores in
-pipeline/web_pairs_raw/web_pairs_full_scored.24007191ac.json): mangled n=7,250: correct 2,876,
-coarser 1,759, finer 11, label noise 257, WRONG 94, unresolved 2,253; clean n=11,977: correct
-8,085, coarser 3,425, WRONG 183, unresolved 20.
-**Running now:** full development run of the new code (b1c36ed1b3), PID 29011 (caffeinate on it),
-log pipeline/web_pairs_raw/full_eval_b1c36ed1b3.log. When it ends: compare with the baseline pair by
-pair, read every lost correct link, then `benchmark.py --strict`; keep or drop each check by its
-numbers. Expected cost from the 5610c54585 scores: Chayei Adam's default part loses ~6 links the
-writers call correct to prevent ~4 WRONG (an owner decision, with the numbers).
+- a work's unnamed default part when a sibling part, named by subject, at least as large, has the
+  same place (Chayei Adam / Nishmat Adam: Shabbat and Festivals, 155 against 69; Shivchei HaRan);
+  a numbered sibling (Likutei Moharan, Part II) leaves the default as part I unless the citation
+  names the later part (`II:5`). The first try (any like-numbered sibling) cost 31 links
+  (Pesikta Rabbati's 4-section supplement, Shibbolei HaLeket's small parts): dropped.
+Development, whole set, bb036c6c1f vs 24007191ac: WRONG mangled 94 -> 65, clean 183 -> 142 (70 in
+all); lost 13 correct and 4 coarser: 11 links to pages with no text (the writer's too), 1 bogus
+range, 5 by the parts check (Chayei Adam 66:2, 3:12, 7/8, Nishmat Adam 68:1, Shivchei HaRan #7;
+it prevented 2 WRONG here and 2 in the Halachipedia review rows): **an owner decision** - keep the
+parts check, or drop it for Chayei Adam's convention. Benchmark: WRONG 0 (Avot D'Rabbi Natan 7:17a,
+finer, now unlinked: 7:17 has no text). Numbers in EVALUATION.md; METHOD.md and CHANGELOG updated.
+Scores: pipeline/web_pairs_raw/web_pairs_full_scored.{24007191ac,bb036c6c1f}.json.
 Not changed: `Ber N` -> Berakhot when Berakhot has that daf (`Ber 9`, `Ber 47`): the short_alias
 convention, the owner's (5 review rows meant Bereshit).
+Not done: recovering `Likutei Moharan II:25` as Part II 25 (now unlinked); the held-out set not
+rescored on this code.
+Stale above: "Next work" item 1's Yuma/Kiddusin spellings shipped in 0.2.0 (CHANGELOG).
