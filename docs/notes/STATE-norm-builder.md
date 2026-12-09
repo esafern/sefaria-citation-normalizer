@@ -3,8 +3,13 @@
 ## Merge status
 
 Merged into `main` and pushed through **256de1a** (the Board in the brief, 2026-12-08; Board message
-#2); `main` merged in at 67d55c0 (operator's state only); tag `dataset-v2` at a513266.
-Waiting: this note. Merge requests go on the Board.
+#2); `main` merged in at 77a1e58 (main at 978b48a, operator's state only); tag `dataset-v2` at a513266.
+Waiting, 94825b4..this commit (merge request sent on the Board 2026-12-09):
+- 94825b4, e331e42: STATE notes.
+- d81ada2: structure checks in the resolver (no text at the place, chapter read as daf,
+  like-numbered parts); WRONG mangled 94 -> 65; tests, EVALUATION, METHOD, CHANGELOG.
+- 77a1e58: `main` merged in.
+Merge requests go on the Board.
 
 ## Where things stand
 
