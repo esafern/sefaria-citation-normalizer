@@ -5,12 +5,14 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 ## Main and pushes
 
 - Pushed through 53a01e5 (2026-12-09, on the reviewer's word): the Board (a8a9da6) and
-  norm-builder's branch through 256de1a, merged on Board message #1 and the reviewer's word.
-  Offline suites passed at 256de1a (rules 197/197, cache 14/14, api, demo). Its issue draft was
-  read for the public repo.
-- Not pushed: this file's commits after 53a01e5 (this file only); they go out with the next push.
-- norm-builder's branch is at 94825b4 (its state note; `main` merged in at 67d55c0). No merge
-  request for it on the Board.
+  norm-builder's branch through 256de1a.
+- Merged, not pushed: norm-builder's branch through 877de2c (Board message #3, the reviewer's
+  word, 2026-12-09, `--ff-only`): d81ada2, the resolver's structure checks from the mislink
+  review, and its state notes. Offline suites passed at 877de2c: rules 225/225, cache 15/15, api,
+  demo, hp_review. Not a release; no tag. A push waits on the reviewer.
+- Also not pushed: this file's commits after 53a01e5 (this file only).
+- Open with the reviewer, per norm-builder: whether to keep the like-numbered-parts check for
+  Chayei Adam; dropping it would be a separate norm-builder commit.
 
 ## Tags
 
@@ -27,8 +29,8 @@ on this project's command record.
 
 Since a8a9da6: `~/work/norm-board`, port 8452; `.claude/board/board.py` and `board_server.py`.
 No page: the server's data call fails at eafb678 for a project with no sessions part (Mishmeret's
-builder has it); don't start it until the pin carries the fix. No watch. Message #1 (the merge
-request) done; the answer to norm-builder sent on the Board.
+builder has it); don't start it until the pin carries the fix. No watch. Merge requests #1 and
+#3 done; each answered on the Board.
 
 ## Open, the reviewer's
 
