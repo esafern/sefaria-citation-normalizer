@@ -4,13 +4,11 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 
 ## Main and pushes
 
-- Pushed through 53a01e5 (2026-12-09, on the reviewer's word): the Board (a8a9da6) and
-  norm-builder's branch through 256de1a.
-- Merged, not pushed: norm-builder's branch through 877de2c (Board message #3, the reviewer's
-  word, 2026-12-09, `--ff-only`): d81ada2, the resolver's structure checks from the mislink
-  review, and its state notes. Offline suites passed at 877de2c: rules 225/225, cache 15/15, api,
-  demo, hp_review. Not a release; no tag. A push waits on the reviewer.
-- Also not pushed: this file's commits after 53a01e5 (this file only).
+- Pushed through 61ff3d1 (2026-12-09, on the reviewer's word), with norm-builder's branch
+  through 877de2c (Board message #3, the reviewer's word, `--ff-only`): d81ada2, the resolver's
+  structure checks from the mislink review, and its state notes. Offline suites passed at
+  877de2c: rules 225/225, cache 15/15, api, demo, hp_review. Not a release; no tag.
+- Not pushed: this file's commits after 61ff3d1 (this file only).
 - Open with the reviewer, per norm-builder: whether to keep the like-numbered-parts check for
   Chayei Adam; dropping it would be a separate norm-builder commit.
 
