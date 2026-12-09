@@ -138,6 +138,65 @@ Exchange comments and Wikiquote, so it isn't directly comparable with the first 
 | Jastrow | 1,000 | 642 | 154 | 0 | 204 |
 | Sefaria linker | 1,000 | 785 | 24 | 1 | 190 |
 
+**Held-out scores, 2026-12-09** (code bb036c6c1f, the structure checks; same rows as 2026-12-02):
+
+| | n | correct | coarser | WRONG | unresolved |
+|---|---|---|---|---|---|
+| web, mangled | 382 | 197 (52%) | 72 (19%) | 1 (0.3%) | 105 (27%) |
+| web, clean | 296 | 225 | 61 | 1 | 4 |
+| Jastrow | 1,000 | 627 | 154 | 0 | 219 |
+| Sefaria linker | 1,000 | 777 | 24 | 1 | 198 |
+
+The 15 Jastrow and 8 linker links lost are the no-text check (counted by `rule_value.py`, below;
+the rows weren't read). On the development sample of the same sources, every such loss (25 of
+1,547 links) was a label that points where Sefaria has no text: Jastrow cites the Tosefta by
+Zuckermandel's halachot (`Tosef. Sot. XIV, 9`; Sefaria's Tosefta Sotah 14 has fewer), and the
+linker's own output has verses that don't exist (`Gen. 30:80`, `Ex. 27, 38`, `Kohelet 8:29`).
+
+## Which rules carry the weight, and do they generalize? (2026-12-09)
+
+`pipeline/rule_value.py` replays the resolver offline from the memo of Sefaria's answers and
+attributes each link to what found it first (the citation as written, a candidate rule in
+`citenorm/rules.py`, a Sefaria suggestion, the title list) and each final refusal to the answer it
+refused, scored against the label. First finder is not marginal value: without a rule, a later
+candidate might find the same link. WRONG includes writer-side label noise.
+
+**Overfitting, in short:** the wrong-link rate holds on held-out data (mangled 0.3% held-out vs 0.9%
+development; Jastrow 0 and linker 1 per 1,000), and held-out coverage is no worse (70% correct or
+coarser vs 64%). Where development fit shows is in the narrow rules made from development misses: at their
+development share, the 269 held-out mangled links would include ~8 from the spelling swaps, ~3-4
+each from the I/II-book markers, casing, and leading Hilchot, and ~1 from Sefer HaChinukh; each has
+0. Most of them have 0-1% WRONG on development, so the cost is upkeep, not mislinks. The held-out
+web set is small and in a different register (Stack Exchange comments, Wikiquote, Wiktionary), so
+its links come mostly from generic rules: two levels kept (31%), corpus prefixes and junk (20%), a
+Sefaria suggestion (15%), trimming to the first reference (13%).
+
+**Most links, development mangled (n=4,636 good links; WRONG rate):** a Sefaria suggestion 1,263
+(2.0%); the prefix/tail strip ("ArtScroll", "Masechet", trailing junk; listed by the comment above
+it, "a trailing Hebrew year") 1,171 (0%); the title list 395 (2.0%); an unclosed parenthesis 269
+(1.1%); Ashkenazi final -s for tav 243 (0.4%) and -os/-us endings 222 (0%); spelling swaps 133;
+Hebrew book names 120; Rambam sections 109. On Jastrow (held-out), Roman numerals: 538 of 781.
+
+**Riskiest rules (development WRONG rate):** trim to the first reference 81 good / 7 WRONG (8%);
+Shulchan Aruch section abbreviations 24/3 (11%); Wikipedia-style locators 40/3 (7%; held-out
+2/1); keep two levels 53/3 (5%); quoted Hebrew abbreviations 42/2; two bare numbers 1/1.
+
+**Refusals, WRONG prevented / good links lost (development mangled+clean; held-out):**
+
+| refusal | development | held-out |
+|---|---|---|
+| Sefaria has no text | 56 / 11 | 4 / 22 (labels to empty places, above) |
+| a Talmud side (a/b) the citation doesn't give | 13 / 0 | 0 / 0 |
+| a chapter read as a daf | 7 / 0 | 0 / 0 |
+| the numbers are the verse a midrash comments on ("to II, 15") | 0 / 0 | 11 / 3 |
+| "Hilchot X" also another work's | 7 / 4 | 0 / 0 |
+| like-numbered parts (Chayei Adam) | 5 / 5 | 0 / 2 |
+| a Shulchan Arukh section the citation doesn't name | **1 / 24** | 0 / 3 |
+
+The Shulchan Arukh section refusal (`Kaf HaHayim 92:8`) costs the most for the least: the
+section Sefaria fills in matched the label 27 times and missed once. It is a principle
+(don't choose what the text doesn't say), so dropping it is the owner's decision.
+
 ## Hebrew
 
 Citations in Hebrew script, labeled by Sefaria (its links in Radak's Sefer HaShorashim and Krupnik's

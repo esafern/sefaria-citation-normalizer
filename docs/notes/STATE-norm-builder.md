@@ -348,6 +348,18 @@ finer, now unlinked: 7:17 has no text). Numbers in EVALUATION.md; METHOD.md and 
 Scores: pipeline/web_pairs_raw/web_pairs_full_scored.{24007191ac,bb036c6c1f}.json.
 Not changed: `Ber N` -> Berakhot when Berakhot has that daf (`Ber 9`, `Ber 47`): the short_alias
 convention, the owner's (5 review rows meant Bereshit).
-Not done: recovering `Likutei Moharan II:25` as Part II 25 (now unlinked); the held-out set not
-rescored on this code.
+Not done: recovering `Likutei Moharan II:25` as Part II 25 (now unlinked).
+
+**Overfitting and rule value (2026-12-09; owner's question).** Held-out rescored at bb036c6c1f
+(EVALUATION.md): WRONG web mangled 2 -> 1, clean 4 -> 1; Jastrow -15 and linker -8 correct, all the
+no-text check - on the development sample of the same sources every such loss is a label to an empty
+place (Zuckermandel Tosefta numbers, linker verses like `Gen. 30:80`). `pipeline/rule_value.py`
+(new) attributes links and refusals offline; outputs in pipeline/rule_value/ (gitignored: they
+hold held-out rows). Findings in EVALUATION.md "Which rules carry the weight": WRONG rate generalizes;
+narrow development rules (spelling swaps, I/II markers, casing, leading Hilchot, Chinukh) fire 0
+times on held-out web where ~1-8 each were expected; riskiest rules: trim to first reference (8%
+WRONG), SA section abbreviations (11%), Wikipedia locators (7%). The Shulchan Arukh section refusal
+prevents 1 WRONG and loses 27 links: an owner decision.
+Ideas, not done: on no text at a segment, fall back to the chapter (coarser beats unlinked) -
+unsafe for `Ber 2.25` (writer meant Genesis 2:25), so measure first; tighten "trim to first ref".
 Stale above: "Next work" item 1's Yuma/Kiddusin spellings shipped in 0.2.0 (CHANGELOG).

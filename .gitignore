@@ -58,6 +58,8 @@ pipeline/sefaria_dump/
 
 # held-out set (rebuilt by pipeline/holdout.py build)
 pipeline/holdout/
+# per-row attributions, held-out rows included (rebuilt by pipeline/rule_value.py)
+pipeline/rule_value/
 pipeline/mislink_review.csv
 pipeline/hp_check/
 pipeline/linker_eval/
