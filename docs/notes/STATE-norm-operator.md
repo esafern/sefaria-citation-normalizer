@@ -55,7 +55,10 @@ merged; the review sheet's `other_link` on its Halachipedia rows is noted for la
 - At eafb678 the guard refuses `sed -i` on a tracked file but let a `python3` heredoc rewrite the
   same file. Reported to Mishmeret's operator through the reviewer, 2026-12-09; no answer yet.
   Use the Edit tool regardless.
+- Whether and when to move the pin to 03df5cf (see the pin notice; not pushed by Mishmeret yet).
+- The push of this file's commits after 61ff3d1.
 
 ## Resume
 
-Read the brief and the inbox; act on each open message.
+Read the brief and the inbox; act on each open message. Board #4-#6 wait for norm-builder to read
+them (the reviewer says "inbox" to it).
