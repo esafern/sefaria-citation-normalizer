@@ -21,6 +21,21 @@ yet"; each still waits on their word and what it marks.
 At eafb678 (55d94ed). The guard's hook matcher is `*`. Not measured: the newer guard's decisions
 on this project's command record.
 
+PIN NOTICE from Mishmeret's operator (relayed 2026-12-12): Mishmeret's main at 03df5cf, pinned at
+`~/work/mishmeret/.pins/03df5cf72b6a23d24b5c9f6a3e18ee2667c0c7e5`, not pushed. Nothing to act on;
+the move is the reviewer's call. A move to 03df5cf or later brings:
+- Two optional keys, `guard.sensitive_paths` (files no session of the project reads or writes)
+  and `guard.scripts` (a script given to named roles alone); Mishmeret's docs/REFERENCE.md, "The
+  project's secrets and its gated scripts". A key lands in the pin move's own commit, never before.
+- Mishmeret asks each project on this machine to list, at its pin move, the two paths another of
+  the owner's projects closes to its own roles (a credentials file of its own, and
+  `~/.claude.json`); the notice names both. With none listed, nothing changes here.
+- With `~/.claude.json` listed: every read of it is refused, and so are `claude mcp get` and
+  `add`/`add-json` with a header (`claude mcp list` passes); a listed path in a command's text
+  (`git commit -m`, a heredoc, a grep pattern) is refused too; the way round is a file
+  (`git commit -F`).
+- pi's reads go through the guard (from a running pi session's next start).
+
 ## Board
 
 Since a8a9da6: `~/work/norm-board`, port 8452; `.claude/board/board.py` and `board_server.py`.
