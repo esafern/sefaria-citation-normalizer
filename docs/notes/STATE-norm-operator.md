@@ -9,8 +9,6 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
   structure checks from the mislink review, and its state notes. Offline suites passed at
   877de2c: rules 225/225, cache 15/15, api, demo, hp_review. Not a release; no tag.
 - Not pushed: this file's commits after 61ff3d1 (this file only).
-- Open with the reviewer, per norm-builder: whether to keep the like-numbered-parts check for
-  Chayei Adam; dropping it would be a separate norm-builder commit.
 
 ## Tags
 
@@ -28,7 +26,9 @@ on this project's command record.
 Since a8a9da6: `~/work/norm-board`, port 8452; `.claude/board/board.py` and `board_server.py`.
 No page: the server's data call fails at eafb678 for a project with no sessions part (Mishmeret's
 builder has it); don't start it until the pin carries the fix. No watch. Merge requests #1 and
-#3 done; each answered on the Board.
+#3 done; each answered on the Board (#4, #5). #6 to norm-builder (2026-12-12): the reviewer's
+direction that rule tweaks wait unless one is a clear, large win; the Chayei Adam check stays as
+merged; the review sheet's `other_link` on its Halachipedia rows is noted for later.
 
 ## Open, the reviewer's
 
