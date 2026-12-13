@@ -360,6 +360,18 @@ narrow development rules (spelling swaps, I/II markers, casing, leading Hilchot,
 times on held-out web where ~1-8 each were expected; riskiest rules: trim to first reference (8%
 WRONG), SA section abbreviations (11%), Wikipedia locators (7%). The Shulchan Arukh section refusal
 prevents 1 WRONG and loses 27 links: an owner decision.
-Ideas, not done: on no text at a segment, fall back to the chapter (coarser beats unlinked) -
-unsafe for `Ber 2.25` (writer meant Genesis 2:25), so measure first; tighten "trim to first ref".
+
+**Rule tweaks deferred (owner, 2026-12-12, Board #6 and the owner's pane: diminishing returns;
+only a clear, large win; the priority is supporting Sefaria's developer).** Valued on development
+(mangled: 4,638 good links, 65 WRONG; clean: 142 WRONG), none is large:
+- tighten "trim to first ref": <= 7 WRONG prevented (0 on held-out), a few coarser lost;
+- drop the Shulchan Arukh section refusal: +27 links (0.6%), +1 WRONG, against a principle;
+- drop the Chayei Adam parts check: +5 links, +5 WRONG (+2 Halachipedia): net 0; stays (d81ada2);
+- `Ber N` strict: <= 3 WRONG prevented, 3 good lost;
+- no text at a segment -> its chapter: <= ~33 coarser links, unknown new WRONG (`Ber 2.25`);
+- Likutei Moharan Part II recovery: ~3 links; deleting unused narrow rules: upkeep only.
+- Not a rule: pipeline/mislink_review.py line 69 gives Halachipedia rows the page's first 8
+  references as other_link (operator, Board #6); matters only if that sheet is used.
+The only pools of a size that would matter are unresolved (2,295 mangled, 32%) and coarser (1,756);
+no proposed tweak reaches them.
 Stale above: "Next work" item 1's Yuma/Kiddusin spellings shipped in 0.2.0 (CHANGELOG).
