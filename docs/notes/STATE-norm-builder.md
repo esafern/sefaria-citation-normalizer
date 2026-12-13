@@ -3,9 +3,15 @@
 ## Merge status
 
 Merged into `main` and pushed through **877de2c** (structure checks, d81ada2; Board #3, answered
-in #4-#5, 2026-12-09; checked: `main` and `origin/main` contain it); `main` merged in at f891cbf
-(a fast-forward: operator's state only); tag `dataset-v2` at a513266.
-Waiting: this note. Merge requests go on the Board.
+in #4-#5, 2026-12-09; checked: `main` and `origin/main` contain it); `main` merged in at 64a9cf8
+(main at c392ca2, operator's state only); tag `dataset-v2` at a513266.
+Waiting, 8a5a97a..this commit (merge request sent on the Board 2026-12-13, the owner's word given
+in this pane):
+- 8a5a97a, 66e2b02: STATE notes (merge status; rule tweaks valued and deferred, Board #6).
+- 8ad6d30: pipeline/rule_value.py (offline attribution of links and refusals), held-out rescored at
+  bb036c6c1f; EVALUATION.md "Which rules carry the weight"; .gitignore pipeline/rule_value/.
+- 64a9cf8: `main` merged in.
+Merge requests go on the Board.
 
 ## Where things stand
 
