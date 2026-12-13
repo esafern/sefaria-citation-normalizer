@@ -66,6 +66,15 @@ it (its 66e2b02).
   same file. Reported to Mishmeret's operator through the reviewer, 2026-12-09; no answer yet.
   Use the Edit tool regardless.
 - Whether and when to move the pin to 03df5cf (see the pin notice; not pushed by Mishmeret yet).
+- A 0.3.0 release: CHANGELOG "Unreleased" holds the structure checks (wrong 94 -> 65 on the 7,250
+  web citations). As at 0.2.0 (ea25d38): norm-builder runs the full check, bumps `__version__`
+  and the CHANGELOG, and sends a merge request; this role then merges, tags `v0.3.0`, runs
+  `gh release create` and `release_check.py --tag`, each on the reviewer's word. Not started.
+- The demo's unlinked-reason view (`demo/DEPLOY.md` section 7, `CITENORM_DEMO_REASONS=1`): the
+  reviewer's go; girsa-demo-operator deploys. DEPLOY.md gives the last archive, 2f6a5cd6, as
+  taken down; no `demo-*` tag here. This role tags `demo-YYYY-MM-DD` when a deploy is confirmed.
+- Where the REST API deploys: the owner's. This role tags `prod-YYYY-MM-DD` per confirmed deploy
+  and `api-v<n>` when a version ships.
 
 ## Resume
 
