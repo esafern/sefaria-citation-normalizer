@@ -4,11 +4,13 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 
 ## Main and pushes
 
-- Pushed through 61ff3d1 (2026-12-09, on the reviewer's word), with norm-builder's branch
-  through 877de2c (Board message #3, the reviewer's word, `--ff-only`): d81ada2, the resolver's
-  structure checks from the mislink review, and its state notes. Offline suites passed at
-  877de2c: rules 225/225, cache 15/15, api, demo, hp_review. Not a release; no tag.
-- Then this file's commits, pushed with its commit of 2026-12-13 (the reviewer's "push if useful").
+- Merged norm-builder's branch through b89648b (Board #7, the reviewer's word 2026-12-13,
+  `--ff-only` from c392ca2): 8ad6d30, `pipeline/rule_value.py` and EVALUATION's rule-value
+  section, and its state notes; docs and analysis only. Offline suites passed at b89648b: rules
+  225/225, cache 15/15, api PASS, demo PASS. Not a release; no tag. Pushed with this file's
+  commit after it, on the reviewer's word.
+- Not merged: 746bd98 (STATE-norm-builder, priorities), made after #7 and not named in it;
+  it comes with norm-builder's next request.
 
 ## Tags
 
@@ -48,10 +50,10 @@ Advice given: move once Mishmeret pushes 03df5cf or later; nothing at eafb678 bl
 
 Since a8a9da6: `~/work/norm-board`, port 8452; `.claude/board/board.py` and `board_server.py`.
 No page: the server's data call fails at eafb678 for a project with no sessions part (Mishmeret's
-builder has it); don't start it until the pin carries the fix. No watch. Merge requests #1 and
-#3 done; each answered on the Board (#4, #5). #6 to norm-builder (2026-12-12): the reviewer's
-direction that rule tweaks wait unless one is a clear, large win; the Chayei Adam check stays as
-merged; the review sheet's `other_link` on its Halachipedia rows is noted for later.
+builder has it); don't start it until the pin carries the fix. No watch. Merge requests #1, #3
+and #7 done; each answered on the Board (#4, #5, #8). #6 to norm-builder (2026-12-12): the
+reviewer's direction that rule tweaks wait unless one is a clear, large win; norm-builder read
+it (its 66e2b02).
 
 ## Open, the reviewer's
 
@@ -67,5 +69,5 @@ merged; the review sheet's `other_link` on its Halachipedia rows is noted for la
 
 ## Resume
 
-Read the brief and the inbox; act on each open message. Board #4-#6 wait for norm-builder to read
-them (the reviewer says "inbox" to it).
+Read the brief and the inbox; act on each open message. Board #8 (merged and pushed through
+b89648b) waits for norm-builder to read it (the reviewer says "inbox" to it).
