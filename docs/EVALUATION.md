@@ -233,6 +233,11 @@ Two causes, each reproduced on examples built from the template's form (not on t
   section of the Shulchan Arukh the citation doesn't name" rejects it: `_names_a_section` knows
   the section names in Latin letters only. In Sefaria's Hebrew development sample it costs 6 of
   2,000 citations (0.3%); on the templates, all 465.
+  **Fixed 2026-12-13** (code b6c9bdf087; the four sections in Hebrew, written out or abbreviated,
+  with a prefix letter): Shulchan Arukh templates 0 -> 465 of 465 correct; Sefaria's Hebrew linker
+  spans, development 294 -> 300 linked, held-out 295 -> 298, WRONG unchanged (0 and 3); Krupnik,
+  Radak, the English development set and the benchmark unchanged. A Hebrew citation naming only
+  the section (`או"ח סימן רע"א`) is the `bare_section` convention: `strict` leaves it unlinked.
 - **Not read:** the Hebrew reader doesn't parse the long forms (`מסכת X, דף Y, עמוד Z`,
   `ספר X, פרק Y, פסוק Z`). Outside the templates they are rare: 1 in 2,000 in Sefaria's
   Hebrew development sample.

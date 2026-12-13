@@ -994,6 +994,11 @@ _G = "[\"”״']"                                       # gershayim or geresh, h
 _HE_AMUD = re.compile(r"(?<![\u05d0-\u05ea])ע" + _G + "[אב](?![\u05d0-\u05ea])")
 _HE_PEREK = re.compile(r"(?<![\u05d0-\u05ea])פ[\u05d0-\u05ea]?" + _G + "[\u05d0-\u05ea](?![\u05d0-\u05ea])")
 _HE_MISHNAH = re.compile(r"(?<![\u05d0-\u05ea])מ[\u05d0-\u05ea]?" + _G + "[\u05d0-\u05ea](?![\u05d0-\u05ea])")
+# the four sections named in Hebrew, written out or abbreviated, with a prefix letter or two
+# ("בחו"מ", "וביו"ד"): Sefaria reads "שולחן ערוך, אורח חיים, סימן רע\"א" right, and the citation
+# names the section (2026-12-13: Hebrew Wikipedia's template, all 465 refused before)
+_HE_SECTION = re.compile(r"(?<![\u05d0-\u05ea])[בוהלמש]{0,2}(?:או" + _G + r"ח|אורח\s+חיים|יו" + _G + r"ד|יורה\s+דעה|"
+                         r"אה" + _G + r"ע|אבן\s+העזר|חו" + _G + r"מ|חושן\s+משפט)(?![\u05d0-\u05ea])")
 _TO_VERSE = re.compile(r"\b(?:to|on)\s+(?:[A-Z][a-z]{0,4}\.\s+)?[IVXLC]+,\s*\d")
 # midrashim Sefaria lays out by the verse they comment on: the verse numbers fit as they are
 _BY_VERSE = re.compile(r"^(?:Kohelet_Rabbah|Shir_HaShirim_Rabbah)\b")
@@ -1001,7 +1006,7 @@ _BY_VERSE = re.compile(r"^(?:Kohelet_Rabbah|Shir_HaShirim_Rabbah)\b")
 
 def _names_a_section(text):
     from .rules import SECTION_SPELLING_RE
-    return bool(_SECTION_IN_TEXT.search(text) or SECTION_SPELLING_RE.search(text))
+    return bool(_SECTION_IN_TEXT.search(text) or SECTION_SPELLING_RE.search(text) or _HE_SECTION.search(text))
 
 
 _RESPONSA_NAMES = None
@@ -1282,7 +1287,8 @@ _BARE_SECTION = re.compile(
 def _bare_section(citation):
     from .rules import SECTION_SPELLING_RE
     return bool(_BARE_SECTION.match(citation)) or bool(
-        re.match(r"^\s*(?:" + SECTION_SPELLING_RE.pattern + ")", citation, re.I))
+        re.match(r"^\s*(?:" + SECTION_SPELLING_RE.pattern + ")", citation, re.I)) or bool(
+        re.match(r"^\s*(?:" + _HE_SECTION.pattern + ")", citation))
 
 
 def _convention_used(citation, url):

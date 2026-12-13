@@ -219,6 +219,12 @@ GUESSED = [
     ("Kaf HaHayim 92:8", "https://www.sefaria.org/Kaf_HaChayim_on_Shulchan_Arukh,_Orach_Chayim.92.8", True),
     ("Kaf Hachaim OC 103:5", "https://www.sefaria.org/Kaf_HaChayim_on_Shulchan_Arukh,_Orach_Chayim.103.5", False),
     ("Magen Avraham 189:1", "https://www.sefaria.org/Magen_Avraham.189.1", False),
+    # the section named in Hebrew (Hebrew Wikipedia's template; 2026-12-13)
+    ('שולחן ערוך, אורח חיים, סימן רע"א, סעיף א\'', "https://www.sefaria.org/Shulchan_Arukh,_Orach_Chayim.271.1", False),
+    ('בחו"מ סי\' ל"ז ס"ט', "https://www.sefaria.org/Shulchan_Arukh,_Choshen_Mishpat.37.9", False),
+    ('שולחן ערוך יו״ד רפ״ט', "https://www.sefaria.org/Shulchan_Arukh,_Yoreh_De'ah.289", False),
+    ('שולחן ערוך סימן רע"א', "https://www.sefaria.org/Shulchan_Arukh,_Orach_Chayim.271", True),
+    ('אורחות חיים רע"א', "https://www.sefaria.org/Shulchan_Arukh,_Orach_Chayim.271", True),   # a different word
 ]
 # which ambiguity convention a result relies on ("strict" mode declines these)
 CONVENTION = [
@@ -231,6 +237,8 @@ CONVENTION = [
     ("Ber 9", "https://www.sefaria.org/Berakhot.9", "short_alias"),
     ('B"M 59b', "https://www.sefaria.org/Bava_Metzia.59b", None),
     ("Berakhot 9a", "https://www.sefaria.org/Berakhot.9a", None),
+    ('או"ח סימן רע"א', "https://www.sefaria.org/Shulchan_Arukh,_Orach_Chayim.271", "bare_section"),
+    ('שולחן ערוך, אורח חיים, סימן רע"א', "https://www.sefaria.org/Shulchan_Arukh,_Orach_Chayim.271", None),
 ]
 # Structure checks (resolve._no_text_reason, _part_reason, _chapter_daf_reason), from the
 # 2026-12-02 mislink review; shapes and schemas cut down from Sefaria's answers of 2026-12-08

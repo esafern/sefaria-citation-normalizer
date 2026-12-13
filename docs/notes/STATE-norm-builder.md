@@ -26,7 +26,12 @@ Merge requests go on the Board.
    (support@halachipedia.com; an outside org: the owner's). Held: 336 pages, 188 held-out citations.
 4. Hebrew Wikipedia template pairs (owner: go, 2026-12-13): `hewiki_templates.py verify` and
    `eval` (new), running; see the end of this file.
-5. Rule tweaks: deferred unless a clear, large win (valued at the end of this file). The "Next work,
+5. Rule tweaks: deferred unless a clear, large win (valued at the end of this file). Exception
+   (owner, 2026-12-13): the Shulchan Arukh refusal's Hebrew section names (a bug): fixed and
+   measured (EVALUATION.md, Hebrew): templates 0 -> 465/465, Hebrew linker spans +6 dev / +3
+   held-out, no new WRONG, English and benchmark unchanged.
+6. Mishmeret pin: stays at eafb678 until Mishmeret pushes 03df5cf or later (owner, 2026-12-13: wait).
+   On the move: this brief's and .claude/agents/norm-builder.md's `-e`/`--skill` paths change. The "Next work,
    in order" list below predates this; its resolver items are deferred, item 1's spellings shipped
    in 0.2.0, items 2-3 are done.
 

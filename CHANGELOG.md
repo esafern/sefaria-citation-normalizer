@@ -7,6 +7,9 @@
   text (`Ber 2.25` -> Mishnah Berakhot 2:25), a chapter read as a daf (`Yoma Chapter 2`), one of
   two like-numbered parts (`Chaye Adam 67:8`), the first part when a later one is named
   (`Likutei Moharan II:5`). On the 7,250 web citations not in Sefaria's form: wrong 94 -> 65.
+- Resolver: a Shulchan Arukh section named in Hebrew (`אורח חיים`, `או"ח`, `בחו"מ`) counts as named;
+  Sefaria's correct reading of `שולחן ערוך, אורח חיים, סימן רע"א` was refused before. A Hebrew
+  citation naming only the section is the `bare_section` convention (`strict` declines it).
 
 ## 0.2.0 (2026-12-01)
 
