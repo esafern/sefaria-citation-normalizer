@@ -13,6 +13,16 @@ in this pane):
 - 64a9cf8: `main` merged in.
 Merge requests go on the Board.
 
+## Priorities now (2026-12-13, the owner)
+
+1. Support Sefaria's developer (Noah) and answer his questions: the owner has written to him and
+   waits for his reply; nothing to start before it. Material we hold that may matter to him: the
+   find-refs confidence table and crash findings (linker run sections below), the structure
+   findings (EVALUATION.md, 2026-12-08), issue #4186.
+2. Rule tweaks: deferred unless a clear, large win (valued at the end of this file). The "Next work,
+   in order" list below predates this; its resolver items are deferred, item 1's spellings shipped
+   in 0.2.0, items 2-3 are done.
+
 ## Where things stand
 
 _Updated 2026-11-27 evening. Branch `norm-builder`, ahead of `main` by this session's commits;
