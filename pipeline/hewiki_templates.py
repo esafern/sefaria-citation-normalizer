@@ -14,7 +14,12 @@ parameters, not from a link the writer chose - so this is its own dataset part
 
   python3 pipeline/hewiki_templates.py mine [--pages 300] [--calls 600]   # per template
       -> pipeline/web_pairs_raw/hewiki_templates_pairs.jsonl
+  python3 pipeline/hewiki_templates.py verify     # networked: labels checked live on Sefaria
+      -> pipeline/web_pairs_raw/hewiki_templates_verified.json
+  python3 pipeline/hewiki_templates.py eval       # networked: citenorm scored on them; held-out for
+      the Hebrew rules, so aggregates only (no failures listed)
 """
+import collections
 import json
 import os
 import random
@@ -167,10 +172,112 @@ def mine(pages=300, calls_per=600):
     print(f"{n} pairs -> {path}")
 
 
+VERIFIED = os.path.join(RAW, "hewiki_templates_verified.json")
+
+
+def _display(raw):
+    """The rendered text without Wikipedia's "see the entry" mark "(ע"ע)", which isn't part of
+    the citation."""
+    s = re.sub(r'\s*\(ע["\u05f4]ע\)\s*', " ", raw)
+    return re.sub(r"\s+,", ",", re.sub(r"\s+", " ", s)).strip()
+
+
+def verify():
+    """Keep pairs whose display names the work and agrees with the label's numbers (web_pairs.
+    consistent_he), and whose label Sefaria accepts (its canonical form becomes the label).
+    Calls with ללא= ("without the book/chapter") render a fragment ("פסוק ה'"): dropped. So are
+    calls label() reads wrong: a commentator (מפרש=רש"י - label() gives the Gemara), and a range
+    past what label() keeps (בבלי קיח ב קיט א -> only 118b)."""
+    keeps = {"בבלי": 3, "משנה": 3, "ירושלמי": 3, "שולחן ערוך": 3, 'תנ"ך': 4}
+    sys.path[:0] = [ROOT, HERE]
+    from web_pairs import consistent_he, _name, NAME_CACHE
+    cache = json.load(open(NAME_CACHE)) if os.path.exists(NAME_CACHE) else {}
+    rows = [json.loads(line) for line in open(os.path.join(RAW, "hewiki_templates_pairs.jsonl"), encoding="utf-8")]
+    seen, out, why = set(), [], collections.Counter()
+    for r in rows:
+        raw = _display(r["raw"])
+        if "ללא=" in r["call"]:
+            why["fragment (ללא=)"] += 1
+            continue
+        name, *params = [p.strip() for p in r["call"].strip("{}").split("|")]
+        if any(p.startswith("מפרש=") for p in params):
+            why["a commentator the label leaves out"] += 1
+            continue
+        if len([p for p in params if p and "=" not in p]) > keeps.get(name, 0):
+            why["a range the label cuts"] += 1
+            continue
+        # the Talmud's display spells the side "עמוד א'": the check knows it as ע"א
+        check = re.sub(r"עמוד\s+([אב])['\u05f3]?", r'ע"\1', raw)
+        if not consistent_he(check, r["tref"]):
+            why["inconsistent"] += 1
+            continue
+        if (raw, r["tref"]) in seen:
+            why["duplicate"] += 1
+            continue
+        seen.add((raw, r["tref"]))
+        gold = _name(r["tref"], cache)
+        if not gold:
+            why["label not a Sefaria reference"] += 1
+            continue
+        # no link was written (the template makes one): the URL of the label stands in
+        href = "https://www.sefaria.org/" + re.sub(r" (?=\d)", ".", gold).replace(":", ".").replace(" ", "_")
+        out.append(dict(r, raw=raw, href=href, sefaria_ref=gold, clean=bool(_name(raw, cache))))
+    json.dump(cache, open(NAME_CACHE, "w"), ensure_ascii=False)
+    with open(VERIFIED, "w", encoding="utf-8") as f:
+        json.dump({"source": "Hebrew Wikipedia citation templates: display text -> the template's reference",
+                   "license": "CC BY-SA (attribution: `where` URL per row)", "pairs": out},
+                  f, ensure_ascii=False, indent=1)
+    print(f"{len(rows)} pairs, {len(out)} kept -> {VERIFIED}; dropped: {dict(why)}")
+
+
+def evaluate():
+    """citenorm on the verified pairs, by template, clean (Sefaria reads the Hebrew as written)
+    and mangled. Aggregates only: the set is held out for the Hebrew rules."""
+    sys.path[:0] = [ROOT, HERE]
+    os.environ.setdefault("CITENORM_API_MEMO", os.path.join(RAW, "api_memo_he_templates.json"))
+    from benchmark import classify
+    from citenorm import code_fingerprint
+    from citenorm.resolve import resolve, Cache, ResolverUnavailable, save_api_memo
+    from web_pairs import _layer_noise
+    fp = code_fingerprint()
+    cache = Cache(os.path.join(RAW, f"resolve_cache_he_templates.{fp}.json"))
+    pairs = json.load(open(VERIFIED, encoding="utf-8"))["pairs"]
+    tally = collections.defaultdict(collections.Counter)
+    for i, r in enumerate(pairs, 1):
+        kind = r["call"].split("|")[0].strip("{ ") + (" clean" if r["clean"] else " mangled")
+        try:
+            url = resolve(r["raw"], cache=cache, polite=0.3)
+        except ResolverUnavailable:
+            tally[kind]["unavailable"] += 1
+            continue
+        k = classify(url, r["sefaria_ref"])
+        if k == "WRONG" and _layer_noise(r["raw"], url, r["sefaria_ref"]):
+            k = "label_noise"
+        tally[kind][k] += 1
+        if i % 50 == 0:
+            cache.save()
+            save_api_memo()
+            print(f"  {i}/{len(pairs)}", flush=True)
+    cache.save()
+    save_api_memo()
+    with open(os.path.join(RAW, f"he_templates_scores.{fp}.json"), "w", encoding="utf-8") as f:
+        json.dump({"code_fingerprint": fp, "counts": {k: dict(v) for k, v in tally.items()}}, f,
+                  ensure_ascii=False, indent=1)
+    for kind in sorted(tally):
+        c = tally[kind]
+        print(f"{kind:22} n={sum(c.values()):5}: " + ", ".join(
+            f"{k} {c[k]}" for k in ("correct", "coarser", "finer", "label_noise", "WRONG", "unresolved",
+                                    "unavailable") if c[k]))
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["mine"]:
         mine(int(a[a.index("--pages") + 1]) if "--pages" in a else 300,
              int(a[a.index("--calls") + 1]) if "--calls" in a else 600)
+    elif a[:1] == ["verify"]:
+        verify()
+    elif a[:1] == ["eval"]:
+        evaluate()
     else:
         print(__doc__)

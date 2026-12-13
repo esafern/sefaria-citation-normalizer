@@ -19,7 +19,15 @@ Merge requests go on the Board.
    waits for his reply; nothing to start before it. Material we hold that may matter to him: the
    find-refs confidence table and crash findings (linker run sections below), the structure
    findings (EVALUATION.md, 2026-12-08), issue #4186.
-2. Rule tweaks: deferred unless a clear, large win (valued at the end of this file). The "Next work,
+2. Release: the next one (CHANGELOG "Unreleased") only after the ongoing work is finished (owner,
+   2026-12-13). Releases are norm-operator's; this is the owner's timing.
+3. Halachipedia hand sample (owner: go, 2026-12-13): the fetch got HTTP 403 on the page texts
+   (the article list still answers: 902 articles, 583 not held) and was stopped by PID after two
+   retries; the third refusal after 2026-12-02 and 12-03. Nothing more without the site's leave
+   (support@halachipedia.com; an outside org: the owner's). Held: 336 pages, 188 held-out citations.
+4. Hebrew Wikipedia template pairs (owner: go, 2026-12-13): `hewiki_templates.py verify` and
+   `eval` (new), running; see the end of this file.
+5. Rule tweaks: deferred unless a clear, large win (valued at the end of this file). The "Next work,
    in order" list below predates this; its resolver items are deferred, item 1's spellings shipped
    in 0.2.0, items 2-3 are done.
 
@@ -391,3 +399,15 @@ only a clear, large win; the priority is supporting Sefaria's developer).** Valu
 The only pools of a size that would matter are unresolved (2,295 mangled, 32%) and coarser (1,756);
 no proposed tweak reaches them.
 Stale above: "Next work" item 1's Yuma/Kiddusin spellings shipped in 0.2.0 (CHANGELOG).
+
+**Hebrew Wikipedia template pairs: verified, scored, export ready (2026-12-13).**
+`hewiki_templates.py verify`: 2,097 of 2,580 kept (dropped 382 fragments, 60 with a commentator
+label() ignores - its label was the Gemara -, 34 ranges, 5 duplicates, 2 inconsistent);
+pipeline/web_pairs_raw/hewiki_templates_verified.json. `eval` (held out for the Hebrew rules;
+aggregates only): Mishnah 359/359 and Yerushalmi 286/286 linked, Bible as written 142/144; 0 linked:
+Bible long form 336, Shulchan Arukh 465; Bavli 13/507 (EVALUATION.md, Hebrew). Export: a
+`hebrew_templates` config (data/test_he_templates.jsonl), in DATASET.md for v3; not built into
+dist/ (it holds the v2 build) and not published (release waits, owner).
+Valued, for the owner: the Shulchan Arukh refusal bug (Hebrew section names unknown to
+`_names_a_section`) - a small fix, +465 here, ~0.3% of Sefaria's Hebrew citations; the long-form
+reader - +~830 here, ~0.05% elsewhere: template-specific.

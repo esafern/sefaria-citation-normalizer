@@ -216,6 +216,27 @@ reads some Hebrew as written into nonsense (Berakhot 24b as "Genesis 24:72"), wh
 structure checks now refuse. Much of what the linker sample leaves unresolved needs context
 (`שם`, `כדלקמן`, a tractate named earlier).
 
+**Hebrew Wikipedia's citation templates** (2026-12-13, code bb036c6c1f; `hewiki_templates.py eval`;
+2,097 pairs labeled by the template's parameters; held out for the Hebrew rules, aggregates only):
+
+| template | n | correct | coarser | WRONG | unresolved |
+|---|---|---|---|---|---|
+| Mishnah | 359 | 317 | 42 | 0 | 0 |
+| Yerushalmi | 286 | 251 | 35 | 0 | 0 |
+| Bible, read by Sefaria as written | 144 | 142 | 0 | 1 | 1 |
+| Bible, long form (`ספר שמות, פרק כ"ג, פסוק ט"ו`) | 336 | 0 | 0 | 0 | 336 |
+| Bavli (`תלמוד בבלי, מסכת ברכות, דף ה', עמוד א'`) | 507 | 13 | 0 | 0 | 494 |
+| Shulchan Arukh | 465 | 0 | 0 | 0 | 465 |
+
+Two causes, each reproduced on examples built from the template's form (not on the set's rows):
+- **A bug:** Sefaria reads `שולחן ערוך, אורח חיים, סימן רע"א, סעיף א'` right, and the refusal "picks a
+  section of the Shulchan Arukh the citation doesn't name" rejects it: `_names_a_section` knows
+  the section names in Latin letters only. In Sefaria's Hebrew development sample it costs 6 of
+  2,000 citations (0.3%); on the templates, all 465.
+- **Not read:** the Hebrew reader doesn't parse the long forms (`מסכת X, דף Y, עמוד Z`,
+  `ספר X, פרק Y, פסוק Z`). Outside the templates they are rare: 1 in 2,000 in Sefaria's
+  Hebrew development sample.
+
 ## Running it
 
 ```bash

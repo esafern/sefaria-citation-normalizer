@@ -25,6 +25,10 @@ python3 pipeline/sefaria_pairs.py index                     # categories, from S
 DATASET_SRC=$PWD/pipeline/web_pairs_raw/web_pairs_v2.json python3 pipeline/export_dataset.py
 ```
 
+**For v3 (not published; the release waits until the ongoing work is finished, owner 2026-12-13):**
+a `hebrew_templates` config, 2,097 pairs from Hebrew Wikipedia's citation templates
+(`python3 pipeline/hewiki_templates.py mine`, then `verify`; the export picks it up).
+
 <!-- HF-CARD-START -->
 ---
 license: cc-by-sa-4.0
@@ -52,6 +56,10 @@ configs:
   data_files:
   - split: test
     path: data/test_he.jsonl
+- config_name: hebrew_templates
+  data_files:
+  - split: test
+    path: data/test_he_templates.jsonl
 ---
 
 # Torah citations linked to Sefaria
@@ -112,6 +120,14 @@ writer, not by an annotator or a model.
   Wiktionary and Wikisource, and the Hebrew links on Mi Yodeya and English Wikipedia (`רד"ק על תהלים פרק מ"ז פסוק א'`). Most Hebrew Wikipedia links name no work in their text
   (`פרק ה' משנה י"א`), so few pass the filter: a seed, not a benchmark. Numbers in Hebrew letters
   are read as numerals only when they look like one (`קכ"ג`, `ט"ו`), not abbreviations (`רמב"ם`).
+- **Hebrew templates (`hebrew_templates` config):** the text Hebrew Wikipedia shows for its
+  citation templates for the Bible, Mishnah, Bavli, Yerushalmi and Shulchan Arukh
+  (`{{בבלי|ברכות|ה|א}}` shows `תלמוד בבלי, מסכת ברכות, דף ה', עמוד א'`), paired with the
+  reference the template's parameters name. These labels come from the template, not from a link a
+  writer chose, and the text is the template's standard form, not free writing. `sefaria_url` is
+  the label's URL. Left out: templates that show only part of the reference ("without the book"),
+  that name a commentator (the template's reference is the text it comments on), or that give a
+  range.
 
 ## License and attribution
 

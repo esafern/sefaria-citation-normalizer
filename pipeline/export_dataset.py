@@ -23,6 +23,8 @@ import shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.environ.get("DATASET_SRC") or os.path.join(ROOT, "pipeline", "web_pairs_raw", "web_pairs_full.json")
 SRC_HE = os.path.join(ROOT, "pipeline", "web_pairs_raw", "web_pairs_he.json")   # web_pairs.py verify_he
+# hewiki_templates.py verify: Hebrew Wikipedia's citation templates (labels from the template, not a link)
+SRC_HE_TPL = os.path.join(ROOT, "pipeline", "web_pairs_raw", "hewiki_templates_verified.json")
 # Sefaria's category path per book, from its developer database dump (sefaria_pairs.py index)
 CATEGORIES = os.path.join(ROOT, "pipeline", "sefaria_dump", "index_categories.json")
 OUT = os.path.join(ROOT, "dist", "hf-dataset")
@@ -42,6 +44,7 @@ SOURCE_NAMES = {
     "se_christianity_comments": "stackexchange_christianity_comments",
     "wikiquote_en": "wikiquote_en",
     "wiktionary_en": "wiktionary_en",
+    "hewiki_templates": "wikipedia_he_templates",
 }
 
 
@@ -93,6 +96,12 @@ def main():
             for row in rows_of(he, cats):
                 f.write(json.dumps(row, ensure_ascii=False) + "\n")
         print(f"hebrew: {len(he)} pairs -> data/test_he.jsonl")
+    if os.path.exists(SRC_HE_TPL):
+        tpl = json.load(open(SRC_HE_TPL, encoding="utf-8"))["pairs"]
+        with open(os.path.join(OUT, "data", "test_he_templates.jsonl"), "w", encoding="utf-8") as f:
+            for row in rows_of(tpl, cats):
+                f.write(json.dumps(row, ensure_ascii=False) + "\n")
+        print(f"hebrew templates: {len(tpl)} pairs -> data/test_he_templates.jsonl")
     if cats:
         print(f"categories: {no_book} rows whose book wasn't found in the index")
     card = open(CARD, encoding="utf-8").read()
