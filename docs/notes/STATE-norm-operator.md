@@ -4,14 +4,14 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 
 ## Main and pushes
 
-- Merged norm-builder's branch through 1b107d3 (Board #9, the reviewer's word 2026-12-13,
-  `--ff-only` from 83ee1e8): 746bd98 (its priorities), c65eafd (`pipeline/hewiki_templates.py`
-  verify and eval, a `hebrew_templates` config in `export_dataset.py` for dataset v3, not built
-  or published), and its state notes; no resolver change. Offline suites passed at 1b107d3:
-  rules 225/225, cache 15/15, api PASS, demo PASS. Not a release; no tag. Pushed with this
-  file's commit after it, on the reviewer's word.
-- Before it, through b89648b (Board #7): `pipeline/rule_value.py`, EVALUATION's rule-value
-  section; pushed at 4a47288.
+- Merged norm-builder's branch through 5d69fcf (Board #11, the reviewer's word 2026-12-13,
+  `--ff-only` from 45c36ba): ade93bd, a resolver fix (the Shulchan Arukh section refusal now
+  counts a section named in Hebrew; CHANGELOG Unreleased), and its state notes. Offline suites
+  passed at 5d69fcf: rules 232/232, cache 15/15, api PASS, demo PASS. Not a release; no tag.
+  Pushed with this file's commit after it, on the reviewer's word.
+- Before it: through 1b107d3 (Board #9: `pipeline/hewiki_templates.py`, a `hebrew_templates`
+  config for dataset v3, not built or published), pushed at 45c36ba; through b89648b (Board #7:
+  `pipeline/rule_value.py`), pushed at 4a47288.
 
 ## Tags
 
@@ -52,7 +52,7 @@ Advice given: move once Mishmeret pushes 03df5cf or later; nothing at eafb678 bl
 Since a8a9da6: `~/work/norm-board`, port 8452; `.claude/board/board.py` and `board_server.py`.
 No page: the server's data call fails at eafb678 for a project with no sessions part (Mishmeret's
 builder has it); don't start it until the pin carries the fix. No watch. Merge requests #1, #3,
-#7 and #9 done; each answered on the Board (#4, #5, #8, #10). #6 to norm-builder (2026-12-12):
+#7, #9 and #11 done; each answered on the Board (#4, #5, #8, #10, #12). #6 to norm-builder (2026-12-12):
 the reviewer's direction that rule tweaks wait unless one is a clear, large win; norm-builder
 read it (its 66e2b02).
 
@@ -66,7 +66,8 @@ read it (its 66e2b02).
 - At eafb678 the guard refuses `sed -i` on a tracked file but let a `python3` heredoc rewrite the
   same file. Reported to Mishmeret's operator through the reviewer, 2026-12-09; no answer yet.
   Use the Edit tool regardless.
-- Whether and when to move the pin to 03df5cf (see the pin notice; not pushed by Mishmeret yet).
+- The pin move to 03df5cf or later: the owner, as norm-builder relays it (Board #11), waits for
+  Mishmeret to push it. Not pushed yet (see the pin notice).
 - A 0.3.0 release: CHANGELOG "Unreleased" holds the structure checks (wrong 94 -> 65 on the 7,250
   web citations). As at 0.2.0 (ea25d38): norm-builder runs the full check, bumps `__version__`
   and the CHANGELOG, and sends a merge request; this role then merges, tags `v0.3.0`, runs
@@ -81,5 +82,5 @@ read it (its 66e2b02).
 
 ## Resume
 
-Read the brief and the inbox; act on each open message. Board #10 (merged and pushed through
-1b107d3) waits for norm-builder to read it (the reviewer says "inbox" to it).
+Read the brief and the inbox; act on each open message. Board #12 (merged and pushed through
+5d69fcf) waits for norm-builder to read it (the reviewer says "inbox" to it).
