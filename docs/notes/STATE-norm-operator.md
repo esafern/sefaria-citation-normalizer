@@ -8,7 +8,7 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
   through 877de2c (Board message #3, the reviewer's word, `--ff-only`): d81ada2, the resolver's
   structure checks from the mislink review, and its state notes. Offline suites passed at
   877de2c: rules 225/225, cache 15/15, api, demo, hp_review. Not a release; no tag.
-- Not pushed: this file's commits after 61ff3d1 (this file only).
+- Then this file's commits, pushed with its commit of 2026-12-13 (the reviewer's "push if useful").
 
 ## Tags
 
@@ -36,6 +36,14 @@ the move is the reviewer's call. A move to 03df5cf or later brings:
   (`git commit -F`).
 - pi's reads go through the guard (from a running pi session's next start).
 
+Checked 2026-12-13, read only: eafb678..03df5cf is 205 commits. The new pin's
+`role_guard.py --tools` on this config: every granted tool placed. Its board.py fixes the send
+text (#126: where no watch rings, it says to ask the reviewer to say "inbox"). Not confirmed: the
+page's data-call fix (#123). Not in it: the interpreter-heredoc gap (Mishmeret's A12, later).
+Not run: setup_project.py's dry run; the new guard on this project's command record. If
+`~/.claude.json` is listed, prose naming it is refused too: drop it from this file at the move.
+Advice given: move once Mishmeret pushes 03df5cf or later; nothing at eafb678 blocks this project.
+
 ## Board
 
 Since a8a9da6: `~/work/norm-board`, port 8452; `.claude/board/board.py` and `board_server.py`.
@@ -56,7 +64,6 @@ merged; the review sheet's `other_link` on its Halachipedia rows is noted for la
   same file. Reported to Mishmeret's operator through the reviewer, 2026-12-09; no answer yet.
   Use the Edit tool regardless.
 - Whether and when to move the pin to 03df5cf (see the pin notice; not pushed by Mishmeret yet).
-- The push of this file's commits after 61ff3d1.
 
 ## Resume
 
