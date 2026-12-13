@@ -2,14 +2,10 @@
 
 ## Merge status
 
-Merged into `main` and pushed through **1b107d3** (Hebrew template pairs; Board #9, answered in
-#10, 2026-12-13; checked: `origin/main` contains it); `main` merged in at b5acb68 (main at 45c36ba,
-operator's state only); tag `dataset-v2` at a513266.
-Waiting, 1b107d3..this commit (merge request sent on the Board 2026-12-13):
-- ade93bd: Shulchan Arukh section named in Hebrew counts as named (resolver; measured, EVALUATION).
-- b5acb68: `main` merged in.
-- this commit: STATE merge status.
-Merge requests go on the Board.
+Merged into `main` and pushed through **5d69fcf** (the Hebrew Shulchan Arukh section fix, ade93bd;
+Board #11, answered in #12, 2026-12-13; checked: `origin/main` contains it); `main` merged in at
+91f49be (a fast-forward: operator's state only); tag `dataset-v2` at a513266.
+Waiting: this note. Merge requests go on the Board.
 
 ## Priorities now (2026-12-13, the owner)
 
