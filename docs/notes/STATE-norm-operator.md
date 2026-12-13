@@ -4,13 +4,14 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 
 ## Main and pushes
 
-- Merged norm-builder's branch through b89648b (Board #7, the reviewer's word 2026-12-13,
-  `--ff-only` from c392ca2): 8ad6d30, `pipeline/rule_value.py` and EVALUATION's rule-value
-  section, and its state notes; docs and analysis only. Offline suites passed at b89648b: rules
-  225/225, cache 15/15, api PASS, demo PASS. Not a release; no tag. Pushed with this file's
-  commit after it, on the reviewer's word.
-- Not merged: 746bd98 (STATE-norm-builder, priorities), made after #7 and not named in it;
-  it comes with norm-builder's next request.
+- Merged norm-builder's branch through 1b107d3 (Board #9, the reviewer's word 2026-12-13,
+  `--ff-only` from 83ee1e8): 746bd98 (its priorities), c65eafd (`pipeline/hewiki_templates.py`
+  verify and eval, a `hebrew_templates` config in `export_dataset.py` for dataset v3, not built
+  or published), and its state notes; no resolver change. Offline suites passed at 1b107d3:
+  rules 225/225, cache 15/15, api PASS, demo PASS. Not a release; no tag. Pushed with this
+  file's commit after it, on the reviewer's word.
+- Before it, through b89648b (Board #7): `pipeline/rule_value.py`, EVALUATION's rule-value
+  section; pushed at 4a47288.
 
 ## Tags
 
@@ -50,10 +51,10 @@ Advice given: move once Mishmeret pushes 03df5cf or later; nothing at eafb678 bl
 
 Since a8a9da6: `~/work/norm-board`, port 8452; `.claude/board/board.py` and `board_server.py`.
 No page: the server's data call fails at eafb678 for a project with no sessions part (Mishmeret's
-builder has it); don't start it until the pin carries the fix. No watch. Merge requests #1, #3
-and #7 done; each answered on the Board (#4, #5, #8). #6 to norm-builder (2026-12-12): the
-reviewer's direction that rule tweaks wait unless one is a clear, large win; norm-builder read
-it (its 66e2b02).
+builder has it); don't start it until the pin carries the fix. No watch. Merge requests #1, #3,
+#7 and #9 done; each answered on the Board (#4, #5, #8, #10). #6 to norm-builder (2026-12-12):
+the reviewer's direction that rule tweaks wait unless one is a clear, large win; norm-builder
+read it (its 66e2b02).
 
 ## Open, the reviewer's
 
@@ -69,7 +70,9 @@ it (its 66e2b02).
 - A 0.3.0 release: CHANGELOG "Unreleased" holds the structure checks (wrong 94 -> 65 on the 7,250
   web citations). As at 0.2.0 (ea25d38): norm-builder runs the full check, bumps `__version__`
   and the CHANGELOG, and sends a merge request; this role then merges, tags `v0.3.0`, runs
-  `gh release create` and `release_check.py --tag`, each on the reviewer's word. Not started.
+  `gh release create` and `release_check.py --tag`, each on the reviewer's word. Not started;
+  the owner's direction, as norm-builder relays it (its 746bd98, Board #9): the next release
+  only after the ongoing work is finished.
 - The demo's unlinked-reason view (`demo/DEPLOY.md` section 7, `CITENORM_DEMO_REASONS=1`): the
   reviewer's go; girsa-demo-operator deploys. DEPLOY.md gives the last archive, 2f6a5cd6, as
   taken down; no `demo-*` tag here. This role tags `demo-YYYY-MM-DD` when a deploy is confirmed.
@@ -78,5 +81,5 @@ it (its 66e2b02).
 
 ## Resume
 
-Read the brief and the inbox; act on each open message. Board #8 (merged and pushed through
-b89648b) waits for norm-builder to read it (the reviewer says "inbox" to it).
+Read the brief and the inbox; act on each open message. Board #10 (merged and pushed through
+1b107d3) waits for norm-builder to read it (the reviewer says "inbox" to it).
