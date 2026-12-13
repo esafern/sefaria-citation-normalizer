@@ -2,15 +2,14 @@
 
 ## Merge status
 
-Merged into `main` and pushed through **877de2c** (structure checks, d81ada2; Board #3, answered
-in #4-#5, 2026-12-09; checked: `main` and `origin/main` contain it); `main` merged in at 64a9cf8
-(main at c392ca2, operator's state only); tag `dataset-v2` at a513266.
-Waiting, 8a5a97a..this commit (merge request sent on the Board 2026-12-13, the owner's word given
-in this pane):
-- 8a5a97a, 66e2b02: STATE notes (merge status; rule tweaks valued and deferred, Board #6).
-- 8ad6d30: pipeline/rule_value.py (offline attribution of links and refusals), held-out rescored at
-  bb036c6c1f; EVALUATION.md "Which rules carry the weight"; .gitignore pipeline/rule_value/.
-- 64a9cf8: `main` merged in.
+Merged into `main` and pushed through **b89648b** (rule_value.py and the held-out rescore; Board #7,
+answered in #8, 2026-12-13; checked: `main` and `origin/main` contain it); `main` merged in at
+f9a8cf0 (main at 83ee1e8, operator's state only); tag `dataset-v2` at a513266.
+Waiting, b89648b..this commit (no request sent yet):
+- 746bd98: STATE, priorities now (owner 2026-12-13).
+- c65eafd: Hebrew Wikipedia template pairs (verify, eval, a v3 `hebrew_templates` config);
+  EVALUATION, DATASET; STATE (release waits; Halachipedia 403).
+- f9a8cf0: `main` merged in.
 Merge requests go on the Board.
 
 ## Priorities now (2026-12-13, the owner)
