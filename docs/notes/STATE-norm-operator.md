@@ -29,16 +29,24 @@ another of the owner's projects closes (a credentials file of its own, and `~/.c
 listed, every read of one is refused, and any command whose text names it (the way round,
 `git commit -F`), so drop it from this file at the move; and pi's reads through the guard.
 
-Checked, read only: eafb678..03df5cf is 205 commits; the new `role_guard.py --tools` places every
-granted tool; its board.py fixes the send text (#126). Not confirmed: the page's data-call fix
-(#123). Not in it: the interpreter-heredoc gap (A12). Not run: setup_project.py's dry run.
-2026-12-14: 03df5cf is on Mishmeret's origin/main, which is at faadd0d, 87 commits later.
+Mishmeret's operator, 2026-12-14: pin b330abc (`~/work/mishmeret/.pins/b330abc6939b6752c8df6f58e5dab862f8fd0649`),
+pushed (checked: on origin/main, under faadd0d; eafb678..b330abc is 276 commits). No new config
+key since 03df5cf. It closes A12: the guard refuses an interpreter's in-place edit of a tracked
+file (the heredoc gap reported 2026-12-09), `awk -i inplace`, and reads find -delete, dd of=,
+xargs, bash -c. The send text's fix (#126, effe427) is inside 03df5cf. Not run: setup_project.py's
+dry run. Not confirmed: the page's data-call fix (#123).
 
-Measured 2026-12-14: the record's 2,241 tool calls (Claude Code in the main clone 699; pi in the
-main clone 477, in norm-builder's worktree 1,065), each through both pins' guards with this config,
-against today's trees: the same decision on every call (112 refused by both, 0 differ, the same
-refusal texts); the 79 pi reads pass the new guard. Sessions without a role judged by their
-folder. Not measured: with a sensitive path listed.
+Measured 2026-12-14, the record's 2,241 tool calls (Claude Code in the main clone 699; pi in the
+main clone 477, in norm-builder's worktree 1,065) through each pin's guard with this config,
+against today's trees; sessions without a role judged by their folder:
+- 03df5cf: the same decision as eafb678 on every call (112 refused by both).
+- b330abc: 170 more refused, none newly allowed, every one a `python3` edit of a tracked file
+  (heredoc 167, `-c` 2, one compound). norm-builder 129 of its 1,065, in all three of its
+  sessions (2026-12-08: 6, on `citenorm/resolve.py` and its state file); norm-operator 2 (this
+  file, 2026-12-13) and 39 in a pi session in the main clone before the roles (2026-11-23).
+  After the move, such edits go through the edit tool (pi's `edit`, Claude Code's Edit).
+Not measured: with a sensitive path listed. b330abc's `--tools` on this config: every granted
+tool placed.
 
 ## Board
 
@@ -49,15 +57,17 @@ each answered (#4, #5, #8, #10, #12); norm-builder marked #12 done (its 2c9d868,
 
 2026-12-14: the measurement's first run called the guard's check, which logs each refusal to the
 Board record: 96 `refusal` lines, `"session": "replay"`, 11:24-11:25, were appended before it was
-stopped. Left in place until the reviewer says. A replay stubs `board.refusal_event`.
+stopped. Left in place until the reviewer says. Only the Board page reads refusal rows (its
+7-day counts, not telling "replay" apart); this project serves none. A replay sets
+MISHMERET_BOARD_DIR to a scratch folder (Mishmeret's sanctioned way) and stubs `board.refusal_event`.
 
 ## Open, the reviewer's
 
-- For Mishmeret's operator, on the clipboard 2026-12-14: which pushed commit to pin; the send
-  text (fixed at 03df5cf?); the heredoc gap (A12) and when; the replay's Board lines.
-- The 96 replay lines in the Board record: leave, or remove (a rewrite of an append-only file).
-- The pin move: the owner waits for Mishmeret's push (Board #11); 03df5cf is pushed. Which
-  commit, after Mishmeret's operator answers; then the brief's five steps, each on the word.
+- The 96 replay lines in the Board record: leave (advised: nothing reads them here), or remove
+  (a rewrite of an append-only file).
+- The pin move to b330abc: the brief's five steps, each on the reviewer's word. Step 5's Board
+  message to norm-builder also says: tracked files are edited with pi's `edit` tool, never a
+  `python3` heredoc (129 of its recorded calls would be refused).
 - Until the pin moves: board.py's send to norm-builder says "the watch rings it"; this project has
   no watch, so the reviewer says "inbox" to norm-builder. At eafb678 the guard refuses `sed -i`
   on a tracked file but lets a `python3` heredoc rewrite it; use the Edit tool.
