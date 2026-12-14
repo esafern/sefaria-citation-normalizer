@@ -8,7 +8,8 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
   `--ff-only` from 45c36ba): ade93bd, a resolver fix (the Shulchan Arukh section refusal now
   counts a section named in Hebrew; CHANGELOG Unreleased), and its state notes. Offline suites
   passed at 5d69fcf: rules 232/232, cache 15/15, api PASS, demo PASS. Not a release; no tag.
-  Pushed at 91f49be, on the reviewer's word; this file's later commits go with the next push.
+  Pushed at 91f49be; this file's commits since, through b6c1789, pushed 2026-12-14; each on
+  the reviewer's word. This file's later commits go with the next push.
 - Before it: through 1b107d3 (Board #9), pushed at 45c36ba; through b89648b (Board #7), at 4a47288.
 
 ## Tags
