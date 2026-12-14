@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/esafern/mishmeret.git",
-  "mishmeret_commit": "eafb6785c48c0dd0ec0d1acc6c540895ae787379",
+  "mishmeret_commit": "b330abc6939b6752c8df6f58e5dab862f8fd0649",
   "project": "sefaria-citation-normalizer",
   "board_dir": "~/work/norm-board",
   "board_port": 8452,
