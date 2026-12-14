@@ -62,7 +62,15 @@ scratch folder and stubs `board.refusal_event`.
 ## Open, the reviewer's
 
 - The push of ec78035 and this file.
-- `guard.handover` and `guard.sensitive_paths` (above).
+- The roles in one tmux session, `norm`, by `bash agents.sh`, with the watch ringing Board
+  messages (Mishmeret's operator's REQUEST, on the reviewer's word, 2026-12-14): not started. At
+  b330abc setup_project.py writes no `agents.sh`/`agents-morning.sh`, and this project's
+  `.claude/mishmeret_shim.py` (setup's) has no `--sh`, which both call; Mishmeret's own and
+  Girsa's shims have it. Asked of Mishmeret's operator, via the reviewer: a pin that writes them,
+  or the sanctioned way. Then one config change (the `sessions` part, both roles `tmux`), the two
+  shims, `agents-morning.sh --install-watch`; the reviewer ends both sessions and runs agents.sh.
+- `guard.handover` and `guard.sensitive_paths` (above). Mishmeret's own config lists the Claude
+  Code config file and the two girsa globs; asked whether that is the list to copy.
 - norm-builder's merge request for its new start line (Board #15); then its restart.
 - A 0.3.0 release (CHANGELOG Unreleased: the structure checks, the Hebrew section fix). As at
   0.2.0 (ea25d38): norm-builder runs the full check, bumps the version and sends a merge request;
