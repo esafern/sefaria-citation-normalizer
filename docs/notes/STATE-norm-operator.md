@@ -8,8 +8,8 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
   `--ff-only` from 45c36ba): ade93bd, a resolver fix (the Shulchan Arukh section refusal now
   counts a section named in Hebrew; CHANGELOG Unreleased), and its state notes. Offline suites
   passed at 5d69fcf: rules 232/232, cache 15/15, api PASS, demo PASS. Not a release; no tag.
-- Pushed through a3621b4 (2026-12-14, the reviewer's word). Not pushed: ec78035 (the pin move)
-  and this file's commits after it.
+- Pushed 2026-12-14, on the reviewer's word, through ec78035 (the pin move) and this file's
+  commits after it. This file's later commits go with the next push.
 
 ## Tags
 
@@ -61,7 +61,6 @@ scratch folder and stubs `board.refusal_event`.
 
 ## Open, the reviewer's
 
-- The push of ec78035 and this file.
 - The roles in one tmux session, `norm`, by `bash agents.sh`, with the watch ringing Board
   messages (Mishmeret's operator's REQUEST, on the reviewer's word, 2026-12-14): not started. At
   b330abc setup_project.py writes no `agents.sh`/`agents-morning.sh`, and this project's
