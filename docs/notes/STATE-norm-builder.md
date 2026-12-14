@@ -6,9 +6,9 @@ Merged into `main` and pushed through **5d69fcf** (the Hebrew Shulchan Arukh sec
 Board #11, answered in #12, 2026-12-13; checked: `origin/main` contains it); `main` merged in at
 661b45b (main at 3049b6f: operator's state only); tag `dataset-v2` at a513266.
 Waiting, 5d69fcf..this commit: STATE notes only (2c9d868, this one) and the merge of `main`
-(661b45b); no request sent, they ride with the next milestone. Offline suites not rerun after the
-merge: the owner's stop on new Python jobs (Board #13/#14, 2026-12-14); it changed only
-STATE-norm-operator.md. Merge requests go on the Board.
+(661b45b); no request sent, they ride with the next milestone. Offline suites pass after the
+merge (rules 232, cache 15, API, demo; run once the owner lifted the 2026-12-14 stop on Python
+jobs, Board #13/#14). Merge requests go on the Board.
 
 ## Priorities now (2026-12-13, the owner)
 
