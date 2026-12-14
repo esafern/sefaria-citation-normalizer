@@ -4,8 +4,11 @@
 
 Merged into `main` and pushed through **5d69fcf** (the Hebrew Shulchan Arukh section fix, ade93bd;
 Board #11, answered in #12, 2026-12-13; checked: `origin/main` contains it); `main` merged in at
-91f49be (a fast-forward: operator's state only); tag `dataset-v2` at a513266.
-Waiting: this note. Merge requests go on the Board.
+661b45b (main at 3049b6f: operator's state only); tag `dataset-v2` at a513266.
+Waiting, 5d69fcf..this commit: STATE notes only (2c9d868, this one) and the merge of `main`
+(661b45b); no request sent, they ride with the next milestone. Offline suites not rerun after the
+merge: the owner's stop on new Python jobs (Board #13/#14, 2026-12-14); it changed only
+STATE-norm-operator.md. Merge requests go on the Board.
 
 ## Priorities now (2026-12-13, the owner)
 
