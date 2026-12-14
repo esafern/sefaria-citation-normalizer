@@ -71,6 +71,9 @@ MISHMERET_BOARD_DIR to a scratch folder (Mishmeret's sanctioned way) and stubs `
 - Until the pin moves: board.py's send to norm-builder says "the watch rings it"; this project has
   no watch, so the reviewer says "inbox" to norm-builder. At eafb678 the guard refuses `sed -i`
   on a tracked file but lets a `python3` heredoc rewrite it; use the Edit tool.
+- Mishmeret's setup_project.py (eafb678 and b330abc, line 122) writes the agent file's start
+  line without `python3 .claude/link_skills.py;`, which its printed line (234) has. To
+  Mishmeret's operator, via the reviewer, 2026-12-14.
 - A 0.3.0 release (CHANGELOG Unreleased: the structure checks, the Hebrew section fix). As at
   0.2.0 (ea25d38): norm-builder runs the full check, bumps the version and sends a merge request;
   this role merges, tags `v0.3.0`, `gh release create`, `release_check.py --tag`, each on the
