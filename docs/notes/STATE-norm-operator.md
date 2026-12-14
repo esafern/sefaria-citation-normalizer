@@ -82,4 +82,5 @@ MISHMERET_BOARD_DIR to a scratch folder (Mishmeret's sanctioned way) and stubs `
 
 ## Resume
 
-Read the brief and the inbox; act on each open message. Nothing waits on norm-builder.
+Read the brief and the inbox; act on each open message. STOP (the owner, via girsa-operator,
+2026-12-14): no Python jobs until the owner says; Board #13 tells norm-builder.
