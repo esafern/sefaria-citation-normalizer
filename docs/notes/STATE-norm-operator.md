@@ -37,17 +37,12 @@ file (the heredoc gap reported 2026-12-09), `awk -i inplace`, and reads find -de
 xargs, bash -c. The send text's fix (#126, effe427) is inside 03df5cf. Not run: setup_project.py's
 dry run. Not confirmed: the page's data-call fix (#123).
 
-Measured 2026-12-14, the record's 2,241 tool calls (Claude Code in the main clone 699; pi in the
-main clone 477, in norm-builder's worktree 1,065) through each pin's guard with this config,
-against today's trees; sessions without a role judged by their folder:
-- 03df5cf: the same decision as eafb678 on every call (112 refused by both).
-- b330abc: 170 more refused, none newly allowed, every one a `python3` edit of a tracked file
-  (heredoc 167, `-c` 2, one compound). norm-builder 129 of its 1,065, in all three of its
-  sessions (2026-12-08: 6, on `citenorm/resolve.py` and its state file); norm-operator 2 (this
-  file, 2026-12-13) and 39 in a pi session in the main clone before the roles (2026-11-23).
-  After the move, such edits go through the edit tool (pi's `edit`, Claude Code's Edit).
-Not measured: with a sensitive path listed. b330abc's `--tools` on this config: every granted
-tool placed.
+Measured 2026-12-14, the record's 2,241 tool calls through each pin's guard with this config:
+03df5cf decides as eafb678 on every call (112 refused by both); b330abc refuses 170 more, none
+newly allowed, every one a `python3` edit of a tracked file (norm-builder 129, in all three of
+its sessions; norm-operator 2; a pi session in the main clone before the roles 39). After the
+move, such edits go through the edit tool. Not measured: with a sensitive path listed.
+b330abc's `--tools` on this config: every granted tool placed.
 
 ## Board
 
@@ -72,9 +67,13 @@ MISHMERET_BOARD_DIR to a scratch folder (Mishmeret's sanctioned way) and stubs `
 - Until the pin moves: board.py's send to norm-builder says "the watch rings it"; this project has
   no watch, so the reviewer says "inbox" to norm-builder. At eafb678 the guard refuses `sed -i`
   on a tracked file but lets a `python3` heredoc rewrite it; use the Edit tool.
-- Mishmeret's setup_project.py (eafb678 and b330abc, line 122) writes the agent file's start
-  line without `python3 .claude/link_skills.py;`, which its printed line (234) has. To
-  Mishmeret's operator, via the reviewer, 2026-12-14.
+- The agent file's start line lacks the skills link step (Mishmeret's setup_project.py:122-124).
+  Mishmeret's operator, 2026-12-14: agreed, fix queued (its Board #511). Until then start from
+  the brief's line, and run `python3 .claude/link_skills.py` once after the pin moves.
+- The Board record into a private git repository in `~/work/norm-board`, committed hourly by
+  launchd, never pushed (the reviewer's word as Mishmeret's operator relayed it, 2026-12-14;
+  models in `~/work/mishmeret-board`). Not done: waits on the reviewer's go here, the Python
+  stop, and the 96 replay lines (decided before the first commit).
 - A 0.3.0 release (CHANGELOG Unreleased: the structure checks, the Hebrew section fix). As at
   0.2.0 (ea25d38): norm-builder runs the full check, bumps the version and sends a merge request;
   this role merges, tags `v0.3.0`, `gh release create`, `release_check.py --tag`, each on the
