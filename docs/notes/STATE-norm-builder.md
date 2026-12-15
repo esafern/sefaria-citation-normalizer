@@ -2,15 +2,13 @@
 
 ## Merge status
 
-Merged into `main` through **f7323a5** and pushed (Board #18, 2026-12-15: `origin/main` ecab92a
-contains it). `main` merged in at f4415c0 (the pin move to Mishmeret 943c99a, 57b3009, and the
-operator's state); offline suites pass there. Tag `dataset-v2` at a513266.
-`main` merged in again (d36058c: the sessions config, agents.sh; then 11eca76 at 15b9b7b, the
-operator's notes: agents.sh not used until Mishmeret answers; Board #22 confirms the finding). Waiting (after 58a0613):
-d96701e, the start line moved to pin 943c99a; then the start line made pi_start.py's (adds the
-mishmeret-sessions skill and --presence), the brief's Board section given the watch, and a
-warning that agents.sh would start this role in the main clone (sent to norm-operator). Restart
-under the 943c99a start line: on the owner's word, after the merge.
+Merged into `main` through **e988884** and pushed (Board #24, 2026-12-15; checked: `main` and
+`origin/main` e77998d contain it): the start line at pin 943c99a (pi_start.py's line), the brief's
+Board section with the watch, the agents.sh warning. `main` fast-forwarded in at e77998d
+(operator's state only). Tag `dataset-v2` at a513266.
+Waiting: this note. Restart under the 943c99a start line (brief), not through agents.sh: on the
+owner's word. agents.sh starts every role in the main clone (Board #21, confirmed #22): with
+Mishmeret's operator, through the owner.
 Merge requests go on the Board.
 
 ## Priorities now (2026-12-13, the owner)
