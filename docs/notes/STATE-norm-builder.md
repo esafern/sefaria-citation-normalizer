@@ -5,10 +5,31 @@
 Merged into `main` through **8a61ac5** and pushed (Board #29, 2026-12-15; checked: `main` and
 `origin/main` b47e1ac contain it): the start in the main clone by agents.sh (Board #25), the brief's
 and agent file's `~` paths (Board #27), STATE notes. `main` merged in at b47e1ac (operator's state
-and brief only, fast-forward); offline suites pass there (rules 232/232, cache 15/15, api, demo).
+and brief only, fast-forward), then again at 4722a01 (operator's state); offline suites pass
+(rules 232/232, cache 15/15, api, demo).
 This session runs under agents.sh from the main clone (tmux `norm`; presence file in the main
 clone's `.night/pi-sessions/`). Tag `dataset-v2` at a513266.
-Waiting: nothing beyond this STATE note. Merge requests go on the Board.
+Waiting: STATE notes and the audit report (`docs/notes/AUDIT-2026-12-15.md`). Merge requests go on
+the Board.
+
+## Audit 2026-12-15 (Board #34)
+
+A read-only audit of the code at f62d511 (equal to this branch's code), sent by norm-operator on
+the reviewer's word: `docs/notes/AUDIT-2026-12-15.md`, 17 findings; proof scripts in
+`private/audit-2026-12-15-proofs/` (gitignored). A report, not an order: what to fix and when is
+this role's and the reviewer's. None fixed yet; nothing verified here yet beyond the operator's
+spot-read of 2, 6 and 7. Proposed order, waiting on the owner's go:
+
+1. Before the next demo deploy (the audit's verdict): 1 (candidate blow-up: shared seen-set and a
+   cap in `candidates()`; a resolver change, so benchmark --strict and web_pairs eval) and 2 (demo
+   cache keyed by code fingerprint).
+2. Small server fixes, offline-tested: 3 (log crashes), 5 (API body checks), 7 (`/cite` redirect).
+3. 6 (email address in `pipeline/mine_wikisource.py`): the file fix is this role's; the history
+   side is the owner's decision.
+4. Pipeline safety: 4 (outage read as "not on Sefaria"), 8 (save on early stop), 9 (stamp last,
+   atomic cache writes), 11 (release gate checks).
+5. Later: 10 (demo imports the API's cache and limiter), 12-17 (spacing candidate, title cache,
+   dead code, script copies, stale docs, table growth).
 
 ## Priorities now (2026-12-13, the owner)
 
