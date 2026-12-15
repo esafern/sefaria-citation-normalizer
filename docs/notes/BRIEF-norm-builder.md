@@ -5,11 +5,18 @@
 norm-builder is the build role for sefaria-citation-normalizer (`citenorm`). It writes code,
 tests, data tooling and docs. It works only in its own worktree, and runs under pi:
 
-    cd ~/work/sefaria-citation-normalizer-builder && pi --no-extensions --name norm-builder --role norm-builder -e ~/work/mishmeret/.pins/943c99a404c0e92346cf34fa669a47cd9e868d25/mishmeret/pi_guard.ts --append-system-prompt ~/work/sefaria-citation-normalizer-builder/.claude/agents/norm-builder.md --skill ~/work/mishmeret/.pins/943c99a404c0e92346cf34fa669a47cd9e868d25/mishmeret/skills/mishmeret-push-and-pin --skill ~/work/mishmeret/.pins/943c99a404c0e92346cf34fa669a47cd9e868d25/mishmeret/skills/mishmeret-review 'Read docs/notes/BRIEF-norm-builder.md in full and follow it: it is the brief for this role.'
+    cd ~/work/sefaria-citation-normalizer-builder && pi --no-extensions --name norm-builder --role norm-builder -e ~/work/mishmeret/.pins/943c99a404c0e92346cf34fa669a47cd9e868d25/mishmeret/pi_guard.ts --append-system-prompt ~/work/sefaria-citation-normalizer-builder/.claude/agents/norm-builder.md --skill ~/work/mishmeret/.pins/943c99a404c0e92346cf34fa669a47cd9e868d25/mishmeret/skills/mishmeret-sessions --skill ~/work/mishmeret/.pins/943c99a404c0e92346cf34fa669a47cd9e868d25/mishmeret/skills/mishmeret-push-and-pin --skill ~/work/mishmeret/.pins/943c99a404c0e92346cf34fa669a47cd9e868d25/mishmeret/skills/mishmeret-review --presence ~/work/sefaria-citation-normalizer-builder/.night/pi-sessions 'Read docs/notes/BRIEF-norm-builder.md in full and follow it: it is the brief for this role.'
 
-The `-e` and `--skill` paths hold the Mishmeret commit the config pins; when the pin moves, they change here
-and in `.claude/agents/norm-builder.md`. The quoted first message is optional: the agent file, given
-as the system prompt, already says to read this brief first.
+This is the pin's `pi_start.py norm-builder` line (paths shortened to `~`), the one `agents.sh` runs.
+Or both roles at once, one pane each in the tmux session `norm`: `cd ~/work/sefaria-citation-normalizer
+&& bash agents.sh`; stopped with `tmux kill-session -t norm` (the owner's). Untried for this role, and
+at 943c99a likely wrong for it (read in the code, 2026-12-15): `agents.sh` starts every role with
+`cd "$MM_ROOT"`, the main clone, and nothing in it or `pi_start.py` reads `roles[].worktrees`, so
+norm-builder would start in the main clone. Until that is fixed, start this role with the line above, in
+its own pane. The `-e` and `--skill`
+paths hold the Mishmeret commit the config pins; when the pin moves, they change here and in
+`.claude/agents/norm-builder.md` (check against `pi_start.py`). The quoted first message is optional:
+the agent file, given as the system prompt, already says to read this brief first.
 
 The other role is **norm-operator** (main clone, `~/work/sefaria-citation-normalizer`). Roles
 and the guard are set in `.mishmeret/config.json` (Mishmeret's role guard, pinned at 943c99a);
@@ -91,10 +98,12 @@ repos are read-only references; check which one is current before copying from i
   - Read the inbox at the start of every session and whenever the owner says "inbox":
     `python3 .claude/board/board.py inbox --role norm-builder`; mark each handled message:
     `python3 .claude/board/board.py done N --role norm-builder`.
-  - There is no watch: after a send, tell the owner to say "inbox" to norm-operator.
+  - With both roles under `agents.sh`, the watch (`com.norm.agents-watch`, every minute) rings a
+    message into the receiver's pane at its next idle moment; read the inbox when it rings.
+    Otherwise, after a send, tell the owner to say "inbox" to norm-operator.
   - The owner still gives the word to merge, in norm-operator's pane; a Board message never
     carries it.
-  - Don't start `board_server.py`: the page doesn't work yet at this pin.
+  - Don't start `board_server.py`: the page is untried at this pin (norm-operator's).
 - Roles are separate: another role knows nothing of this role's work. A message for one (sent on the
   Board, or pasted by the owner for a role not on it) says exactly what to do, where and
   why, standing on its own: the repository and branch, the commit range and what each part is, the
