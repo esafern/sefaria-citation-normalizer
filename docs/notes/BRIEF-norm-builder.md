@@ -5,15 +5,18 @@
 norm-builder is the build role for sefaria-citation-normalizer (`citenorm`). It writes code,
 tests, data tooling and docs. It works only in its own worktree, and runs under pi:
 
-    cd ~/work/sefaria-citation-normalizer-builder && pi --no-extensions --name norm-builder --role norm-builder -e ~/work/mishmeret/.pins/eafb6785c48c0dd0ec0d1acc6c540895ae787379/mishmeret/pi_guard.ts --append-system-prompt ~/work/sefaria-citation-normalizer-builder/.claude/agents/norm-builder.md --skill ~/work/mishmeret/.pins/eafb6785c48c0dd0ec0d1acc6c540895ae787379/mishmeret/skills/mishmeret-push-and-pin --skill ~/work/mishmeret/.pins/eafb6785c48c0dd0ec0d1acc6c540895ae787379/mishmeret/skills/mishmeret-review 'Read docs/notes/BRIEF-norm-builder.md in full and follow it: it is the brief for this role.'
+    cd ~/work/sefaria-citation-normalizer-builder && pi --no-extensions --name norm-builder --role norm-builder -e ~/work/mishmeret/.pins/b330abc6939b6752c8df6f58e5dab862f8fd0649/mishmeret/pi_guard.ts --append-system-prompt ~/work/sefaria-citation-normalizer-builder/.claude/agents/norm-builder.md --skill ~/work/mishmeret/.pins/b330abc6939b6752c8df6f58e5dab862f8fd0649/mishmeret/skills/mishmeret-push-and-pin --skill ~/work/mishmeret/.pins/b330abc6939b6752c8df6f58e5dab862f8fd0649/mishmeret/skills/mishmeret-review 'Read docs/notes/BRIEF-norm-builder.md in full and follow it: it is the brief for this role.'
 
 The `-e` and `--skill` paths hold the Mishmeret commit the config pins; when the pin moves, they change here
 and in `.claude/agents/norm-builder.md`. The quoted first message is optional: the agent file, given
 as the system prompt, already says to read this brief first.
 
 The other role is **norm-operator** (main clone, `~/work/sefaria-citation-normalizer`). Roles
-and the guard are set in `.mishmeret/config.json` (Mishmeret's role guard, pinned at eafb678);
-the guard refuses what isn't this role's, and says why.
+and the guard are set in `.mishmeret/config.json` (Mishmeret's role guard, pinned at b330abc);
+the guard refuses what isn't this role's, and says why. Since b330abc it also refuses an
+interpreter's in-place edit of a tracked file (a `python3` heredoc or `-c` that rewrites it),
+`awk -i inplace`, and reads `find -delete`, `dd of=`, `xargs` and `bash -c`: edit tracked files
+with pi's `edit` tool.
 
 ## Start reads, in order
 

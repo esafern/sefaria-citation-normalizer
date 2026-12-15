@@ -4,11 +4,14 @@
 
 Merged into `main` and pushed through **5d69fcf** (the Hebrew Shulchan Arukh section fix, ade93bd;
 Board #11, answered in #12, 2026-12-13; checked: `origin/main` contains it); `main` merged in at
-661b45b (main at 3049b6f: operator's state only); tag `dataset-v2` at a513266.
-Waiting, 5d69fcf..this commit: STATE notes only (2c9d868, this one) and the merge of `main`
-(661b45b); no request sent, they ride with the next milestone. Offline suites pass after the
-merge (rules 232, cache 15, API, demo; run once the owner lifted the 2026-12-14 stop on Python
-jobs, Board #13/#14). Merge requests go on the Board.
+723e4e4 (main at 4f000ec: the pin move to b330abc, ec78035, and operator's notes); tag
+`dataset-v2` at a513266.
+Waiting, 5d69fcf..this commit (merge request sent on the Board 2026-12-14, for Board #15):
+- 2c9d868, 11ef42a, 11004e1: STATE notes (merge status; the 2026-12-14 Python stop, lifted).
+- 661b45b, 723e4e4: `main` merged in (operator's notes; the pin move).
+- this commit: start line moved to pin b330abc in BRIEF-norm-builder.md and
+  .claude/agents/norm-builder.md; the brief notes what the b330abc guard refuses.
+Offline suites pass at this commit. Merge requests go on the Board.
 
 ## Priorities now (2026-12-13, the owner)
 
@@ -28,8 +31,8 @@ jobs, Board #13/#14). Merge requests go on the Board.
    (owner, 2026-12-13): the Shulchan Arukh refusal's Hebrew section names (a bug): fixed and
    measured (EVALUATION.md, Hebrew): templates 0 -> 465/465, Hebrew linker spans +6 dev / +3
    held-out, no new WRONG, English and benchmark unchanged.
-6. Mishmeret pin: stays at eafb678 until Mishmeret pushes 03df5cf or later (owner, 2026-12-13: wait).
-   On the move: this brief's and .claude/agents/norm-builder.md's `-e`/`--skill` paths change. The "Next work,
+6. Mishmeret pin: moved to b330abc on main (ec78035, 2026-12-14, Board #15); start line updated
+   here; restart under it when the owner says. The "Next work,
    in order" list below predates this; its resolver items are deferred, item 1's spellings shipped
    in 0.2.0, items 2-3 are done.
 
