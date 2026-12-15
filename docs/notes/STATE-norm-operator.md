@@ -4,12 +4,14 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 
 ## Main and pushes
 
-- Merged norm-builder's branch through 5d69fcf (Board #11, the reviewer's word 2026-12-13,
-  `--ff-only` from 45c36ba): ade93bd, a resolver fix (the Shulchan Arukh section refusal now
-  counts a section named in Hebrew; CHANGELOG Unreleased), and its state notes. Offline suites
-  passed at 5d69fcf: rules 232/232, cache 15/15, api PASS, demo PASS. Not a release; no tag.
-- Pushed 2026-12-14, on the reviewer's word, through ec78035 (the pin move) and this file's
-  commits after it. This file's later commits go with the next push.
+- Merged norm-builder's branch through f7323a5 (Board #16, the reviewer's word 2026-12-15,
+  `--ff-only` from 4f000ec): docs only - its start line moved to pin b330abc (agent file and
+  brief, each holding setup_project.py's printed line), what the new guard refuses, its state
+  notes. Offline suites passed at f7323a5: rules 232/232, cache 15/15, api PASS, demo PASS.
+- Before it: through 5d69fcf (Board #11), ade93bd's Hebrew Shulchan Arukh section fix
+  (CHANGELOG Unreleased). Not a release; no tag.
+- Pushed through 4f000ec (2026-12-14, the reviewer's word). Not pushed: f7323a5 and this
+  file's commit after it.
 
 ## Tags
 
@@ -46,8 +48,8 @@ Mishmeret's operator, 2026-12-14: agreed, fix queued, its Board #511). Start fro
 
 Since a8a9da6: `~/work/norm-board`, port 8452; `.claude/board/board.py` and `board_server.py`.
 No page started: b330abc may carry the data-call fix (#123), not confirmed. No watch. Merge
-requests #1, #3, #7, #9 and #11 done, each answered. #13 and #14 (the stop) and #15 (the pin
-move) wait for norm-builder's done.
+requests #1, #3, #7, #9, #11 and #16 done, each answered (#16 by #17). norm-builder marked #13,
+#14 and #15 done.
 
 The record is a private git repository of its own (the reviewer, 2026-12-14): `git init` in
 `~/work/norm-board`, no remote, never pushed; `commit_record.py` (from Mishmeret's, under
@@ -70,7 +72,7 @@ scratch folder and stubs `board.refusal_event`.
   shims, `agents-morning.sh --install-watch`; the reviewer ends both sessions and runs agents.sh.
 - `guard.handover` and `guard.sensitive_paths` (above). Mishmeret's own config lists the Claude
   Code config file and the two girsa globs; asked whether that is the list to copy.
-- norm-builder's merge request for its new start line (Board #15); then its restart.
+- norm-builder's restart under its new start line (merged at f7323a5), on the reviewer's word.
 - A 0.3.0 release (CHANGELOG Unreleased: the structure checks, the Hebrew section fix). As at
   0.2.0 (ea25d38): norm-builder runs the full check, bumps the version and sends a merge request;
   this role merges, tags `v0.3.0`, `gh release create`, `release_check.py --tag`, each on the
