@@ -22,9 +22,8 @@ yet"; each still waits on their word and what it marks.
 
 ## Mishmeret pin
 
-At 943c99a (57b3009, 2026-12-15), the Norm fix (M65), from b330abc (ec78035). Pinned locally;
-not on Mishmeret's remote (its origin/main e36510a), a push on the reviewer's word in Mishmeret's
-operator's pane. `.claude/mishmeret_shim.py` is 943c99a's project_shim.py (adds `--sh`). Newly
+At 943c99a (57b3009, 2026-12-15), the Norm fix (M65), from b330abc (ec78035). On Mishmeret's
+remote: its main 559a21a holds it (checked, git ls-remote). `.claude/mishmeret_shim.py` is 943c99a's project_shim.py (adds `--sh`). Newly
 refused (role_guard.py): a role's push or role variable behind a shell wrapper, an abbreviated
 or quoted `--role`, board.py send under another role's name, a verdict outside board.py's
 words. Not measured on Norm's commands. At b330abc: an interpreter's in-place edit of a tracked
@@ -47,11 +46,13 @@ The roles' sessions (2026-12-15): the config's sessions part landed at 282da8a (
 config file alone), checked by the reviewer's own config.py `--shell` before it landed. d36058c:
 `agents.sh`, `agents-morning.sh` (setup `--sessions --write`), `.night/` ignored. The watch
 `com.norm.agents-watch` installed (every minute; `.night/next.log`). Start: `bash agents.sh`;
-stop: `tmux kill-session -t norm`. Not yet run: agents.sh. Don't run it: it starts every role in
-the main clone (agents-lib.sh:19 DIR="$MM_ROOT"; agents.sh:51, :138), so norm-builder would
-work in main's tree (norm-builder's finding, #21; checked). Asked of Mishmeret's operator,
-2026-12-15. The watch has run (exit 0, nothing due): it starts only on-call roles, in an
-existing pane; Norm's roles have no `on_call`.
+stop: `tmux kill-session -t norm`. Not yet run. It starts every role in the main clone
+(norm-builder's finding, checked); Mishmeret's operator, 2026-12-15: by design, for every
+project; a worktree role names its worktree in every command. The watch rings only a pane
+agents.sh tagged (@role), and knows norm-builder runs only by its presence file in the main
+tree's `.night/pi-sessions/`, so a hand-started norm-builder risks a second one. #25 asks
+norm-builder to put that rule and agents.sh's start line in its brief. The watch has run (exit
+0, nothing due); it starts only on-call roles, and Norm's have no `on_call`.
 
 The record is a private git repository of its own (the reviewer, 2026-12-14): `git init` in
 `~/work/norm-board`, no remote, never pushed; `commit_record.py` (from Mishmeret's, under
@@ -65,9 +66,8 @@ scratch folder and stubs `board.refusal_event`.
 
 ## Open, the reviewer's
 
-- Mishmeret's operator's answer on agents.sh and a worktree role; then the first run, and a
-  test message each way rung by the watch.
-- Mishmeret's push of 943c99a: Norm's pushed pin names a commit not on Mishmeret's remote.
+- norm-builder's merge request for its brief (#25), on the word; then the reviewer ends both
+  sessions and runs `bash agents.sh`; then a test message each way, rung by the watch.
 - `guard.handover` (above).
 - norm-builder's restart under its new start line (merged at f7323a5), on the reviewer's word.
 - A 0.3.0 release (CHANGELOG Unreleased: the structure checks, the Hebrew section fix). As at
