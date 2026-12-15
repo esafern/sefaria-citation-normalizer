@@ -11,24 +11,42 @@
   "budget": {
     "warn_percent": 80
   },
+  "tmux_session": "norm",
+  "tmux_conf": "~/.tmux-agents.conf",
+  "transcripts": {
+    "claude": "~/.claude/projects",
+    "pi": "~/.pi/agent/sessions"
+  },
+  "agent_files": ".claude/agents/{role}.md",
+  "launchd_prefix": "com.norm",
+  "state_dir": ".night",
+  "night": {
+    "check_every": 1800,
+    "you_idle": 900,
+    "role_idle": 900,
+    "landed_quiet": 120,
+    "poll": 60,
+    "context_limit": 200000,
+    "gap": 5
+  },
   "roles": [
     {
       "name": "norm-operator",
       "short": "operator",
-      "colour": "",
+      "colour": "#7c3aed",
       "page_light": "#6d28d9",
       "page_dark": "#a78bfa",
       "corner": true,
-      "tmux": false
+      "tmux": true
     },
     {
       "name": "norm-builder",
       "short": "builder",
-      "colour": "",
+      "colour": "#0891b2",
       "page_light": "#3d8590",
       "page_dark": "#73aab2",
       "corner": true,
-      "tmux": false,
+      "tmux": true,
       "worktrees": [
         "~/work/sefaria-citation-normalizer-builder"
       ],
@@ -45,6 +63,9 @@
       "refs/tags/beta-rc*": "norm-operator",
       "refs/tags/stage": "norm-operator",
       "refs/tags/prod": "norm-operator"
-    }
+    },
+    "sensitive_paths": [
+      "~/.claude.json"
+    ]
   }
 }
