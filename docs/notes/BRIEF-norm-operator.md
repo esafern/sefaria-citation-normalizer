@@ -7,12 +7,13 @@ the main clone, where `main` is checked out, and runs under Claude Code:
 
     cd ~/work/sefaria-citation-normalizer && { python3 .claude/link_skills.py; claude --agent norm-operator --name norm-operator; }
 
-The first command links the pin's shipped skills into `.claude/skills/` (gitignored); if it
+Both roles at once, one pane each in the tmux session `norm`: `cd ~/work/sefaria-citation-normalizer
+&& bash agents.sh`; stopped with `tmux kill-session -t norm` (the reviewer's). The first command links the pin's shipped skills into `.claude/skills/` (gitignored); if it
 fails, it says so and the session still starts. The agent file, `.claude/agents/norm-operator.md`,
 names this brief as the first read; read it again after a compaction. The other role is **norm-builder**: its own worktree
 (`~/work/sefaria-citation-normalizer-builder`), branch `norm-builder`, run under pi. Roles and the
-guard are set in `.mishmeret/config.json`: Mishmeret's role guard and its Board (below), with no
-page yet and no watch. The guard refuses what isn't this role's, and says why. Its hook sees every
+guard are set in `.mishmeret/config.json`: Mishmeret's role guard, its Board (below), and its
+sessions part (`agents.sh`, `agents-morning.sh`; launchd prefix `com.norm`), with no page yet. The guard refuses what isn't this role's, and says why. Its hook sees every
 tool (matcher `*`): a tool it doesn't place (an MCP connector, Workflow, ScheduleWakeup) is
 refused as unknown until the config's `guard.tools` or Mishmeret's `PASSES` places it. Messages
 between norm-builder and this role go on the Board; to or from Mishmeret's operator, they pass
@@ -102,13 +103,16 @@ board.py's lock.
 A session writes only as its own role:
 
 - Send: `python3 .claude/board/board.py send --role norm-operator --to norm-builder --text-file F`
-  (F a file in the scratch folder). Then tell the reviewer to say "inbox" to norm-builder: there
-  is no watch, and norm-builder, under pi, reads its inbox only at its start and when told.
-- Read: `python3 .claude/board/board.py inbox --role norm-operator`, at the start and when the
-  reviewer says "inbox"; mark each handled one `board.py done N --role norm-operator`.
+  (F a file in the scratch folder). With both roles under `agents.sh`, the watch
+  (`com.norm.agents-watch`, every minute) rings it into the receiver's pane at its next idle
+  moment. Otherwise tell the reviewer to say "inbox" to norm-builder: under pi, it reads its
+  inbox only at its start and when told.
+- Read: `python3 .claude/board/board.py inbox --role norm-operator`, at the start, when the
+  watch rings and when the reviewer says "inbox"; mark each handled one `board.py done N --role
+  norm-operator`.
 - Wait for an answer: `python3 .claude/board/board.py wait N`.
-- No page: don't start `board_server.py` until the pin carries Mishmeret's fix for a project with
-  no sessions part (at eafb678 its data call fails reading `transcripts`).
+- No page yet: `board_server.py` is not started; the config now has the sessions part its data
+  call reads, untried.
 
 ## State, and how a session ends
 

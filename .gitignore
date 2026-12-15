@@ -66,3 +66,4 @@ pipeline/linker_eval/
 pipeline/link_cache/
 pipeline/hp_labels/
 .claude/skills/mishmeret-*
+.night/
