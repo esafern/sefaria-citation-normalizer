@@ -2,16 +2,12 @@
 
 ## Merge status
 
-Merged into `main` and pushed through **5d69fcf** (the Hebrew Shulchan Arukh section fix, ade93bd;
-Board #11, answered in #12, 2026-12-13; checked: `origin/main` contains it); `main` merged in at
-723e4e4 (main at 4f000ec: the pin move to b330abc, ec78035, and operator's notes); tag
-`dataset-v2` at a513266.
-Waiting, 5d69fcf..this commit (merge request sent on the Board 2026-12-14, for Board #15):
-- 2c9d868, 11ef42a, 11004e1: STATE notes (merge status; the 2026-12-14 Python stop, lifted).
-- 661b45b, 723e4e4: `main` merged in (operator's notes; the pin move).
-- this commit: start line moved to pin b330abc in BRIEF-norm-builder.md and
-  .claude/agents/norm-builder.md; the brief notes what the b330abc guard refuses.
-Offline suites pass at this commit. Merge requests go on the Board.
+Merged into `main` through **f7323a5** (Board #16, answered in #17, 2026-12-15; checked: `main`
+contains it): the start line at pin b330abc and STATE notes. **Not pushed yet**: `origin/main`
+is at 4f000ec (pushed through 5d69fcf of this branch); the push waits on the owner's word to norm-operator.
+`main` merged in at 4ed3e3c (a fast-forward: operator's state only); tag `dataset-v2` at a513266.
+Waiting: this note. Restart under the b330abc start line: on the owner's word.
+Merge requests go on the Board.
 
 ## Priorities now (2026-12-13, the owner)
 
