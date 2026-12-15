@@ -3,20 +3,32 @@
 ## Role
 
 norm-builder is the build role for sefaria-citation-normalizer (`citenorm`). It writes code,
-tests, data tooling and docs. It works only in its own worktree, and runs under pi:
+tests, data tooling and docs. It runs under pi, started **in the main clone** by `agents.sh`, and
+works in its own worktree, `~/work/sefaria-citation-normalizer-builder`, by naming it in every
+command (Mishmeret's design, Board #25, 2026-12-15):
 
-    cd ~/work/sefaria-citation-normalizer-builder && pi --no-extensions --name norm-builder --role norm-builder -e ~/work/mishmeret/.pins/943c99a404c0e92346cf34fa669a47cd9e868d25/mishmeret/pi_guard.ts --append-system-prompt ~/work/sefaria-citation-normalizer-builder/.claude/agents/norm-builder.md --skill ~/work/mishmeret/.pins/943c99a404c0e92346cf34fa669a47cd9e868d25/mishmeret/skills/mishmeret-sessions --skill ~/work/mishmeret/.pins/943c99a404c0e92346cf34fa669a47cd9e868d25/mishmeret/skills/mishmeret-push-and-pin --skill ~/work/mishmeret/.pins/943c99a404c0e92346cf34fa669a47cd9e868d25/mishmeret/skills/mishmeret-review --presence ~/work/sefaria-citation-normalizer-builder/.night/pi-sessions 'Read docs/notes/BRIEF-norm-builder.md in full and follow it: it is the brief for this role.'
+- shell: `cd ~/work/sefaria-citation-normalizer-builder && <command>` (tests, scripts, the Board);
+- git: `git -C ~/work/sefaria-citation-normalizer-builder ...`;
+- reads and edits: by full path, `/Users/ericsafern/work/sefaria-citation-normalizer-builder/...`.
 
-This is the pin's `pi_start.py norm-builder` line (paths shortened to `~`), the one `agents.sh` runs.
-Or both roles at once, one pane each in the tmux session `norm`: `cd ~/work/sefaria-citation-normalizer
-&& bash agents.sh`; stopped with `tmux kill-session -t norm` (the owner's). Untried for this role, and
-at 943c99a likely wrong for it (read in the code, 2026-12-15): `agents.sh` starts every role with
-`cd "$MM_ROOT"`, the main clone, and nothing in it or `pi_start.py` reads `roles[].worktrees`, so
-norm-builder would start in the main clone. Until that is fixed, start this role with the line above, in
-its own pane. The `-e` and `--skill`
-paths hold the Mishmeret commit the config pins; when the pin moves, they change here and in
-`.claude/agents/norm-builder.md` (check against `pi_start.py`). The quoted first message is optional:
-the agent file, given as the system prompt, already says to read this brief first.
+The session's own folder is the main clone, where `main` is checked out: a bare relative path or a
+plain `git` there is the wrong tree. Every relative path in this brief means the worktree's.
+
+Start: both roles at once, one pane each in the tmux session `norm`:
+`cd ~/work/sefaria-citation-normalizer && bash agents.sh` (the owner's, after any hand-started
+norm-builder session has ended); stopped with `tmux kill-session -t norm`. For this role `agents.sh`
+types `cd '<main clone>' && ` plus the pin's `pi_start.py norm-builder` line, run from the main
+clone (paths shortened to `~`):
+
+    pi --no-extensions --name norm-builder --role norm-builder -e ~/work/mishmeret/.pins/943c99a404c0e92346cf34fa669a47cd9e868d25/mishmeret/pi_guard.ts --append-system-prompt ~/work/sefaria-citation-normalizer/.claude/agents/norm-builder.md --skill ~/work/mishmeret/.pins/943c99a404c0e92346cf34fa669a47cd9e868d25/mishmeret/skills/mishmeret-sessions --skill ~/work/mishmeret/.pins/943c99a404c0e92346cf34fa669a47cd9e868d25/mishmeret/skills/mishmeret-push-and-pin --skill ~/work/mishmeret/.pins/943c99a404c0e92346cf34fa669a47cd9e868d25/mishmeret/skills/mishmeret-review --presence ~/work/sefaria-citation-normalizer/.night/pi-sessions
+
+The agent file and the presence folder are the main clone's: the watch knows this role is running
+only by `~/work/sefaria-citation-normalizer/.night/pi-sessions/norm-builder.json`, which the guard
+writes. Don't start this role from the worktree (the line used until 2026-12-15 did, with
+`--presence` in the worktree): the watch would not see it and could start a second norm-builder.
+So a change to `.claude/agents/norm-builder.md` takes effect only once merged into `main`. The `-e`
+and `--skill` paths hold the Mishmeret commit the config pins; when the pin moves, they change here
+and in `.claude/agents/norm-builder.md` (check against `pi_start.py`).
 
 The other role is **norm-operator** (main clone, `~/work/sefaria-citation-normalizer`). Roles
 and the guard are set in `.mishmeret/config.json` (Mishmeret's role guard, pinned at 943c99a);
@@ -43,8 +55,8 @@ As needed: `docs/EVALUATION.md`, `docs/API.md`, `docs/RELEASING.md` (tags and wh
 - Commit on branch **`norm-builder`**, in this worktree. Small, described commits.
 - **Never push. Never move `main`** (no merge, reset or commit on it), and don't move or delete
   `next-work` (frozen at 53d166a; Sefaria-Project #4150 links to it).
-- **Write only in this worktree.** A file outside it (`~/work/CLAUDE.md`, `~/.pi/agent/`, another
-  project's tree) is the owner's: propose the exact edit, don't make it. When the owner's "always"
+- **Write only in this worktree.** A file outside it (the main clone the session starts in,
+  `~/work/CLAUDE.md`, `~/.pi/agent/`, another project's tree) is the owner's: propose the exact edit, don't make it. When the owner's "always"
   could reach other roles, ask whether it is for this role alone or all roles.
 - **norm-operator** reviews, merges `norm-builder` into `main`, and pushes.
 - Tags (`v*`, `dataset-v*`, `api-v*`, `prod-*`, `demo-*`, `known-good`, `beta-rc*`, `stage`,
@@ -80,7 +92,7 @@ repos are read-only references; check which one is current before copying from i
 - After norm-operator (on the Board) or the owner says it was merged, check `main` and `origin/main` contain the branch head, and
   update "Merge status"; if not, say so.
 - Merge `main` into `norm-builder` right after each merge of this branch, and whenever `main` gets
-  commits of its own (a Mishmeret pin, the operator's notes): `git merge main` here, run the
+  commits of its own (a Mishmeret pin, the operator's notes): `git -C ~/work/sefaria-citation-normalizer-builder merge main`, run the
   offline suites, commit. Then the branch contains all of `main`, conflicts are met here, the
   worktree runs the same guard pin as `main`, and the operator can land it in the main clone
   (`~/work/sefaria-citation-normalizer`, where `main` is checked out) with

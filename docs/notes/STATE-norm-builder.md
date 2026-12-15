@@ -6,9 +6,12 @@ Merged into `main` through **e988884** and pushed (Board #24, 2026-12-15; checke
 `origin/main` e77998d contain it): the start line at pin 943c99a (pi_start.py's line), the brief's
 Board section with the watch, the agents.sh warning. `main` fast-forwarded in at e77998d
 (operator's state only). Tag `dataset-v2` at a513266.
-Waiting: these STATE notes (ride with the next milestone). Restarted 2026-12-15 under the 943c99a
-start line (brief), in its own pane, not through agents.sh; inbox empty. agents.sh starts every role
-in the main clone (Board #21, confirmed #22): with Mishmeret's operator, through the owner.
+Waiting (merge request sent, Board): the start in the main clone by agents.sh (Board #25, Mishmeret's
+operator: by design every role starts in the main clone; a worktree role names its worktree in every
+command) - brief's Role section and `.claude/agents/norm-builder.md` rewritten, with the line
+`pi_start.py` gives from the main clone. After the merge the owner ends this session (started by
+hand from the worktree under the old line, its presence file in the worktree's `.night/`) and runs
+`bash agents.sh`. Plus STATE notes.
 Merge requests go on the Board.
 
 ## Priorities now (2026-12-13, the owner)
@@ -30,7 +33,8 @@ Merge requests go on the Board.
    measured (EVALUATION.md, Hebrew): templates 0 -> 465/465, Hebrew linker spans +6 dev / +3
    held-out, no new WRONG, English and benchmark unchanged.
 6. Mishmeret pin: moved to 943c99a on main (57b3009, 2026-12-15; pinned locally, not yet on
-   Mishmeret's remote); start line updated here; restarted under it 2026-12-15. The "Next work,
+   Mishmeret's remote: now there, origin/main 559a21a, Board #25); start line updated here; from
+the main clone by agents.sh once Board #25's change is merged. The "Next work,
    in order" list below predates this; its resolver items are deferred, item 1's spellings shipped
    in 0.2.0, items 2-3 are done.
 
