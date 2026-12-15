@@ -2,11 +2,11 @@
 
 ## Merge status
 
-Merged into `main` through **f7323a5** (Board #16, answered in #17, 2026-12-15; checked: `main`
-contains it): the start line at pin b330abc and STATE notes. **Not pushed yet**: `origin/main`
-is at 4f000ec (pushed through 5d69fcf of this branch); the push waits on the owner's word to norm-operator.
-`main` merged in at 4ed3e3c (a fast-forward: operator's state only); tag `dataset-v2` at a513266.
-Waiting: this note. Restart under the b330abc start line: on the owner's word.
+Merged into `main` through **f7323a5** and pushed (Board #18, 2026-12-15: `origin/main` ecab92a
+contains it). `main` merged in at f4415c0 (the pin move to Mishmeret 943c99a, 57b3009, and the
+operator's state); offline suites pass there. Tag `dataset-v2` at a513266.
+Waiting (after f4415c0): the start line moved to pin 943c99a (agent file and brief), and this
+note. Restart under the 943c99a start line: on the owner's word, after the merge.
 Merge requests go on the Board.
 
 ## Priorities now (2026-12-13, the owner)
@@ -27,8 +27,8 @@ Merge requests go on the Board.
    (owner, 2026-12-13): the Shulchan Arukh refusal's Hebrew section names (a bug): fixed and
    measured (EVALUATION.md, Hebrew): templates 0 -> 465/465, Hebrew linker spans +6 dev / +3
    held-out, no new WRONG, English and benchmark unchanged.
-6. Mishmeret pin: moved to b330abc on main (ec78035, 2026-12-14, Board #15); start line updated
-   here; restart under it when the owner says. The "Next work,
+6. Mishmeret pin: moved to 943c99a on main (57b3009, 2026-12-15; pinned locally, not yet on
+   Mishmeret's remote); start line updated here; restart under it when the owner says. The "Next work,
    in order" list below predates this; its resolver items are deferred, item 1's spellings shipped
    in 0.2.0, items 2-3 are done.
 
