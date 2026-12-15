@@ -10,7 +10,8 @@ the main clone, where `main` is checked out, and runs under Claude Code:
 Both roles at once, one pane each in the tmux session `norm`: `cd ~/work/sefaria-citation-normalizer
 && bash agents.sh`; stopped with `tmux kill-session -t norm` (the reviewer's). It starts every
 role in the main clone, by Mishmeret's design; norm-builder works in its worktree by naming it in
-every command (its brief). Not used while the state file says it waits. The first command links the pin's shipped skills into `.claude/skills/` (gitignored); if it
+every command (its brief). A role is not also started by hand: the watch sees a pi role only by
+its presence file in the main tree's `.night/pi-sessions/`. The first command links the pin's shipped skills into `.claude/skills/` (gitignored); if it
 fails, it says so and the session still starts. The agent file, `.claude/agents/norm-operator.md`,
 names this brief as the first read; read it again after a compaction. The other role is **norm-builder**: its own worktree
 (`~/work/sefaria-citation-normalizer-builder`), branch `norm-builder`, run under pi. Roles and the

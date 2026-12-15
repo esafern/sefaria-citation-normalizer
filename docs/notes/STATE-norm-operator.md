@@ -4,15 +4,15 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 
 ## Main and pushes
 
-- Merged norm-builder's branch through e988884 (Board #23, replacing #19 and #21; the reviewer's
-  word 2026-12-15, `--ff-only` from 11eca76): docs only - its start line at pin 943c99a (as
-  pi_start.py gives it, by its account; not checked here), the brief's note that agents.sh starts
-  every role in the main clone, its state notes. Offline suites passed at e988884: rules
-  232/232, cache 15/15, api PASS, demo PASS.
-- Before it: through f7323a5 (#16), and 5d69fcf (#11), ade93bd's Hebrew Shulchan Arukh section
-  fix (CHANGELOG Unreleased). Not a release; no tag.
-- Pushed 2026-12-15, on the reviewer's word, through e988884 and this file's commit after it.
-  This file's later commits go with the next push.
+- Merged norm-builder's branch through 8a61ac5 (Board #28, replacing #26; the reviewer's word
+  2026-12-15, `--ff-only` from fbfba87): docs only - it is started by agents.sh in the main
+  clone and names its worktree in every command; its brief holds pi_start.py's line as it prints
+  from the main clone (checked, $HOME as ~); ~ paths, no home folder. Offline suites passed at
+  8a61ac5: rules 232/232, cache 15/15, api PASS, demo PASS.
+- Before it: through e988884 (#23), f7323a5 (#16), and 5d69fcf (#11), ade93bd's Hebrew Shulchan
+  Arukh section fix (CHANGELOG Unreleased). Not a release; no tag.
+- Pushed through fbfba87 (2026-12-15, the reviewer's word). Not pushed: 8a61ac5's range and
+  this file's commit after it.
 
 ## Tags
 
@@ -39,7 +39,7 @@ granted tool placed), then on main; `ref_hook.py --install`; `link_skills.py` (b
 
 Since a8a9da6: `~/work/norm-board`, port 8452; `.claude/board/board.py` and `board_server.py`.
 No page started: the data-call fix (#123) not confirmed. Merge requests #1, #3, #7, #9, #11,
-#16 and #23 done, each answered (#23 by #24); #19 and #21 done as replaced by #23.
+#16, #23 and #28 done, each answered (#28 by #29); #19, #21 and #26 done as replaced.
 
 The roles' sessions (2026-12-15): the config's sessions part landed at 282da8a (tmux session
 `norm`, launchd prefix `com.norm`, both roles `tmux`; `guard.sensitive_paths`: Claude Code's
@@ -50,8 +50,8 @@ stop: `tmux kill-session -t norm`. Not yet run. It starts every role in the main
 (norm-builder's finding, checked); Mishmeret's operator, 2026-12-15: by design, for every
 project; a worktree role names its worktree in every command. The watch rings only a pane
 agents.sh tagged (@role), and knows norm-builder runs only by its presence file in the main
-tree's `.night/pi-sessions/`, so a hand-started norm-builder risks a second one. #25 asks
-norm-builder to put that rule and agents.sh's start line in its brief. The watch has run (exit
+tree's `.night/pi-sessions/`, so a hand-started norm-builder risks a second one. That rule and
+agents.sh's start line are in norm-builder's brief (8a61ac5, #28). The watch has run (exit
 0, nothing due); it starts only on-call roles, and Norm's have no `on_call`.
 
 The record is a private git repository of its own (the reviewer, 2026-12-14): `git init` in
@@ -66,8 +66,9 @@ scratch folder and stubs `board.refusal_event`.
 
 ## Open, the reviewer's
 
-- norm-builder's merge request for its brief (#25), on the word; then the reviewer ends both
-  sessions and runs `bash agents.sh`; then a test message each way, rung by the watch.
+- The first `bash agents.sh`: the reviewer ends both current sessions (norm-builder's was
+  started by hand from its worktree), then runs it; then a test message each way, rung by the
+  watch.
 - `guard.handover` (above).
 - norm-builder's restart under its new start line (merged at f7323a5), on the reviewer's word.
 - A 0.3.0 release (CHANGELOG Unreleased: the structure checks, the Hebrew section fix). As at
