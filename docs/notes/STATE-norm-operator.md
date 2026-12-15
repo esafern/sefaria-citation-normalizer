@@ -70,6 +70,11 @@ scratch folder and stubs `board.refusal_event`.
 ## Open, the reviewer's
 
 - `guard.handover` (above).
+- An audit of f62d511 (2026-12-15): its code findings went to norm-builder (#34). Two are in
+  this role's config: `guard.refs` holds `beta-rc*`, `stage`, `prod` (matched as written, so
+  not `prod-*`) and none of RELEASING.md's tags; `guard.foreign` names a private project's
+  folder in this public file, against this brief's rule. Each a change on the reviewer's word.
+  Mishmeret's two (shim docstrings; whether `foreign` can be local) relayed via the reviewer.
 - A 0.3.0 release (CHANGELOG Unreleased: the structure checks, the Hebrew section fix). As at
   0.2.0 (ea25d38): norm-builder runs the full check, bumps the version and sends a merge request;
   this role merges, tags `v0.3.0`, `gh release create`, `release_check.py --tag`, each on the
