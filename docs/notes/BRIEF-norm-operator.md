@@ -8,7 +8,8 @@ the main clone, where `main` is checked out, and runs under Claude Code:
     cd ~/work/sefaria-citation-normalizer && { python3 .claude/link_skills.py; claude --agent norm-operator --name norm-operator; }
 
 Both roles at once, one pane each in the tmux session `norm`: `cd ~/work/sefaria-citation-normalizer
-&& bash agents.sh`; stopped with `tmux kill-session -t norm` (the reviewer's). The first command links the pin's shipped skills into `.claude/skills/` (gitignored); if it
+&& bash agents.sh`; stopped with `tmux kill-session -t norm` (the reviewer's). Not used while the
+state file says it waits: agents.sh starts every role in the main clone. The first command links the pin's shipped skills into `.claude/skills/` (gitignored); if it
 fails, it says so and the session still starts. The agent file, `.claude/agents/norm-operator.md`,
 names this brief as the first read; read it again after a compaction. The other role is **norm-builder**: its own worktree
 (`~/work/sefaria-citation-normalizer-builder`), branch `norm-builder`, run under pi. Roles and the
