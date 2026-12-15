@@ -40,13 +40,16 @@ granted tool placed), then on main; `ref_hook.py --install`; `link_skills.py` (b
 Since a8a9da6: `~/work/norm-board`, port 8452; `.claude/board/board.py` and `board_server.py`.
 No page started: the data-call fix (#123) not confirmed. Merge requests #1, #3, #7, #9, #11,
 #16, #23 and #28 done, each answered (#28 by #29); #19, #21 and #26 done as replaced.
+norm-builder's #31 (restart under agents.sh done, suites pass at b47e1ac) and #32 done.
 
 The roles' sessions (2026-12-15): the config's sessions part landed at 282da8a (tmux session
 `norm`, launchd prefix `com.norm`, both roles `tmux`; `guard.sensitive_paths`: Claude Code's
 config file alone), checked by the reviewer's own config.py `--shell` before it landed. d36058c:
 `agents.sh`, `agents-morning.sh` (setup `--sessions --write`), `.night/` ignored. The watch
 `com.norm.agents-watch` installed (every minute; `.night/next.log`). Start: `bash agents.sh`;
-stop: `tmux kill-session -t norm`. Not yet run. It starts every role in the main clone
+stop: `tmux kill-session -t norm`. Running since 2026-12-15 22:49, both roles; the ring
+checked both ways (`.night/next.log`): #30 to norm-builder 22:52:14, #32 here 22:53:15,
+answered by #33. It starts every role in the main clone
 (norm-builder's finding, checked); Mishmeret's operator, 2026-12-15: by design, for every
 project; a worktree role names its worktree in every command. The watch rings only a pane
 agents.sh tagged (@role), and knows norm-builder runs only by its presence file in the main
@@ -66,11 +69,7 @@ scratch folder and stubs `board.refusal_event`.
 
 ## Open, the reviewer's
 
-- The first `bash agents.sh`: the reviewer ends both current sessions (norm-builder's was
-  started by hand from its worktree), then runs it; then a test message each way, rung by the
-  watch.
 - `guard.handover` (above).
-- norm-builder's restart under its new start line (merged at f7323a5), on the reviewer's word.
 - A 0.3.0 release (CHANGELOG Unreleased: the structure checks, the Hebrew section fix). As at
   0.2.0 (ea25d38): norm-builder runs the full check, bumps the version and sends a merge request;
   this role merges, tags `v0.3.0`, `gh release create`, `release_check.py --tag`, each on the
