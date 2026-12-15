@@ -10,7 +10,8 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
   notes. Offline suites passed at f7323a5: rules 232/232, cache 15/15, api PASS, demo PASS.
 - Before it: through 5d69fcf (Board #11), ade93bd's Hebrew Shulchan Arukh section fix
   (CHANGELOG Unreleased). Not a release; no tag.
-- Pushed 2026-12-15, on the reviewer's word, through f7323a5 and this file's commits after it.
+- Pushed 2026-12-15, on the reviewer's word, through d36058c (the pin move, the sessions part,
+  agents.sh) and this file's commit after it.
   This file's later commits go with the next push.
 
 ## Tags
@@ -31,16 +32,28 @@ file is refused; tracked files are edited with the edit tool.
 
 Done for the move: `role_guard.py --tools` through the new shim in a scratch worktree (every
 granted tool placed), then on main; `ref_hook.py --install`; `link_skills.py` (both skills link
-943c99a). Not done: norm-builder's start line (its pi line names b330abc's paths).
+943c99a). norm-builder's start line at 943c99a: its #21 (replacing #19), not yet merged.
 
 `guard.handover` (setup's default, the Downloads folder) not added: the reviewer's.
 
 ## Board
 
 Since a8a9da6: `~/work/norm-board`, port 8452; `.claude/board/board.py` and `board_server.py`.
-No page started: the data-call fix (#123) not confirmed. No watch yet. Merge
-requests #1, #3, #7, #9, #11 and #16 done, each answered (#16 by #17). norm-builder marked #13,
-#14 and #15 done.
+No page started: the data-call fix (#123) not confirmed. Merge requests #1, #3, #7, #9, #11
+and #16 done, each answered (#16 by #17); #19 done as replaced by #21 (cec7dd1, norm-builder's
+start line at 943c99a, docs only), which does not fast-forward (main 37f8f13 is past its base):
+#22 asks norm-builder to merge main and send it again.
+
+The roles' sessions (2026-12-15): the config's sessions part landed at 282da8a (tmux session
+`norm`, launchd prefix `com.norm`, both roles `tmux`; `guard.sensitive_paths`: Claude Code's
+config file alone), checked by the reviewer's own config.py `--shell` before it landed. d36058c:
+`agents.sh`, `agents-morning.sh` (setup `--sessions --write`), `.night/` ignored. The watch
+`com.norm.agents-watch` installed (every minute; `.night/next.log`). Start: `bash agents.sh`;
+stop: `tmux kill-session -t norm`. Not yet run: agents.sh. Don't run it: it starts every role in
+the main clone (agents-lib.sh:19 DIR="$MM_ROOT"; agents.sh:51, :138), so norm-builder would
+work in main's tree (norm-builder's finding, #21; checked). Asked of Mishmeret's operator,
+2026-12-15. The watch has run (exit 0, nothing due): it starts only on-call roles, in an
+existing pane; Norm's roles have no `on_call`.
 
 The record is a private git repository of its own (the reviewer, 2026-12-14): `git init` in
 `~/work/norm-board`, no remote, never pushed; `commit_record.py` (from Mishmeret's, under
@@ -54,15 +67,10 @@ scratch folder and stubs `board.refusal_event`.
 
 ## Open, the reviewer's
 
-- The roles in one tmux session, `norm`, by `bash agents.sh`, the watch ringing Board messages
-  (Mishmeret's operator's REQUEST and answer, 2026-12-14/15). The config's sessions part
-  (`tmux_session` norm, `launchd_prefix` com.norm, both roles `tmux`, colours) and
-  `guard.sensitive_paths` (Claude Code's config file alone; Mishmeret's operator: the girsa
-  globs are Girsa's) are committed in a scratch worktree, 45f424e, not on main; config.py
-  `--shell` exits 0 there. Waits on the reviewer's own config.py check of that file. Then: ff
-  main to it; setup `--sessions --write` (agents.sh, agents-morning.sh, .gitignore) and commit;
-  the agent files' start lines; `bash agents-morning.sh --install-watch`; the reviewer ends both
-  sessions and runs `bash agents.sh`.
+- Mishmeret's operator's answer on agents.sh and a worktree role; then the first run, and a
+  test message each way rung by the watch.
+- Merge request #21, on the word, once norm-builder has merged main in again.
+- Mishmeret's push of 943c99a: Norm's pushed pin names a commit not on Mishmeret's remote.
 - `guard.handover` (above).
 - norm-builder's restart under its new start line (merged at f7323a5), on the reviewer's word.
 - A 0.3.0 release (CHANGELOG Unreleased: the structure checks, the Hebrew section fix). As at
