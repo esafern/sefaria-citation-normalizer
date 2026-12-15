@@ -96,6 +96,9 @@ As needed: `docs/notes/BRIEF-norm-builder.md` (how its work lands), "Merge statu
 ## The Board
 
 Its record is `~/work/norm-board/board.jsonl`, outside the repository (made at the first write).
+That folder is a private git repository of its own, never pushed: launchd
+(`com.norm.board-record`) runs its `commit_record.py` hourly, which commits the record under
+board.py's lock.
 A session writes only as its own role:
 
 - Send: `python3 .claude/board/board.py send --role norm-operator --to norm-builder --text-file F`

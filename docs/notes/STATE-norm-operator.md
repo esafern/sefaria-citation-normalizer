@@ -8,9 +8,8 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
   `--ff-only` from 45c36ba): ade93bd, a resolver fix (the Shulchan Arukh section refusal now
   counts a section named in Hebrew; CHANGELOG Unreleased), and its state notes. Offline suites
   passed at 5d69fcf: rules 232/232, cache 15/15, api PASS, demo PASS. Not a release; no tag.
-  Pushed at 91f49be; this file's commits since, through b6c1789, pushed 2026-12-14; each on
-  the reviewer's word. This file's later commits go with the next push.
-- Before it: through 1b107d3 (Board #9), pushed at 45c36ba; through b89648b (Board #7), at 4a47288.
+- Pushed 2026-12-14, on the reviewer's word, through ec78035 (the pin move) and this file's
+  commits after it. This file's later commits go with the next push.
 
 ## Tags
 
@@ -20,61 +19,58 @@ yet"; each still waits on their word and what it marks.
 
 ## Mishmeret pin
 
-At eafb678 (55d94ed). The guard's hook matcher is `*`.
+At b330abc (ec78035, the reviewer's word 2026-12-14), from eafb678. It brings A12: the guard
+refuses an interpreter's in-place edit of a tracked file (a `python3` heredoc or `-c`), `awk -i
+inplace`, and reads find -delete, dd of=, xargs, bash -c; tracked files are edited with the
+edit tool. Measured before the move on the record's 2,241 tool calls: 170 more refused than at
+eafb678, none newly allowed, every one such an edit (norm-builder 129).
 
-PIN NOTICE (relayed 2026-12-12) for 03df5cf (`~/work/mishmeret/.pins/03df5cf72b6a23d24b5c9f6a3e18ee2667c0c7e5`).
-A move to 03df5cf or later brings: optional keys `guard.sensitive_paths` and `guard.scripts`
-(Mishmeret's docs/REFERENCE.md, "The project's secrets and its gated scripts"), a key landing in
-the pin move's own commit; Mishmeret's ask that each project list, at its move, the two paths
-another of the owner's projects closes (a credentials file of its own, and `~/.claude.json`):
-listed, every read of one is refused, and any command whose text names it (the way round,
-`git commit -F`), so drop it from this file at the move; and pi's reads through the guard.
+Done for the move: setup_project.py's dry run (nothing new to write; KEPT the config and both
+agent files, each differing from a fresh write only by the project's own additions);
+`role_guard.py --tools` (every granted tool placed); `ref_hook.py --install`; `link_skills.py`
+(both skills now link b330abc); Board #15 to norm-builder (merge main, its new start line, the
+edit rule).
 
-Mishmeret's operator, 2026-12-14: pin b330abc (`~/work/mishmeret/.pins/b330abc6939b6752c8df6f58e5dab862f8fd0649`),
-pushed (checked: on origin/main, under faadd0d; eafb678..b330abc is 276 commits). No new config
-key since 03df5cf. It closes A12: the guard refuses an interpreter's in-place edit of a tracked
-file (the heredoc gap reported 2026-12-09), `awk -i inplace`, and reads find -delete, dd of=,
-xargs, bash -c. The send text's fix (#126, effe427) is inside 03df5cf. Not run: setup_project.py's
-dry run. Not confirmed: the page's data-call fix (#123).
+Not added, the reviewer's: `guard.handover` (setup's default `["~/Downloads"]`, new since
+eafb678) and `guard.sensitive_paths`. Mishmeret's notice (2026-12-12) asked each project to
+list, at its move, another project's credentials file and the Claude Code config file in the
+home folder; on this machine only the sefer-digitization-pipeline-pin copy lists any, as
+`~/.config/girsa/*` and `~/.config/girsa/.*`, without the second. Either key goes in by a
+detached worktree (the brief). Once a path is listed, any command naming it is refused, a commit
+message too; this file names neither path as a literal for that reason.
 
-Measured 2026-12-14, the record's 2,241 tool calls (Claude Code in the main clone 699; pi in the
-main clone 477, in norm-builder's worktree 1,065) through each pin's guard with this config,
-against today's trees; sessions without a role judged by their folder:
-- 03df5cf: the same decision as eafb678 on every call (112 refused by both).
-- b330abc: 170 more refused, none newly allowed, every one a `python3` edit of a tracked file
-  (heredoc 167, `-c` 2, one compound). norm-builder 129 of its 1,065, in all three of its
-  sessions (2026-12-08: 6, on `citenorm/resolve.py` and its state file); norm-operator 2 (this
-  file, 2026-12-13) and 39 in a pi session in the main clone before the roles (2026-11-23).
-  After the move, such edits go through the edit tool (pi's `edit`, Claude Code's Edit).
-Not measured: with a sensitive path listed. b330abc's `--tools` on this config: every granted
-tool placed.
+The agent file's start line lacks the skills link step (Mishmeret's setup_project.py:122-124;
+Mishmeret's operator, 2026-12-14: agreed, fix queued, its Board #511). Start from the brief's line.
 
 ## Board
 
 Since a8a9da6: `~/work/norm-board`, port 8452; `.claude/board/board.py` and `board_server.py`.
-No page: the server's data call fails at eafb678 for a project with no sessions part; don't
-start it until the pin carries the fix. No watch. Merge requests #1, #3, #7, #9 and #11 done,
-each answered (#4, #5, #8, #10, #12); norm-builder marked #12 done (its 2c9d868, not on main).
+No page started: b330abc may carry the data-call fix (#123), not confirmed. No watch. Merge
+requests #1, #3, #7, #9 and #11 done, each answered. #13 and #14 (the stop) and #15 (the pin
+move) wait for norm-builder's done.
 
-2026-12-14: the measurement's first run called the guard's check, which logs each refusal to the
-Board record: 96 `refusal` lines, `"session": "replay"`, 11:24-11:25, were appended before it was
-stopped. Left in place until the reviewer says. Only the Board page reads refusal rows (its
-7-day counts, not telling "replay" apart); this project serves none. A replay sets
-MISHMERET_BOARD_DIR to a scratch folder (Mishmeret's sanctioned way) and stubs `board.refusal_event`.
+The record is a private git repository of its own (the reviewer, 2026-12-14): `git init` in
+`~/work/norm-board`, no remote, never pushed; `commit_record.py` (from Mishmeret's, under
+board.py's lock) run hourly by `~/Library/LaunchAgents/com.norm.board-record.plist` (label
+`com.norm.board-record`, loaded with `launchctl bootstrap`). Its first run: exit 0, an empty
+`commit_record.log`, 8d32164 with 134 lines, each whole JSON.
+
+It holds the 96 `refusal` lines a guard replay appended 2026-12-14 (`"session": "replay"`,
+11:24-11:25), left in place on the reviewer's word. A replay sets MISHMERET_BOARD_DIR to a
+scratch folder and stubs `board.refusal_event`.
 
 ## Open, the reviewer's
 
-- The 96 replay lines in the Board record: leave (advised: nothing reads them here), or remove
-  (a rewrite of an append-only file).
-- The pin move to b330abc: the brief's five steps, each on the reviewer's word. Step 5's Board
-  message to norm-builder also says: tracked files are edited with pi's `edit` tool, never a
-  `python3` heredoc (129 of its recorded calls would be refused).
-- Until the pin moves: board.py's send to norm-builder says "the watch rings it"; this project has
-  no watch, so the reviewer says "inbox" to norm-builder. At eafb678 the guard refuses `sed -i`
-  on a tracked file but lets a `python3` heredoc rewrite it; use the Edit tool.
-- Mishmeret's setup_project.py (eafb678 and b330abc, line 122) writes the agent file's start
-  line without `python3 .claude/link_skills.py;`, which its printed line (234) has. To
-  Mishmeret's operator, via the reviewer, 2026-12-14.
+- The roles in one tmux session, `norm`, by `bash agents.sh`, with the watch ringing Board
+  messages (Mishmeret's operator's REQUEST, on the reviewer's word, 2026-12-14): not started. At
+  b330abc setup_project.py writes no `agents.sh`/`agents-morning.sh`, and this project's
+  `.claude/mishmeret_shim.py` (setup's) has no `--sh`, which both call; Mishmeret's own and
+  Girsa's shims have it. Asked of Mishmeret's operator, via the reviewer: a pin that writes them,
+  or the sanctioned way. Then one config change (the `sessions` part, both roles `tmux`), the two
+  shims, `agents-morning.sh --install-watch`; the reviewer ends both sessions and runs agents.sh.
+- `guard.handover` and `guard.sensitive_paths` (above). Mishmeret's own config lists the Claude
+  Code config file and the two girsa globs; asked whether that is the list to copy.
+- norm-builder's merge request for its new start line (Board #15); then its restart.
 - A 0.3.0 release (CHANGELOG Unreleased: the structure checks, the Hebrew section fix). As at
   0.2.0 (ea25d38): norm-builder runs the full check, bumps the version and sends a merge request;
   this role merges, tags `v0.3.0`, `gh release create`, `release_check.py --tag`, each on the
@@ -86,6 +82,5 @@ MISHMERET_BOARD_DIR to a scratch folder (Mishmeret's sanctioned way) and stubs `
 
 ## Resume
 
-Read the brief and the inbox; act on each open message. STOP (the owner, via girsa-operator,
-2026-12-14): no NEW local Python job until the owner says; running ones may finish. Board #13
-and its correction #14 tell norm-builder.
+Read the brief and the inbox; act on each open message. The stop on new Python jobs: lifted by
+the owner in this pane, 2026-12-14.
