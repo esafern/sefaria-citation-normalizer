@@ -11,8 +11,8 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
   8a61ac5: rules 232/232, cache 15/15, api PASS, demo PASS.
 - Before it: through e988884 (#23), f7323a5 (#16), and 5d69fcf (#11), ade93bd's Hebrew Shulchan
   Arukh section fix (CHANGELOG Unreleased). Not a release; no tag.
-- Pushed through fbfba87 (2026-12-15, the reviewer's word). Not pushed: 8a61ac5's range and
-  this file's commit after it.
+- Pushed 2026-12-15, on the reviewer's word, through 8a61ac5 and this file's commits after it.
+  This file's later commits go with the next push.
 
 ## Tags
 
