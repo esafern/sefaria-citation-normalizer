@@ -4,14 +4,14 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 
 ## Main and pushes
 
-- Merged norm-builder's branch through f7323a5 (Board #16, the reviewer's word 2026-12-15,
-  `--ff-only` from 4f000ec): docs only - its start line moved to pin b330abc (agent file and
-  brief, each holding setup_project.py's printed line), what the new guard refuses, its state
-  notes. Offline suites passed at f7323a5: rules 232/232, cache 15/15, api PASS, demo PASS.
-- Before it: through 5d69fcf (Board #11), ade93bd's Hebrew Shulchan Arukh section fix
-  (CHANGELOG Unreleased). Not a release; no tag.
-- Pushed 2026-12-15, on the reviewer's word, through d36058c (the pin move, the sessions part,
-  agents.sh) and this file's commit after it.
+- Merged norm-builder's branch through e988884 (Board #23, replacing #19 and #21; the reviewer's
+  word 2026-12-15, `--ff-only` from 11eca76): docs only - its start line at pin 943c99a (as
+  pi_start.py gives it, by its account; not checked here), the brief's note that agents.sh starts
+  every role in the main clone, its state notes. Offline suites passed at e988884: rules
+  232/232, cache 15/15, api PASS, demo PASS.
+- Before it: through f7323a5 (#16), and 5d69fcf (#11), ade93bd's Hebrew Shulchan Arukh section
+  fix (CHANGELOG Unreleased). Not a release; no tag.
+- Pushed 2026-12-15, on the reviewer's word, through e988884 and this file's commit after it.
   This file's later commits go with the next push.
 
 ## Tags
@@ -32,17 +32,15 @@ file is refused; tracked files are edited with the edit tool.
 
 Done for the move: `role_guard.py --tools` through the new shim in a scratch worktree (every
 granted tool placed), then on main; `ref_hook.py --install`; `link_skills.py` (both skills link
-943c99a). norm-builder's start line at 943c99a: its #21 (replacing #19), not yet merged.
+943c99a). norm-builder's start line at 943c99a: merged at e988884 (#23).
 
 `guard.handover` (setup's default, the Downloads folder) not added: the reviewer's.
 
 ## Board
 
 Since a8a9da6: `~/work/norm-board`, port 8452; `.claude/board/board.py` and `board_server.py`.
-No page started: the data-call fix (#123) not confirmed. Merge requests #1, #3, #7, #9, #11
-and #16 done, each answered (#16 by #17); #19 done as replaced by #21 (cec7dd1, norm-builder's
-start line at 943c99a, docs only), which does not fast-forward (main 37f8f13 is past its base):
-#22 asks norm-builder to merge main and send it again.
+No page started: the data-call fix (#123) not confirmed. Merge requests #1, #3, #7, #9, #11,
+#16 and #23 done, each answered (#23 by #24); #19 and #21 done as replaced by #23.
 
 The roles' sessions (2026-12-15): the config's sessions part landed at 282da8a (tmux session
 `norm`, launchd prefix `com.norm`, both roles `tmux`; `guard.sensitive_paths`: Claude Code's
@@ -69,7 +67,6 @@ scratch folder and stubs `board.refusal_event`.
 
 - Mishmeret's operator's answer on agents.sh and a worktree role; then the first run, and a
   test message each way rung by the watch.
-- Merge request #21, on the word, once norm-builder has merged main in again.
 - Mishmeret's push of 943c99a: Norm's pushed pin names a commit not on Mishmeret's remote.
 - `guard.handover` (above).
 - norm-builder's restart under its new start line (merged at f7323a5), on the reviewer's word.
