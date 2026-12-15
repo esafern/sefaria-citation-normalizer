@@ -9,7 +9,8 @@ command (Mishmeret's design, Board #25, 2026-12-15):
 
 - shell: `cd ~/work/sefaria-citation-normalizer-builder && <command>` (tests, scripts, the Board);
 - git: `git -C ~/work/sefaria-citation-normalizer-builder ...`;
-- reads and edits: by full path, `/Users/ericsafern/work/sefaria-citation-normalizer-builder/...`.
+- reads and edits: by full path, `~/work/sefaria-citation-normalizer-builder/...` (pi's read, edit
+  and write tools expand `~`).
 
 The session's own folder is the main clone, where `main` is checked out: a bare relative path or a
 plain `git` there is the wrong tree. Every relative path in this brief means the worktree's.
