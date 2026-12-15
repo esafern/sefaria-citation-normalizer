@@ -2,17 +2,13 @@
 
 ## Merge status
 
-Merged into `main` through **e988884** and pushed (Board #24, 2026-12-15; checked: `main` and
-`origin/main` e77998d contain it): the start line at pin 943c99a (pi_start.py's line), the brief's
-Board section with the watch, the agents.sh warning. `main` fast-forwarded in at e77998d
-(operator's state only). Tag `dataset-v2` at a513266.
-Waiting (merge request sent, Board): the start in the main clone by agents.sh (Board #25, Mishmeret's
-operator: by design every role starts in the main clone; a worktree role names its worktree in every
-command) - brief's Role section and `.claude/agents/norm-builder.md` rewritten, with the line
-`pi_start.py` gives from the main clone. After the merge the owner ends this session (started by
-hand from the worktree under the old line, its presence file in the worktree's `.night/`) and runs
-`bash agents.sh`. Plus STATE notes.
-Merge requests go on the Board.
+Merged into `main` through **8a61ac5** and pushed (Board #29, 2026-12-15; checked: `main` and
+`origin/main` b47e1ac contain it): the start in the main clone by agents.sh (Board #25), the brief's
+and agent file's `~` paths (Board #27), STATE notes. `main` merged in at b47e1ac (operator's state
+and brief only, fast-forward); offline suites pass there (rules 232/232, cache 15/15, api, demo).
+This session runs under agents.sh from the main clone (tmux `norm`; presence file in the main
+clone's `.night/pi-sessions/`). Tag `dataset-v2` at a513266.
+Waiting: nothing beyond this STATE note. Merge requests go on the Board.
 
 ## Priorities now (2026-12-13, the owner)
 
@@ -34,7 +30,7 @@ Merge requests go on the Board.
    held-out, no new WRONG, English and benchmark unchanged.
 6. Mishmeret pin: moved to 943c99a on main (57b3009, 2026-12-15; pinned locally, not yet on
    Mishmeret's remote: now there, origin/main 559a21a, Board #25); start line updated here; from
-the main clone by agents.sh once Board #25's change is merged. The "Next work,
+the main clone by agents.sh (merged and running since 2026-12-15, Board #29). The "Next work,
    in order" list below predates this; its resolver items are deferred, item 1's spellings shipped
    in 0.2.0, items 2-3 are done.
 
