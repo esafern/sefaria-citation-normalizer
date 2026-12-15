@@ -32,7 +32,7 @@ file is refused; tracked files are edited with the edit tool.
 
 Done for the move: `role_guard.py --tools` through the new shim in a scratch worktree (every
 granted tool placed), then on main; `ref_hook.py --install`; `link_skills.py` (both skills link
-943c99a). norm-builder's start line at 943c99a: its #19, not yet merged.
+943c99a). norm-builder's start line at 943c99a: its #21 (replacing #19), not yet merged.
 
 `guard.handover` (setup's default, the Downloads folder) not added: the reviewer's.
 
@@ -40,15 +40,20 @@ granted tool placed), then on main; `ref_hook.py --install`; `link_skills.py` (b
 
 Since a8a9da6: `~/work/norm-board`, port 8452; `.claude/board/board.py` and `board_server.py`.
 No page started: the data-call fix (#123) not confirmed. Merge requests #1, #3, #7, #9, #11
-and #16 done, each answered (#16 by #17). #19 (norm-builder's start line at 943c99a, d96701e)
-waits on the reviewer's word; main has moved past its base, so it needs main merged in again.
+and #16 done, each answered (#16 by #17); #19 done as replaced by #21 (cec7dd1, norm-builder's
+start line at 943c99a, docs only), which does not fast-forward (main 37f8f13 is past its base):
+#22 asks norm-builder to merge main and send it again.
 
 The roles' sessions (2026-12-15): the config's sessions part landed at 282da8a (tmux session
 `norm`, launchd prefix `com.norm`, both roles `tmux`; `guard.sensitive_paths`: Claude Code's
 config file alone), checked by the reviewer's own config.py `--shell` before it landed. d36058c:
 `agents.sh`, `agents-morning.sh` (setup `--sessions --write`), `.night/` ignored. The watch
 `com.norm.agents-watch` installed (every minute; `.night/next.log`). Start: `bash agents.sh`;
-stop: `tmux kill-session -t norm`. Not yet run: agents.sh, and a Board message rung by the watch.
+stop: `tmux kill-session -t norm`. Not yet run: agents.sh. Don't run it: it starts every role in
+the main clone (agents-lib.sh:19 DIR="$MM_ROOT"; agents.sh:51, :138), so norm-builder would
+work in main's tree (norm-builder's finding, #21; checked). Asked of Mishmeret's operator,
+2026-12-15. The watch has run (exit 0, nothing due): it starts only on-call roles, in an
+existing pane; Norm's roles have no `on_call`.
 
 The record is a private git repository of its own (the reviewer, 2026-12-14): `git init` in
 `~/work/norm-board`, no remote, never pushed; `commit_record.py` (from Mishmeret's, under
@@ -62,9 +67,9 @@ scratch folder and stubs `board.refusal_event`.
 
 ## Open, the reviewer's
 
-- The first `bash agents.sh`: the reviewer ends both current sessions, then runs it; then a
-  test message each way, rung by the watch.
-- Merge request #19, on the word, once norm-builder has merged main in again.
+- Mishmeret's operator's answer on agents.sh and a worktree role; then the first run, and a
+  test message each way rung by the watch.
+- Merge request #21, on the word, once norm-builder has merged main in again.
 - Mishmeret's push of 943c99a: Norm's pushed pin names a commit not on Mishmeret's remote.
 - `guard.handover` (above).
 - norm-builder's restart under its new start line (merged at f7323a5), on the reviewer's word.
