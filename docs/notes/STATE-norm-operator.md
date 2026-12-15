@@ -67,9 +67,10 @@ scratch folder and stubs `board.refusal_event`.
   messages (Mishmeret's operator's REQUEST, on the reviewer's word, 2026-12-14): not started. At
   b330abc setup_project.py writes no `agents.sh`/`agents-morning.sh`, and this project's
   `.claude/mishmeret_shim.py` (setup's) has no `--sh`, which both call; Mishmeret's own and
-  Girsa's shims have it. Asked of Mishmeret's operator, via the reviewer: a pin that writes them,
-  or the sanctioned way. Then one config change (the `sessions` part, both roles `tmux`), the two
-  shims, `agents-morning.sh --install-watch`; the reviewer ends both sessions and runs agents.sh.
+  Girsa's shims have it. Mishmeret's main has the fix (M65, at 943c99a: `--sh`, and
+  `setup_project.py --sessions` writing both scripts); 2026-12-15 asked which pin, whether pushed,
+  what the move brings. Then the pin move, setup `--sessions`, `agents-morning.sh
+  --install-watch`; the reviewer ends both sessions and runs agents.sh.
 - `guard.handover` and `guard.sensitive_paths` (above). Mishmeret's own config lists the Claude
   Code config file and the two girsa globs; asked whether that is the list to copy.
 - norm-builder's restart under its new start line (merged at f7323a5), on the reviewer's word.
