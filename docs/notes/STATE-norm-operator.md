@@ -10,8 +10,8 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
   notes. Offline suites passed at f7323a5: rules 232/232, cache 15/15, api PASS, demo PASS.
 - Before it: through 5d69fcf (Board #11), ade93bd's Hebrew Shulchan Arukh section fix
   (CHANGELOG Unreleased). Not a release; no tag.
-- Pushed through 4f000ec (2026-12-14, the reviewer's word). Not pushed: f7323a5 and this
-  file's commit after it.
+- Pushed 2026-12-15, on the reviewer's word, through f7323a5 and this file's commits after it.
+  This file's later commits go with the next push.
 
 ## Tags
 
