@@ -35,6 +35,11 @@ granted tool placed), then on main; `ref_hook.py --install`; `link_skills.py` (b
 
 `guard.handover` (setup's default, the Downloads folder) not added: the reviewer's.
 
+Mishmeret's operator, 2026-12-16 (via the reviewer): its origin main b817cd9 (checked); stay
+on 943c99a and move once, when its two guard-hole fixes land (it sends that commit). Until then,
+for every role here: no refused command after check.py's `--`, no script behind env, nohup,
+timeout or an assignment. Relayed to norm-builder (#35).
+
 ## Board
 
 Since a8a9da6: `~/work/norm-board`, port 8452; `.claude/board/board.py` and `board_server.py`.
