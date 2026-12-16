@@ -4,14 +4,14 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 
 ## Main and pushes
 
-- Merged norm-builder's branch through b8f5d22 (Board #36; the reviewer's word 2026-12-16,
-  `--ff-only` from eba7fa2): audit fixes 1, 2, 3, 5, 6, 7 (bounded candidates, resolver
-  fingerprint c543fe2987, web sample rescored; demo cache per code; crash logs; API body checks;
-  /cite redirect; the email address out of mine_wikisource.py). Offline suites passed at
-  b8f5d22: rules 235/235, cache 15/15, api PASS, demo PASS.
-- Before it: through 8a61ac5 (#28) and earlier. Not a release; no tag.
-- Pushed 2026-12-16, on the reviewer's word, through 24a2ac4 (b8f5d22 and this file's note;
-  checked by git ls-remote). This file's later commits go with the next push.
+- Merged norm-builder's branch through 8f5b641 (Board #38; the reviewer's word 2026-12-16,
+  `--ff-only` from 1fcc41d): audit fixes 4, 8, 9, 11 (pipeline outages, saves, atomic writes,
+  release_check.py's checks). Suites at 8f5b641: rules 235/235, cache 20/20, api PASS, demo
+  PASS. Before it, b8f5d22 (#36): fixes 1-3, 5-7 (bounded candidates, resolver fingerprint
+  c543fe2987, web sample rescored, demo cache per code, the email address out). Earlier:
+  through 8a61ac5 (#28). Not a release; no tag.
+- Pushed 2026-12-16, on the reviewer's word, through 8f5b641 and this note (git ls-remote).
+  This file's later commits go with the next push.
 
 ## Tags
 
