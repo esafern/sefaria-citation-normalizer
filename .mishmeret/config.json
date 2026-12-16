@@ -62,7 +62,13 @@
     "refs": {
       "refs/tags/beta-rc*": "norm-operator",
       "refs/tags/stage": "norm-operator",
-      "refs/tags/prod": "norm-operator"
+      "refs/tags/prod": "norm-operator",
+      "refs/tags/v[0-9]*": "norm-operator",
+      "refs/tags/dataset-v*": "norm-operator",
+      "refs/tags/api-v*": "norm-operator",
+      "refs/tags/prod-*": "norm-operator",
+      "refs/tags/demo-*": "norm-operator",
+      "refs/tags/known-good": "norm-operator"
     },
     "sensitive_paths": [
       "~/.claude.json"

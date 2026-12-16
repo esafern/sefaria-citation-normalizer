@@ -32,7 +32,7 @@ Done for the move: `role_guard.py --tools` through the new shim in a scratch wor
 granted tool placed), then on main; `ref_hook.py --install`; `link_skills.py` (both skills link
 943c99a). norm-builder's start line at 943c99a: merged at e988884 (#23).
 
-`guard.handover` (setup's default, the Downloads folder) not added: the reviewer's.
+`guard.handover` (setup's default, the Downloads folder) not added, on the reviewer's word.
 
 Mishmeret's operator, 2026-12-16 (via the reviewer): its origin main b817cd9 (checked); stay
 on 943c99a and move once, when its two guard-hole fixes land (it sends that commit). Until then,
@@ -71,23 +71,19 @@ scratch folder and stubs `board.refusal_event`.
 
 ## Open, the reviewer's
 
-- `guard.handover` (above).
-- An audit of f62d511 (2026-12-15): its code findings went to norm-builder (#34); all 17 on
-  main by 6503181, but parts it gave reasons for. Finding 6's address stays in pushed history (e2367eb, every tag):
-  the owner's word, 2026-12-16, "6 ok"; closed. Two are in
-  this role's config: `guard.refs` holds `beta-rc*`, `stage`, `prod` (not
-  `prod-*`) and none of RELEASING.md's tags; `guard.foreign` names a private project's
-  folder in this public file (pushed since 165f8dc), against this brief's rule. Each a change
-  on the reviewer's word. Mishmeret's answer (2026-12-16 17:03): the shim words come with a
-  later pin; `foreign` can't be local yet. Keep the entry, or drop it and lose the guard there.
-- A 0.3.0 release (CHANGELOG Unreleased: the structure checks, the Hebrew section fix). As at
-  0.2.0 (ea25d38): norm-builder runs the full check, bumps the version and sends a merge request;
-  this role merges, tags `v0.3.0`, `gh release create`, `release_check.py --tag`, each on the
-  word. The owner, as norm-builder relays it (746bd98): only after the ongoing work is finished.
-- The demo's unlinked-reason view (`demo/DEPLOY.md` section 7): the reviewer's go;
-  girsa-demo-operator deploys. DEPLOY.md gives the last archive, 2f6a5cd6, as taken down; no
-  `demo-*` tag here. This role tags `demo-YYYY-MM-DD` when a deploy is confirmed.
-- Where the REST API deploys: the owner's. This role tags `prod-YYYY-MM-DD` and `api-v<n>`.
+The reviewer, 2026-12-16, on the audit (#34, done on main by bc90f22): finding 6's address
+stays in history (e2367eb); `guard.foreign` kept until Mishmeret reads a local config (its
+answer 17:03); `guard.refs` gained RELEASING.md's six tags (e4be08c, checked with the pinned
+guard); `guard.handover` stays out ("fine"). 0.3.0: "release go"; the demo from the release,
+reason view (DEPLOY.md 7) and home-page link (6) on. Plan sent to norm-builder (#46).
+
+- 0.3.0: norm-builder's full check (network; the full set, a day), version, merge request;
+  then this role merges, tags `v0.3.0`, `gh release create`, `release_check.py --tag` (it
+  pushes known-good with `-f`: see whether the guard allows it first), each on the word.
+- The demo: norm-builder builds the archive and drafts girsa-demo-operator's REQUEST; the
+  reviewer pastes it; this role tags `demo-YYYY-MM-DD` when the deploy is confirmed.
+- The REST API at api.girsa.net: asked 2026-12-16; no DNS record yet; no deploy steps yet
+  (API.md "Deploying (open)"). Who deploys, the owner's. Tags `api-v1`, `prod-YYYY-MM-DD`.
 
 ## Resume
 

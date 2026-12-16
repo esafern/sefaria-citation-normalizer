@@ -53,7 +53,8 @@ As needed: `docs/notes/BRIEF-norm-builder.md` (how its work lands), "Merge statu
 - **Tags.** `beta-rc*`, `stage` and `prod`: the guard reserves them to this role. RELEASING.md
   doesn't define them yet, so each is set only on the reviewer's word, with what it marks. Also
   the tags RELEASING.md gives "the operator" (`v[0-9]*`, `dataset-v*`, `api-v*`, `prod-*`,
-  `demo-*`, `known-good`), each by its rule there. Annotated, and never moved, except `known-good`
+  `demo-*`, `known-good`), each by its rule there; the guard (`guard.refs`) reserves these to
+  this role too (the reviewer, 2026-12-16). Annotated, and never moved, except `known-good`
   forward by `release_check.py --tag`.
 - **This project's Mishmeret pin** (`mishmeret_commit` in `.mishmeret/config.json`), moved when
   Mishmeret's operator says what a commit brings, each step on the reviewer's word:
