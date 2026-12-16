@@ -321,12 +321,28 @@ for p in ("docs/known_wrong.json", "benchmark.py", "data/web_pairs_scored.json")
 ''',
 }
 
+# cases that need the repository's own scripts, not only the package and the demo
+REQUIRES = {
+    "web_pairs: an outage stops the run, keeps the answers so far, records nothing for it": "pipeline",
+    "presence: an outage is not cached as absent": "pipeline",
+    "a pipeline cache write that fails leaves the old file whole": "pipeline",
+    "benchmark keeps its answers when Sefaria fails mid-run": "benchmark.py",
+    "the release check refuses an empty, partial or unscored web sample": "release_check.py",
+}
+assert set(REQUIRES) <= set(CASES), set(REQUIRES) - set(CASES)
+
 
 def main():
     env = dict(os.environ, LC_ALL="C", LANG="C")
     env.pop("PYTHONUTF8", None)
-    fails = 0
+    fails = skipped = 0
     for name, body in CASES.items():
+        # the demo archive ships this file without the repository's scripts: their cases are skipped there
+        need = REQUIRES.get(name)
+        if need and not os.path.exists(os.path.join(HERE, need)):
+            skipped += 1
+            print(f"skip {name} (no {need} here)")
+            continue
         with tempfile.TemporaryDirectory() as d:
             env["CITENORM_CACHE"] = d
             code = f"HERE = {HERE!r}\n" + PRELUDE + body
@@ -337,7 +353,7 @@ def main():
             print(("ok   " if ok else "FAIL ") + name)
             if not ok:
                 print("     " + (r.stderr or r.stdout).strip().splitlines()[-1])
-    print(f"{len(CASES) - fails}/{len(CASES)} passed")
+    print(f"{len(CASES) - fails - skipped}/{len(CASES) - skipped} passed" + (f", {skipped} skipped" if skipped else ""))
     sys.exit(1 if fails else 0)
 
 
