@@ -25,6 +25,7 @@ import re
 import sqlite3
 import sys
 import time
+import traceback
 import urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -38,7 +39,7 @@ os.makedirs(DATA, exist_ok=True)
 os.environ.setdefault("CITENORM_CACHE", os.path.join(DATA, "citenorm"))
 
 from citenorm import __version__, code_fingerprint     # noqa: E402
-from citenorm.resolve import _resolve_common, _convention_used, _TRACE  # noqa: E402
+from citenorm.resolve import _resolve_common, _convention_used, _TRACE, ResolverUnavailable  # noqa: E402
 
 # One answer cache per version of the resolver's code: a deploy with changed rules starts a fresh
 # file, so no answer given by older code is shown (audit 2026-12-15, finding 2). An upgrade that
@@ -163,9 +164,14 @@ def resolve_one(q, conventions, ip):
         token = _TRACE.set(steps) if SHOW_REASONS and not cached else None
         try:
             url = _resolve_common(q, cache=cache, polite=POLITE)
-        except Exception:
+        except ResolverUnavailable:
             return {"citation": q, "status": "error",
                     "error": "Sefaria didn't answer; please try again shortly"}, "200 OK"
+        except Exception:
+            # a bug, a full disk, a locked database: not Sefaria's. The traceback goes to the host's
+            # error log (it names the code, not the visitor); the visitor is not told to retry.
+            traceback.print_exc()
+            return {"citation": q, "status": "error", "error": "something went wrong"}, "200 OK"
         finally:
             if token is not None:
                 _TRACE.reset(token)
@@ -193,7 +199,7 @@ def resolve_one(q, conventions, ip):
 
 
 def application(environ, start_response):
-    path = environ.get("PATH_INFO", "/") or "/"
+    path = environ.get("PATH_INFO", "")
     method = environ.get("REQUEST_METHOD", "GET")
     if method not in ("GET", "HEAD"):
         start_response("405 Method Not Allowed", [("Allow", "GET")])
@@ -201,7 +207,7 @@ def application(environ, start_response):
     if path == "" and environ.get("SCRIPT_NAME"):      # mounted at /cite: send /cite to /cite/
         start_response("301 Moved Permanently", [("Location", environ["SCRIPT_NAME"] + "/")])
         return [b""]
-    if path in ("/", "/index.html"):
+    if path in ("", "/", "/index.html"):
         return _static(start_response, "index.html")
     if path.startswith("/static/"):
         return _static(start_response, path[len("/static/"):])

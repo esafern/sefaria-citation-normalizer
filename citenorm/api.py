@@ -29,7 +29,9 @@ import json
 import os
 import re
 import sqlite3
+import sys
 import time
+import traceback
 import urllib.parse
 
 from . import __version__, code_fingerprint
@@ -213,12 +215,15 @@ def _body(environ):
         n = int(environ.get("CONTENT_LENGTH") or 0)
     except ValueError:
         n = 0
-    if n > 200_000:
+    if n < 0 or n > 200_000:     # read(-1) would read the whole body, past the limit
         raise _ClientError("413 Payload Too Large", "too_large", "request body too large")
     try:
-        return json.loads(environ["wsgi.input"].read(n) or b"{}")
+        body = json.loads(environ["wsgi.input"].read(n) or b"{}")
     except ValueError:
         raise _ClientError("400 Bad Request", "bad_json", "the body must be JSON")
+    if not isinstance(body, dict):
+        raise _ClientError("400 Bad Request", "bad_json", "the body must be a JSON object")
+    return body
 
 
 def application(environ, start_response):
@@ -276,6 +281,8 @@ def application(environ, start_response):
         extra = [("Retry-After", str(e.retry_after))] if e.retry_after else []
         return _send(start_response, e.status, {"error": {"code": e.code, "message": e.message}}, extra)
     except Exception:
+        # the traceback goes to the server's error log (it names the code, not the client)
+        traceback.print_exc(file=environ.get("wsgi.errors") or sys.stderr)
         return _send(start_response, "500 Internal Server Error",
                      {"error": {"code": "internal", "message": "internal error"}})
 

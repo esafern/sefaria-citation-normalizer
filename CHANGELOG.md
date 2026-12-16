@@ -16,6 +16,11 @@
   data reaches either bound (at most 40 spellings), so no answer there changes.
 - Demo: the answer cache is named after the resolver's code (`demo.<fingerprint>.sqlite3`), like
   the API's; a deploy with changed rules no longer shows answers cached by older code.
+- Demo and API: an error that is not Sefaria's (a bug, a full disk) leaves its traceback in the
+  server's error log; the demo says "something went wrong" instead of blaming Sefaria.
+- API: a POST body that is JSON but not an object is `400 bad_json` (was `500`); a negative
+  `Content-Length` is `413`.
+- Demo: `/cite` is sent to `/cite/` (the redirect never ran, so the page's images could fail).
 
 ## 0.2.0 (2026-12-01)
 

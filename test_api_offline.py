@@ -115,6 +115,28 @@ st, h, b = call("POST", "/v1/resolve", body={"citations": ["a"] * (api.MAX_BATCH
 check("400 too_many", st == 400 and b["error"]["code"] == "too_many")
 st, h, b = call("POST", "/v1/resolve", body={"citations": "Berachos 5a"})
 check("400 bad_citations", st == 400 and b["error"]["code"] == "bad_citations")
+# a body that is JSON but not an object is the client's mistake, not ours (audit 2026-12-15, finding 5)
+for body in ([], "x", None):
+    raw = json.dumps(body).encode()
+    out = {}
+    data = b"".join(api.application({"REQUEST_METHOD": "POST", "PATH_INFO": "/v1/resolve", "REMOTE_ADDR": "198.51.100.2",
+                                      "CONTENT_LENGTH": str(len(raw)), "wsgi.input": io.BytesIO(raw)},
+                                     lambda s, hd: out.update(status=s)))
+    check(f"400 bad_json for a body of {raw.decode()}", out["status"].startswith("400") and b"bad_json" in data)
+# a negative Content-Length must not read the whole body past the size limit
+big = io.BytesIO(json.dumps({"citations": ["x" * 100] * 4000}).encode())
+out = {}
+b"".join(api.application({"REQUEST_METHOD": "POST", "PATH_INFO": "/v1/resolve", "REMOTE_ADDR": "198.51.100.2",
+                          "CONTENT_LENGTH": "-1", "wsgi.input": big}, lambda s, hd: out.update(status=s)))
+check("413 for Content-Length -1, nothing read", out["status"].startswith("413") and big.tell() == 0)
+# a crash answers 500 and leaves its traceback in the server's error log (audit 2026-12-15, finding 3)
+old_many, errlog, out = api._resolve_many, io.StringIO(), {}
+api._resolve_many = lambda *a: 1 / 0
+b"".join(api.application({"REQUEST_METHOD": "GET", "PATH_INFO": "/v1/resolve", "QUERY_STRING": "q=Crash",
+                          "REMOTE_ADDR": "198.51.100.3", "wsgi.errors": errlog}, lambda s, hd: out.update(status=s)))
+api._resolve_many = old_many
+check("500 for a crash, traceback logged", out["status"].startswith("500") and "ZeroDivisionError" in errlog.getvalue())
+
 st, h, b = call("GET", "/v2/resolve")
 check("404 for an unknown version", st == 404)
 st, h, b = call("OPTIONS", "/v1/resolve")

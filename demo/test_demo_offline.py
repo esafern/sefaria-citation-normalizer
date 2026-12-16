@@ -74,6 +74,35 @@ obj, _ = app.resolve_one("Shmuel 23:9", "common", "198.51.100.22")
 if not obj.get("cached") or "adds 'I'" not in obj.get("reason", ""):
     fails.append(f"the reason was lost for a cached answer: {obj}")
 
+# 7. mounted at /cite, a request for /cite is sent to /cite/ (the page's links are relative); with no
+#    mount, an empty path is the page (audit 2026-12-15, finding 7)
+seen = {}
+body = app.application({"REQUEST_METHOD": "GET", "PATH_INFO": "", "SCRIPT_NAME": "/cite"},
+                       lambda s, h: seen.update(status=s, headers=dict(h)))
+if not seen["status"].startswith("301") or seen["headers"].get("Location") != "/cite/":
+    fails.append(f"/cite not sent to /cite/: {seen}")
+body = app.application({"REQUEST_METHOD": "GET", "PATH_INFO": ""}, lambda s, h: seen.update(status=s))
+if not seen["status"].startswith("200"):
+    fails.append(f"an empty path with no mount is not the page: {seen['status']}")
+
+# 8. a crash is not blamed on Sefaria, and its traceback reaches the error log; an outage is
+#    still "Sefaria didn't answer" (audit 2026-12-15, finding 3)
+import contextlib, io  # noqa: E401,E402
+def crash(q, cache=None, polite=0):
+    raise TypeError("a bug")
+def outage(q, cache=None, polite=0):
+    raise R.ResolverUnavailable("timed out")
+app._resolve_common = crash
+err = io.StringIO()
+with contextlib.redirect_stderr(err):
+    obj, _ = app.resolve_one("Crash 1:1", "common", "198.51.100.30")
+if "Sefaria" in obj.get("error", "") or "TypeError: a bug" not in err.getvalue():
+    fails.append(f"a crash: {obj}, logged {err.getvalue()[-80:]!r}")
+app._resolve_common = outage
+obj, _ = app.resolve_one("Outage 1:1", "common", "198.51.100.31")
+if "Sefaria didn't answer" not in obj.get("error", ""):
+    fails.append(f"an outage: {obj}")
+
 # 6. the answer cache is named after the resolver's code, so a deploy with changed rules shows no
 #    answer cached by older code (audit 2026-12-15, finding 2)
 from citenorm import code_fingerprint  # noqa: E402
