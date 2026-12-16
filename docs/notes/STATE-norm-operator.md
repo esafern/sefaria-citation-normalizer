@@ -4,13 +4,13 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 
 ## Main and pushes
 
-- Merged norm-builder's branch through 8f5b641 (Board #38; the reviewer's word 2026-12-16,
-  `--ff-only` from 1fcc41d): audit fixes 4, 8, 9, 11 (pipeline outages, saves, atomic writes,
-  release_check.py's checks). Suites at 8f5b641: rules 235/235, cache 20/20, api PASS, demo
-  PASS. Before it, b8f5d22 (#36): fixes 1-3, 5-7 (bounded candidates, resolver fingerprint
-  c543fe2987, web sample rescored, demo cache per code, the email address out). Earlier:
-  through 8a61ac5 (#28). Not a release; no tag.
-- Pushed 2026-12-16, on the reviewer's word, through 8f5b641 and this note (git ls-remote).
+- Merged norm-builder's branch through 6503181 (Board #42, replacing #40; the reviewer's word
+  2026-12-16, `--ff-only` from 81b6bda): audit fixes 10, 12-17 (resolver fingerprint
+  fae0d4abaa, equal to the web-sample stamp; demo on the API's cache and limiter). Suites at
+  6503181: rules 236/236, cache 21/21, api PASS, demo PASS. No demo archive from 8f5b641 (its
+  cache test fails in the archive; 319d66d fixes it). Before it: 8f5b641 (#38), b8f5d22 (#36)
+  (fixes 1-9, 11), 8a61ac5 (#28). Not a release; no tag.
+- Pushed 2026-12-16, on the reviewer's word, through 6503181 and this note (git ls-remote).
   This file's later commits go with the next push.
 
 ## Tags
@@ -72,8 +72,8 @@ scratch folder and stubs `board.refusal_event`.
 ## Open, the reviewer's
 
 - `guard.handover` (above).
-- An audit of f62d511 (2026-12-15): its code findings went to norm-builder (#34); fixes 1-3,
-  5-7 merged at b8f5d22. Finding 6's address stays in pushed history (e2367eb, every tag):
+- An audit of f62d511 (2026-12-15): its code findings went to norm-builder (#34); all 17 on
+  main by 6503181, but parts it gave reasons for. Finding 6's address stays in pushed history (e2367eb, every tag):
   the owner's word, 2026-12-16, "6 ok"; closed. Two are in
   this role's config: `guard.refs` holds `beta-rc*`, `stage`, `prod` (not
   `prod-*`) and none of RELEASING.md's tags; `guard.foreign` names a private project's
