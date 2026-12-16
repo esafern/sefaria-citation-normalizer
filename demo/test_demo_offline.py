@@ -74,6 +74,12 @@ obj, _ = app.resolve_one("Shmuel 23:9", "common", "198.51.100.22")
 if not obj.get("cached") or "adds 'I'" not in obj.get("reason", ""):
     fails.append(f"the reason was lost for a cached answer: {obj}")
 
+# 6. the answer cache is named after the resolver's code, so a deploy with changed rules shows no
+#    answer cached by older code (audit 2026-12-15, finding 2)
+from citenorm import code_fingerprint  # noqa: E402
+if os.path.basename(app.DB) != f"demo.{code_fingerprint()}.sqlite3":
+    fails.append(f"the answer cache is not per code version: {app.DB}")
+
 for f in fails:
     print("FAIL", f)
 print("demo offline checks:", "PASS" if not fails else f"{len(fails)} failed")

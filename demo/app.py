@@ -37,10 +37,13 @@ DATA = os.path.expanduser(os.environ.get("CITENORM_DEMO_DATA", "~/citenorm_demo_
 os.makedirs(DATA, exist_ok=True)
 os.environ.setdefault("CITENORM_CACHE", os.path.join(DATA, "citenorm"))
 
-from citenorm import __version__                       # noqa: E402
+from citenorm import __version__, code_fingerprint     # noqa: E402
 from citenorm.resolve import _resolve_common, _convention_used, _TRACE  # noqa: E402
 
-DB = os.path.join(DATA, "demo.sqlite3")
+# One answer cache per version of the resolver's code: a deploy with changed rules starts a fresh
+# file, so no answer given by older code is shown (audit 2026-12-15, finding 2). An upgrade that
+# leaves the resolver alone keeps the cache.
+DB = os.path.join(DATA, f"demo.{code_fingerprint()}.sqlite3")
 STATIC = os.path.join(HERE, "static")
 SALT = os.environ.get("CITENORM_DEMO_SALT") or hashlib.sha256(DATA.encode()).hexdigest()
 

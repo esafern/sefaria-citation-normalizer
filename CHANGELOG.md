@@ -10,6 +10,12 @@
 - Resolver: a Shulchan Arukh section named in Hebrew (`אורח חיים`, `או"ח`, `בחו"מ`) counts as named;
   Sefaria's correct reading of `שולחן ערוך, אורח חיים, סימן רע"א` was refused before. A Hebrew
   citation naming only the section is the `bare_section` convention (`strict` declines it).
+- Resolver: a citation's spellings are bounded (at most 48 tried, from at most 64 rewritten forms).
+  Rewrites that stack ("see X to Y (B"M 2 3") gave hundreds to thousands of spellings, each a
+  request to Sefaria, and minutes of work; now well under a second. No citation in the project's
+  data reaches either bound (at most 40 spellings), so no answer there changes.
+- Demo: the answer cache is named after the resolver's code (`demo.<fingerprint>.sqlite3`), like
+  the API's; a deploy with changed rules no longer shows answers cached by older code.
 
 ## 0.2.0 (2026-12-01)
 

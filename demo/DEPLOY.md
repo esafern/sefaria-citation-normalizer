@@ -77,6 +77,11 @@ uploaded by the reviewer through cPanel's File Manager, to the home folder.
     Optional; a fixed default is derived otherwise.
 - **No cron.** Nothing needs resetting; the cache only grows by one small row per new
   citation anyone tries.
+- **The answer cache is per resolver version:** `demo.<fingerprint>.sqlite3` in the data folder,
+  named after the resolver's code (`citenorm.code_fingerprint()`). A deploy that changes the
+  resolver starts a fresh file, so no answer from older code is shown; one that leaves it alone
+  keeps the cache. Older `demo.*.sqlite3` files (and a `demo.sqlite3` from before this) are no
+  longer read: delete them after the deploy, once the new version answers.
 
 ## 4. Load, limits and privacy
 
