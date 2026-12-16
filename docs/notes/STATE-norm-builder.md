@@ -8,8 +8,9 @@ Merged into `main` through **6503181** and pushed (Board #43, 2026-12-16; checke
 hp_review).
 This session runs under agents.sh from the main clone (tmux `norm`; presence file in the main
 clone's `.night/pi-sessions/`). Tag `dataset-v2` at a513266.
-Waiting: nothing beyond this STATE note. Open for the owner: the audit's 7 smaller items. Merge
-requests go on the Board.
+Waiting (merge request sent, Board): fbcebbf..head - the audit's smaller items (d06f3da; owner:
+"agreed", all but HEAD's body), the web sample rescored at 6ebdeb4b61, STATE. Merge requests go
+on the Board.
 
 Interim guard rule (Board #35, 2026-12-16, until Mishmeret's two guard fixes land): no command
 after check.py's `--` that the guard refuses bare; no script behind env, nohup, timeout or an
@@ -40,7 +41,10 @@ rescored at c543fe2987 (6 mangled WRONG, all known; 1,571 answers equal the prev
 rows differ from the stale committed scores of 24007191ac: the answers equal b6c9bdf087's, so
 the change predates this work, likely the structure checks; not traced). The
 comparison script: `private/cand_compare.py`. Not run: `test_absent_trap.py` (network, stopped
-after 15 min). The order followed (all done but the noted exceptions):
+after 15 min). The order followed (all done but the noted exceptions; then the 7 smaller items, all but #2, HEAD requests' body - d06f3da,
+measured at 6ebdeb4b61: benchmark and web sample answers all unchanged. The first rescore hit one
+transient Sefaria error on 'Midrash Aggadah, Bereshit 9:3' - the new release-check function
+reported it - and a rerun filled it):
 
 1. Before the next demo deploy (the audit's verdict): 1 (candidate blow-up: shared seen-set and a
    cap in `candidates()`; a resolver change, so benchmark --strict and web_pairs eval) and 2 (demo
