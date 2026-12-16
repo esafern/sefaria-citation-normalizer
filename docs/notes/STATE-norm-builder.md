@@ -21,7 +21,14 @@ Waiting: nothing beyond this STATE note. The audit is closed. Merge requests go 
    girsa-demo-operator's); DEPLOY's "Changes since the last deployed archive" first, then
    `demo/build.py`; a REQUEST for girsa-demo-operator sent to norm-operator for the owner to paste.
 
-Found before starting, to settle first: `pipeline/web_pairs_raw/full_run.sh`, which RELEASING,
+Owner: "go go yes" (2026-12-16): the `--out` change (00ea57c), the release, both demo items on.
+`release_check.py` at 00ea57c (code 6ebdeb4b61): PASS on the second run (`private/
+release_check_0.3.0b.log`); the first failed only on test_absent_trap, one check Sefaria didn't
+answer. The trap notes 'Rokeach' now matches 'Rokeach on Song of Songs' (skipped; to review: likely
+a different work). Next: the full run, `python3 pipeline/web_pairs.py eval --out
+pipeline/web_pairs_raw/web_pairs_full.json` (19,227 pairs), then the version commit.
+
+Settled (was: found before starting): `pipeline/web_pairs_raw/full_run.sh`, which RELEASING,
 HANDOFF and export_dataset.py name, does not exist (that folder is gitignored); the documented
 full run (EVALUATION.md) is `WEB_PAIRS_OUT=... python3 pipeline/web_pairs.py eval`, a script
 behind an assignment, which the interim rule below forbids. Proposed: a `--out PATH` argument to
