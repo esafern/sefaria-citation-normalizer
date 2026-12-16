@@ -25,8 +25,11 @@ Owner: "go go yes" (2026-12-16): the `--out` change (00ea57c), the release, both
 `release_check.py` at 00ea57c (code 6ebdeb4b61): PASS on the second run (`private/
 release_check_0.3.0b.log`); the first failed only on test_absent_trap, one check Sefaria didn't
 answer. The trap notes 'Rokeach' now matches 'Rokeach on Song of Songs' (skipped; to review: likely
-a different work). Next: the full run, `python3 pipeline/web_pairs.py eval --out
-pipeline/web_pairs_raw/web_pairs_full.json` (19,227 pairs), then the version commit.
+a different work). Next, after the Mac's restart (Board #47, 2026-12-17: no long job before it; the REST API work
+not to start): the full run, `python3 pipeline/web_pairs.py eval --out
+pipeline/web_pairs_raw/web_pairs_full.json` (19,227 pairs; CPU check first), review any new
+WRONG, then the version commit and a merge request. Not merged yet: e56e764, 2652134, 00ea57c and
+the STATE notes after them (no request sent; it goes with the version commit).
 
 Settled (was: found before starting): `pipeline/web_pairs_raw/full_run.sh`, which RELEASING,
 HANDOFF and export_dataset.py name, does not exist (that folder is gitignored); the documented
