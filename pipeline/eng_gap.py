@@ -3,7 +3,7 @@
 translation on Sefaria? Count linked detections per index title, then sample each
 title's text and measure English coverage (versions-existence is too noisy — even
 Hebrew-only works carry stub/community 'en' versions)."""
-import glob, json, os, re, time, urllib.parse, urllib.request
+import glob, json, os, re, time, urllib.error, urllib.parse, urllib.request
 from collections import Counter
 from jsonio import dump_atomic
 
@@ -38,8 +38,15 @@ def coverage(title, cache):
         he = [s for s in flatten(d.get("he")) if s.strip()]
         en = [s for s in flatten(d.get("text")) if s.strip()]
         cov = len(en) / max(len(he), 1)
+    except urllib.error.HTTPError as e:
+        if e.code >= 500:
+            raise SystemExit(f"Sefaria answered {e.code} for {title!r}; rerun later")
+        cov = -1  # Sefaria answered: not a base text
     except Exception as e:
-        cov = -1  # error / not a base text
+        # no answer is not "not a base text": stop, cache nothing for it (the finding 4 mistake,
+        # audit 2026-12-15, here too)
+        dump_atomic(cache, cache_path)
+        raise SystemExit(f"Sefaria did not answer for {title!r} ({e}); answers so far are cached: rerun later")
     cache[title] = cov
     time.sleep(0.3)
     return cov

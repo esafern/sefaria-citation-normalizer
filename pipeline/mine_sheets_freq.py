@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Frequency-preserving trawl of Sefaria source sheets.
 
-Like mine_v2.py, but instead of collapsing find-refs failures into a distinct set,
+Like trawl_big.py, but instead of collapsing find-refs failures into a distinct set,
 it COUNTS how often each unresolved citation's *work* appears across sheets — the
 raw material for a source-sheet 'most-wanted' ranking (parallel to the Halachipedia
 one in build_final.py). Absence + PD classification happen in a later step.

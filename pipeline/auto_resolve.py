@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
-"""Run the deterministic resolver over the trawl candidates. Everything that
+"""Run the deterministic resolver over a set of mined citations. Everything that
 resolves (rules propose -> Sefaria verifies) becomes an auto-verified pair with
 no labeling. What's left is the knowledge tier for hand-labeling.
+
+  python3 pipeline/auto_resolve.py        the source-sheet trawl (v3_candidates.json)
+  python3 pipeline/auto_resolve.py hp     Halachipedia's failures (hp_failures.json)
+
+The two sets were two copies of this script (hp_resolve.py, merged here 2026-12-16; audit
+2026-12-15, finding 15); each keeps its own files, workers and pacing.
 
 Polite: low concurrency, per-call delay, cached. Uses the lightweight /api/name
 (not the ML find-refs), but still paced to be a light guest.
@@ -16,16 +22,28 @@ from citenorm import rules
 from citenorm.resolve import _sefaria_up
 from jsonio import dump_atomic
 
+# input, name cache, resolved, unresolved, workers, seconds per /api/name call, progress every
+SETS = {
+    "v3": ("v3_candidates.json", "name_cache.json", "auto_resolved.json", "unresolved_for_labeling.json",
+           3, 0.15, 100),
+    "hp": ("hp_failures.json", "hp_name_cache.json", "hp_auto_resolved.json", "hp_unresolved.json",
+           2, 0.2, 200),
+}
+which = sys.argv[1] if len(sys.argv) > 1 else "v3"
+if which not in SETS:
+    sys.exit(f"usage: auto_resolve.py [{'|'.join(SETS)}]")
+IN, CACHE, OUT_RESOLVED, OUT_UNRESOLVED, WORKERS, DELAY, EVERY = SETS[which]
+
 BASE = "https://www.sefaria.org"
-cands = json.load(open(os.path.join(HERE, "v3_candidates.json")))
-already = {d["raw"] for d in json.load(open(os.path.join(HERE, "..", "data", "citation_dataset.json")))}
+cands = json.load(open(os.path.join(HERE, IN), encoding="utf-8"))
+already = {d["raw"] for d in json.load(open(os.path.join(HERE, "..", "data", "citation_dataset.json"), encoding="utf-8"))}
 todo = [c for c in cands if c not in already]
 
-cache_path = os.path.join(HERE, "name_cache.json")
-cache = json.load(open(cache_path)) if os.path.exists(cache_path) else {}
+cache_path = os.path.join(HERE, CACHE)
+cache = json.load(open(cache_path, encoding="utf-8")) if os.path.exists(cache_path) else {}
 _lock = threading.Lock()
-WORKERS = 3            # gentle
-DELAY = 0.15          # per /api/name call
+UNAVAILABLE = object()
+
 
 def name(q):
     if q in cache:
@@ -45,9 +63,11 @@ def name(q):
     time.sleep(DELAY)
     return r
 
-UNAVAILABLE = object()
+
 resolved, unresolved, unavailable = [], [], []
 done = [0]
+
+
 def work(raw):
     hit, down = None, False
     for cand in rules.candidates(raw):
@@ -67,17 +87,19 @@ def work(raw):
         else:
             unresolved.append(raw)
         done[0] += 1
-        if done[0] % 100 == 0:
+        if done[0] % EVERY == 0:
             print(f"  {done[0]}/{len(todo)}  resolved so far: {len(resolved)}", flush=True)
+            dump_atomic(cache, cache_path)
 
-print(f"{len(todo)} new candidates (excl. {len(cands)-len(todo)} already in dataset)", flush=True)
+
+print(f"{which}: {len(todo)} new candidates (excl. {len(cands)-len(todo)} already in dataset)", flush=True)
 with ThreadPoolExecutor(WORKERS) as ex:
     list(ex.map(work, todo))
 dump_atomic(cache, cache_path)
 if unavailable:
     sys.exit(f"Sefaria did not answer for {len(unavailable)} citations; nothing written "
              f"(answers so far are cached): rerun later")
-json.dump(resolved, open(os.path.join(HERE, "auto_resolved.json"), "w"), ensure_ascii=False, indent=1)
-json.dump(sorted(unresolved), open(os.path.join(HERE, "unresolved_for_labeling.json"), "w"), ensure_ascii=False, indent=1)
+dump_atomic(resolved, os.path.join(HERE, OUT_RESOLVED), indent=1)
+dump_atomic(sorted(unresolved), os.path.join(HERE, OUT_UNRESOLVED), indent=1)
 print(f"\nDONE: {len(resolved)} auto-verified pairs (rules+Sefaria); "
       f"{len(unresolved)} unresolved -> knowledge tier for labeling")

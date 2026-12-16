@@ -284,7 +284,8 @@ A fresh sample eval on current code (`sample_eval.log`) is running.
   the old keys are unreachable. They don't store the text they were computed from, so they
   can't be re-keyed; a re-mine would re-fetch those find-refs results (and should, gently).
   **Deleted 2026-11-24.** The same bug was still live in four more miners
-  (`mine_v2.py`, `trawl_big.py`, `mine_sheets_freq.py`, `mine_wikisource.py`): **fixed
+  (`mine_v2.py` - deleted 2026-12-16, `trawl_big.py` replaced it - `trawl_big.py`,
+  `mine_sheets_freq.py`, `mine_wikisource.py`): **fixed
   2026-11-24** (md5 keys), and the 1,259 unreachable `fr_` files in `pipeline/mine_cache/`
   were deleted. Its 1,506 URL/name-keyed files (`sheet_`, `tag_`, `nm_`) are stable and were
   kept. No `hash()`-keyed caches remain in `pipeline/`.
@@ -390,7 +391,7 @@ A fresh sample eval on current code (`sample_eval.log`) is running.
   families: Ashkenazi endings, edition/prefix strip, Rambam-section map, note-tail strip.
 - **Halachipedia phase** — `pipeline/halachipedia_mine.py` mined a 250-page sample:
   14,511 detections → 3,520 distinct works. `hp_failures.json` (8,990 distinct unresolved),
-  `hp_resolve.py` auto-resolved 200 via rules (a 2% hit rate — the honest cross-genre
+  `hp_resolve.py` (since 2026-12-16 `auto_resolve.py hp`) auto-resolved 200 via rules (a 2% hit rate — the honest cross-genre
   generalization finding).
 - **Most-wanted list** — `pipeline/build_final.py` (+ `presence.py`, `build_mostwanted.py`,
   `classify_mostwanted.py`) → `data/SEFARIA-MOST-WANTED.md` + `sefaria_most_wanted.json`.
