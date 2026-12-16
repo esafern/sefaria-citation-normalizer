@@ -7,8 +7,8 @@ the audit report and fixes 1-9, 11 (6: file side). `main` merged in at 81b6bda (
 only); offline suites pass (rules 236/236, cache 21/21, api, demo, hp_review).
 This session runs under agents.sh from the main clone (tmux `norm`; presence file in the main
 clone's `.night/pi-sessions/`). Tag `dataset-v2` at a513266.
-Waiting (merge request sent, Board): 8f5b641..head - audit fixes 12, 13, 14 (74f8a05, resolver,
-measured: fingerprint fae0d4abaa, web sample rescored), 10 and 17 (c92d2cb), the demo-archive fix
+Waiting (merge request sent, Board): 8f5b641..head - audit fixes 12, 13, 14 (6603f4e, resolver,
+measured: fingerprint fae0d4abaa, web sample rescored), 10 and 17 (3d601df), the demo-archive fix
 for test_cache_offline (319d66d: 8f5b641's archive reports 16/21 on the host), 15 and eng_gap
 (e08ac69), 16 (3156cd3); STATE. Merge requests go on the Board.
 
@@ -30,8 +30,8 @@ compiled and import-checked. Found along the way and fixed in f76d82a: holdout's
 name cache into web_pairs' file; benchmark.py read its data in the locale's encoding. Found, not
 fixed: `pipeline/eng_gap.py` caches an outage as coverage -1 (finding 4's class; not in the
 audit) - fixed in e08ac69. Then the rest, on the owner's "explain open findings and fix": 12, 13,
-14 (74f8a05; benchmark and web sample rescored at fae0d4abaa, every answer equal to c543fe2987's),
-10 and 17 (c92d2cb), 15 (e08ac69), 16 (3156cd3). Not done, with reasons in the commits: cli.py's
+14 (6603f4e; benchmark and web sample rescored at fae0d4abaa, every answer equal to c543fe2987's),
+10 and 17 (3d601df), 15 (e08ac69), 16 (3156cd3). Not done, with reasons in the commits: cli.py's
 `__main__` block kept (`python3 -m citenorm.cli` uses it); web_pairs.gematria kept (not equal to
 hebrew.number); the nine copies of the find-refs helper kept. The audit's 7 smaller items (end of
 the report) are not done. 1 measured: candidate lists unchanged on all 2,030 citations in
