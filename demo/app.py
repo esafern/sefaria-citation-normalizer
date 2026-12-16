@@ -24,7 +24,6 @@ import os
 import re
 import sqlite3
 import sys
-import time
 import traceback
 import urllib.parse
 
@@ -40,6 +39,7 @@ os.environ.setdefault("CITENORM_CACHE", os.path.join(DATA, "citenorm"))
 
 from citenorm import __version__, code_fingerprint     # noqa: E402
 from citenorm.resolve import _resolve_common, _convention_used, _TRACE, ResolverUnavailable  # noqa: E402
+from citenorm.api import _Cache, _tables, _take, display_ref  # noqa: E402
 
 # One answer cache per version of the resolver's code: a deploy with changed rules starts a fresh
 # file, so no answer given by older code is shown (audit 2026-12-15, finding 2). An upgrade that
@@ -56,54 +56,12 @@ POLITE = 0.25            # seconds between this app's requests to Sefaria
 
 
 def _db():
+    """The demo's database: the API's answers and rate tables (one cache and one limiter for both,
+    audit 2026-12-15, finding 10), plus the reasons shown for unlinked citations."""
     con = sqlite3.connect(DB, timeout=10)
-    con.execute("PRAGMA journal_mode=WAL")
-    con.execute("CREATE TABLE IF NOT EXISTS answers (citation TEXT PRIMARY KEY, url TEXT, t REAL)")
+    _tables(con)
     con.execute("CREATE TABLE IF NOT EXISTS reasons (citation TEXT PRIMARY KEY, reason TEXT)")
-    con.execute("CREATE TABLE IF NOT EXISTS rate (bucket TEXT, minute INTEGER, n INTEGER, "
-                "PRIMARY KEY (bucket, minute))")
     return con
-
-
-class _SqliteCache:
-    """The resolver's cache interface (get / in / set / save) over the answers table."""
-
-    def __init__(self, con):
-        self.con = con
-
-    def __contains__(self, k):
-        return self.con.execute("SELECT 1 FROM answers WHERE citation=?", (k,)).fetchone() is not None
-
-    def get(self, k):
-        r = self.con.execute("SELECT url FROM answers WHERE citation=?", (k,)).fetchone()
-        return r[0] if r else None
-
-    def set(self, k, v):
-        self.con.execute("INSERT OR REPLACE INTO answers VALUES (?,?,?)", (k, v, time.time()))
-        self.con.commit()
-
-    def save(self):
-        pass
-
-
-def _take(con, bucket, limit):
-    """Count one request against a per-minute bucket; False if over the limit."""
-    minute = int(time.time() // 60)
-    con.execute("DELETE FROM rate WHERE minute < ?", (minute - 1,))
-    con.execute("INSERT INTO rate VALUES (?,?,1) ON CONFLICT(bucket, minute) DO UPDATE SET n = n + 1",
-                (bucket, minute))
-    con.commit()
-    n = con.execute("SELECT n FROM rate WHERE bucket=? AND minute=?", (bucket, minute)).fetchone()[0]
-    return n <= limit
-
-
-def display_ref(url):
-    """https://www.sefaria.org/Mishneh_Torah,_Testimony.4.1 -> 'Mishneh Torah, Testimony 4:1'."""
-    path = urllib.parse.unquote(url.split("sefaria.org/", 1)[-1]).split("?")[0].replace("_", " ")
-    m = re.match(r"^(.*?)\.(\d.*)$", path)
-    if not m:
-        return path
-    return f"{m.group(1)} {m.group(2).replace('.', ':')}"
 
 
 def _json(start_response, obj, status="200 OK"):
@@ -156,7 +114,7 @@ def resolve_one(q, conventions, ip):
         who = hashlib.sha256((SALT + ip).encode()).hexdigest()[:16]
         if not _take(con, "all:" + who, PER_IP_ALL):
             return {"error": "too many requests; please wait a minute"}, "429 Too Many Requests"
-        cache = _SqliteCache(con)
+        cache = _Cache(con)
         cached = q in cache
         if not cached and not (_take(con, "new:" + who, PER_IP_NEW) and _take(con, "new:*", GLOBAL_NEW)):
             return {"error": "busy; please wait a minute"}, "429 Too Many Requests"

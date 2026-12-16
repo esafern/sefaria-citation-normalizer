@@ -57,15 +57,31 @@ FP = code_fingerprint()
 
 # ------------------------------------------------------------------ storage
 
-def _db():
-    os.makedirs(DATA, exist_ok=True)
-    con = sqlite3.connect(DB, timeout=10)
+def _tables(con):
+    """The answers and rate tables, on any connection: the API's database and the demo's
+    (demo/app.py uses this cache and limiter too, so the two cannot drift apart)."""
     con.execute("PRAGMA journal_mode=WAL")
     # answers are keyed by the resolver's code version: a deploy never serves older answers
     con.execute("CREATE TABLE IF NOT EXISTS answers (fp TEXT, citation TEXT, url TEXT, t REAL, "
                 "PRIMARY KEY (fp, citation))")
     con.execute("CREATE TABLE IF NOT EXISTS rate (bucket TEXT, minute INTEGER, n INTEGER, "
                 "PRIMARY KEY (bucket, minute))")
+    # answers of older code versions are never read again: drop them, once per process and
+    # database (audit 2026-12-15, finding 17)
+    db = con.execute("PRAGMA database_list").fetchone()[2]
+    if db not in _PRUNED:
+        con.execute("DELETE FROM answers WHERE fp != ?", (FP,))
+        con.commit()
+        _PRUNED.add(db)
+
+
+_PRUNED = set()
+
+
+def _db():
+    os.makedirs(DATA, exist_ok=True)
+    con = sqlite3.connect(DB, timeout=10)
+    _tables(con)
     return con
 
 

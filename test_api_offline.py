@@ -137,6 +137,15 @@ b"".join(api.application({"REQUEST_METHOD": "GET", "PATH_INFO": "/v1/resolve", "
 api._resolve_many = old_many
 check("500 for a crash, traceback logged", out["status"].startswith("500") and "ZeroDivisionError" in errlog.getvalue())
 
+# answers of an older code version are dropped once per process (audit 2026-12-15, finding 17)
+con = api._db()
+con.execute("INSERT OR REPLACE INTO answers VALUES (?,?,?,?)", ("older-code", "Old 1:1", None, 0))
+con.commit()
+api._PRUNED.clear()
+con = api._db()
+left = {r[0] for r in con.execute("SELECT DISTINCT fp FROM answers")}
+check("older code's answers dropped, this code's kept", left == {api.FP})
+
 st, h, b = call("GET", "/v2/resolve")
 check("404 for an unknown version", st == 404)
 st, h, b = call("OPTIONS", "/v1/resolve")

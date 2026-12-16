@@ -5,10 +5,8 @@ with X-Forwarded-For, and the page and static files are served with the right he
 Run: python3 demo/test_demo_offline.py
 """
 import os
-import sqlite3
 import sys
 import tempfile
-import time
 
 os.environ["CITENORM_DEMO_DATA"] = tempfile.mkdtemp(prefix="citenorm_demo_test_")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -18,9 +16,7 @@ fails = []
 
 # a cached answer, so no request goes to Sefaria
 con = app._db()
-con.execute("INSERT OR REPLACE INTO answers VALUES (?,?,?)",
-            ("Berachos 5a", "https://www.sefaria.org/Berakhot.5a", time.time()))
-con.commit()
+app._Cache(con).set("Berachos 5a", "https://www.sefaria.org/Berakhot.5a")
 con.close()
 
 

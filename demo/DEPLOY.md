@@ -75,13 +75,15 @@ uploaded by the reviewer through cPanel's File Manager, to the home folder.
     doesn't wipe the answer cache. Default if unset: `~/citenorm_demo_data`.
   - `CITENORM_DEMO_SALT=<any random string>`: used to hash visitor IPs for rate limiting.
     Optional; a fixed default is derived otherwise.
-- **No cron.** Nothing needs resetting; the cache only grows by one small row per new
-  citation anyone tries.
+- **No cron.** Nothing needs resetting; the cache grows by one small row per new citation anyone
+  tries (at most 60 a minute across all visitors), and a resolver change starts a fresh file.
 - **The answer cache is per resolver version:** `demo.<fingerprint>.sqlite3` in the data folder,
   named after the resolver's code (`citenorm.code_fingerprint()`). A deploy that changes the
   resolver starts a fresh file, so no answer from older code is shown; one that leaves it alone
   keeps the cache. Older `demo.*.sqlite3` files (and a `demo.sqlite3` from before this) are no
-  longer read: delete them after the deploy, once the new version answers.
+  longer read: delete them after the deploy, once the new version answers. The file holds the
+  REST API's tables (`citenorm/api.py`: one answer cache and one rate limiter for both), plus the
+  reasons shown for unlinked citations.
 
 ## 4. Load, limits and privacy
 

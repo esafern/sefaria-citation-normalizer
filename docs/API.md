@@ -63,7 +63,8 @@ renamed, and a status keeps its meaning. A consumer pins the git tag `api-v1`
 (`docs/RELEASING.md`); a breaking change would be `/v2/` alongside `/v1/`.
 
 Answers are cached per version of the resolver code (`code` in `/v1/health` and the
-`X-Citenorm-Code` header), so a deploy never serves answers computed by older code.
+`X-Citenorm-Code` header), so a deploy never serves answers computed by older code. The first
+connection of each server process deletes the answers of older code versions.
 
 ## Browsers
 
