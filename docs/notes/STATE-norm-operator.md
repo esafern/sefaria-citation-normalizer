@@ -22,8 +22,8 @@ yet"; each still waits on their word and what it marks.
 
 ## Mishmeret pin
 
-At 943c99a (57b3009, 2026-12-15), the Norm fix (M65), from b330abc (ec78035). On Mishmeret's
-remote: its main 559a21a holds it (checked, git ls-remote). `.claude/mishmeret_shim.py` is 943c99a's project_shim.py (adds `--sh`). Newly
+At 943c99a (57b3009, 2026-12-15), the Norm fix (M65), from b330abc (ec78035). Shim: 943c99a's
+project_shim.py (adds `--sh`). Newly
 refused (role_guard.py): a role's push or role variable behind a shell wrapper, an abbreviated
 or quoted `--role`, board.py send under another role's name, a verdict outside board.py's
 words. Not measured on Norm's commands. At b330abc: an interpreter's in-place edit of a tracked
