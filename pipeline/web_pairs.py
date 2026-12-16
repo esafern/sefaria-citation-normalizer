@@ -42,7 +42,8 @@ from jsonio import dump_atomic  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 RAW = os.path.join(HERE, "web_pairs_raw")
-# WEB_PAIRS_OUT lets a full run write elsewhere without clobbering the committed sample
+# `--out PATH` (or WEB_PAIRS_OUT) lets a full run write elsewhere without clobbering the committed
+# sample: python3 pipeline/web_pairs.py eval --out pipeline/web_pairs_raw/web_pairs_full.json
 OUT = os.environ.get("WEB_PAIRS_OUT", os.path.join(ROOT, "data", "web_pairs.json"))
 NAME_CACHE = os.path.join(RAW, "name_cache.json")
 UA = "sefaria-citation-normalizer/0.1 (research; github.com/esafern)"
@@ -623,6 +624,12 @@ def evaluate():
 
 if __name__ == "__main__":
     os.makedirs(RAW, exist_ok=True)
+    if "--out" in sys.argv:            # the pairs file verify writes and eval scores
+        i = sys.argv.index("--out")
+        if i + 1 >= len(sys.argv):
+            sys.exit("--out needs a path")
+        OUT = os.path.abspath(sys.argv[i + 1])
+        del sys.argv[i:i + 2]
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "miyodeya":
         mine_stackexchange()

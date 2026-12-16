@@ -39,8 +39,11 @@ reads answers computed by older code. So are the demo's (`demo.<fingerprint>.sql
 API's (rows keyed by it). The command line's default cache (`~/.cache/citenorm/resolve.json`) is
 not: it keeps answers across upgrades, and `--cache-info` says to clear it after one.
 
-The full 19,000-pair run (`pipeline/web_pairs_raw/full_run.sh`) takes about a day. It is run
-before a release, not for every `known-good`.
+The full run scores the whole verified set (`pipeline/web_pairs_raw/web_pairs_full.json`, 19,227
+pairs): `python3 pipeline/web_pairs.py eval --out pipeline/web_pairs_raw/web_pairs_full.json`.
+On a cold cache it takes about a day; Sefaria's answers are memoized across runs, so a rerun asks
+only what is new. It is run before a release, not for every `known-good`. (The `full_run.sh` named
+here before is not in the repository: its folder is not tracked.)
 
 ## A release
 

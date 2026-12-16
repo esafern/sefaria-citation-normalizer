@@ -19,10 +19,10 @@ python3 pipeline/web_pairs.py miyodeya_api 2026-11-24      # new posts, own file
 python3 pipeline/web_pairs.py wikipedia_refresh en he       # today's links, own files
 python3 pipeline/web_pairs.py comments judaism hermeneutics history christianity   # (venv with py7zr)
 python3 pipeline/web_pairs.py wikimedia en.wikiquote.org en.wiktionary.org
-WEB_PAIRS_OUT=$PWD/pipeline/web_pairs_raw/web_pairs_v2.json python3 pipeline/web_pairs.py verify 1000000
+python3 pipeline/web_pairs.py verify 1000000 --out pipeline/web_pairs_raw/web_pairs_v2.json
 python3 pipeline/web_pairs.py verify_he
 python3 pipeline/sefaria_pairs.py index                     # categories, from Sefaria's database dump
-DATASET_SRC=$PWD/pipeline/web_pairs_raw/web_pairs_v2.json python3 pipeline/export_dataset.py
+python3 pipeline/export_dataset.py --src pipeline/web_pairs_raw/web_pairs_v2.json
 ```
 
 **For v3 (not published; the release waits until the ongoing work is finished, owner 2026-12-13):**

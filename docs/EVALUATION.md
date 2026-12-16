@@ -248,7 +248,7 @@ Two causes, each reproduced on examples built from the template's form (not on t
 python3 test_rules_offline.py                        # offline
 python3 benchmark.py --strict                        # networked, ~minutes with a warm cache
 python3 pipeline/web_pairs.py eval                   # networked; per-output cache in pipeline/web_pairs_raw/
-WEB_PAIRS_OUT=$PWD/pipeline/web_pairs_raw/web_pairs_full.json python3 pipeline/web_pairs.py eval   # the full set; hours
+python3 pipeline/web_pairs.py eval --out pipeline/web_pairs_raw/web_pairs_full.json   # the full set; hours
 ```
 
 Caches must be cleared when the code they cache changes (each eval output has its own resolver

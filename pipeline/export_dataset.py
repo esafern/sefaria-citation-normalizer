@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Export the verified web-mined citation pairs as a Hugging Face dataset folder.
 
-Reads pipeline/web_pairs_raw/web_pairs_full.json (made by `web_pairs.py verify` with
-WEB_PAIRS_OUT pointing there; see pipeline/web_pairs_raw/full_run.sh) and writes:
+Reads pipeline/web_pairs_raw/web_pairs_full.json, or the file named by `--src PATH` (made by
+`web_pairs.py verify 1000000 --out <that file>`), and writes:
 
   dist/hf-dataset/README.md          the dataset card (from docs/DATASET.md)
   dist/hf-dataset/data/test.jsonl    one pair per line
@@ -19,6 +19,7 @@ import json
 import os
 import re
 import shutil
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.environ.get("DATASET_SRC") or os.path.join(ROOT, "pipeline", "web_pairs_raw", "web_pairs_full.json")
@@ -116,4 +117,9 @@ def main():
 
 
 if __name__ == "__main__":
+    if "--src" in sys.argv:            # instead of DATASET_SRC=... before the command
+        i = sys.argv.index("--src")
+        if i + 1 >= len(sys.argv):
+            sys.exit("--src needs a path")
+        SRC = os.path.abspath(sys.argv[i + 1])
     main()
