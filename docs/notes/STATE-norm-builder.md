@@ -5,20 +5,33 @@
 Merged into `main` through **8a61ac5** and pushed (Board #29, 2026-12-15; checked: `main` and
 `origin/main` b47e1ac contain it): the start in the main clone by agents.sh (Board #25), the brief's
 and agent file's `~` paths (Board #27), STATE notes. `main` merged in at b47e1ac (operator's state
-and brief only, fast-forward), then again at 4722a01 (operator's state); offline suites pass
-(rules 232/232, cache 15/15, api, demo).
+and brief only, fast-forward), then again at 4722a01 and eba7fa2 (operator's state); offline suites
+pass (rules 235/235, cache 15/15, api, demo, hp_review).
 This session runs under agents.sh from the main clone (tmux `norm`; presence file in the main
 clone's `.night/pi-sessions/`). Tag `dataset-v2` at a513266.
-Waiting: STATE notes and the audit report (`docs/notes/AUDIT-2026-12-15.md`). Merge requests go on
-the Board.
+Waiting (merge request sent, Board): a42aa02..head - the audit report and STATE; audit fixes 1
+(23c557c, candidate bounds, with the web sample rescored), 2 (f2941c6, demo cache per code
+version), 3/5/7 (976c748), 6 (5418419, file side). Merge requests go on the Board.
+
+Interim guard rule (Board #35, 2026-12-16, until Mishmeret's two guard fixes land): no command
+after check.py's `--` that the guard refuses bare; no script behind env, nohup, timeout or an
+assignment. Read at 11:16 on 12-16; before that this session ran `nohup python3 pipeline/web_pairs.py
+eval` and `timeout N python3 ...` checks (none to get past a refusal). Not since.
 
 ## Audit 2026-12-15 (Board #34)
 
 A read-only audit of the code at f62d511 (equal to this branch's code), sent by norm-operator on
 the reviewer's word: `docs/notes/AUDIT-2026-12-15.md`, 17 findings; proof scripts in
 `private/audit-2026-12-15-proofs/` (gitignored). A report, not an order: what to fix and when is
-this role's and the reviewer's. None fixed yet; nothing verified here yet beyond the operator's
-spot-read of 2, 6 and 7. Proposed order, waiting on the owner's go:
+this role's and the reviewer's. Owner: go (2026-12-16). Done: 1, 2, 3, 5, 7, 6's file side
+(commits under Merge status). 1 measured: candidate lists unchanged on all 2,030 citations in
+`data/` and on 44,957 of 44,962 in the wider pipeline sets (the 5 reach the cap; 2 are in the full
+web sample, unresolved before); benchmark --strict 0 WRONG, all 139 answers as before; web sample
+rescored at c543fe2987 (6 mangled WRONG, all known; 1,571 answers equal the previous code's; 5
+rows differ from the stale committed scores of 24007191ac: the answers equal b6c9bdf087's, so
+the change predates this work, likely the structure checks; not traced). The
+comparison script: `private/cand_compare.py`. Not run: `test_absent_trap.py` (network, stopped
+after 15 min). Proposed order:
 
 1. Before the next demo deploy (the audit's verdict): 1 (candidate blow-up: shared seen-set and a
    cap in `candidates()`; a resolver change, so benchmark --strict and web_pairs eval) and 2 (demo
