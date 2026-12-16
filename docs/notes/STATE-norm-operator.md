@@ -78,8 +78,9 @@ scratch folder and stubs `board.refusal_event`.
   the owner's word, 2026-12-16, "6 ok"; closed. Two are in
   this role's config: `guard.refs` holds `beta-rc*`, `stage`, `prod` (matched as written, so
   not `prod-*`) and none of RELEASING.md's tags; `guard.foreign` names a private project's
-  folder in this public file, against this brief's rule. Each a change on the reviewer's word.
-  Mishmeret's two (shim docstrings; whether `foreign` can be local) relayed via the reviewer.
+  folder in this public file (pushed since 165f8dc), against this brief's rule. Each a change
+  on the reviewer's word. Mishmeret's answer (2026-12-16 17:03): the shim words come with a
+  later pin; `foreign` can't be local yet. Keep the entry, or drop it and lose the guard there.
 - A 0.3.0 release (CHANGELOG Unreleased: the structure checks, the Hebrew section fix). As at
   0.2.0 (ea25d38): norm-builder runs the full check, bumps the version and sends a merge request;
   this role merges, tags `v0.3.0`, `gh release create`, `release_check.py --tag`, each on the
