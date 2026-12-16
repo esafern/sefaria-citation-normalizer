@@ -2,15 +2,14 @@
 
 ## Merge status
 
-Merged into `main` through **8f5b641** and pushed (Board #39, 2026-12-16; origin/main 81b6bda):
-the audit report and fixes 1-9, 11 (6: file side). `main` merged in at 81b6bda (operator's state
-only); offline suites pass (rules 236/236, cache 21/21, api, demo, hp_review).
+Merged into `main` through **6503181** and pushed (Board #43, 2026-12-16; checked: origin/main
+20a2f17 contains it): the audit report and every fix (6: file side). `main` merged in at 20a2f17
+(operator's state only, fast-forward); offline suites pass (rules 236/236, cache 21/21, api, demo,
+hp_review).
 This session runs under agents.sh from the main clone (tmux `norm`; presence file in the main
 clone's `.night/pi-sessions/`). Tag `dataset-v2` at a513266.
-Waiting (merge request sent, Board): 8f5b641..head - audit fixes 12, 13, 14 (6603f4e, resolver,
-measured: fingerprint fae0d4abaa, web sample rescored), 10 and 17 (3d601df), the demo-archive fix
-for test_cache_offline (319d66d: 8f5b641's archive reports 16/21 on the host), 15 and eng_gap
-(e08ac69), 16 (3156cd3); STATE. Merge requests go on the Board.
+Waiting: nothing beyond this STATE note. Open for the owner: the audit's 7 smaller items. Merge
+requests go on the Board.
 
 Interim guard rule (Board #35, 2026-12-16, until Mishmeret's two guard fixes land): no command
 after check.py's `--` that the guard refuses bare; no script behind env, nohup, timeout or an
