@@ -2,15 +2,15 @@
 
 ## Merge status
 
-Merged into `main` through **b8f5d22** and pushed (Board #37, 2026-12-16; checked: `origin/main`
-contains it): the audit report, fixes 1, 2, 3/5/7, 6's file side, STATE. `main` merged in at
-1fcc41d (operator's state only); offline suites pass (rules 235/235, cache 20/20, api, demo,
-hp_review).
+Merged into `main` through **8f5b641** and pushed (Board #39, 2026-12-16; origin/main 81b6bda):
+the audit report and fixes 1-9, 11 (6: file side). `main` merged in at 81b6bda (operator's state
+only); offline suites pass (rules 236/236, cache 21/21, api, demo, hp_review).
 This session runs under agents.sh from the main clone (tmux `norm`; presence file in the main
 clone's `.night/pi-sessions/`). Tag `dataset-v2` at a513266.
-Waiting (merge request sent, Board): b8f5d22..head - audit fixes 4, 8, 9, 11 (f76d82a: data
-scripts stop on an outage, save on early stop, write caches atomically; the release gate's
-checks); the audit report's scratch path dropped (Board #37); STATE. Merge requests go on the Board.
+Waiting (merge request sent, Board): 8f5b641..head - audit fixes 12, 13, 14 (74f8a05, resolver,
+measured: fingerprint fae0d4abaa, web sample rescored), 10 and 17 (c92d2cb), the demo-archive fix
+for test_cache_offline (319d66d: 8f5b641's archive reports 16/21 on the host), 15 and eng_gap
+(e08ac69), 16 (3156cd3); STATE. Merge requests go on the Board.
 
 Interim guard rule (Board #35, 2026-12-16, until Mishmeret's two guard fixes land): no command
 after check.py's `--` that the guard refuses bare; no script behind env, nohup, timeout or an
@@ -29,14 +29,19 @@ run live, and build_final, miyodeya_triage, auto_resolve, hp_resolve and holdout
 compiled and import-checked. Found along the way and fixed in f76d82a: holdout's verify saved its
 name cache into web_pairs' file; benchmark.py read its data in the locale's encoding. Found, not
 fixed: `pipeline/eng_gap.py` caches an outage as coverage -1 (finding 4's class; not in the
-audit). 1 measured: candidate lists unchanged on all 2,030 citations in
+audit) - fixed in e08ac69. Then the rest, on the owner's "explain open findings and fix": 12, 13,
+14 (74f8a05; benchmark and web sample rescored at fae0d4abaa, every answer equal to c543fe2987's),
+10 and 17 (c92d2cb), 15 (e08ac69), 16 (3156cd3). Not done, with reasons in the commits: cli.py's
+`__main__` block kept (`python3 -m citenorm.cli` uses it); web_pairs.gematria kept (not equal to
+hebrew.number); the nine copies of the find-refs helper kept. The audit's 7 smaller items (end of
+the report) are not done. 1 measured: candidate lists unchanged on all 2,030 citations in
 `data/` and on 44,957 of 44,962 in the wider pipeline sets (the 5 reach the cap; 2 are in the full
 web sample, unresolved before); benchmark --strict 0 WRONG, all 139 answers as before; web sample
 rescored at c543fe2987 (6 mangled WRONG, all known; 1,571 answers equal the previous code's; 5
 rows differ from the stale committed scores of 24007191ac: the answers equal b6c9bdf087's, so
 the change predates this work, likely the structure checks; not traced). The
 comparison script: `private/cand_compare.py`. Not run: `test_absent_trap.py` (network, stopped
-after 15 min). Proposed order:
+after 15 min). The order followed (all done but the noted exceptions):
 
 1. Before the next demo deploy (the audit's verdict): 1 (candidate blow-up: shared seen-set and a
    cap in `candidates()`; a resolver change, so benchmark --strict and web_pairs eval) and 2 (demo
@@ -46,8 +51,8 @@ after 15 min). Proposed order:
    side is the owner's decision.
 4. Pipeline safety: 4 (outage read as "not on Sefaria"), 8 (save on early stop), 9 (stamp last,
    atomic cache writes), 11 (release gate checks). Done.
-5. Later, waiting on the owner's go: 10 (demo imports the API's cache and limiter), 12-17 (spacing candidate, title cache,
-   dead code, script copies, stale docs, table growth).
+5. 10 (demo imports the API's cache and limiter), 12-17 (spacing candidate, title cache, dead
+   code, script copies, stale docs, table growth). Done.
 
 ## Priorities now (2026-12-13, the owner)
 
