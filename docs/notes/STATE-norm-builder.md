@@ -4,11 +4,29 @@
 
 Merged into `main` through **bc90f22** and pushed (Board #45, 2026-12-16; checked: origin/main
 a78769f contains it): the audit report and every fix, the smaller items included (6: file side;
-#2 left). `main` merged in at a78769f (operator's state only, fast-forward); offline suites pass
-(rules 236/236, cache 22/22, api, demo, hp_review).
+#2 left). `main` merged in at e4be08c (operator's guard.refs for the release tags, and its state;
+not yet pushed); offline suites pass (rules 236/236, cache 22/22, api, demo, hp_review).
 This session runs under agents.sh from the main clone (tmux `norm`; presence file in the main
 clone's `.night/pi-sessions/`). Tag `dataset-v2` at a513266.
 Waiting: nothing beyond this STATE note. The audit is closed. Merge requests go on the Board.
+
+## Next: release 0.3.0, then the demo (Board #46, norm-operator's plan; each step on the owner's word)
+
+1. Release (docs/RELEASING.md "A release"): `release_check.py` (network: benchmark, absent trap,
+   web sample at HEAD's fingerprint); the full ~15.5k set, reviewing any new WRONG; `__version__`
+   0.3.0 and CHANGELOG's Unreleased as 0.3.0 in one commit; a merge request with the check's
+   output. Tags, gh release, `--tag`: norm-operator's.
+2. Demo (RELEASING "A demo deploy", demo/DEPLOY.md) from the release commit: reasons view on
+   (DEPLOY 7, CITENORM_DEMO_REASONS=1) and the home-page link (DEPLOY 6, in Girsa's site:
+   girsa-demo-operator's); DEPLOY's "Changes since the last deployed archive" first, then
+   `demo/build.py`; a REQUEST for girsa-demo-operator sent to norm-operator for the owner to paste.
+
+Found before starting, to settle first: `pipeline/web_pairs_raw/full_run.sh`, which RELEASING,
+HANDOFF and export_dataset.py name, does not exist (that folder is gitignored); the documented
+full run (EVALUATION.md) is `WEB_PAIRS_OUT=... python3 pipeline/web_pairs.py eval`, a script
+behind an assignment, which the interim rule below forbids. Proposed: a `--out PATH` argument to
+web_pairs.py verify/eval and the docs changed to it. DEPLOY 6 and 7 still say "needs the
+reviewer's go": the owner's word for turning both on is needed in this pane.
 
 Interim guard rule (Board #35, 2026-12-16, until Mishmeret's two guard fixes land): no command
 after check.py's `--` that the guard refuses bare; no script behind env, nohup, timeout or an
