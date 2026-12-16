@@ -84,7 +84,7 @@ Any WSGI server can host `citenorm.api:application` (cPanel's Python apps, gunic
 |---|---|---|
 | `CITENORM_API_DATA` | `~/.cache/citenorm/api` | folder for the SQLite file (answers, rate counters) |
 | `CITENORM_API_KEYS` | none | file of API keys, one per line: `key  label` |
-| `CITENORM_API_SALT` | derived | salt for hashing client addresses |
+| `CITENORM_API_SALT` | random, kept in the data folder as `salt` | salt for hashing client addresses |
 | `CITENORM_CACHE` | `~/.cache/citenorm` | Sefaria's title list |
 
 Nothing about a request is logged by the app; the database holds citations and answers, and

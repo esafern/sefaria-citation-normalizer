@@ -76,7 +76,8 @@ uploaded by the reviewer through cPanel's File Manager, to the home folder.
   - `CITENORM_DEMO_DATA=~/citenorm_demo_data`: keep it outside the app root, so an upgrade
     doesn't wipe the answer cache. Default if unset: `~/citenorm_demo_data`.
   - `CITENORM_DEMO_SALT=<any random string>`: used to hash visitor IPs for rate limiting.
-    Optional; a fixed default is derived otherwise.
+    Optional; otherwise a random one is made on first start and kept in the data folder as
+    `salt` (keep it: a new one only resets the per-minute counts).
 - **No cron.** Nothing needs resetting; the cache grows by one small row per new citation anyone
   tries (at most 60 a minute across all visitors), and a resolver change starts a fresh file.
 - **The answer cache is per resolver version:** `demo.<fingerprint>.sqlite3` in the data folder,

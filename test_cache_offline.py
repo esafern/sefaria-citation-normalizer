@@ -176,13 +176,24 @@ R._load_titles = lambda: FAKE["books"]
 assert R._name("Chizkuni, Bereshis 38:9") is None, "a 500 on one input should read as not a reference"
 c = R.Cache(os.path.join(os.environ["CITENORM_CACHE"], "a.json"))
 assert R.resolve("Chizkuni, Bereshis 38:9", cache=c, polite=0) is None
+# Sefaria goes down seconds after a good check: the outage must still raise, not be read as
+# "not a reference" on the strength of the earlier check (no reset of _UP_CHECKED here)
+assert R._UP_CHECKED[1], "the check above should have found Sefaria up"
 state["down"] = True
-R._UP_CHECKED[:] = [0.0, False]
 try:
     R._name("Chizkuni, Bereshis 38:9")
     raise SystemExit("expected an outage to raise")
 except urllib.error.HTTPError:
     pass
+# while down, the check is not repeated for every request
+n = []
+urllib.request.urlopen = lambda req, timeout=15: (n.append(1), urlopen(req))[1]
+for _ in range(3):
+    try:
+        R._name("Chizkuni, Bereshis 38:9")
+    except urllib.error.HTTPError:
+        pass
+assert len(n) == 3, f"{len(n)} requests for 3 lookups while down"
 ''',
     "numbered parts: 'Moreh Nevuchim 3:53:2' finds 'Moreh Nevukhim, Part 3', no other book's": r'''
 R._load_titles = lambda: FAKE["books"] + ["Moreh Nevukhim, Part 3", "Nefesh HaChayim, Gate I",
@@ -215,6 +226,17 @@ r = run("--offline", "Berachos 5a", "Kesubos 30b")
 assert r.returncode == 1 and "Berakhot.5a" in r.stdout and "Kesubos 30b\t?" in r.stdout, r
 assert "2 answers" in run("--cache-info").stdout
 assert "removed 1" in run("--cache-clear", "^berachos").stdout and "1 left" in run("--cache-info").stdout + "1 left"
+# a pattern that is not a regular expression: a one-line error, no traceback, nothing removed
+r = run("--cache-clear", "Berachos (")
+assert r.returncode == 2 and "not a valid pattern" in r.stderr and "Traceback" not in r.stderr, r
+assert "1 answers" in run("--cache-info").stdout
+''',
+    "a cache file that is valid JSON but not an object is set aside, not a crash": r'''
+p = os.path.join(os.environ["CITENORM_CACHE"], "list.json")
+open(p, "w", encoding="utf-8").write("[]")
+c = R.Cache(p)
+assert "Berachos 5a" not in c and c.get("Berachos 5a") is None
+assert os.path.exists(p + ".corrupt") and not os.path.exists(p)
 ''',
     "the code fingerprint covers every file the resolver reads": r'''
 import inspect, citenorm

@@ -22,12 +22,14 @@ Configuration (environment):
   CITENORM_API_DATA   folder for the SQLite file (default ~/.cache/citenorm/api)
   CITENORM_API_KEYS   path to a file of API keys, one per line ("key  label"); a key raises the
                       client's limits. Sent as the header X-API-Key.
-  CITENORM_API_SALT   salt for hashing client addresses (default derived from the data folder)
+  CITENORM_API_SALT   salt for hashing client addresses (default: a random one, made once and kept
+                      in the data folder as `salt`)
 """
 import hashlib
 import json
 import os
 import re
+import secrets
 import sqlite3
 import sys
 import time
@@ -51,7 +53,31 @@ GLOBAL_NEW = 120              # uncached lookups per minute across all clients (
 
 DATA = os.path.expanduser(os.environ.get("CITENORM_API_DATA", "~/.cache/citenorm/api"))
 DB = os.path.join(DATA, "api.sqlite3")
-SALT = os.environ.get("CITENORM_API_SALT") or hashlib.sha256(DATA.encode()).hexdigest()
+_SALT = []   # read once, on the first request (importing this module writes nothing)
+
+
+def salt(folder, env_name):
+    """The salt for hashing client addresses: $env_name, else a random one kept in `folder`/salt,
+    made once (0600). It used to be derived from the folder's path, which anyone can guess, so a
+    copy of the database could be matched against every IPv4 address (audit 2026-12-15)."""
+    s = os.environ.get(env_name)
+    if s:
+        return s
+    os.makedirs(folder, exist_ok=True)
+    path = os.path.join(folder, "salt")
+    if not os.path.exists(path):
+        tmp = f"{path}.tmp.{os.getpid()}"
+        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        with os.fdopen(fd, "w") as f:
+            f.write(secrets.token_hex(32))
+        try:
+            os.link(tmp, path)          # atomic, and the first worker to get there wins
+        except FileExistsError:
+            pass
+        finally:
+            os.remove(tmp)
+    with open(path, encoding="utf-8") as f:
+        return f.read().strip()
 FP = code_fingerprint()
 
 
@@ -194,7 +220,9 @@ def _client(environ):
             raise _ClientError("401 Unauthorized", "bad_key", "unknown API key")
         return "key:" + hashlib.sha256(key.encode()).hexdigest()[:16], LIMITS_KEY
     ip = environ.get("REMOTE_ADDR") or ""
-    return "ip:" + hashlib.sha256((SALT + ip).encode()).hexdigest()[:16], LIMITS_ANON
+    if not _SALT:
+        _SALT.append(salt(DATA, "CITENORM_API_SALT"))
+    return "ip:" + hashlib.sha256((_SALT[0] + ip).encode()).hexdigest()[:16], LIMITS_ANON
 
 
 def _conventions(value):

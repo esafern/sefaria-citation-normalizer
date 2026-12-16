@@ -24,6 +24,12 @@
   request fewer for about half of all citations; Sefaria read both alike, so no answer changes
   (benchmark and web sample identical). Sefaria's title list is parsed once per process, not up
   to four times. Dead code removed.
+- Resolver: a Sefaria outage that begins within a minute of a good "is Sefaria up?" check is an
+  outage, not "not a reference" (only "down" is remembered now). A cache file holding valid JSON
+  that is not an object is set aside as `.corrupt`, like broken JSON, instead of crashing.
+- `--cache-clear` with an invalid pattern: a one-line error (exit 2), nothing removed.
+- Demo and API: with no salt set, a random one is made once and kept in the data folder (it was
+  derived from the folder's path). The demo archive's entries name no owner.
 - Demo: `/cite` is sent to `/cite/` (the redirect never ran, so the page's images could fail).
 
 ## 0.2.0 (2026-12-01)

@@ -34,14 +34,21 @@ def main():
               if f.endswith((".py", ".json")) and not f.startswith(".")]   # .json: he_titles.json
     version = os.path.join(ROOT, "dist", "VERSION")
     open(version, "w").write(f"citenorm {__version__}, commit {sha}\n")
+    def anonymous(info):
+        # each entry's header names an owner: not the builder's account (audit 2026-12-15)
+        info.uid = info.gid = 0
+        info.uname = info.gname = ""
+        return info
     with tarfile.open(out, "w:gz") as tar:
         for src, dst in files:
-            tar.add(os.path.join(ROOT, src), arcname=f"citenorm-demo/{dst}")
-        tar.add(version, arcname="citenorm-demo/VERSION")
+            tar.add(os.path.join(ROOT, src), arcname=f"citenorm-demo/{dst}", filter=anonymous)
+        tar.add(version, arcname="citenorm-demo/VERSION", filter=anonymous)
     # what goes public: no email addresses, no home-folder paths
     import re
     with tarfile.open(out) as tar:
         for m in tar.getmembers():
+            if m.uname or m.gname or m.uid or m.gid:
+                sys.exit(f"refusing: {m.name} names an owner ({m.uname}:{m.gname}, {m.uid}:{m.gid})")
             if m.isfile() and not m.name.endswith(".png"):
                 text = tar.extractfile(m).read().decode("utf-8", "replace")
                 if re.search(r"[\w.+-]+@[\w-]+\.[\w.]+|/Users/|/home/", text):

@@ -133,7 +133,11 @@ def _cache_command(a):
         return 1
     cache = Cache(a.cache)
     if a.cache_clear is not None:
-        pat = re.compile(a.cache_clear, re.I) if a.cache_clear else None
+        try:
+            pat = re.compile(a.cache_clear, re.I) if a.cache_clear else None
+        except re.error as e:
+            print(f"citenorm: --cache-clear: not a valid pattern ({e}); nothing removed", file=sys.stderr)
+            return 2
         gone = [k for k in list(cache.data) if pat is None or pat.search(k)]
         for k in gone:
             del cache.data[k]

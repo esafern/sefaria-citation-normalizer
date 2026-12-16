@@ -151,7 +151,10 @@ class Cache:
             try:
                 with open(path, encoding="utf-8") as f:
                     self.data = json.load(f)
+                if not isinstance(self.data, dict):  # valid JSON, but not a cache ([], "x")
+                    raise ValueError("not a JSON object")
             except ValueError:
+                self.data = {}
                 os.replace(path, path + ".corrupt")   # keep it for inspection, start clean
         self._dirty = False
 
@@ -182,9 +185,11 @@ _UP_CHECKED = [0.0, False]     # [when, answer] of the last "is Sefaria up?" che
 
 def _sefaria_up():
     """Does Sefaria answer a question it always answers? Asked over the network (never the
-    memo), at most once a minute."""
+    memo). Only "down" is remembered, for a minute, so an outage costs one check a minute. "Up"
+    is asked again on every server error: remembered, an outage starting within the minute after
+    a good check had each 500 read as "not a reference" and cached for good (audit 2026-12-15)."""
     now = time.time()
-    if now - _UP_CHECKED[0] > 60:
+    if _UP_CHECKED[1] or now - _UP_CHECKED[0] > 60:
         try:
             req = urllib.request.Request(BASE + "/api/name/Genesis", headers={"User-Agent": USER_AGENT})
             ok = bool(json.loads(urllib.request.urlopen(req, timeout=15).read()).get("is_ref"))

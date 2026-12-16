@@ -252,7 +252,8 @@ def mine_miyodeya_api(since=1712448000, suffix=""):
             time.sleep(max(2.0, d.get("backoff", 0)))
             if not d.get("has_more"):
                 break
-        if not d.get("has_more") or quota < 30:
+        # an answer without quota_remaining (an error body) stops the run rather than crashing it
+        if not d.get("has_more") or quota is None or quota < 30:
             break
         since = last
     print(f"miyodeya_2024on: {total} posts, {n_pairs} pairs, quota left {quota}")

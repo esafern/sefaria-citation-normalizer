@@ -39,14 +39,14 @@ os.environ.setdefault("CITENORM_CACHE", os.path.join(DATA, "citenorm"))
 
 from citenorm import __version__, code_fingerprint     # noqa: E402
 from citenorm.resolve import _resolve_common, _convention_used, _TRACE, ResolverUnavailable  # noqa: E402
-from citenorm.api import _Cache, _tables, _take, display_ref  # noqa: E402
+from citenorm.api import _Cache, _tables, _take, display_ref, salt  # noqa: E402
 
 # One answer cache per version of the resolver's code: a deploy with changed rules starts a fresh
 # file, so no answer given by older code is shown (audit 2026-12-15, finding 2). An upgrade that
 # leaves the resolver alone keeps the cache.
 DB = os.path.join(DATA, f"demo.{code_fingerprint()}.sqlite3")
 STATIC = os.path.join(HERE, "static")
-SALT = os.environ.get("CITENORM_DEMO_SALT") or hashlib.sha256(DATA.encode()).hexdigest()
+SALT = salt(DATA, "CITENORM_DEMO_SALT")      # else a random one kept in DATA/salt (citenorm.api)
 
 MAX_LEN = 200            # characters per citation
 PER_IP_NEW = 20          # uncached citations per visitor per minute (each costs Sefaria requests)

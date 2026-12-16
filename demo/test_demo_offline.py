@@ -99,6 +99,17 @@ obj, _ = app.resolve_one("Outage 1:1", "common", "198.51.100.31")
 if "Sefaria didn't answer" not in obj.get("error", ""):
     fails.append(f"an outage: {obj}")
 
+# 9. with no CITENORM_DEMO_SALT, the salt is random, private and kept: not derived from the
+#    data folder's path, which anyone can guess (audit 2026-12-15)
+import hashlib, stat  # noqa: E401,E402
+salt_file = os.path.join(app.DATA, "salt")
+if "CITENORM_DEMO_SALT" not in os.environ:
+    if (app.SALT == hashlib.sha256(app.DATA.encode()).hexdigest() or len(app.SALT) < 32
+            or not os.path.exists(salt_file) or open(salt_file).read().strip() != app.SALT
+            or stat.S_IMODE(os.stat(salt_file).st_mode) != 0o600
+            or app.salt(app.DATA, "CITENORM_DEMO_SALT") != app.SALT):
+        fails.append("the default salt is guessable, not kept, or readable by others")
+
 # 6. the answer cache is named after the resolver's code, so a deploy with changed rules shows no
 #    answer cached by older code (audit 2026-12-15, finding 2)
 from citenorm import code_fingerprint  # noqa: E402
