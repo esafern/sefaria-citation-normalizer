@@ -19,7 +19,7 @@ import threading
 
 WS = "https://he.wikisource.org/w/api.php"
 SEF = "https://www.sefaria.org"
-UA = {"User-Agent": "citation-research/0.1 (Torah citation study; eric.safern@gmail.com)"}
+UA = {"User-Agent": "citenorm-research/0.1 (+https://github.com/esafern/sefaria-citation-normalizer)"}
 CACHE = os.path.join(os.path.dirname(__file__), "wiki_cache")
 os.makedirs(CACHE, exist_ok=True)
 _lock = threading.Lock()
