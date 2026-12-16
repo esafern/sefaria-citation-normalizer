@@ -4,13 +4,13 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 
 ## Main and pushes
 
-- Merged norm-builder's branch through 8a61ac5 (Board #28, replacing #26; the reviewer's word
-  2026-12-15, `--ff-only` from fbfba87): docs only - it is started by agents.sh in the main
-  clone and names its worktree in every command; its brief holds pi_start.py's line as it prints
-  from the main clone (checked, $HOME as ~); ~ paths, no home folder. Offline suites passed at
-  8a61ac5: rules 232/232, cache 15/15, api PASS, demo PASS.
-- Before it: through e988884 (#23), f7323a5 (#16), and 5d69fcf (#11), ade93bd's Hebrew Shulchan
-  Arukh section fix (CHANGELOG Unreleased). Not a release; no tag.
+- Merged norm-builder's branch through b8f5d22 (Board #36; the reviewer's word 2026-12-16,
+  `--ff-only` from eba7fa2): audit fixes 1, 2, 3, 5, 6, 7 (bounded candidates, resolver
+  fingerprint c543fe2987, web sample rescored; demo cache per code; crash logs; API body checks;
+  /cite redirect; the email address out of mine_wikisource.py). Offline suites passed at
+  b8f5d22: rules 235/235, cache 15/15, api PASS, demo PASS. Not pushed.
+- Before it: through 8a61ac5 (#28), e988884 (#23), f7323a5 (#16), 5d69fcf (#11). Not a
+  release; no tag.
 - Pushed 2026-12-16, on the reviewer's word, through 4722a01 (this file's commits after
   8a61ac5; checked by git ls-remote). This file's later commits go with the next push.
 
@@ -53,10 +53,8 @@ config file alone), checked by the reviewer's own config.py `--shell` before it 
 `agents.sh`, `agents-morning.sh` (setup `--sessions --write`), `.night/` ignored. The watch
 `com.norm.agents-watch` installed (every minute; `.night/next.log`). Start: `bash agents.sh`;
 stop: `tmux kill-session -t norm`. Running since 2026-12-15 22:49, both roles; the ring
-checked both ways (`.night/next.log`): #30 to norm-builder 22:52:14, #32 here 22:53:15,
-answered by #33. It starts every role in the main clone
-(norm-builder's finding, checked); Mishmeret's operator, 2026-12-15: by design, for every
-project; a worktree role names its worktree in every command. The watch rings only a pane
+checked both ways (#30, #32, #33; `.night/next.log`). It starts every role in the main clone,
+by Mishmeret's design; a worktree role names its worktree in every command. The watch rings only a pane
 agents.sh tagged (@role), and knows norm-builder runs only by its presence file in the main
 tree's `.night/pi-sessions/`, so a hand-started norm-builder risks a second one. That rule and
 agents.sh's start line are in norm-builder's brief (8a61ac5, #28). The watch has run (exit
@@ -75,7 +73,9 @@ scratch folder and stubs `board.refusal_event`.
 ## Open, the reviewer's
 
 - `guard.handover` (above).
-- An audit of f62d511 (2026-12-15): its code findings went to norm-builder (#34). Two are in
+- An audit of f62d511 (2026-12-15): its code findings went to norm-builder (#34); fixes 1-3,
+  5-7 merged at b8f5d22. Finding 6's address stays in pushed history (e2367eb, every tag):
+  whether to leave it is the owner's; this role rewrites no pushed history. Two are in
   this role's config: `guard.refs` holds `beta-rc*`, `stage`, `prod` (matched as written, so
   not `prod-*`) and none of RELEASING.md's tags; `guard.foreign` names a private project's
   folder in this public file, against this brief's rule. Each a change on the reviewer's word.
