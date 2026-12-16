@@ -140,9 +140,29 @@ def _numbers_to_colon(s):
     return re.sub(r"(?<=\s)(\d+)\.(\d+)\b", r"\1:\2", s)   # "Hil. Melachim 11.1" -> 11:1
 
 
-def candidates(citation):
+def candidates(citation, _memo=None):
     """Yield normalized candidate strings, most-promising first. The original is
-    always first, so anything Sefaria already understands costs nothing."""
+    always first, so anything Sefaria already understands costs nothing.
+
+    The rewrites below recurse on their results, and rewrites that apply together reach the same
+    string by many orders: without a memo a 31-character citation took minutes (audit 2026-12-15,
+    finding 1). `_memo` holds each string's list for one top-level call; the function is pure, so a
+    remembered list is the list a fresh call would give, and the output is unchanged. Rewrites that
+    stack ("A to B to C ...") still give distinct strings without end, so a call expands at most
+    MAX_VARIANTS strings and returns at most MAX_CANDIDATES; every citation in the repository's
+    data stays under both (at most 15 and 40, 2026-12-15), so neither changes an answer there."""
+    top = _memo is None
+    if top:
+        _memo = {}
+
+    def sub(variant):
+        if variant not in _memo:
+            if len(_memo) >= MAX_VARIANTS:
+                return ()
+            _memo[variant] = ()          # in progress: a cycle back to it adds nothing
+            _memo[variant] = candidates(variant, _memo)
+        return _memo[variant]
+
     out, seen = [], set()
     citation = citation.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
 
@@ -331,7 +351,7 @@ def candidates(citation):
         if all(w.lower() in _GENERIC_OUTER for w in re.findall(r"[A-Za-z]+", pre)):
             flats.append(inner)
         for flat in flats:
-            for c in candidates(flat):
+            for c in sub(flat):
                 add(c)
 
     # --- 2026-11-24 batch, from the web-pairs gap analysis -------------------
@@ -340,7 +360,7 @@ def candidates(citation):
     # and the canonicalization guard rejects anything that adds or drops meaning.
     def _also(variant):
         if variant and variant != citation:
-            for c in candidates(variant):
+            for c in sub(variant):
                 add(c)
 
     # Two bare numbers separated by a space: "Masechet Ta'anit 4 3" -> "4:3"
@@ -498,7 +518,13 @@ def candidates(citation):
     if p3 != citation:
         add(re.sub(r"\s*~\s*", " ", p3).strip())
 
-    return _specific_first(out)
+    out = _specific_first(out)
+    return out[:MAX_CANDIDATES] if top else out
+
+
+# Bounds on one citation's candidates (see candidates()); each candidate can cost a request to Sefaria.
+MAX_VARIANTS = 64
+MAX_CANDIDATES = 48
 
 
 # Midrash Rabbah by book: the words a writer uses for the book -> Sefaria's title (bounded)

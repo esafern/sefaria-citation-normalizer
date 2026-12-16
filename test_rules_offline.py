@@ -185,6 +185,13 @@ ORDER = [
     ("Esther 9:20f", "Esther 9:20", "Esther 9"),
     ("Pirkei Avot 4:5:7", "Pirkei Avot 4:5", "Pirkei Avot 4"),
 ]
+# Rewrites that stack must not blow up (audit 2026-12-15, finding 1): each of these took from seconds
+# to minutes and gave hundreds of candidates (one request to Sefaria each) before the memo and caps.
+BOUNDS = [
+    'see Koheles to Shemos\' (B"M 2 3',
+    "see " + "Koheles to " * 15 + 'Shemos\' (B"M 2 3',
+    " on ".join("ABCDEFGHIJKLM") + " 1:2",
+]
 # results that guess something the citation never said (resolve._guessed_something)
 # An alias matched by spelling that stands for one part of a work (_alias_picks_a_part)
 ALIAS_PART = [
@@ -382,9 +389,26 @@ def main():
     for url, label, want in SCORE:
         if classify(url, label) != want:
             fails.append(f"SCORE {url} vs {label!r}: expected {want}")
+    import signal, time
+
+    def _too_slow(*_):
+        raise TimeoutError
+    old_handler = signal.signal(signal.SIGALRM, _too_slow)
+    for raw in BOUNDS:
+        t = time.time()
+        signal.alarm(10)
+        try:
+            n = len(candidates(raw))
+        except TimeoutError:
+            n = None
+        finally:
+            signal.alarm(0)
+        if n is None or n > 48 or time.time() - t > 2:
+            fails.append(f"BOUNDS {raw[:40]!r}: {n} candidates in {time.time() - t:.1f}s")
+    signal.signal(signal.SIGALRM, old_handler)
     if _book_group("bereishis") != "genesis" or _book_group("shoftim") is not None:
         fails.append("BOOKS: bereishis->genesis, shoftim excluded")
-    total = len(GUARD) + len(MUST) + len(MUST_NOT) + len(ORDER) + len(GUESSED) + len(CONVENTION) + len(REASONS) + len(SCORE) + len(LAYER) + len(ALIAS_PART) + 1 + len(NO_TEXT) + len(PART) + len(CHAPTER_DAF)
+    total = len(GUARD) + len(MUST) + len(MUST_NOT) + len(ORDER) + len(BOUNDS) + len(GUESSED) + len(CONVENTION) + len(REASONS) + len(SCORE) + len(LAYER) + len(ALIAS_PART) + 1 + len(NO_TEXT) + len(PART) + len(CHAPTER_DAF)
     for f in fails:
         print("FAIL", f)
     print(f"{total - len(fails)}/{total} passed")

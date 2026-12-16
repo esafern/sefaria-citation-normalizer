@@ -3164,8 +3164,8 @@
   "where": "https://judaism.stackexchange.com/a/119771",
   "sefaria_ref": "Proverbs 26:24",
   "clean": true,
-  "ours": "https://www.sefaria.org/Midrash_Mishlei.26.24",
-  "outcome": "label_noise"
+  "ours": null,
+  "outcome": "unresolved"
  },
  {
   "raw": "Nedarim 64b",
@@ -4759,8 +4759,8 @@
   "where": "https://judaism.stackexchange.com/a/129385",
   "sefaria_ref": "Shabbat 88a:5",
   "clean": false,
-  "ours": "https://www.sefaria.org/Rashba_on_Shabbat.88a.5",
-  "outcome": "label_noise"
+  "ours": null,
+  "outcome": "unresolved"
  },
  {
   "raw": "Sotah 38a",
@@ -10952,8 +10952,8 @@
   "where": "https://en.wikipedia.org/wiki/Beshalach",
   "sefaria_ref": "Tosefta Sotah 4:7",
   "clean": true,
-  "ours": "https://www.sefaria.org/Tosefta_Sotah.4.7",
-  "outcome": "correct"
+  "ours": null,
+  "outcome": "unresolved"
  },
  {
   "raw": "Avodah Zarah 10a:2",
@@ -11744,8 +11744,8 @@
   "where": "https://judaism.stackexchange.com/a/156615",
   "sefaria_ref": "Kaf HaChayim on Shulchan Arukh, Orach Chayim 225:57:1",
   "clean": true,
-  "ours": "https://www.sefaria.org/Shulchan_Arukh,_Orach_Chayim.225.57",
-  "outcome": "label_noise"
+  "ours": null,
+  "outcome": "unresolved"
  },
  {
   "raw": "Bereshis Rabba 68:13",
@@ -16078,8 +16078,8 @@
   "where": "https://judaism.stackexchange.com/a/143327",
   "sefaria_ref": "Kaf HaChayim on Shulchan Arukh, Orach Chayim 269:9:1",
   "clean": false,
-  "ours": "https://www.sefaria.org/Shulchan_Arukh,_Orach_Chayim.269.9",
-  "outcome": "label_noise"
+  "ours": null,
+  "outcome": "unresolved"
  },
  {
   "raw": "II Kings 2:11",
