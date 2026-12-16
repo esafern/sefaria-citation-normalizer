@@ -75,8 +75,8 @@ scratch folder and stubs `board.refusal_event`.
 - An audit of f62d511 (2026-12-15): its code findings went to norm-builder (#34); fixes 1-3,
   5-7 merged at b8f5d22. Finding 6's address stays in pushed history (e2367eb, every tag):
   the owner's word, 2026-12-16, "6 ok"; closed. Two are in
-  this role's config: `guard.refs` holds `beta-rc*`, `stage`, `prod` (matched as written, so
-  not `prod-*`) and none of RELEASING.md's tags; `guard.foreign` names a private project's
+  this role's config: `guard.refs` holds `beta-rc*`, `stage`, `prod` (not
+  `prod-*`) and none of RELEASING.md's tags; `guard.foreign` names a private project's
   folder in this public file (pushed since 165f8dc), against this brief's rule. Each a change
   on the reviewer's word. Mishmeret's answer (2026-12-16 17:03): the shim words come with a
   later pin; `foreign` can't be local yet. Keep the entry, or drop it and lose the guard there.
