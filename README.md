@@ -155,7 +155,7 @@ needs knowledge the rules don't have (English translations of titles, rare works
 ```
 citenorm/            the package: rules.py (candidates), resolve.py (verify + checks), cli.py
 benchmark.py         scores the original 139-citation set (--strict fails on any wrong link)
-test_rules_offline.py  100 offline regression cases, each from a real failure (run in CI)
+test_rules_offline.py  offline regression cases, each from a real failure (run in CI)
 pipeline/            mining and evaluation: web_pairs.py (collect, verify, score), export_dataset.py,
                      the Halachipedia and source-sheet miners
 data/                the datasets and analyses (see data/README.md for sources and licenses)

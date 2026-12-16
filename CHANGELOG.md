@@ -55,7 +55,8 @@ on, wrong links stay near 1% (docs/EVALUATION.md).
 - An unreachable Sefaria raises `ResolverUnavailable` and is never cached (it used to be cached
   as "unlinked"); the CLI prints `?` and exits 1.
 - Files are UTF-8 on any locale and written atomically; a broken title list is refetched.
-- Answer caches are named by a fingerprint of the resolver code.
+- Answer caches are named by a fingerprint of the resolver code (the checks' and the API's; the
+  command line's default cache is not, and the demo's only since the next release).
 
 ## 0.1.0 (2026-11-25)
 

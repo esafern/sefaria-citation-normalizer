@@ -20,8 +20,9 @@ is what keeps those disciplined.
 
 `python3 release_check.py` (exit 0 means HEAD may become `known-good`):
 
-1. Offline suites: `test_rules_offline.py` (102 rule and guard cases), `test_cache_offline.py`
-   (non-UTF-8 locale, stub files, outages), `demo/test_demo_offline.py` (limits, headers).
+1. Offline suites: `test_rules_offline.py` (rule and guard cases), `test_cache_offline.py`
+   (non-UTF-8 locale, stub files, outages), `demo/test_demo_offline.py` (limits, headers),
+   `test_hp_review_offline.py` (Halachipedia triage), `test_api_offline.py` (the REST API).
    CI runs these on every push.
 2. `benchmark.py --strict`: 0 WRONG on the 139-citation benchmark.
 3. The web sample (`data/web_pairs.json`) scored **at HEAD's code**
@@ -32,9 +33,11 @@ is what keeps those disciplined.
    benchmark, the samples and their scores, the reviewed list, the suites), and HEAD contains
    `known-good`'s commit, so the tag only moves forward.
 
-Answer caches are named after a fingerprint of the resolver code
+The checks' answer caches are named after a fingerprint of the resolver code
 (`citenorm.code_fingerprint()`), so a code change always starts a fresh cache: no check ever
-reads answers computed by older code.
+reads answers computed by older code. So are the demo's (`demo.<fingerprint>.sqlite3`) and the
+API's (rows keyed by it). The command line's default cache (`~/.cache/citenorm/resolve.json`) is
+not: it keeps answers across upgrades, and `--cache-info` says to clear it after one.
 
 The full 19,000-pair run (`pipeline/web_pairs_raw/full_run.sh`) takes about a day. It is run
 before a release, not for every `known-good`.

@@ -55,9 +55,11 @@ https://github.com/esafern/sefaria-citation-normalizer (`demo/`, plus the `citen
 contains one folder, `citenorm-demo/`:
 
 ```
-passenger_wsgi.py   app.py   check_demo.py   test_demo_offline.py   DEPLOY.md   VERSION   LICENSE (MIT)
+passenger_wsgi.py   app.py   check_demo.py   test_demo_offline.py   test_cache_offline.py
+DEPLOY.md   VERSION   LICENSE (MIT)
 static/   index.html, powered-by-sefaria-white.png, powered-by-sefaria-blue.png
-citenorm/ __init__.py, resolve.py, rules.py, shared_dialect.py, cli.py
+citenorm/ every .py and .json of the package: __init__.py, __main__.py, api.py, cli.py,
+          hebrew.py, he_titles.json, resolve.py, rules.py, shared_dialect.py
 ```
 
 It contains binary files (the two badges), so per your README it goes up as one archive
