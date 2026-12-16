@@ -231,6 +231,85 @@ assert obj.get("status") == "error", obj
 n = sqlite3.connect(app.DB).execute("SELECT COUNT(*) FROM answers").fetchone()[0]
 assert n == 0, f"{n} answers cached during an outage"
 ''',
+    # audit 2026-12-15, findings 4, 8, 9, 11: the data scripts and the release gate
+    "web_pairs: an outage stops the run, keeps the answers so far, records nothing for it": r'''
+sys.path[:0] = [os.path.join(HERE, "pipeline")]
+import io, urllib.error, web_pairs as W
+W.time.sleep = lambda s: None
+R._sefaria_up = lambda: False
+W.urllib.request.urlopen = lambda *a, **k: (_ for _ in ()).throw(OSError("network down"))
+path = os.path.join(os.environ["CITENORM_CACHE"], "names.json")
+cache = {"Berakhot 2a": "Berakhot 2a"}
+try:
+    W._name("Shabbat 2a", cache, path)
+    raise AssertionError("an outage returned an answer")
+except W.SefariaUnavailable:
+    pass
+assert "Shabbat 2a" not in cache
+assert json.load(open(path, encoding="utf-8")) == {"Berakhot 2a": "Berakhot 2a"}
+# a 500 while Sefaria answers otherwise is about the input (Sefaria #4186): "not a reference"
+R._sefaria_up = lambda: True
+def err500(*a, **k):
+    raise urllib.error.HTTPError("u", 500, "server error", {}, io.BytesIO())
+W.urllib.request.urlopen = err500
+assert W._name("Chizkuni, Bereshis 38:9", cache, path) is None and "Chizkuni, Bereshis 38:9" in cache
+''',
+    "presence: an outage is not cached as absent": r'''
+sys.path[:0] = [os.path.join(HERE, "pipeline")]
+import presence
+presence.time.sleep = lambda s: None
+presence.urllib.request.urlopen = lambda *a, **k: (_ for _ in ()).throw(OSError("network down"))
+cache = {}
+r = presence.check("Ben Ish Chai", cache=cache)
+assert r["present"] is None and cache == {}, (r, cache)
+''',
+    "a pipeline cache write that fails leaves the old file whole": r'''
+sys.path[:0] = [os.path.join(HERE, "pipeline")]
+from jsonio import dump_atomic
+path = os.path.join(os.environ["CITENORM_CACHE"], "c.json")
+dump_atomic({"a": "\u05d0"}, path)
+try:
+    dump_atomic({"a": object()}, path)
+except TypeError:
+    pass
+assert json.load(open(path, encoding="utf-8")) == {"a": "\u05d0"}
+assert os.listdir(os.environ["CITENORM_CACHE"]) == ["c.json"], os.listdir(os.environ["CITENORM_CACHE"])
+''',
+    "benchmark keeps its answers when Sefaria fails mid-run": r'''
+import benchmark as B
+path = os.path.join(os.environ["CITENORM_CACHE"], "verify.json")
+B.Cache = lambda p: R.Cache(path)
+n = [0]
+def fake_resolve(raw, cache=None, polite=0):
+    n[0] += 1
+    if n[0] > 3:
+        raise R.ResolverUnavailable("timed out")
+    cache.set(raw, None)
+    return None
+B.resolve = fake_resolve
+try:
+    B.main()
+except SystemExit:
+    pass
+assert len(json.load(open(path, encoding="utf-8"))) == 3, "answers before the outage were lost"
+''',
+    "the release check refuses an empty, partial or unscored web sample": r'''
+import release_check as RC
+pairs = [{"raw": "A 1"}, {"raw": "B 2"}]
+meta = {"code_fingerprint": "fp", "errors": {}}
+full = [{"raw": "A 1", "clean": False, "outcome": "correct"}, {"raw": "B 2", "clean": True, "outcome": "correct"}]
+assert RC.web_sample_check(meta, full, pairs, set(), "fp")[0]
+assert not RC.web_sample_check(meta, full, pairs, set(), "other")[0], "stale code passed"
+assert not RC.web_sample_check(meta, [], pairs, set(), "fp")[0], "an empty file passed"
+assert not RC.web_sample_check(meta, full[:1], pairs, set(), "fp")[0], "a partial file passed"
+assert not RC.web_sample_check(meta, [full[0], {"raw": "B 2", "clean": True}], pairs, set(), "fp")[0], \
+    "an unscored row passed"
+wrong = [dict(full[0], outcome="WRONG", ours="u"), full[1]]
+assert not RC.web_sample_check(meta, wrong, pairs, set(), "fp")[0], "a new WRONG passed"
+assert RC.web_sample_check(meta, wrong, pairs, {("A 1", "u")}, "fp")[0], "a reviewed WRONG failed"
+for p in ("docs/known_wrong.json", "benchmark.py", "data/web_pairs_scored.json"):
+    assert p in RC.CHECKED_PATHS, p
+''',
 }
 
 

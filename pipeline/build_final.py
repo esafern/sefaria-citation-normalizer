@@ -9,6 +9,7 @@ markdown brief for Sefaria, tiered into public-domain (digitize) vs modern
 """
 import json, os, re, sys
 import presence
+from jsonio import dump_atomic
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from citenorm import rules
 
@@ -24,8 +25,11 @@ def is_present(name, cache):
         for c in rules.candidates(f):
             forms.add(c)
     for f in forms:
-        if len(f) >= 3 and presence.check(f, cache=cache)["present"]:
+        p = presence.check(f, cache=cache)["present"] if len(f) >= 3 else False
+        if p:
             return True
+        if p is None:
+            return None          # Sefaria didn't answer: not known absent
     return False
 
 HERE = os.path.dirname(__file__)
@@ -211,6 +215,7 @@ def normkey(w):
 
 absent = []
 present_variant = []
+unavailable = []          # Sefaria didn't answer: neither present nor absent (audit 2026-12-15, finding 4)
 for name, n, linked in ranked[:TOP]:
     k = normkey(name)
     if linked or k in VERIFIED_PRESENT:
@@ -225,12 +230,20 @@ for name, n, linked in ranked[:TOP]:
     r = presence.check(name, cache=cache)
     if r["present"]:
         present_variant.append((name, n, r["match"]))
-    elif r["present"] is False:
-        if is_present(name, cache):        # second-chance normalized/stripped forms
+    elif r["present"] is None:
+        unavailable.append(name)
+    else:
+        second = is_present(name, cache)   # second-chance normalized/stripped forms
+        if second:
             present_variant.append((name, n, "(via normalization)"))
+        elif second is None:
+            unavailable.append(name)
         else:
             absent.append((remap(name), n))  # fold twins/section-volumes before clustering
-json.dump(cache, open(cache_path, "w"), ensure_ascii=False)
+dump_atomic(cache, cache_path)
+if unavailable:
+    sys.exit(f"Sefaria did not answer for {len(unavailable)} works ({', '.join(unavailable[:5])}); "
+             f"nothing written (answers so far are cached): rerun later")
 
 # merge spelling-variant duplicates, incl. fuzzy (Chazon Ovadyah / Chazon Ovadia)
 import difflib

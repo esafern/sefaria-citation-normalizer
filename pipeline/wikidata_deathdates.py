@@ -30,6 +30,8 @@ import urllib.parse
 import urllib.request
 from datetime import date
 
+from jsonio import dump_atomic
+
 HERE = os.path.dirname(__file__)
 UA = "sefaria-citation-normalizer-research/1.0 (one-off author death-date check)"
 CURRENT_YEAR = date.today().year
@@ -207,7 +209,7 @@ def lookup(name):
             # forever the way it would if this were written to `cache`.
             return {"error": str(e)}
         cache[name] = result
-        json.dump(cache, open(cache_path, "w"), ensure_ascii=False, indent=1)
+        dump_atomic(cache, cache_path, indent=1)
         return result
     try:
         candidates = wikidata_search(name)
@@ -238,7 +240,7 @@ def lookup(name):
     except Exception as e:
         return {"error": str(e)}
     cache[name] = result
-    json.dump(cache, open(cache_path, "w"), ensure_ascii=False, indent=1)
+    dump_atomic(cache, cache_path, indent=1)
     return result
 
 

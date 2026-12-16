@@ -31,8 +31,13 @@ import random
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
+
+# this folder (jsonio) and the repository (citenorm), however the script is started
+sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
+from jsonio import dump_atomic  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -333,21 +338,41 @@ def mine_wikipedia(lang, suffix="", source=None):
 
 # ---------------------------------------------------------------- verify + eval
 
-def _name(q, cache):
+class SefariaUnavailable(RuntimeError):
+    """Sefaria did not answer after the retries. The run stops: its callers read None as "not a
+    reference" (a dead link, a pair needing help), and an outage must not be recorded as that
+    (audit 2026-12-15, finding 4)."""
+
+
+def _name(q, cache, path=NAME_CACHE):
+    """Sefaria's reference for q (/api/name), or None when q is not a reference. Answers are kept
+    in `cache`, saved to `path` (each caller's own file) every 50 new answers and before an outage
+    stops the run."""
     if q not in cache:
         url = "https://www.sefaria.org/api/name/" + urllib.parse.quote(q) + "?limit=0"
+        err = None
         for attempt in range(4):
             try:
                 d = json.load(urllib.request.urlopen(url, timeout=30))
                 break
-            except Exception:
-                time.sleep(5 * (attempt + 1))
+            except urllib.error.HTTPError as e:
+                # a 500 while Sefaria otherwise answers is about this input (Sefaria issue #4186)
+                from citenorm.resolve import _sefaria_up
+                if e.code == 500 and _sefaria_up():
+                    d = {}
+                    break
+                err = e
+            except Exception as e:
+                err = e
+            time.sleep(5 * (attempt + 1))
         else:
-            return None
+            dump_atomic(cache, path)
+            raise SefariaUnavailable(f"Sefaria did not answer {q!r} after 4 tries ({err}); "
+                                     f"answers so far are saved in {path}: rerun later")
         cache[q] = d.get("ref") if d.get("is_ref") else None
         time.sleep(0.5)
         if len(cache) % 50 == 0:
-            json.dump(cache, open(NAME_CACHE, "w"), ensure_ascii=False)
+            dump_atomic(cache, path)
     return cache[q]
 
 
@@ -431,7 +456,7 @@ def verify_he():
             continue
         r["sefaria_ref"], r["clean"] = gold, bool(_name(r["raw"], cache))
         out.append(r)
-    json.dump(cache, open(NAME_CACHE, "w"), ensure_ascii=False)
+    dump_atomic(cache, NAME_CACHE)
     path = os.path.join(RAW, "web_pairs_he.json")
     json.dump({"source": "Hebrew Wikipedia anchor-text -> href pairs", "license": "CC BY-SA",
                "pairs": out}, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -484,7 +509,7 @@ def verify(per_source):
             out.append(r)
             kept += 1
         print(f"{src}: {len(rs)} unique pairs, kept {kept} with a live gold ref", flush=True)
-    json.dump(cache, open(NAME_CACHE, "w"), ensure_ascii=False)
+    dump_atomic(cache, NAME_CACHE)
     json.dump({"source": "anchor-text -> href pairs from CC BY-SA sources; see `where` per row",
                "license": "CC BY-SA (attribution: `where` URL per row)",
                "pairs": out}, open(OUT, "w"), ensure_ascii=False, indent=1)
@@ -583,10 +608,10 @@ def evaluate():
     save_api_memo()
     stamp = {"commit": commit, "code_fingerprint": fingerprint,
              "errors": dict(tally.get("errors", {}))}
-    with open(OUT.replace(".json", "_scored.meta.json"), "w", encoding="utf-8") as f:
-        json.dump(stamp, f, indent=1)
-    json.dump(pairs, open(OUT.replace(".json", "_scored.json"), "w", encoding="utf-8"),
-              ensure_ascii=False, indent=1)
+    # the scores first, the stamp that vouches for them last: a run stopped between the two
+    # leaves the old stamp, which the release check then refuses (audit 2026-12-15, finding 9)
+    dump_atomic(pairs, OUT.replace(".json", "_scored.json"), indent=1)
+    dump_atomic(stamp, OUT.replace(".json", "_scored.meta.json"), indent=1, ensure_ascii=True)
     for kind, c in tally.items():
         n = sum(c.values())
         print(f"{kind:8} n={n}: " + ", ".join(f"{k} {c[k]}" for k in

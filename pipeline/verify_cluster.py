@@ -2,6 +2,7 @@
 import glob, json, os, re, urllib.parse, urllib.request, time
 from concurrent.futures import ThreadPoolExecutor
 from collections import Counter
+from jsonio import dump_atomic
 
 HERE = os.path.dirname(__file__)
 cands = json.load(open(os.path.join(HERE, "v2_candidates.json")))
@@ -35,7 +36,7 @@ def resolves(q):
 with ThreadPoolExecutor(6) as ex:
     canons = [p[1] for p in pairs]
     refs = list(ex.map(resolves, canons))
-json.dump(seen, open(_cache, "w"), ensure_ascii=False)
+dump_atomic(seen, _cache)
 
 verified = [(raw, canon, ref) for (raw, canon), ref in zip(pairs, refs) if ref]
 print(f"labeled real citations: {len(pairs)}")

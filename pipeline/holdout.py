@@ -79,18 +79,19 @@ def build(n_sefaria=1000):
 def verify():
     sys.path[:0] = [HERE]
     from web_pairs import _name
+    from jsonio import dump_atomic
     cache_path = os.path.join(OUT, "name_cache.json")
     cache = json.load(open(cache_path)) if os.path.exists(cache_path) else {}
     rows = json.load(open(os.path.join(OUT, "web_raw.json"), encoding="utf-8"))
     out = []
     for r in rows:
-        gold = _name(r["tref"], cache)
+        # saved to this run's own cache file (it went to web_pairs' name cache, over its answers)
+        gold = _name(r["tref"], cache, cache_path)
         if gold:
-            r["sefaria_ref"], r["clean"] = gold, bool(_name(r["raw"], cache))
+            r["sefaria_ref"], r["clean"] = gold, bool(_name(r["raw"], cache, cache_path))
             out.append(r)
-    json.dump(cache, open(cache_path, "w"), ensure_ascii=False)
-    with open(os.path.join(OUT, "web.json"), "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=1)
+    dump_atomic(cache, cache_path)
+    dump_atomic(out, os.path.join(OUT, "web.json"), indent=1)
     print(f"web: {len(rows)} pairs, {len(out)} with a live label -> holdout/web.json")
 
 
@@ -112,30 +113,37 @@ def evaluate(show=False):
 
     web = json.load(open(os.path.join(OUT, "web.json"), encoding="utf-8"))
     tally = collections.defaultdict(collections.Counter)
-    for r in web:
-        url = answer(r["raw"])
-        kind = "web_clean" if r["clean"] else "web_mangled"
-        if url == "unavailable":
-            tally[kind]["unavailable"] += 1
-            continue
-        k = classify(url, r["sefaria_ref"])
-        if k == "WRONG" and _layer_noise(r["raw"], url, r["sefaria_ref"]):
-            k = "label_noise"
-        r["ours"], r["outcome"] = url, k
-        tally[kind][k] += 1
     sef = json.load(open(os.path.join(OUT, "sefaria_sample.json"), encoding="utf-8"))
-    for i, r in enumerate(sef, 1):
-        url = answer(r["raw"])
-        if url != "unavailable":
-            r["ours"] = url
-        if i % 50 == 0:
-            cache.save()
-            save_api_memo()
-            print(f"  {i}/{len(sef)}", flush=True)
+    # answers are saved every 50 and on any exit, so a stopped run keeps what it asked
+    # (audit 2026-12-15, finding 8)
+    try:
+        for i, r in enumerate(web, 1):
+            url = answer(r["raw"])
+            kind = "web_clean" if r["clean"] else "web_mangled"
+            if i % 50 == 0:
+                cache.save()
+                save_api_memo()
+            if url == "unavailable":
+                tally[kind]["unavailable"] += 1
+                continue
+            k = classify(url, r["sefaria_ref"])
+            if k == "WRONG" and _layer_noise(r["raw"], url, r["sefaria_ref"]):
+                k = "label_noise"
+            r["ours"], r["outcome"] = url, k
+            tally[kind][k] += 1
+        for i, r in enumerate(sef, 1):
+            url = answer(r["raw"])
+            if url != "unavailable":
+                r["ours"] = url
+            if i % 50 == 0:
+                cache.save()
+                save_api_memo()
+                print(f"  {i}/{len(sef)}", flush=True)
+    finally:
+        cache.save()
+        save_api_memo()
     for src, c in _score(sef).items():
         tally[src].update(c)
-    cache.save()
-    save_api_memo()
     stamp = {"code_fingerprint": code_fingerprint(), "counts": {k: dict(v) for k, v in tally.items()}}
     with open(os.path.join(OUT, f"scores.{code_fingerprint()}.json"), "w", encoding="utf-8") as f:
         json.dump(stamp, f, indent=1)

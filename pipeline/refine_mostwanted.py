@@ -10,6 +10,7 @@ present, not wanted. What survives is genuinely absent (modern responsa, etc.).
 import json, os, sys, time, urllib.parse, urllib.request
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from citenorm import rules
+from jsonio import dump_atomic
 
 HERE = os.path.dirname(__file__)
 mw = json.load(open(os.path.join(HERE, "..", "data", "sefaria_most_wanted.json")))
@@ -45,9 +46,9 @@ for i, (work, n) in enumerate(mw["hebrew_source_works_absent"]):
     absent, hit = truly_absent(work, n)
     (genuine if absent else reclassified).append((work, n) if absent else (work, n, hit))
     if i % 20 == 0:
-        json.dump(cache, open(cache_path, "w"), ensure_ascii=False)
+        dump_atomic(cache, cache_path)
         print(f"  {i}/{len(mw['hebrew_source_works_absent'])} checked", flush=True)
-json.dump(cache, open(cache_path, "w"), ensure_ascii=False)
+dump_atomic(cache, cache_path)
 
 genuine.sort(key=lambda x: -x[1])
 mw["hebrew_source_works_absent"] = genuine

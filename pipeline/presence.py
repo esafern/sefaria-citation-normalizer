@@ -62,7 +62,9 @@ def check(work, cache=None, delay=0.25):
                     break
     except Exception as e:
         r = {"present": None, "match": "err:" + str(e)[:30]}
-    if cache is not None:
+    # "present": None is an outage, not an answer: never cached, so the next run asks again
+    # (audit 2026-12-15, finding 4); a caller must not read it as absent
+    if cache is not None and r["present"] is not None:
         cache[work] = r
     time.sleep(delay)
     return r

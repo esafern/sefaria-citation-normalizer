@@ -191,6 +191,7 @@ def verify():
     keeps = {"בבלי": 3, "משנה": 3, "ירושלמי": 3, "שולחן ערוך": 3, 'תנ"ך': 4}
     sys.path[:0] = [ROOT, HERE]
     from web_pairs import consistent_he, _name, NAME_CACHE
+    from jsonio import dump_atomic
     cache = json.load(open(NAME_CACHE)) if os.path.exists(NAME_CACHE) else {}
     rows = [json.loads(line) for line in open(os.path.join(RAW, "hewiki_templates_pairs.jsonl"), encoding="utf-8")]
     seen, out, why = set(), [], collections.Counter()
@@ -222,7 +223,7 @@ def verify():
         # no link was written (the template makes one): the URL of the label stands in
         href = "https://www.sefaria.org/" + re.sub(r" (?=\d)", ".", gold).replace(":", ".").replace(" ", "_")
         out.append(dict(r, raw=raw, href=href, sefaria_ref=gold, clean=bool(_name(raw, cache))))
-    json.dump(cache, open(NAME_CACHE, "w"), ensure_ascii=False)
+    dump_atomic(cache, NAME_CACHE)
     with open(VERIFIED, "w", encoding="utf-8") as f:
         json.dump({"source": "Hebrew Wikipedia citation templates: display text -> the template's reference",
                    "license": "CC BY-SA (attribution: `where` URL per row)", "pairs": out},

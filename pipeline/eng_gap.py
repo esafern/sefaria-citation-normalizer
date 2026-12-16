@@ -5,6 +5,7 @@ title's text and measure English coverage (versions-existence is too noisy — e
 Hebrew-only works carry stub/community 'en' versions)."""
 import glob, json, os, re, time, urllib.parse, urllib.request
 from collections import Counter
+from jsonio import dump_atomic
 
 HERE = os.path.dirname(__file__)
 UA = {"User-Agent": "citation-research/0.1"}
@@ -61,8 +62,8 @@ for title, n in freq.most_common(160):
     cov = coverage(title, cache)
     rows.append((title, n, cov))
     if len(rows) % 25 == 0:
-        json.dump(cache, open(cache_path, "w"), ensure_ascii=False)
-json.dump(cache, open(cache_path, "w"), ensure_ascii=False)
+        dump_atomic(cache, cache_path)
+dump_atomic(cache, cache_path)
 
 gap = sorted([(t, n, c) for t, n, c in rows if 0 <= c < 0.4], key=lambda x: -x[1])
 json.dump([{"work": t, "citations": n, "en_coverage": round(c, 2)} for t, n, c in gap],

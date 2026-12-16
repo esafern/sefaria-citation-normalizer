@@ -25,8 +25,12 @@ is what keeps those disciplined.
    CI runs these on every push.
 2. `benchmark.py --strict`: 0 WRONG on the 139-citation benchmark.
 3. The web sample (`data/web_pairs.json`) scored **at HEAD's code**
-   (`python3 pipeline/web_pairs.py eval`; the output records the code fingerprint): no mangled
-   WRONG outside the reviewed list in `docs/known_wrong.json`, and no request errors.
+   (`python3 pipeline/web_pairs.py eval`; the output records the code fingerprint): a scored row
+   with an outcome for every pair of the sample, no mangled WRONG outside the reviewed list in
+   `docs/known_wrong.json`, and no request errors.
+4. Nothing it covers is uncommitted (`release_check.CHECKED_PATHS`: the resolver, the demo, the
+   benchmark, the samples and their scores, the reviewed list, the suites), and HEAD contains
+   `known-good`'s commit, so the tag only moves forward.
 
 Answer caches are named after a fingerprint of the resolver code
 (`citenorm.code_fingerprint()`), so a code change always starts a fresh cache: no check ever

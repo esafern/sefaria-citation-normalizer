@@ -87,18 +87,22 @@ def classify(url, label):
 
 
 def main():
-    data = json.load(open(os.path.join(HERE, "data", "citation_dataset.json")))
+    data = json.load(open(os.path.join(HERE, "data", "citation_dataset.json"), encoding="utf-8"))
     from citenorm import code_fingerprint
     # one cache per version of the resolver code: never reuse answers from older code
     cache = Cache(os.path.join(HERE, "pipeline", f"verify_cache.{code_fingerprint()}.json"))
     rows = {k: [] for k in ("correct", "coarser", "finer", "WRONG", "unresolved")}
-    for d in data:
-        try:
-            url = resolve(d["raw"], cache=cache, polite=0.03)
-        except ResolverUnavailable as e:
-            sys.exit(f"Sefaria unreachable at {d['raw']!r} ({e}); nothing cached for it, rerun later")
-        rows[classify(url, d["sefaria_ref"])].append((d["raw"], url, d["sefaria_ref"]))
-    cache.save()
+    # saved on any exit, an outage's included: the rerun asks Sefaria only what is left
+    # (audit 2026-12-15, finding 8)
+    try:
+        for d in data:
+            try:
+                url = resolve(d["raw"], cache=cache, polite=0.03)
+            except ResolverUnavailable as e:
+                sys.exit(f"Sefaria unreachable at {d['raw']!r} ({e}); answers so far are cached, rerun later")
+            rows[classify(url, d["sefaria_ref"])].append((d["raw"], url, d["sefaria_ref"]))
+    finally:
+        cache.save()
 
     n = len(data)
     resolved = n - len(rows["unresolved"])

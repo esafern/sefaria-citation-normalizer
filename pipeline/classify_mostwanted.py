@@ -4,6 +4,7 @@ ranked 'most-wanted' list (works Halachipedia cites often that Sefaria lacks).
 Gentle: single-threaded, delayed, cached.
 """
 import difflib, json, os, re, time, urllib.parse, urllib.request
+from jsonio import dump_atomic
 
 HERE = os.path.dirname(__file__)
 ranked = json.load(open(os.path.join(HERE, "work_frequency.json")))["ranked"]
@@ -48,8 +49,8 @@ for name, n, linked in ranked[:TOP]:
     p = presence(name)
     (absent if p == "absent" else present).append((name, n) if p != "absent" else (name, n, kind))
     if len(cache) % 25 == 0:
-        json.dump(cache, open(cache_path, "w"), ensure_ascii=False)
-json.dump(cache, open(cache_path, "w"), ensure_ascii=False)
+        dump_atomic(cache, cache_path)
+dump_atomic(cache, cache_path)
 
 absent.sort(key=lambda x: -x[1])
 heb = [(nm, n) for nm, n, k in absent if k == "hebrew-source"]

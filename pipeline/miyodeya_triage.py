@@ -14,6 +14,7 @@ import json, os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from build_mostwanted import work_name, normkey
 import presence
+from jsonio import dump_atomic
 
 HERE = os.path.dirname(__file__)
 _JUNK = re.compile(r"http|street|philosoph|traditio|anchor|antiquities|apocrypha|codex|translation", re.I)
@@ -37,14 +38,18 @@ def main():
     for w, cites in sorted(by_work.items(), key=lambda x: -len(x[1])):
         r = presence.check(w, cache=cache, delay=0.25)
         checked += 1
+        if r["present"] is None:          # Sefaria didn't answer: stop, don't call it absent
+            dump_atomic(cache, os.path.join(HERE, "presence_cache.json"))
+            sys.exit(f"Sefaria did not answer for {w!r}; nothing written (answers so far are cached): "
+                     f"rerun later")
         if r["present"]:
             labelable[w] = {"present_as": r["match"], "citations": cites}
         else:
             coverage[w] = cites
         if checked % 25 == 0:
-            json.dump(cache, open(os.path.join(HERE, "presence_cache.json"), "w"), ensure_ascii=False)
+            dump_atomic(cache, os.path.join(HERE, "presence_cache.json"))
             print(f"  checked {checked} works | labelable {len(labelable)} | coverage {len(coverage)}", flush=True)
-    json.dump(cache, open(os.path.join(HERE, "presence_cache.json"), "w"), ensure_ascii=False)
+    dump_atomic(cache, os.path.join(HERE, "presence_cache.json"))
 
     json.dump(labelable, open(os.path.join(HERE, "miyodeya_labelable.json"), "w"),
               ensure_ascii=False, indent=1)

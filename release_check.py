@@ -28,6 +28,37 @@ def run(*cmd):
     return r.returncode == 0, tail
 
 
+# Files whose uncommitted changes would put the tag on a commit that does not hold what was checked:
+# the resolver and demo, the scorer and its reviewed list, the samples and the suites themselves.
+CHECKED_PATHS = ["citenorm", "demo", "benchmark.py", "release_check.py", "docs/known_wrong.json",
+                 "data/citation_dataset.json", "data/web_pairs.json", "data/web_pairs_scored.json",
+                 "data/web_pairs_scored.meta.json", "data/absent_works_trap.json", "pipeline/web_pairs.py",
+                 "test_rules_offline.py", "test_cache_offline.py", "test_api_offline.py",
+                 "test_hp_review_offline.py", "test_absent_trap.py"]
+
+
+def web_sample_check(meta, rows, pairs, known, fp):
+    """The scored web sample against HEAD's code: (ok, lines to print). It must be scored by this
+    code, hold a scored row for every pair of the sample, add no mangled WRONG outside the
+    reviewed list, and have had no request errors (audit 2026-12-15, finding 11: an empty or
+    partial file used to pass as "0 WRONG")."""
+    if meta.get("code_fingerprint") != fp:
+        return False, [f"FAIL web sample: scored with code {meta.get('code_fingerprint')}, HEAD is {fp}; "
+                       f"run python3 pipeline/web_pairs.py eval"]
+    if len(rows) != len(pairs) or [r.get("raw") for r in rows] != [p["raw"] for p in pairs]:
+        return False, [f"FAIL web sample: {len(rows)} scored rows for {len(pairs)} pairs, or not the same "
+                       f"pairs; run python3 pipeline/web_pairs.py eval"]
+    unscored = sum(1 for r in rows if not r.get("outcome"))
+    wrong = [(r["raw"], r.get("ours")) for r in rows if not r["clean"] and r.get("outcome") == "WRONG"]
+    new = [w for w in wrong if w not in known]
+    errs = sum(meta.get("errors", {}).values())
+    ok = not new and not errs and not unscored
+    lines = [f"{'ok  ' if ok else 'FAIL'} web sample (mangled)            {len(wrong)} WRONG, "
+             f"{len(new)} not in docs/known_wrong.json, {errs} request errors, {unscored} rows unscored"]
+    lines += [f"       new WRONG: {w[0]!r} -> {w[1]}" for w in new]
+    return ok, lines
+
+
 def main():
     ok_all = True
     for cmd in (["python3", "test_rules_offline.py"], ["python3", "test_cache_offline.py"],
@@ -41,30 +72,27 @@ def main():
     scored_path = os.path.join(ROOT, "data", "web_pairs_scored.json")
     fp = code_fingerprint()
     meta = json.load(open(meta_path, encoding="utf-8")) if os.path.exists(meta_path) else {}
-    if meta.get("code_fingerprint") != fp:
-        print(f"FAIL web sample: scored with code {meta.get('code_fingerprint')}, HEAD is {fp}; "
-              f"run python3 pipeline/web_pairs.py eval")
-        ok_all = False
-    else:
-        known = {(w["raw"], w["ours"]) for w in json.load(open(os.path.join(ROOT, "docs", "known_wrong.json"),
-                                                                encoding="utf-8"))["mangled"]}
-        rows = json.load(open(scored_path, encoding="utf-8"))
-        wrong = [(r["raw"], r.get("ours")) for r in rows if not r["clean"] and r.get("outcome") == "WRONG"]
-        new = [w for w in wrong if w not in known]
-        errs = sum(meta.get("errors", {}).values())
-        ok = not new and not errs
-        print(f"{'ok  ' if ok else 'FAIL'} web sample (mangled)            {len(wrong)} WRONG, "
-              f"{len(new)} not in docs/known_wrong.json, {errs} request errors")
-        for w in new:
-            print(f"       new WRONG: {w[0]!r} -> {w[1]}")
-        ok_all &= ok
+    rows = json.load(open(scored_path, encoding="utf-8")) if os.path.exists(scored_path) else []
+    pairs = json.load(open(os.path.join(ROOT, "data", "web_pairs.json"), encoding="utf-8"))["pairs"]
+    known = {(w["raw"], w["ours"]) for w in json.load(open(os.path.join(ROOT, "docs", "known_wrong.json"),
+                                                            encoding="utf-8"))["mangled"]}
+    ok, lines = web_sample_check(meta, rows, pairs, known, fp)
+    print("\n".join(lines))
+    ok_all &= ok
 
     head = subprocess.run(["git", "rev-parse", "--short=8", "HEAD"], cwd=ROOT,
                           capture_output=True, text=True).stdout.strip()
-    dirty = subprocess.run(["git", "status", "--porcelain", "--", "citenorm", "demo"], cwd=ROOT,
+    dirty = subprocess.run(["git", "status", "--porcelain", "--", *CHECKED_PATHS], cwd=ROOT,
                            capture_output=True, text=True).stdout.strip()
     if dirty:
-        print("FAIL uncommitted changes in citenorm/ or demo/")
+        print("FAIL uncommitted changes in what the check covers:\n" + dirty)
+        ok_all = False
+    # known-good only moves forward (docs/RELEASING.md): HEAD must contain where it is now
+    has_tag = subprocess.run(["git", "rev-parse", "-q", "--verify", "refs/tags/known-good"], cwd=ROOT,
+                             capture_output=True).returncode == 0
+    if has_tag and subprocess.run(["git", "merge-base", "--is-ancestor", "known-good", "HEAD"],
+                                  cwd=ROOT).returncode != 0:
+        print("FAIL HEAD does not contain known-good: the tag would move backward or sideways")
         ok_all = False
     print(f"\n{'PASS' if ok_all else 'NOT READY'}: {head} (code {fp})")
     if ok_all and "--tag" in sys.argv:
