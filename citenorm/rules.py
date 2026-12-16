@@ -5,7 +5,7 @@ normalized forms. It never has to be exactly right — the resolver proposes eve
 candidate to Sefaria's /api/name and keeps the first that resolves. This is why
 approximate rules work: over-generation is cheap, Sefaria is the oracle.
 
-The families and their weights come from a measured corpus (see PROVENANCE): of
+The families and their weights come from a measured corpus (data/citation_dataset.json): of
 ~107 verified `raw -> Sefaria ref` pairs mined from Sefaria source sheets, about
 half collapse into the families below; the other half is irreducible knowledge
 (alternate names, English-translated titles, Hebrew) that no rule captures and
@@ -14,8 +14,6 @@ that belongs to the LLM/SLM tier.
 import re
 
 from . import shared_dialect
-
-PROVENANCE = "citation corpus mined from Sefaria source sheets; see data/citation_dataset.json"
 
 # Prefixes / editions / structural words to strip from the front.
 _STRIP_PREFIX = re.compile(
@@ -45,8 +43,8 @@ _ENGLISH_ENDINGS_EXEMPT = {"exodus", "genesis", "leviticus", "numbers", "moses",
                            "judges", "lamentations", "ecclesiastes", "maccabees", "psalms"}
 
 # Small spelling swaps seen repeatedly. Tractate-name variants live in
-# shared_dialect.TRACTATE_ALIASES instead (general dialect knowledge, not
-# specific to this repo's candidate-generation strategy).
+# shared_dialect.TRACTATES instead (general dialect knowledge, shared with the twin repository;
+# its TRACTATE_ALIASES list is not used here).
 _SPELLING = [
     (r"\bPirke\b", "Pirkei"), (r"\bd'?e?[- ]?(?:Rebb?i|Rabb?i)\b", "DeRabbi"),
     (r"\bNoss?on\b", "Natan"), (r"\bNassan\b", "Natan"),
@@ -225,7 +223,9 @@ def candidates(citation, _memo=None):
 
     def _fix_spacing(s):
         s = re.sub(r"\s+([,.;:])", r"\1", s)
-        return re.sub(r"([,.;:])(?=\S)", r"\1 ", s)
+        s = re.sub(r"([,.;:])(?=\S)", r"\1 ", s)
+        # but not inside a locator: "4:2" stays "4:2", not "4: 2" (audit 2026-12-15, finding 12)
+        return re.sub(r"(\d[:.]) (?=\d)", r"\1", s)
 
     for src in (citation, stripped):
         add(_numbers_to_colon(_fix_spacing(_cap_ha(src))))

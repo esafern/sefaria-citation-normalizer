@@ -101,6 +101,8 @@ GUARD = [
 
 # (raw, string that MUST be among candidates, or None) and (raw, string that must NOT be)
 MUST = [
+    # the casing fix keeps the locator whole (audit 2026-12-15, finding 12: it gave "4: 2")
+    ("Chovot Halevavot 4:2", "Chovot HaLevavot 4:2"),
     # works with their own numbering (2026-12-02)
     ("Chinuch 253", "Sefer HaChinukh 253"),
     ("Sefer HaChinukh in 243:1", "Sefer HaChinukh 243:1"),

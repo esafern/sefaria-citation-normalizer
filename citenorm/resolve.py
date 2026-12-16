@@ -318,7 +318,7 @@ def _translit(k):
         vowel = ch in "aeiou" or (ch == "y" and not (nxt and nxt in "aeou"))
         if not vowel and (not out or out[-1] != ch):
             out.append(ch)
-    return "".join(out), None
+    return "".join(out)
 
 
 def _vowel_groups(k):
@@ -373,8 +373,7 @@ def _words_match(a, b):
         def quiet(w):
             return re.sub(r"(?<=[aeiou])h(?=[^aeiou]|$)", "", w)
         return quiet(a) == quiet(b)
-    ca, _ = _translit(a)
-    cb, _ = _translit(b)
+    ca, cb = _translit(a), _translit(b)
     if not _same_shape(a, b):
         return False
     if ca == cb and _vowel_groups(a) == _vowel_groups(b):
@@ -464,7 +463,7 @@ _TRACTATE_SKELS = None
 
 
 def _tractate_skel(w):
-    c, _ = _translit(w)
+    c = _translit(w)
     return re.sub(r"[tSzs]", "s", c)
 
 
@@ -641,29 +640,28 @@ def _canonicalize_and_resolve(prefix, head, nums, polite):
         canons = _name_candidates(head)
     except Exception as e:
         raise ResolverUnavailable(str(e)) from e
-    if True:
-        for canon in canons:
-            if not canon or canon == head:
-                continue
-            why = _guard_reason(head, canon)
-            if why:
-                _note("rejected", f"Sefaria suggested {canon!r} for {head!r}: rejected, it {why}",
-                      suggestion=canon, reason=why)
-                continue  # completion drops part of the citation: a different work
-            try:
-                url = _name(f"{prefix}{canon} {nums}")
-            except Exception as e:
-                raise ResolverUnavailable(str(e)) from e
-            _pause(polite)
-            if url and _adds_part_numeral(head, url):
-                _note("rejected", f"{_short(url)}: rejected, it picks a part (I/II) the citation doesn't name",
-                      reason="part numeral")
-                continue
-            if url:
-                _note("matched", f"{head!r} -> {canon!r} (same name, different spelling) -> {_short(url)}",
-                      via="suggestion", suggestion=canon)
-                return url
-            _note("tried", f"{prefix}{canon} {nums}: not a reference")
+    for canon in canons:
+        if not canon or canon == head:
+            continue
+        why = _guard_reason(head, canon)
+        if why:
+            _note("rejected", f"Sefaria suggested {canon!r} for {head!r}: rejected, it {why}",
+                  suggestion=canon, reason=why)
+            continue  # completion drops part of the citation: a different work
+        try:
+            url = _name(f"{prefix}{canon} {nums}")
+        except Exception as e:
+            raise ResolverUnavailable(str(e)) from e
+        _pause(polite)
+        if url and _adds_part_numeral(head, url):
+            _note("rejected", f"{_short(url)}: rejected, it picks a part (I/II) the citation doesn't name",
+                  reason="part numeral")
+            continue
+        if url:
+            _note("matched", f"{head!r} -> {canon!r} (same name, different spelling) -> {_short(url)}",
+                  via="suggestion", suggestion=canon)
+            return url
+        _note("tried", f"{prefix}{canon} {nums}: not a reference")
     return None
 
 
@@ -793,12 +791,21 @@ _TITLE_INDEX = None
 
 
 _MIN_TITLES = 10000   # Sefaria has ~67,000; anything far below is a broken download
+_TITLES = [None, None]   # (path, mtime, size) of the file last read, and its parsed list
 
 
 def _load_titles():
     """Sefaria's title list, from the cache or (once) from the API. Raises
-    ResolverUnavailable rather than ever returning a partial or empty list."""
+    ResolverUnavailable rather than ever returning a partial or empty list. The parsed list
+    (about 3 MB of JSON) is kept for as long as the file is unchanged: four helpers ask for it,
+    and each used to read and parse it again (audit 2026-12-15, finding 13)."""
     path = _titles_path()
+    try:
+        st = os.stat(path)
+        if _TITLES[0] == (path, st.st_mtime_ns, st.st_size):
+            return _TITLES[1]
+    except OSError:
+        pass
     for attempt in (1, 2):
         if not os.path.exists(path):
             try:
@@ -810,6 +817,8 @@ def _load_titles():
             with open(path, encoding="utf-8") as f:
                 titles = json.load(f)["books"]
             if len(titles) >= _MIN_TITLES:
+                st = os.stat(path)
+                _TITLES[:] = [(path, st.st_mtime_ns, st.st_size), titles]
                 return titles
         except (ValueError, KeyError, TypeError):
             pass
@@ -1378,36 +1387,35 @@ def _resolve_common(citation, cache=None, online=True, polite=0.2):
     if not online:
         raise NotCached(citation)
     url = None
-    if online:
-        cands = rules.candidates(citation)
-        _note("candidates", f"{len(cands)} spellings to try", candidates=cands)
-        for cand in cands:
-            try:
-                url = _name(cand)
-            except Exception as e:
-                raise ResolverUnavailable(str(e)) from e
-            _pause(polite)
-            if url:
-                _note("matched", f"{cand!r} is a Sefaria reference -> {_short(url)}", via="spelling",
-                      candidate=cand)
-                break
-            _note("tried", f"{cand!r}: not a reference", candidate=cand)
-        if not url:
-            url = _resolve_via_canonicalization(cands, polite)
-        if not url:
-            url = _resolve_bare_via_canonicalization(cands, citation, polite)
-        if not url:
-            url = _resolve_via_vocabulary(cands, polite)
-        if url and _hilchot_is_ambiguous(citation, url):
-            _note("rejected", f"{_short(url)}: rejected, another work in Sefaria has the same 'Hilchot' name",
-                  reason="ambiguous Hilchot")
-            url = None
-        why = _guess_reason(citation, url) if url else None
-        if url and not why:
-            why = _structure_reason(citation, url, polite)
-        if why:
-            _note("rejected", f"{_short(url)}: rejected, {why}", reason=why)
-            url = None
+    cands = rules.candidates(citation)
+    _note("candidates", f"{len(cands)} spellings to try", candidates=cands)
+    for cand in cands:
+        try:
+            url = _name(cand)
+        except Exception as e:
+            raise ResolverUnavailable(str(e)) from e
+        _pause(polite)
+        if url:
+            _note("matched", f"{cand!r} is a Sefaria reference -> {_short(url)}", via="spelling",
+                  candidate=cand)
+            break
+        _note("tried", f"{cand!r}: not a reference", candidate=cand)
+    if not url:
+        url = _resolve_via_canonicalization(cands, polite)
+    if not url:
+        url = _resolve_bare_via_canonicalization(cands, citation, polite)
+    if not url:
+        url = _resolve_via_vocabulary(cands, polite)
+    if url and _hilchot_is_ambiguous(citation, url):
+        _note("rejected", f"{_short(url)}: rejected, another work in Sefaria has the same 'Hilchot' name",
+              reason="ambiguous Hilchot")
+        url = None
+    why = _guess_reason(citation, url) if url else None
+    if url and not why:
+        why = _structure_reason(citation, url, polite)
+    if why:
+        _note("rejected", f"{_short(url)}: rejected, {why}", reason=why)
+        url = None
     if cache is not None:
         cache.set(citation, url)
     return url

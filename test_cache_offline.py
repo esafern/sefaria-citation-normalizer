@@ -231,6 +231,15 @@ assert obj.get("status") == "error", obj
 n = sqlite3.connect(app.DB).execute("SELECT COUNT(*) FROM answers").fetchone()[0]
 assert n == 0, f"{n} answers cached during an outage"
 ''',
+    "the title list is parsed once while its file is unchanged, and again when it changes": r'''
+a = R._load_titles()
+assert R._load_titles() is a, "parsed again"
+assert calls["titles"] == 1, calls
+with open(R._titles_path(), "w", encoding="utf-8") as f:
+    json.dump({"books": FAKE["books"] + ["Shabbat"]}, f)
+b = R._load_titles()
+assert b is not a and "Shabbat" in b, "a changed file was not read"
+''',
     # audit 2026-12-15, findings 4, 8, 9, 11: the data scripts and the release gate
     "web_pairs: an outage stops the run, keeps the answers so far, records nothing for it": r'''
 sys.path[:0] = [os.path.join(HERE, "pipeline")]

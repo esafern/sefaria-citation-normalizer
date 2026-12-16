@@ -140,12 +140,12 @@ def _works(tokens):
             hits = [r for base, rs in table.items() if _acronym_fits(w, base) for r in rs]
             if hits:
                 return sorted(set(hits))
-        if w.endswith("'") or True:                      # an abbreviation: a unique title prefix
-            p = _key(w)
-            if len(p) >= 2:
-                hits = [r for base, rs in table.items() if len(base) == 1 and base[0].startswith(p) for r in rs]
-                if w.endswith("'") or len({b for b in table if len(b) == 1 and b[0].startswith(p)}) == 1:
-                    return sorted(set(hits))
+        # an abbreviation, or a word that starts exactly one title: that title
+        p = _key(w)
+        if len(p) >= 2:
+            hits = [r for base, rs in table.items() if len(base) == 1 and base[0].startswith(p) for r in rs]
+            if w.endswith("'") or len({b for b in table if len(b) == 1 and b[0].startswith(p)}) == 1:
+                return sorted(set(hits))
     elif len(tokens) == 2 and all(w.endswith("'") for w in tokens):   # two abbreviated words
         p = tuple(_key(w) for w in tokens)
         return sorted({r for base, rs in table.items() if len(base) == 2
@@ -294,8 +294,6 @@ def _refs(readings, st, hints, targum):
     titles = sorted({r[1] for r in rs})
     kinds = {r[0] for r in rs}
     if len(titles) != 1:
-        if kind == "plain" and kinds == {"bavli"} and len(titles) == 1:
-            pass
         return []                                         # no reading, or more than one
     t, k = titles[0], next(iter(kinds))
     if kind == "daf":

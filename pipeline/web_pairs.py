@@ -556,7 +556,7 @@ def _layer_noise(raw, url, gold):
         # "Tosfos Berachos 60b" -> Tosafot on Berakhot WRONG.
         def said(c):
             return _matches_any(c, raw_words) or any(
-                c[:1] == w[:1] and _translit(c)[0] == _translit(w)[0] for w in raw_words)
+                c[:1] == w[:1] and _translit(c) == _translit(w) for w in raw_words)
         named = any(said(c) for c in _distinctive(_split_words(m.group(1))))
         # gold has a layer the writer never named -> label noise;
         # ours has a layer the writer DID name -> we're right, the link was coarse

@@ -20,6 +20,10 @@
   server's error log; the demo says "something went wrong" instead of blaming Sefaria.
 - API: a POST body that is JSON but not an object is `400 bad_json` (was `500`); a negative
   `Content-Length` is `413`.
+- Resolver: the casing fix no longer splits a locator (`Chovot HaLevavot 4:2`, not `4: 2`): one
+  request fewer for about half of all citations; Sefaria read both alike, so no answer changes
+  (benchmark and web sample identical). Sefaria's title list is parsed once per process, not up
+  to four times. Dead code removed.
 - Demo: `/cite` is sent to `/cite/` (the redirect never ran, so the page's images could fail).
 
 ## 0.2.0 (2026-12-01)
