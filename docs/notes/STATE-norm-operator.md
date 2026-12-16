@@ -4,13 +4,13 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 
 ## Main and pushes
 
-- Merged norm-builder's branch through 6503181 (Board #42, replacing #40; the reviewer's word
-  2026-12-16, `--ff-only` from 81b6bda): audit fixes 10, 12-17 (resolver fingerprint
-  fae0d4abaa, equal to the web-sample stamp; demo on the API's cache and limiter). Suites at
-  6503181: rules 236/236, cache 21/21, api PASS, demo PASS. No demo archive from 8f5b641 (its
-  cache test fails in the archive; 319d66d fixes it). Before it: 8f5b641 (#38), b8f5d22 (#36)
-  (fixes 1-9, 11), 8a61ac5 (#28). Not a release; no tag.
-- Pushed 2026-12-16, on the reviewer's word, through 6503181 and this note (git ls-remote).
+- Merged norm-builder's branch through bc90f22 (Board #44; the reviewer's word 2026-12-16,
+  `--ff-only` from 20a2f17): the audit's smaller items (resolver fingerprint 6ebdeb4b61, equal
+  to the web-sample stamp; a random demo/API salt kept in the data folder). Suites at bc90f22:
+  rules 236/236, cache 22/22, api PASS, demo PASS. No demo archive from 8f5b641 (its cache test
+  fails in the archive; 319d66d fixes it). Before it: 6503181 (#42), 8f5b641 (#38), b8f5d22
+  (#36), 8a61ac5 (#28). Not a release; no tag.
+- Pushed 2026-12-16, on the reviewer's word, through bc90f22 and this note (git ls-remote).
   This file's later commits go with the next push.
 
 ## Tags
