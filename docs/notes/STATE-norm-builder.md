@@ -2,16 +2,15 @@
 
 ## Merge status
 
-Merged into `main` through **8a61ac5** and pushed (Board #29, 2026-12-15; checked: `main` and
-`origin/main` b47e1ac contain it): the start in the main clone by agents.sh (Board #25), the brief's
-and agent file's `~` paths (Board #27), STATE notes. `main` merged in at b47e1ac (operator's state
-and brief only, fast-forward), then again at 4722a01 and eba7fa2 (operator's state); offline suites
-pass (rules 235/235, cache 15/15, api, demo, hp_review).
+Merged into `main` through **b8f5d22** and pushed (Board #37, 2026-12-16; checked: `origin/main`
+contains it): the audit report, fixes 1, 2, 3/5/7, 6's file side, STATE. `main` merged in at
+1fcc41d (operator's state only); offline suites pass (rules 235/235, cache 20/20, api, demo,
+hp_review).
 This session runs under agents.sh from the main clone (tmux `norm`; presence file in the main
 clone's `.night/pi-sessions/`). Tag `dataset-v2` at a513266.
-Waiting (merge request sent, Board): a42aa02..head - the audit report and STATE; audit fixes 1
-(23c557c, candidate bounds, with the web sample rescored), 2 (f2941c6, demo cache per code
-version), 3/5/7 (976c748), 6 (5418419, file side). Merge requests go on the Board.
+Waiting (merge request sent, Board): b8f5d22..head - audit fixes 4, 8, 9, 11 (f76d82a: data
+scripts stop on an outage, save on early stop, write caches atomically; the release gate's
+checks); the audit report's scratch path dropped (Board #37); STATE. Merge requests go on the Board.
 
 Interim guard rule (Board #35, 2026-12-16, until Mishmeret's two guard fixes land): no command
 after check.py's `--` that the guard refuses bare; no script behind env, nohup, timeout or an
@@ -23,8 +22,14 @@ eval` and `timeout N python3 ...` checks (none to get past a refusal). Not since
 A read-only audit of the code at f62d511 (equal to this branch's code), sent by norm-operator on
 the reviewer's word: `docs/notes/AUDIT-2026-12-15.md`, 17 findings; proof scripts in
 `private/audit-2026-12-15-proofs/` (gitignored). A report, not an order: what to fix and when is
-this role's and the reviewer's. Owner: go (2026-12-16). Done: 1, 2, 3, 5, 7, 6's file side
-(commits under Merge status). 1 measured: candidate lists unchanged on all 2,030 citations in
+this role's and the reviewer's. Owner: go (2026-12-16). Done: 1, 2, 3, 5, 7, 6's file side, then
+4, 8, 9, 11 (owner: "cont"). 6's history side: left in history on the owner's word (main's
+STATE-norm-operator, e2b6fd9). 4/8/9/11 are tested offline (test_cache_offline, 5 cases); not
+run live, and build_final, miyodeya_triage, auto_resolve, hp_resolve and holdout eval are only
+compiled and import-checked. Found along the way and fixed in f76d82a: holdout's verify saved its
+name cache into web_pairs' file; benchmark.py read its data in the locale's encoding. Found, not
+fixed: `pipeline/eng_gap.py` caches an outage as coverage -1 (finding 4's class; not in the
+audit). 1 measured: candidate lists unchanged on all 2,030 citations in
 `data/` and on 44,957 of 44,962 in the wider pipeline sets (the 5 reach the cap; 2 are in the full
 web sample, unresolved before); benchmark --strict 0 WRONG, all 139 answers as before; web sample
 rescored at c543fe2987 (6 mangled WRONG, all known; 1,571 answers equal the previous code's; 5
@@ -40,8 +45,8 @@ after 15 min). Proposed order:
 3. 6 (email address in `pipeline/mine_wikisource.py`): the file fix is this role's; the history
    side is the owner's decision.
 4. Pipeline safety: 4 (outage read as "not on Sefaria"), 8 (save on early stop), 9 (stamp last,
-   atomic cache writes), 11 (release gate checks).
-5. Later: 10 (demo imports the API's cache and limiter), 12-17 (spacing candidate, title cache,
+   atomic cache writes), 11 (release gate checks). Done.
+5. Later, waiting on the owner's go: 10 (demo imports the API's cache and limiter), 12-17 (spacing candidate, title cache,
    dead code, script copies, stale docs, table growth).
 
 ## Priorities now (2026-12-13, the owner)
