@@ -11,8 +11,8 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
   8a61ac5: rules 232/232, cache 15/15, api PASS, demo PASS.
 - Before it: through e988884 (#23), f7323a5 (#16), and 5d69fcf (#11), ade93bd's Hebrew Shulchan
   Arukh section fix (CHANGELOG Unreleased). Not a release; no tag.
-- Pushed 2026-12-15, on the reviewer's word, through 8a61ac5 and this file's commits after it.
-  This file's later commits go with the next push.
+- Pushed 2026-12-16, on the reviewer's word, through 4722a01 (this file's commits after
+  8a61ac5; checked by git ls-remote). This file's later commits go with the next push.
 
 ## Tags
 
@@ -22,8 +22,8 @@ yet"; each still waits on their word and what it marks.
 
 ## Mishmeret pin
 
-At 943c99a (57b3009, 2026-12-15), the Norm fix (M65), from b330abc (ec78035). On Mishmeret's
-remote: its main 559a21a holds it (checked, git ls-remote). `.claude/mishmeret_shim.py` is 943c99a's project_shim.py (adds `--sh`). Newly
+At 943c99a (57b3009, 2026-12-15), the Norm fix (M65), from b330abc (ec78035). Shim: 943c99a's
+project_shim.py (adds `--sh`). Newly
 refused (role_guard.py): a role's push or role variable behind a shell wrapper, an abbreviated
 or quoted `--role`, board.py send under another role's name, a verdict outside board.py's
 words. Not measured on Norm's commands. At b330abc: an interpreter's in-place edit of a tracked
@@ -34,6 +34,11 @@ granted tool placed), then on main; `ref_hook.py --install`; `link_skills.py` (b
 943c99a). norm-builder's start line at 943c99a: merged at e988884 (#23).
 
 `guard.handover` (setup's default, the Downloads folder) not added: the reviewer's.
+
+Mishmeret's operator, 2026-12-16 (via the reviewer): its origin main b817cd9 (checked); stay
+on 943c99a and move once, when its two guard-hole fixes land (it sends that commit). Until then,
+for every role here: no refused command after check.py's `--`, no script behind env, nohup,
+timeout or an assignment. Relayed to norm-builder (#35).
 
 ## Board
 
