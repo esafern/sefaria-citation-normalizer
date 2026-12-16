@@ -9,8 +9,7 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
   fingerprint c543fe2987, web sample rescored; demo cache per code; crash logs; API body checks;
   /cite redirect; the email address out of mine_wikisource.py). Offline suites passed at
   b8f5d22: rules 235/235, cache 15/15, api PASS, demo PASS.
-- Before it: through 8a61ac5 (#28), e988884 (#23), f7323a5 (#16), 5d69fcf (#11). Not a
-  release; no tag.
+- Before it: through 8a61ac5 (#28) and earlier. Not a release; no tag.
 - Pushed 2026-12-16, on the reviewer's word, through 24a2ac4 (b8f5d22 and this file's note;
   checked by git ls-remote). This file's later commits go with the next push.
 
