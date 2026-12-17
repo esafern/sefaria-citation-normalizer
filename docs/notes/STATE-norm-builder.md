@@ -2,25 +2,17 @@
 
 ## Merge status
 
-Merged into `main` through **bc90f22** and pushed (Board #45, 2026-12-16; checked: origin/main
-a78769f contains it): the audit report and every fix, the smaller items included (6: file side;
-#2 left). `main` merged in at e4be08c (operator's guard.refs for the release tags, and its state;
-not yet pushed); offline suites pass (rules 236/236, cache 22/22, api, demo, hp_review).
+Merged into `main` through **a43c716** and pushed (Board #52, 2026-12-17; checked: main and
+origin/main contain it): release 0.3.0. Tag v0.3.0 and known-good at a43c716 (norm-operator's;
+checked on origin); GitHub release "citenorm 0.3.0". `main` (9efad8b, operator's state only)
+merged in: fast-forward, the branch equals main. Waiting: nothing.
 This session runs under agents.sh from the main clone (tmux `norm`; presence file in the main
 clone's `.night/pi-sessions/`). Tag `dataset-v2` at a513266.
-`main` merged in again at 5816a8a (agent files' `initialPrompt`, Board #48); the brief's start line
-now ends with that first message, as the pin's `pi_start.py norm-builder` prints it.
-Waiting (merge request sent on the Board, 2026-12-17): main..norm-builder through the head, for
-release 0.3.0 - 00ea57c (`--out`/`--src` arguments and docs), 6fd265f (brief's start line),
-da55f19 (`__version__` 0.3.0 and CHANGELOG), the rest STATE notes and two merges of main.
-Suites pass at the head; release_check PASS at 00ea57c, same code fingerprint (6ebdeb4b61) at da55f19.
-Then norm-operator's: tag v0.3.0, gh release, `release_check.py --tag`.
-Request #49 did not fast-forward (main had moved to 6a77221, STATE-norm-operator only; Board #50):
-`main` merged in at 1251df5, suites pass, request sent again with the new head.
+Open: the absent trap skips 'Rokeach' (now matches 'Rokeach on Song of Songs'), to review.
 
-## Next: release 0.3.0, then the demo (Board #46, norm-operator's plan; each step on the owner's word)
+## Next: the demo from 0.3.0 (Board #46, #52; each step on the owner's word)
 
-1. Release (docs/RELEASING.md "A release"): `release_check.py` (network: benchmark, absent trap,
+1. Done 2026-12-17: release 0.3.0 at a43c716 (requests #49, #51; merged #52). Release (docs/RELEASING.md "A release"): `release_check.py` (network: benchmark, absent trap,
    web sample at HEAD's fingerprint); the full ~15.5k set, reviewing any new WRONG; `__version__`
    0.3.0 and CHANGELOG's Unreleased as 0.3.0 in one commit; a merge request with the check's
    output. Tags, gh release, `--tag`: norm-operator's.
@@ -41,8 +33,7 @@ go; CPU 75-85% idle): PID 60365, code 6ebdeb4b61 at 6fd265f, log
 `pipeline/web_pairs_raw/full_eval_6ebdeb4b61.log`. Done: 5 pairs unanswered by Sefaria, filled by a
 rerun (`full_eval_6ebdeb4b61.fill.log`, errors 0). Every count and all 207 WRONG equal to the
 2026-12-13 run (b6c9bdf087): clean 8077/3424/18/241/142/75, mangled 2871/1756/11/252/65/2295
-(correct/coarser/finer/label noise/WRONG/unresolved). No new WRONG to review. Version commit: da55f19. Not merged yet: e56e764, 2652134, 00ea57c and
-the STATE notes after them (no request sent; it goes with the version commit).
+(correct/coarser/finer/label noise/WRONG/unresolved). No new WRONG to review. Version commit: da55f19.
 
 Settled (was: found before starting): `pipeline/web_pairs_raw/full_run.sh`, which RELEASING,
 HANDOFF and export_dataset.py name, does not exist (that folder is gitignored); the documented
