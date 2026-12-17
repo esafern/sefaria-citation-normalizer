@@ -8,7 +8,10 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
   2026-12-17, `--ff-only` from 6a77221): release 0.3.0 (`__version__`, CHANGELOG, da55f19).
   Suites at a43c716: rules 236/236, cache 22/22, api PASS, demo PASS. `release_check.py` at
   a43c716: PASS (code 6ebdeb4b61; benchmark WRONG 0; web sample 6 WRONG, all known, 0 errors).
-- Pushed 2026-12-17, on the reviewer's word, through a43c716 (git ls-remote). This file's
+- Then through d3e06bb (#53; the word 2026-12-18, `--ff-only` from 9efad8b): the demo's
+  DEPLOY.md note (636f114, the archive's commit). Suites at d3e06bb: rules 236/236, cache
+  22/22, api PASS, demo PASS.
+- Pushed 2026-12-18, on the reviewer's word, through d3e06bb (git ls-remote). This file's
   later commits go with the next push.
 
 ## Tags
@@ -82,8 +85,9 @@ The reviewer, 2026-12-16: `guard.foreign` kept until Mishmeret reads a local con
   inside it, where the guard can't see it; run here on the reviewer's word ("you can run
   release"). Open: 'Rokeach' now matches 'Rokeach on Song of Songs' (the absent trap skips it;
   likely a different work), for review.
-- The demo: norm-builder builds the archive and drafts girsa-demo-operator's REQUEST; the
-  reviewer pastes it; this role tags `demo-YYYY-MM-DD` when the deploy is confirmed.
+- The demo: archive `citenorm-demo-636f114b.tar.gz` (norm-builder's dist/, #53); its REQUEST
+  given to the reviewer to paste into girsa-demo-operator's pane, 2026-12-18. When the deploy
+  is confirmed: `demo-YYYY-MM-DD` on 636f114, on the word.
 - The REST API at api.girsa.net: asked 2026-12-16; no DNS record yet; no deploy steps yet
   (API.md "Deploying (open)"). Who deploys, the owner's. Tags `api-v1`, `prod-YYYY-MM-DD`.
 
