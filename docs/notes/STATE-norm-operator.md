@@ -11,7 +11,7 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
   fails in the archive; 319d66d fixes it). Before it: 6503181 (#42), 8f5b641 (#38), b8f5d22
   (#36), 8a61ac5 (#28). Not a release; no tag.
 - Pushed 2026-12-17, on the reviewer's word, through e4be08c (guard.refs) and this note (git
-  ls-remote). This file's later commits go with the next push.
+  ls-remote); again 2026-12-17, on their word, through 51330db (git ls-remote). This file's later commits go with the next push.
 
 ## Tags
 
@@ -42,28 +42,29 @@ timeout or an assignment. Relayed to norm-builder (#35).
 ## Board
 
 Since a8a9da6: `~/work/norm-board`, port 8452; `.claude/board/board.py` and `board_server.py`.
-No page started: the data-call fix (#123) not confirmed. Merge requests #1, #3, #7, #9, #11,
-#16, #23 and #28 done, each answered (#28 by #29); #19, #21 and #26 done as replaced.
-norm-builder's #31 (restart under agents.sh done, suites pass at b47e1ac) and #32 done.
+No page started: the data-call fix (#123) not confirmed. Inbox empty 2026-12-17 08:44; #48
+sent (norm-builder: read its brief; its brief's start line gains the first message).
+
+Agent files had no `initialPrompt` until 5816a8a: agents.sh types no opening prompt, counting on
+it, and setup_project.py's template writes none, so every agents.sh start sat idle until the
+owner typed. The pin's pi_start.py line now ends with the first message (checked). Mishmeret's
+template still lacks it (its main f8c2925): a note for its operator, via the reviewer.
 
 The roles' sessions (2026-12-15): the config's sessions part landed at 282da8a (tmux session
 `norm`, launchd prefix `com.norm`, both roles `tmux`; `guard.sensitive_paths`: Claude Code's
 config file alone), checked by the reviewer's own config.py `--shell` before it landed. d36058c:
 `agents.sh`, `agents-morning.sh` (setup `--sessions --write`), `.night/` ignored. The watch
 `com.norm.agents-watch` installed (every minute; `.night/next.log`). Start: `bash agents.sh`;
-stop: `tmux kill-session -t norm`. Running since 2026-12-15 22:49, both roles; the ring
-checked both ways (#30, #32, #33; `.night/next.log`). It starts every role in the main clone,
+stop: `tmux kill-session -t norm`. The ring works both ways (`.night/next.log`). It starts every role in the main clone,
 by Mishmeret's design; a worktree role names its worktree in every command. The watch rings only a pane
 agents.sh tagged (@role), and knows norm-builder runs only by its presence file in the main
 tree's `.night/pi-sessions/`, so a hand-started norm-builder risks a second one. That rule and
-agents.sh's start line are in norm-builder's brief (8a61ac5, #28). The watch has run (exit
-0, nothing due); it starts only on-call roles, and Norm's have no `on_call`.
+agents.sh's start line are in norm-builder's brief (8a61ac5, #28). The watch starts only on-call roles, and Norm's have no `on_call`.
 
 The record is a private git repository of its own (the reviewer, 2026-12-14): `git init` in
 `~/work/norm-board`, no remote, never pushed; `commit_record.py` (from Mishmeret's, under
 board.py's lock) run hourly by `~/Library/LaunchAgents/com.norm.board-record.plist` (label
-`com.norm.board-record`, loaded with `launchctl bootstrap`). Its first run: exit 0, an empty
-`commit_record.log`, 8d32164 with 134 lines, each whole JSON.
+`com.norm.board-record`, loaded with `launchctl bootstrap`).
 
 It holds the 96 `refusal` lines a guard replay appended 2026-12-14 (`"session": "replay"`,
 11:24-11:25), left in place on the reviewer's word. A replay sets MISHMERET_BOARD_DIR to a
@@ -88,7 +89,6 @@ reason view (DEPLOY.md 7) and home-page link (6) on. Plan sent to norm-builder (
 ## Resume
 
 Read the brief and the inbox; act on each open message. The stop on new Python jobs: lifted by
-the owner in this pane, 2026-12-14. Ended 2026-12-17 for the Mac's restart, closed, on the
-owner's word; norm-builder told the same (#47). The owner: the starter is off from the next
-login, so `bash agents.sh` again when they say. Nothing needed from the scratch folder: the
+the owner in this pane, 2026-12-14. Both roles restarted by `bash agents.sh` 2026-12-17 08:44,
+after the Mac's restart. Nothing needed from the scratch folder: the
 audit is docs/notes/AUDIT-2026-12-15.md, each message is on the Board.
