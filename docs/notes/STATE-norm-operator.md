@@ -4,18 +4,17 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 
 ## Main and pushes
 
-- Merged norm-builder's branch through bc90f22 (Board #44; the reviewer's word 2026-12-16,
-  `--ff-only` from 20a2f17): the audit's smaller items (resolver fingerprint 6ebdeb4b61, equal
-  to the web-sample stamp; a random demo/API salt kept in the data folder). Suites at bc90f22:
-  rules 236/236, cache 22/22, api PASS, demo PASS. No demo archive from 8f5b641 (its cache test
-  fails in the archive; 319d66d fixes it). Before it: 6503181 (#42), 8f5b641 (#38), b8f5d22
-  (#36), 8a61ac5 (#28). Not a release; no tag.
-- Pushed 2026-12-17, on the reviewer's word, through e4be08c (guard.refs) and this note (git
-  ls-remote); again 2026-12-17, on their word, through 51330db (git ls-remote). This file's later commits go with the next push.
+- Merged norm-builder's branch through a43c716 (#51, replacing #49; the reviewer's word
+  2026-12-17, `--ff-only` from 6a77221): release 0.3.0 (`__version__`, CHANGELOG, da55f19).
+  Suites at a43c716: rules 236/236, cache 22/22, api PASS, demo PASS. `release_check.py` at
+  a43c716: PASS (code 6ebdeb4b61; benchmark WRONG 0; web sample 6 WRONG, all known, 0 errors).
+- Pushed 2026-12-17, on the reviewer's word, through a43c716 (git ls-remote). This file's
+  later commits go with the next push.
 
 ## Tags
 
-v0.1.0 (dce6ee7), v0.2.0 (aa7f552), known-good (aa7f552), dataset-v1 (9b9bde6),
+v0.1.0 (dce6ee7), v0.2.0 (aa7f552), v0.3.0 (a43c716, 2026-12-17, pushed; GitHub release
+"citenorm 0.3.0", notes from CHANGELOG), known-good (a43c716, by `release_check.py --tag`; GitHub logged a ruleset bypass), dataset-v1 (9b9bde6),
 dataset-v2 (a513266). No `beta-rc*`, `stage` or `prod` tag: the reviewer, 2026-12-09, "nothing
 yet"; each still waits on their word and what it marks.
 
@@ -28,9 +27,7 @@ or quoted `--role`, board.py send under another role's name, a verdict outside b
 words. Not measured on Norm's commands. At b330abc: an interpreter's in-place edit of a tracked
 file is refused; tracked files are edited with the edit tool.
 
-Done for the move: `role_guard.py --tools` through the new shim in a scratch worktree (every
-granted tool placed), then on main; `ref_hook.py --install`; `link_skills.py` (both skills link
-943c99a). norm-builder's start line at 943c99a: merged at e988884 (#23).
+Done for the move: `role_guard.py --tools`, `ref_hook.py --install`, `link_skills.py`.
 
 `guard.handover` (setup's default, the Downloads folder) not added, on the reviewer's word.
 
@@ -39,16 +36,21 @@ on 943c99a and move once, when its two guard-hole fixes land (it sends that comm
 for every role here: no refused command after check.py's `--`, no script behind env, nohup,
 timeout or an assignment. Relayed to norm-builder (#35).
 
+Mishmeret's operator, 2026-12-17 (via the reviewer), for the next move past 05ffece:
+`"nickname": "Norm"` in the config in the move's own commit, never before. Newly refused then:
+a script behind nohup, env, X=1 or check.py's `--` is read as if bare; a Board number 1-20
+ahead of the Board's last message (cite `#N`, never "Board #N"). setup's `initialPrompt`: its
+builder's #1203, no turn set; nothing needed from Norm.
+
 ## Board
 
 Since a8a9da6: `~/work/norm-board`, port 8452; `.claude/board/board.py` and `board_server.py`.
-No page started: the data-call fix (#123) not confirmed. Inbox empty 2026-12-17 08:44; #48
-sent (norm-builder: read its brief; its brief's start line gains the first message).
+No page started: the data-call fix (#123) not confirmed.
 
 Agent files had no `initialPrompt` until 5816a8a: agents.sh types no opening prompt, counting on
 it, and setup_project.py's template writes none, so every agents.sh start sat idle until the
 owner typed. The pin's pi_start.py line now ends with the first message (checked). Mishmeret's
-template still lacks it (its main f8c2925): a note for its operator, via the reviewer.
+template still lacks it (above).
 
 The roles' sessions (2026-12-15): the config's sessions part landed at 282da8a (tmux session
 `norm`, launchd prefix `com.norm`, both roles `tmux`; `guard.sensitive_paths`: Claude Code's
@@ -72,15 +74,14 @@ scratch folder and stubs `board.refusal_event`.
 
 ## Open, the reviewer's
 
-The reviewer, 2026-12-16, on the audit (#34, done on main by bc90f22): finding 6's address
-stays in history (e2367eb); `guard.foreign` kept until Mishmeret reads a local config (its
-answer 17:03); `guard.refs` gained RELEASING.md's six tags (e4be08c, checked with the pinned
-guard); `guard.handover` stays out ("fine"). 0.3.0: "release go"; the demo from the release,
-reason view (DEPLOY.md 7) and home-page link (6) on. Plan sent to norm-builder (#46).
+The reviewer, 2026-12-16: `guard.foreign` kept until Mishmeret reads a local config;
+`guard.handover` stays out. 0.3.0: "release go"; the demo from the release, reason view
+(DEPLOY.md 7) and home-page link (6) on. Plan sent to norm-builder (#46).
 
-- 0.3.0: norm-builder's full check (network; the full set, a day), version, merge request;
-  then this role merges, tags `v0.3.0`, `gh release create`, `release_check.py --tag` (it
-  pushes known-good with `-f`: see whether the guard allows it first), each on the word.
+- 0.3.0 released (above). `release_check.py --tag` runs `git push -f origin known-good`
+  inside it, where the guard can't see it; run here on the reviewer's word ("you can run
+  release"). Open: 'Rokeach' now matches 'Rokeach on Song of Songs' (the absent trap skips it;
+  likely a different work), for review.
 - The demo: norm-builder builds the archive and drafts girsa-demo-operator's REQUEST; the
   reviewer pastes it; this role tags `demo-YYYY-MM-DD` when the deploy is confirmed.
 - The REST API at api.girsa.net: asked 2026-12-16; no DNS record yet; no deploy steps yet
