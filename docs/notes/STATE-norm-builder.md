@@ -8,9 +8,13 @@ a78769f contains it): the audit report and every fix, the smaller items included
 not yet pushed); offline suites pass (rules 236/236, cache 22/22, api, demo, hp_review).
 This session runs under agents.sh from the main clone (tmux `norm`; presence file in the main
 clone's `.night/pi-sessions/`). Tag `dataset-v2` at a513266.
-Waiting: nothing beyond this STATE note. The audit is closed. Merge requests go on the Board.
 `main` merged in again at 5816a8a (agent files' `initialPrompt`, Board #48); the brief's start line
-now ends with that first message, as the pin's `pi_start.py norm-builder` prints it. Suites pass.
+now ends with that first message, as the pin's `pi_start.py norm-builder` prints it.
+Waiting (merge request sent on the Board, 2026-12-17): main..norm-builder through the head, for
+release 0.3.0 - 00ea57c (`--out`/`--src` arguments and docs), 6fd265f (brief's start line),
+da55f19 (`__version__` 0.3.0 and CHANGELOG), the rest STATE notes and two merges of main.
+Suites pass at the head; release_check PASS at 00ea57c, same code fingerprint (6ebdeb4b61) at da55f19.
+Then norm-operator's: tag v0.3.0, gh release, `release_check.py --tag`.
 
 ## Next: release 0.3.0, then the demo (Board #46, norm-operator's plan; each step on the owner's word)
 
@@ -35,7 +39,7 @@ go; CPU 75-85% idle): PID 60365, code 6ebdeb4b61 at 6fd265f, log
 `pipeline/web_pairs_raw/full_eval_6ebdeb4b61.log`. Done: 5 pairs unanswered by Sefaria, filled by a
 rerun (`full_eval_6ebdeb4b61.fill.log`, errors 0). Every count and all 207 WRONG equal to the
 2026-12-13 run (b6c9bdf087): clean 8077/3424/18/241/142/75, mangled 2871/1756/11/252/65/2295
-(correct/coarser/finer/label noise/WRONG/unresolved). No new WRONG to review. Next: the version commit. Not merged yet: e56e764, 2652134, 00ea57c and
+(correct/coarser/finer/label noise/WRONG/unresolved). No new WRONG to review. Version commit: da55f19. Not merged yet: e56e764, 2652134, 00ea57c and
 the STATE notes after them (no request sent; it goes with the version commit).
 
 Settled (was: found before starting): `pipeline/web_pairs_raw/full_run.sh`, which RELEASING,
