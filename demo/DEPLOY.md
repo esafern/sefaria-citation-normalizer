@@ -1,11 +1,44 @@
 # Deploying the citation-linker demo on girsa.net
 
 For girsa-demo-operator. This is a separate, self-contained web app; it doesn't touch the
-Girsa demo at app.girsa.net or its wrapper. The one change to existing Girsa files is an
-optional footer link on the home page (section 6), which is a visible change and needs the
-reviewer's go.
+Girsa demo at app.girsa.net or its wrapper. The one change to existing Girsa files is a
+footer link on the home page (section 6), already live.
 
-## Changes since the last deployed archive (2f6a5cd6, taken down)
+## Changes since the last deployed archive (0.1.0, most likely 2ccd85ea)
+
+The live demo reports version 0.1.0 (`/cite/api/health`) and serves the page of 2f6a5cd6 to
+2ccd85ea; the archive handed over then was 2ccd85ea. This archive is release 0.3.0.
+
+For the deploy:
+
+1. **Turn the reasons view on:** `CITENORM_DEMO_REASONS=1` in the app's environment (section 7;
+   the reviewer's go, 2026-12-16). An unlinked citation then shows the resolver's own reason.
+2. **A fresh answer cache.** The cache is now `demo.<fingerprint>.sqlite3`, named after the
+   resolver's code (section 3); the old `demo.sqlite3` is no longer read. The new file starts
+   empty: the first lookups after the deploy go to Sefaria (about 1-20 s each). Once
+   `check_demo.py` passes live, delete `demo.sqlite3` from the data folder. Keep `titles.json`.
+3. **The salt:** if `CITENORM_DEMO_SALT` is not set, a random one is made on first start and kept
+   as `salt` in the data folder (it was derived from the folder's path). It only resets the
+   per-minute counts; nothing to do.
+4. **Unchanged:** the URL, the startup file and entry point, `CITENORM_DEMO_DATA`, the limits, the
+   home-page link. No new dependency (standard library only). The archive adds
+   `citenorm/api.py`, `citenorm/hebrew.py` and `citenorm/he_titles.json`.
+
+What visitors see:
+
+- Better answers: on 7,250 web citations not in Sefaria's own form, correct 2,688 -> 2,871 and
+  wrong 94 -> 65, from the code before 0.2.0 to 0.3.0's (`CHANGELOG.md`'s 0.2.0 and 0.3.0 lines).
+- Hebrew-script citations are read by citenorm's own rules (`citenorm/hebrew.py`, new):
+  `ברכות ה ע"א` -> Berakhot 5a.
+- An unlinked citation says why (item 1).
+- `/cite` (no slash) now redirects to `/cite/`; before, the page's images could fail there.
+- An error that is not Sefaria's (a bug, a full disk) says "something went wrong" and writes its
+  traceback to the host's error log; "Sefaria didn't answer" is kept for Sefaria's outages. A POST
+  body that is not a JSON object is a 400 (was a 500); a negative `Content-Length` is a 413.
+
+## Earlier changes
+
+### 2f6a5cd6 (taken down) -> 2ccd85ea
 
 All four of girsa-demo-operator's findings on 2f6a5cd6 are fixed. Each fix has an offline test
 that fails on 2f6a5cd6 and passes on this archive (`test_cache_offline.py`,
@@ -28,8 +61,6 @@ that fails on 2f6a5cd6 and passes on this archive (`test_cache_offline.py`,
 Before this archive goes up, clear `titles.json` (under the data folder's `citenorm/`) and
 `demo.sqlite3` on the host, as planned: the old ones hold the stub and answers cached while
 the index was broken.
-
-## Earlier changes
 
 - **2f6a5cd6 -> d18cb656:** the visitor's address for the per-visitor limits now comes from
   `REMOTE_ADDR` alone. Before, the first `X-Forwarded-For` value was used, which a visitor can
@@ -125,16 +156,19 @@ refuses them). It does name the GitHub repository, whose URL includes the accoun
 **Rollback:** stop or remove the Python app in cPanel; the home page link (if added) comes out
 with its own commit.
 
-## 7. Showing why a citation stayed unlinked (built, off; needs the reviewer's go)
+## 7. Showing why a citation stayed unlinked (built, off by default; on from 0.3.0, the reviewer's go 2026-12-16)
 
 Today an unlinked citation shows one general sentence. With `CITENORM_DEMO_REASONS=1` in the app's
 environment, it shows the resolver's own reason instead, the first ambiguity or refused suggestion,
 e.g. "Sefaria suggested 'I Samuel' for 'Shmuel': rejected, it adds 'I'". The reason is stored with
 the cached answer (a `reasons` table in the same database), so later visitors see it too; answers
-cached before the switch show the general sentence until they're asked again. A visible change:
-turn it on only with the reviewer's go. Off, the page and the API behave exactly as before.
+cached before the switch show the general sentence until they're asked again. A visible change;
+the reviewer gave the go on 2026-12-16. Off, the page and the API behave exactly as before.
 
-## 6. The home-page link (proposed; needs the reviewer's go)
+## 6. The home-page link (live; checked 2026-12-17)
+
+Live on girsa.net's home page, in the footer after the user guide's link, as proposed below.
+Nothing to do for this deploy. The proposal as it was:
 
 The reviewer wants a link that **doesn't distract from the video**. Proposal: one short item
 in the existing footer, after the copyright, in the footer's own muted color and size. No
