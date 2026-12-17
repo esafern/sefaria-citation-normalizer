@@ -5,8 +5,11 @@
 Merged into `main` through **a43c716** and pushed (Board #52, 2026-12-17; checked: main and
 origin/main contain it): release 0.3.0. Tag v0.3.0 and known-good at a43c716 (norm-operator's;
 checked on origin); GitHub release "citenorm 0.3.0". `main` (9efad8b, operator's state only)
-merged in: fast-forward. Waiting (merge request sent, 2026-12-17): 4142646 (STATE), 636f114
-(DEPLOY's note for the 0.3.0 demo deploy; the archive's commit), and this STATE note.
+merged in: fast-forward. Then merged and pushed through **d3e06bb** (Board #54; checked: main
+and origin/main contain it), DEPLOY's note at 636f114 included; `main` (ffebd8b) merged in,
+fast-forward. Waiting: nothing to merge. The demo REQUEST is with the reviewer to paste; keep
+`dist/citenorm-demo-636f114b.tar.gz` until the deploy is confirmed (tag demo-YYYY-MM-DD on
+636f114, norm-operator's).
 This session runs under agents.sh from the main clone (tmux `norm`; presence file in the main
 clone's `.night/pi-sessions/`). Tag `dataset-v2` at a513266.
 Open: the absent trap skips 'Rokeach' (now matches 'Rokeach on Song of Songs'), to review.
