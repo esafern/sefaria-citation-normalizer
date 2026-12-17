@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 (2026-12-17)
+
+On the 7,250 web citations not in Sefaria's own form: correct 2,776 -> 2,871, unlinked 2,370 ->
+2,295, wrong 94 -> 65.
 
 - Resolver: answers are checked against the text's structure on Sefaria (`/api/shape` and the
   index, once per work; Sefaria's text API confirms "no text"). Left unlinked now: a place with no
