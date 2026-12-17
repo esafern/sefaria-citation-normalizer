@@ -21,27 +21,20 @@ yet"; each still waits on their word and what it marks.
 
 ## Mishmeret pin
 
-At 943c99a (57b3009, 2026-12-15), the Norm fix (M65), from b330abc (ec78035). Shim: 943c99a's
-project_shim.py (adds `--sh`). Newly
-refused (role_guard.py): a role's push or role variable behind a shell wrapper, an abbreviated
-or quoted `--role`, board.py send under another role's name, a verdict outside board.py's
-words. Not measured on Norm's commands. At b330abc: an interpreter's in-place edit of a tracked
-file is refused; tracked files are edited with the edit tool.
+At 943c99a (57b3009, 2026-12-15), the Norm fix (M65). Shim: 943c99a's project_shim.py (adds
+`--sh`). Tracked files are edited with the edit tool (an in-place sed is refused). Done for the
+move: `role_guard.py --tools`, `ref_hook.py --install`, `link_skills.py`. `guard.handover` not
+added, on the reviewer's word.
 
-Done for the move: `role_guard.py --tools`, `ref_hook.py --install`, `link_skills.py`.
-
-`guard.handover` (setup's default, the Downloads folder) not added, on the reviewer's word.
-
-Mishmeret's operator, 2026-12-16 (via the reviewer): its origin main b817cd9 (checked); stay
-on 943c99a and move once, when its two guard-hole fixes land (it sends that commit). Until then,
-for every role here: no refused command after check.py's `--`, no script behind env, nohup,
-timeout or an assignment. Relayed to norm-builder (#35).
-
-Mishmeret's operator, 2026-12-17 (via the reviewer), for the next move past 05ffece:
-`"nickname": "Norm"` in the config in the move's own commit, never before. Newly refused then:
-a script behind nohup, env, X=1 or check.py's `--` is read as if bare; a Board number 1-20
-ahead of the Board's last message (cite `#N`, never "Board #N"). setup's `initialPrompt`: its
-builder's #1203, no turn set; nothing needed from Norm.
+Mishmeret's operator (via the reviewer): stay on 943c99a and move once, when its guard-hole
+fixes land (it sends that commit). Until then, for every role here: no refused command after
+check.py's `--`, no script behind env, nohup, timeout or an assignment (#35); never an
+assignment, a newline, then `tmux kill-server` (a known hole: it kills the live server, every
+project's sessions; Mishmeret's #103 fixes it; #55). At the next move past 05ffece:
+`"nickname": "Norm"` in the move's own commit, never before; newly refused then: a script
+behind nohup, env, X=1 or check.py's `--` read as if bare, a Board number 1-20 ahead of the
+Board's last (cite `#N`). setup's `initialPrompt`: Mishmeret's #1203. 2026-12-18: its main
+499cb0d, newest pin 15a2e06 (land.py's `--tests`; Norm runs no land.py).
 
 ## Board
 
