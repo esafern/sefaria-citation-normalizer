@@ -32,7 +32,10 @@ not to start): the full run, `python3 pipeline/web_pairs.py eval --out
 pipeline/web_pairs_raw/web_pairs_full.json` (19,227 pairs; CPU check first), review any new
 WRONG, then the version commit and a merge request. Started 2026-12-17 after the restart (owner's
 go; CPU 75-85% idle): PID 60365, code 6ebdeb4b61 at 6fd265f, log
-`pipeline/web_pairs_raw/full_eval_6ebdeb4b61.log`. Not merged yet: e56e764, 2652134, 00ea57c and
+`pipeline/web_pairs_raw/full_eval_6ebdeb4b61.log`. Done: 5 pairs unanswered by Sefaria, filled by a
+rerun (`full_eval_6ebdeb4b61.fill.log`, errors 0). Every count and all 207 WRONG equal to the
+2026-12-13 run (b6c9bdf087): clean 8077/3424/18/241/142/75, mangled 2871/1756/11/252/65/2295
+(correct/coarser/finer/label noise/WRONG/unresolved). No new WRONG to review. Next: the version commit. Not merged yet: e56e764, 2652134, 00ea57c and
 the STATE notes after them (no request sent; it goes with the version commit).
 
 Settled (was: found before starting): `pipeline/web_pairs_raw/full_run.sh`, which RELEASING,
