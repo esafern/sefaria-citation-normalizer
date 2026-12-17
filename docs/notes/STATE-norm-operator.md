@@ -4,10 +4,8 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 
 ## Main and pushes
 
-- Merged norm-builder's branch through a43c716 (#51, replacing #49; the reviewer's word
-  2026-12-17, `--ff-only` from 6a77221): release 0.3.0 (`__version__`, CHANGELOG, da55f19).
-  Suites at a43c716: rules 236/236, cache 22/22, api PASS, demo PASS. `release_check.py` at
-  a43c716: PASS (code 6ebdeb4b61; benchmark WRONG 0; web sample 6 WRONG, all known, 0 errors).
+- Merged norm-builder's branch through a43c716 (#51; the word 2026-12-17), release 0.3.0.
+  `release_check.py` at a43c716: PASS (code 6ebdeb4b61).
 - Then through d3e06bb (#53; the word 2026-12-18, `--ff-only` from 9efad8b): the demo's
   DEPLOY.md note (636f114, the archive's commit). Suites at d3e06bb: rules 236/236, cache
   22/22, api PASS, demo PASS.
