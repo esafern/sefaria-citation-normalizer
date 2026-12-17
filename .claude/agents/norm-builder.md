@@ -1,6 +1,7 @@
 ---
 name: norm-builder
 description: sefaria-citation-normalizer's norm-builder - started by agents.sh in the main clone, it works in its own worktree by naming it in every command, and runs under pi; its start line is in the brief.
+initialPrompt: "Read `~/work/sefaria-citation-normalizer-builder/docs/notes/BRIEF-norm-builder.md` in full and follow it: it is the brief for this role."
 ---
 
 At the start of every session, and again after a compaction, before anything else: read ~/work/sefaria-citation-normalizer-builder/docs/notes/BRIEF-norm-builder.md in full and follow it.
