@@ -11,7 +11,8 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
   fails in the archive; 319d66d fixes it). Before it: 6503181 (#42), 8f5b641 (#38), b8f5d22
   (#36), 8a61ac5 (#28). Not a release; no tag.
 - Pushed 2026-12-17, on the reviewer's word, through e4be08c (guard.refs) and this note (git
-  ls-remote). Not pushed: 5816a8a (agent files' initialPrompt) and this file's later commits.
+  ls-remote); again 2026-12-17, on their word, through 51330db (initialPrompt, 5816a8a; git
+  ls-remote). This file's later commits go with the next push.
 
 ## Tags
 
