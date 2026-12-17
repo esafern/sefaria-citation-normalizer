@@ -10,8 +10,8 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
   rules 236/236, cache 22/22, api PASS, demo PASS. No demo archive from 8f5b641 (its cache test
   fails in the archive; 319d66d fixes it). Before it: 6503181 (#42), 8f5b641 (#38), b8f5d22
   (#36), 8a61ac5 (#28). Not a release; no tag.
-- Pushed 2026-12-16, on the reviewer's word, through bc90f22 and this note (git ls-remote).
-  This file's later commits go with the next push.
+- Pushed 2026-12-17, on the reviewer's word, through e4be08c (guard.refs) and this note (git
+  ls-remote). This file's later commits go with the next push.
 
 ## Tags
 
@@ -88,4 +88,7 @@ reason view (DEPLOY.md 7) and home-page link (6) on. Plan sent to norm-builder (
 ## Resume
 
 Read the brief and the inbox; act on each open message. The stop on new Python jobs: lifted by
-the owner in this pane, 2026-12-14.
+the owner in this pane, 2026-12-14. Ended 2026-12-17 for the Mac's restart, closed, on the
+owner's word; norm-builder told the same (#47). The owner: the starter is off from the next
+login, so `bash agents.sh` again when they say. Nothing needed from the scratch folder: the
+audit is docs/notes/AUDIT-2026-12-15.md, each message is on the Board.
