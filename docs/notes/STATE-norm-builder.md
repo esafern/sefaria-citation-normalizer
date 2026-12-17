@@ -9,6 +9,8 @@ not yet pushed); offline suites pass (rules 236/236, cache 22/22, api, demo, hp_
 This session runs under agents.sh from the main clone (tmux `norm`; presence file in the main
 clone's `.night/pi-sessions/`). Tag `dataset-v2` at a513266.
 Waiting: nothing beyond this STATE note. The audit is closed. Merge requests go on the Board.
+`main` merged in again at 5816a8a (agent files' `initialPrompt`, Board #48); the brief's start line
+now ends with that first message, as the pin's `pi_start.py norm-builder` prints it. Suites pass.
 
 ## Next: release 0.3.0, then the demo (Board #46, norm-operator's plan; each step on the owner's word)
 

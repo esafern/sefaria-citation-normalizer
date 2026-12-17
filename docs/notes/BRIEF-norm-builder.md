@@ -21,7 +21,10 @@ norm-builder session has ended); stopped with `tmux kill-session -t norm`. For t
 types `cd '<main clone>' && ` plus the pin's `pi_start.py norm-builder` line, run from the main
 clone (paths shortened to `~`):
 
-    pi --no-extensions --name norm-builder --role norm-builder -e ~/work/mishmeret/.pins/943c99a404c0e92346cf34fa669a47cd9e868d25/mishmeret/pi_guard.ts --append-system-prompt ~/work/sefaria-citation-normalizer/.claude/agents/norm-builder.md --skill ~/work/mishmeret/.pins/943c99a404c0e92346cf34fa669a47cd9e868d25/mishmeret/skills/mishmeret-sessions --skill ~/work/mishmeret/.pins/943c99a404c0e92346cf34fa669a47cd9e868d25/mishmeret/skills/mishmeret-push-and-pin --skill ~/work/mishmeret/.pins/943c99a404c0e92346cf34fa669a47cd9e868d25/mishmeret/skills/mishmeret-review --presence ~/work/sefaria-citation-normalizer/.night/pi-sessions
+    pi --no-extensions --name norm-builder --role norm-builder -e ~/work/mishmeret/.pins/943c99a404c0e92346cf34fa669a47cd9e868d25/mishmeret/pi_guard.ts --append-system-prompt ~/work/sefaria-citation-normalizer/.claude/agents/norm-builder.md --skill ~/work/mishmeret/.pins/943c99a404c0e92346cf34fa669a47cd9e868d25/mishmeret/skills/mishmeret-sessions --skill ~/work/mishmeret/.pins/943c99a404c0e92346cf34fa669a47cd9e868d25/mishmeret/skills/mishmeret-push-and-pin --skill ~/work/mishmeret/.pins/943c99a404c0e92346cf34fa669a47cd9e868d25/mishmeret/skills/mishmeret-review --presence ~/work/sefaria-citation-normalizer/.night/pi-sessions 'Read `~/work/sefaria-citation-normalizer-builder/docs/notes/BRIEF-norm-builder.md` in full and follow it: it is the brief for this role.'
+
+The last argument is pi's first message, from the agent file's `initialPrompt` (5816a8a): `agents.sh`
+types no opening prompt, so without it the session sits idle until the owner types.
 
 The agent file and the presence folder are the main clone's: the watch knows this role is running
 only by `~/work/sefaria-citation-normalizer/.night/pi-sessions/norm-builder.json`, which the guard
