@@ -5,7 +5,8 @@
 Merged into `main` through **a43c716** and pushed (Board #52, 2026-12-17; checked: main and
 origin/main contain it): release 0.3.0. Tag v0.3.0 and known-good at a43c716 (norm-operator's;
 checked on origin); GitHub release "citenorm 0.3.0". `main` (9efad8b, operator's state only)
-merged in: fast-forward, the branch equals main. Waiting: nothing.
+merged in: fast-forward. Waiting (merge request sent, 2026-12-17): 4142646 (STATE), 636f114
+(DEPLOY's note for the 0.3.0 demo deploy; the archive's commit), and this STATE note.
 This session runs under agents.sh from the main clone (tmux `norm`; presence file in the main
 clone's `.night/pi-sessions/`). Tag `dataset-v2` at a513266.
 Open: the absent trap skips 'Rokeach' (now matches 'Rokeach on Song of Songs'), to review.
@@ -20,6 +21,15 @@ Open: the absent trap skips 'Rokeach' (now matches 'Rokeach on Song of Songs'), 
    (DEPLOY 7, CITENORM_DEMO_REASONS=1) and the home-page link (DEPLOY 6, in Girsa's site:
    girsa-demo-operator's); DEPLOY's "Changes since the last deployed archive" first, then
    `demo/build.py`; a REQUEST for girsa-demo-operator sent to norm-operator for the owner to paste.
+   Done 2026-12-17: the home-page link was already live (girsa.net's footer, checked). The live demo
+   is 0.1.0 (health), most likely 2ccd85ea (its page matches). DEPLOY's note at 636f114; archive
+   `dist/citenorm-demo-636f114b.tar.gz` (0.3.0's code plus DEPLOY.md): extracted, offline checks
+   pass (cache 17/17, 5 skipped), a local run with CITENORM_DEMO_REASONS=1 and a fresh data folder
+   passes check_demo 7/7, shows a reason for 'Shmuel 23:8', links `ברכות ה ע"א`. Merge request and
+   the draft REQUEST sent to norm-operator on the Board. Then: girsa-demo-operator deploys; on its
+   word norm-operator tags `demo-YYYY-MM-DD`.
+   Seen there: the resolver rejects Sefaria's 'Rokeach on Song of Songs' for 'Rokeach 12' (adds
+   'Song', 'Songs'), so the absent trap's skip links nothing; whether the trap entry stays is open.
 
 Owner: "go go yes" (2026-12-16): the `--out` change (00ea57c), the release, both demo items on.
 `release_check.py` at 00ea57c (code 6ebdeb4b61): PASS on the second run (`private/
