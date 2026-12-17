@@ -15,6 +15,8 @@ release 0.3.0 - 00ea57c (`--out`/`--src` arguments and docs), 6fd265f (brief's s
 da55f19 (`__version__` 0.3.0 and CHANGELOG), the rest STATE notes and two merges of main.
 Suites pass at the head; release_check PASS at 00ea57c, same code fingerprint (6ebdeb4b61) at da55f19.
 Then norm-operator's: tag v0.3.0, gh release, `release_check.py --tag`.
+Request #49 did not fast-forward (main had moved to 6a77221, STATE-norm-operator only; Board #50):
+`main` merged in at 1251df5, suites pass, request sent again with the new head.
 
 ## Next: release 0.3.0, then the demo (Board #46, norm-operator's plan; each step on the owner's word)
 
