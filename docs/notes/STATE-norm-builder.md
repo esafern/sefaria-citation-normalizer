@@ -59,6 +59,14 @@ Interim guard rule (Board #35, 2026-12-16, until Mishmeret's two guard fixes lan
 after check.py's `--` that the guard refuses bare; no script behind env, nohup, timeout or an
 assignment. Read at 11:16 on 12-16; before that this session ran `nohup python3 pipeline/web_pairs.py
 eval` and `timeout N python3 ...` checks (none to get past a refusal). Not since.
+On 2026-12-17 the demo check ran `export CITENORM_DEMO_DATA=... CITENORM_DEMO_REASONS=1 && (python3
+app.py 8765 &)`: not a prefix assignment, but the same class (variables set for a script in one
+command); not to get past a refusal. From now on, set such variables only where the guard sees them
+plainly, or ask.
+Added by #55 (2026-12-18, Mishmeret's operator via the reviewer): never `tmux kill-server`, in any
+form (an assignment, a newline, then `tmux kill-server` passes the guard and kills every project's
+sessions; Mishmeret's #103 fixes it; our pin moves once its guard fixes land). Cite a Board message
+as #N, not "Board #N" (a later pin refuses some written that way).
 
 ## Audit 2026-12-15 (Board #34)
 
