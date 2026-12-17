@@ -30,7 +30,9 @@ answer. The trap notes 'Rokeach' now matches 'Rokeach on Song of Songs' (skipped
 a different work). Next, after the Mac's restart (Board #47, 2026-12-17: no long job before it; the REST API work
 not to start): the full run, `python3 pipeline/web_pairs.py eval --out
 pipeline/web_pairs_raw/web_pairs_full.json` (19,227 pairs; CPU check first), review any new
-WRONG, then the version commit and a merge request. Not merged yet: e56e764, 2652134, 00ea57c and
+WRONG, then the version commit and a merge request. Started 2026-12-17 after the restart (owner's
+go; CPU 75-85% idle): PID 60365, code 6ebdeb4b61 at 6fd265f, log
+`pipeline/web_pairs_raw/full_eval_6ebdeb4b61.log`. Not merged yet: e56e764, 2652134, 00ea57c and
 the STATE notes after them (no request sent; it goes with the version commit).
 
 Settled (was: found before starting): `pipeline/web_pairs_raw/full_run.sh`, which RELEASING,
