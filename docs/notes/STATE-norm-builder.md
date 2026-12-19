@@ -12,6 +12,9 @@ on; tag demo-2026-12-19 on 636f114, norm-operator's). `main` (its state, 3 commi
 Waiting (merge request sent, 2026-12-19): fa94e09, check_demo.py retries an "error" answer once
 and prints its text, with an offline test (fails with the retry removed); DEPLOY section 5 on a
 cold first check, section 3 the host's own passenger_wsgi.py; plus this STATE note.
+#58 sent it back: retry only on "Sefaria didn't answer" (app.py's NO_ANSWER, named in check_demo.py
+too, tied by a test); "something went wrong" fails at once. Done after merging main (4a1ee6c);
+request sent again.
 The cold-start failure (#56: 2 of 7 on a first run on a copy, second run 7/7) is not reproduced:
 cold here the 7 pass (1.4 s and 6.5 s for the two that failed). Most likely Sefaria answering a
 request past the 15 s timeout (each such answer is an uncached "error"); the error text was not
