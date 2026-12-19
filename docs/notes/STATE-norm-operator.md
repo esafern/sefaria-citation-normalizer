@@ -15,7 +15,8 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 ## Tags
 
 v0.1.0 (dce6ee7), v0.2.0 (aa7f552), v0.3.0 (a43c716, 2026-12-17, pushed; GitHub release
-"citenorm 0.3.0", notes from CHANGELOG), known-good (a43c716, by `release_check.py --tag`; GitHub logged a ruleset bypass), dataset-v1 (9b9bde6),
+"citenorm 0.3.0", notes from CHANGELOG), known-good (a43c716, by `release_check.py --tag`; GitHub logged a ruleset bypass),
+demo-2026-12-19 (636f114, local only), dataset-v1 (9b9bde6),
 dataset-v2 (a513266). No `beta-rc*`, `stage` or `prod` tag: the reviewer, 2026-12-09, "nothing
 yet"; each still waits on their word and what it marks.
 
@@ -76,9 +77,11 @@ The reviewer, 2026-12-16: `guard.foreign` kept until Mishmeret reads a local con
   inside it, where the guard can't see it; run here on the reviewer's word ("you can run
   release"). Open: 'Rokeach' now matches 'Rokeach on Song of Songs' (the absent trap skips it;
   likely a different work), for review.
-- The demo: archive `citenorm-demo-636f114b.tar.gz` (norm-builder's dist/, #53); its REQUEST
-  given to the reviewer to paste into girsa-demo-operator's pane, 2026-12-18. When the deploy
-  is confirmed: `demo-YYYY-MM-DD` on 636f114, on the word.
+- The demo: 0.3.0 (636f114) live at girsa.net/cite/ since 2026-12-19 15:58 UTC
+  (girsa-demo-operator's answer: health 0.3.0, check_demo.py live 7/7; rollback 2ccd85ea, kept
+  a week). `demo-2026-12-19` made on 636f114, not pushed: the push waits on the word. Its
+  finding (check_demo.py on an empty data folder failed 2/7 cold, passed on a rerun) and the
+  host's own passenger_wsgi.py: sent to norm-builder (#56).
 - The REST API at api.girsa.net: asked 2026-12-16; no DNS record yet; no deploy steps yet
   (API.md "Deploying (open)"). Who deploys, the owner's. Tags `api-v1`, `prod-YYYY-MM-DD`.
 
