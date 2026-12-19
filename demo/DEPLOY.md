@@ -4,10 +4,20 @@ For girsa-demo-operator. This is a separate, self-contained web app; it doesn't 
 Girsa demo at app.girsa.net or its wrapper. The one change to existing Girsa files is a
 footer link on the home page (section 6), already live.
 
-## Changes since the last deployed archive (0.1.0, most likely 2ccd85ea)
+## Changes since the last deployed archive (636f114b, 0.3.0, live since 2026-12-19)
 
-The live demo reports version 0.1.0 (`/cite/api/health`) and serves the page of 2f6a5cd6 to
-2ccd85ea; the archive handed over then was 2ccd85ea. This archive is release 0.3.0.
+- `check_demo.py` prints an "error" answer's text and asks that citation once more, 10 s later,
+  before failing it (section 5). The app and the package are unchanged: nothing to redeploy for
+  this alone.
+- This file: section 5 on "error" answers during the check; section 3, the host's own
+  `passenger_wsgi.py` stays.
+
+## Earlier changes
+
+### 0.1.0 (most likely 2ccd85ea) -> 636f114b (0.3.0)
+
+Before this deploy the live demo reported version 0.1.0 (`/cite/api/health`) and served the page
+of 2f6a5cd6 to 2ccd85ea; the archive handed over then was 2ccd85ea. 636f114b is release 0.3.0.
 
 For the deploy:
 
@@ -35,8 +45,6 @@ What visitors see:
 - An error that is not Sefaria's (a bug, a full disk) says "something went wrong" and writes its
   traceback to the host's error log; "Sefaria didn't answer" is kept for Sefaria's outages. A POST
   body that is not a JSON object is a 400 (was a 500); a negative `Content-Length` is a 413.
-
-## Earlier changes
 
 ### 2f6a5cd6 (taken down) -> 2ccd85ea
 
@@ -102,7 +110,10 @@ uploaded by the reviewer through cPanel's File Manager, to the home folder.
   `cite`). A subdomain (`cite.girsa.net`) also works but needs the reviewer to add it in
   Spaceship's dashboard. The page uses relative links, so any path works.
 - **App root:** e.g. `~/citenorm_app` (the extracted `citenorm-demo/` folder).
-- **Startup file / entry point:** `passenger_wsgi.py` / `application`.
+- **Startup file / entry point:** `passenger_wsgi.py` / `application`. If the host already has
+  its own `passenger_wsgi.py` (the one the hosting service made, which loads `app.py`'s
+  `application`), keep it and don't install the archive's: girsa.net's host keeps its own. The
+  archive's is for a host that has none.
 - **Environment:**
   - `CITENORM_DEMO_DATA=~/citenorm_demo_data`: keep it outside the app root, so an upgrade
     doesn't wipe the answer cache. Default if unset: `~/citenorm_demo_data`.
@@ -145,9 +156,20 @@ python3 check_demo.py https://girsa.net/cite/                    # live
 known answers (including one that must stay unlinked and the strict setting). It exits 1 on
 any mismatch.
 
-**Run it once right after each deploy:** the first lookup after a fresh install also downloads
-Sefaria's title list (about 3 MB), so it takes about 25 s; the check absorbs that, so no
-visitor waits for it. After that, new citations take about 1-20 s and cached ones are instant.
+**Run it once right after each deploy:** a fresh install has nothing cached, so the check's
+citations go to Sefaria, and the first one that needs it downloads Sefaria's title list (about
+3 MB); the check warms the cache, so no visitor waits for that. New citations take about 1-20 s;
+cached ones are instant.
+
+**An "error" answer during the check:** each of the demo's requests to Sefaria waits at most 15 s
+(the title list, 60 s). One that takes longer, or fails, makes the whole citation an "error"
+("Sefaria didn't answer; please try again shortly"), and nothing is cached, so asking again is
+safe. The check prints the error's text and asks such a citation once more, 10 s later; it fails
+only if the second answer is wrong too. On 2026-12-19 a first run on a copy with an empty data
+folder failed 2 of 7 this way (after 20 s and 38 s; the check did not retry then) and the second
+run passed: most likely Sefaria answering slowly, though the error's text was not printed then.
+If it still fails, run it again a minute later; an error that stays is Sefaria's or the host's
+network (`"something went wrong"` is the app's own: its traceback is in the host's error log).
 
 **What goes public:** the page contains no email addresses or home-folder paths (the build
 refuses them). It does name the GitHub repository, whose URL includes the account name

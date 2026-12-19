@@ -6,6 +6,11 @@
 
 Exit 0 if everything matches, 1 otherwise. Each citation costs Sefaria requests
 the first time (then it's cached on the server), so don't run it in a loop.
+
+An answer with status "error" (Sefaria didn't answer one of the demo's requests within 15 s,
+or something went wrong) is never cached, so it's asked once more after RETRY_WAIT seconds;
+the error's text is printed either way. A first run on a fresh install meets Sefaria cold
+(girsa-demo-operator, 2026-12-19: 2 of 7 failed on a first run, the second run passed).
 """
 import json
 import sys
@@ -31,6 +36,26 @@ def get(base, path, raw=False):
         return (r.status, r.headers.get("Content-Type", ""), body) if raw else json.loads(body)
 
 
+RETRY_WAIT = 10   # seconds before asking a citation again after an "error" answer
+
+
+def check_one(base, q, conv, want_status, want_ref, fetch=None, wait=time.sleep):
+    """Ask the demo for one citation; once more if the answer is an error. (ok, line)."""
+    fetch = fetch or get
+    note = ""
+    t = time.time()
+    path = "api/resolve?" + urllib.parse.urlencode({"q": q, "conventions": conv})
+    r = fetch(base, path)
+    if r.get("status") == "error":
+        note = f"  [first answer after {time.time() - t:.1f}s: error {r.get('error')!r}; asked again]"
+        wait(RETRY_WAIT)
+        t = time.time()
+        r = fetch(base, path)
+    ok = r.get("status") == want_status and r.get("ref") == want_ref
+    got = f"{r.get('status')} {r.get('ref')}" + (f" {r.get('error')!r}" if r.get("error") else "")
+    return ok, f"{'ok  ' if ok else 'FAIL'} {q!r:32} {conv:6} -> {got}  ({time.time() - t:.1f}s){note}"
+
+
 def main():
     base = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8765/"
     if not base.endswith("/"):
@@ -49,10 +74,8 @@ def main():
         if st != 200 or ct != "image/png":
             fails.append(img)
     for q, conv, want_status, want_ref in EXPECT:
-        t = time.time()
-        r = get(base, "api/resolve?" + urllib.parse.urlencode({"q": q, "conventions": conv}))
-        ok = r.get("status") == want_status and r.get("ref") == want_ref
-        print(f"{'ok  ' if ok else 'FAIL'} {q!r:32} {conv:6} -> {r.get('status')} {r.get('ref')}  ({time.time() - t:.1f}s)")
+        ok, line = check_one(base, q, conv, want_status, want_ref)
+        print(line, flush=True)
         if not ok:
             fails.append(q)
     print("PASS" if not fails else f"FAILED: {fails}")

@@ -110,6 +110,29 @@ if "CITENORM_DEMO_SALT" not in os.environ:
             or app.salt(app.DATA, "CITENORM_DEMO_SALT") != app.SALT):
         fails.append("the default salt is guessable, not kept, or readable by others")
 
+# 10. check_demo.py asks a citation once more after an "error" answer (never cached: a cold first
+#     run met a slow Sefaria, girsa-demo-operator 2026-12-19), prints the error, and still fails
+#     when the second answer is an error too
+import check_demo  # noqa: E402
+def answers(*seq):
+    it = iter(seq)
+    return lambda base, path: next(it)
+ERR = {"status": "error", "error": "Sefaria didn't answer; please try again shortly"}
+OK = {"status": "linked", "ref": "Berakhot 5a"}
+waits = []
+ok, line = check_demo.check_one("x/", "Berachos 5a", "common", "linked", "Berakhot 5a",
+                                fetch=answers(ERR, OK), wait=waits.append)
+if not ok or waits != [check_demo.RETRY_WAIT] or "Sefaria didn't answer" not in line:
+    fails.append(f"check_demo: no retry after an error: {ok} {waits} {line}")
+ok, line = check_demo.check_one("x/", "Berachos 5a", "common", "linked", "Berakhot 5a",
+                                fetch=answers(ERR, ERR), wait=lambda s: None)
+if ok or "Sefaria didn't answer" not in line:
+    fails.append(f"check_demo: two errors passed, or no error text: {line}")
+ok, line = check_demo.check_one("x/", "Berachos 5a", "common", "linked", "Berakhot 5a",
+                                fetch=answers(OK), wait=lambda s: fails.append("waited on a good answer"))
+if not ok:
+    fails.append(f"check_demo: a good answer failed: {line}")
+
 # 6. the answer cache is named after the resolver's code, so a deploy with changed rules shows no
 #    answer cached by older code (audit 2026-12-15, finding 2)
 from citenorm import code_fingerprint  # noqa: E402
