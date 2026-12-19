@@ -7,9 +7,15 @@ origin/main contain it): release 0.3.0. Tag v0.3.0 and known-good at a43c716 (no
 checked on origin); GitHub release "citenorm 0.3.0". `main` (9efad8b, operator's state only)
 merged in: fast-forward. Then merged and pushed through **d3e06bb** (Board #54; checked: main
 and origin/main contain it), DEPLOY's note at 636f114 included; `main` (ffebd8b) merged in,
-fast-forward. Waiting: nothing to merge. The demo REQUEST is with the reviewer to paste; keep
-`dist/citenorm-demo-636f114b.tar.gz` until the deploy is confirmed (tag demo-YYYY-MM-DD on
-636f114, norm-operator's).
+fast-forward. The demo 636f114b is live since 2026-12-19 (#56: health 0.3.0, check 7/7, reasons
+on; tag demo-2026-12-19 on 636f114, norm-operator's). `main` (its state, 3 commits) merged in.
+Waiting (merge request sent, 2026-12-19): fa94e09, check_demo.py retries an "error" answer once
+and prints its text, with an offline test (fails with the retry removed); DEPLOY section 5 on a
+cold first check, section 3 the host's own passenger_wsgi.py; plus this STATE note.
+The cold-start failure (#56: 2 of 7 on a first run on a copy, second run 7/7) is not reproduced:
+cold here the 7 pass (1.4 s and 6.5 s for the two that failed). Most likely Sefaria answering a
+request past the 15 s timeout (each such answer is an uncached "error"); the error text was not
+printed then, so not proven.
 This session runs under agents.sh from the main clone (tmux `norm`; presence file in the main
 clone's `.night/pi-sessions/`). Tag `dataset-v2` at a513266.
 Open: the absent trap skips 'Rokeach' (now matches 'Rokeach on Song of Songs'), to review.
