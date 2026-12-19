@@ -6,10 +6,11 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 
 - Merged norm-builder's branch through a43c716 (#51; the word 2026-12-17), release 0.3.0.
   `release_check.py` at a43c716: PASS (code 6ebdeb4b61).
-- Then through d3e06bb (#53; the word 2026-12-18, `--ff-only` from 9efad8b): the demo's
-  DEPLOY.md note (636f114, the archive's commit). Suites at d3e06bb: rules 236/236, cache
-  22/22, api PASS, demo PASS.
-- Pushed 2026-12-19, on the reviewer's word, through 1753261 (git ls-remote). This file's
+- Then e120eeb (#60) and 5334c97 (#61; both replacing #57; the word 2026-12-19, `--ff-only`
+  from 4a1ee6c): check_demo.py retries once only when Sefaria didn't answer (app.py's
+  NO_ANSWER, tied by a test); DEPLOY.md with the confirmed cause. No resolver change; nothing
+  to redeploy. Suites at 5334c97: rules 236/236, cache 22/22, api PASS, demo PASS.
+- Pushed 2026-12-19, on the reviewer's word, through 5334c97 (git ls-remote). This file's
   later commits go with the next push.
 
 ## Tags
@@ -79,9 +80,9 @@ The reviewer, 2026-12-16: `guard.foreign` kept until Mishmeret reads a local con
   likely a different work), for review.
 - The demo: 0.3.0 (636f114) live at girsa.net/cite/ since 2026-12-19 15:58 UTC
   (girsa-demo-operator's answer: health 0.3.0, check_demo.py live 7/7; rollback 2ccd85ea, kept
-  a week). `demo-2026-12-19` on 636f114, pushed. Its finding (check_demo.py cold failed 2/7,
-  passed on a rerun): norm-builder's fix is merge request #57 (a31c995; check_demo.py retries
-  an "error" once), waiting on the word; the reviewer asked for it explained.
+  a week). `demo-2026-12-19` on 636f114, pushed. Its finding (check_demo.py cold failed 2/7):
+  Sefaria not answering, confirmed by girsa-demo-operator (answer sizes, no traceback); fixed
+  through 5334c97 (#61), DEPLOY.md's wording and date with it; #62 superseded by #61.
 - The REST API at api.girsa.net: asked 2026-12-16; no DNS record yet; no deploy steps yet
   (API.md "Deploying (open)"). Who deploys, the owner's. Tags `api-v1`, `prod-YYYY-MM-DD`.
 
