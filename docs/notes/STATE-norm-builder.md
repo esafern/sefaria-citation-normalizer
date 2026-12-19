@@ -1,31 +1,39 @@
 # State: norm-builder
 
+## Start of the next session (written 2026-12-19, at the reviewer's "finish and exit", #64)
+
+1. Read the Board inbox. Then `git -C ~/work/sefaria-citation-normalizer-builder merge main`
+   (main is 2+ commits past 5334c97: norm-operator's state and brief), run the offline suites,
+   commit.
+2. Send a merge request (after the merge of main) for what is not on main: **60bfaf5** (Rokeach
+   out of the absent trap, on the owner's word 2026-12-19: "remove rokeach"; 70 works, 462
+   citations, live 0 linked, none skipped; builder's `_LEFT_OUT_WORKS`; METHOD.md, data/README.md,
+   test_absent_trap.py's docstring), plus STATE notes (fbd323a, 3b6095b, this one) and adb82ec (a
+   merge of main). Offline suites passed at 3b6095b. norm-operator's #64 still lists Rokeach as
+   waiting on the reviewer: it is done; say so in the request.
+3. Open, the owner's to decide: rebuild the absent trap? The JSON was edited, not rebuilt: a
+   rebuild today also changes Igrot Moshe's sampled citations (inputs tracked and unchanged, so
+   most likely Sefaria's title list moved; not traced).
+4. Keep `dist/citenorm-demo-636f114b.tar.gz` (untracked) until the demo's rollback week is over,
+   2026-12-26; then delete it.
+5. Nothing else in hand. Further work: "Priorities now" below (the REST API not to start, #47).
+
 ## Merge status
 
-Merged into `main` through **a43c716** and pushed (Board #52, 2026-12-17; checked: main and
-origin/main contain it): release 0.3.0. Tag v0.3.0 and known-good at a43c716 (norm-operator's;
-checked on origin); GitHub release "citenorm 0.3.0". `main` (9efad8b, operator's state only)
-merged in: fast-forward. Then merged and pushed through **d3e06bb** (Board #54; checked: main
-and origin/main contain it), DEPLOY's note at 636f114 included; `main` (ffebd8b) merged in,
-fast-forward. The demo 636f114b is live since 2026-12-19 (#56: health 0.3.0, check 7/7, reasons
-on; tag demo-2026-12-19 on 636f114, norm-operator's). `main` (its state, 3 commits) merged in.
-Merged and pushed through **5334c97** (#60, #61; checked 2026-12-19: main and origin/main at
-5334c97): check_demo.py retries once only on "Sefaria didn't answer" (app.py's NO_ANSWER, named in
-check_demo.py too, tied by a test), "something went wrong" fails at once; DEPLOY section 5 (the
-cause, below), section 3 (the host's own passenger_wsgi.py). Waiting: only this STATE note.
+Merged and pushed through **5334c97** (#61, #63; checked 2026-12-19: main and origin/main at
+5334c97). Not merged: 60bfaf5 and the STATE notes after 5334c97 (item 2 above).
+Done since 0.2.0, all merged: release 0.3.0 at a43c716 (tag v0.3.0, known-good; GitHub release),
+the demo 636f114b live at girsa.net/cite since 2026-12-19 (health 0.3.0, check 7/7, reasons view
+on; tag demo-2026-12-19 on 636f114; rollback on the host: the 2ccd85ea app, a week),
+check_demo.py's retry only on "Sefaria didn't answer" (app.py's NO_ANSWER, tied by a test), DEPLOY
+section 5 (cold check) and 3 (the host's own passenger_wsgi.py).
 The cold-start failure (#56: 2 of 7 on a first run on a copy, 2026-12-18 01:18 IST; second run
-7/7) was Sefaria not answering (#59: the copy's log has no traceback; the answers' sizes, 106 and
-112 bytes, are "Sefaria didn't answer"'s for those citations, checked here). Not reproduced cold
-here (1.4 s and 6.5 s).
-This session runs under agents.sh from the main clone (tmux `norm`; presence file in the main
+7/7) was Sefaria not answering (#59: no traceback in the copy's log; the answers' sizes, 106 and
+112 bytes, are "Sefaria didn't answer"'s, checked here). Not reproduced cold here.
+The session runs under agents.sh from the main clone (tmux `norm`; presence file in the main
 clone's `.night/pi-sessions/`). Tag `dataset-v2` at a513266.
-Absent trap: Rokeach left out on the owner's word (2026-12-19, 60bfaf5): 70 works, 462
-citations, live 0 linked, none skipped. Only the trap: the most-wanted list keeps it (Sefaria still
-lacks Sefer HaRokeach). The builder names it in `_LEFT_OUT_WORKS`; the JSON was edited, not
-rebuilt: a rebuild today also changes Igrot Moshe's sampled citations (its inputs are tracked and
-unchanged, so most likely Sefaria's title list moved). Open: whether to rebuild the trap.
 
-## Next: the demo from 0.3.0 (Board #46, #52; each step on the owner's word)
+## Done: release 0.3.0 and its demo (#46, #52; history)
 
 1. Done 2026-12-17: release 0.3.0 at a43c716 (requests #49, #51; merged #52). Release (docs/RELEASING.md "A release"): `release_check.py` (network: benchmark, absent trap,
    web sample at HEAD's fingerprint); the full ~15.5k set, reviewing any new WRONG; `__version__`
@@ -43,7 +51,7 @@ unchanged, so most likely Sefaria's title list moved). Open: whether to rebuild 
    the draft REQUEST sent to norm-operator on the Board. Then: girsa-demo-operator deploys; on its
    word norm-operator tags `demo-YYYY-MM-DD`.
    Seen there: the resolver rejects Sefaria's 'Rokeach on Song of Songs' for 'Rokeach 12' (adds
-   'Song', 'Songs'), so the absent trap's skip links nothing; whether the trap entry stays is open.
+   'Song', 'Songs'), so the absent trap's skip links nothing. The entry was removed (60bfaf5).
 
 Owner: "go go yes" (2026-12-16): the `--out` change (00ea57c), the release, both demo items on.
 `release_check.py` at 00ea57c (code 6ebdeb4b61): PASS on the second run (`private/
@@ -63,8 +71,8 @@ Settled (was: found before starting): `pipeline/web_pairs_raw/full_run.sh`, whic
 HANDOFF and export_dataset.py name, does not exist (that folder is gitignored); the documented
 full run (EVALUATION.md) is `WEB_PAIRS_OUT=... python3 pipeline/web_pairs.py eval`, a script
 behind an assignment, which the interim rule below forbids. Proposed: a `--out PATH` argument to
-web_pairs.py verify/eval and the docs changed to it. DEPLOY 6 and 7 still say "needs the
-reviewer's go": the owner's word for turning both on is needed in this pane.
+web_pairs.py verify/eval and the docs changed to it (done, 00ea57c). DEPLOY 6 and 7: on, and
+DEPLOY.md says so (636f114).
 
 Interim guard rule (Board #35, 2026-12-16, until Mishmeret's two guard fixes land): no command
 after check.py's `--` that the guard refuses bare; no script behind env, nohup, timeout or an
