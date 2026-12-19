@@ -10,7 +10,8 @@ the first time (then it's cached on the server), so don't run it in a loop.
 An answer with status "error" is printed with its text. If the text is NO_ANSWER (Sefaria didn't
 answer one of the demo's requests within 15 s; never cached), the citation is asked once more
 after RETRY_WAIT seconds: a first run on a fresh install can meet a slow Sefaria
-(girsa-demo-operator, 2026-12-19: 2 of 7 failed on a first run, the second run passed). Any
+(girsa-demo-operator, 2026-12-18: 2 of 7 failed on a first run, Sefaria not answering, and the
+second run passed). Any
 other error ("something went wrong" is the app's own fault) fails at once, without a retry.
 """
 import json

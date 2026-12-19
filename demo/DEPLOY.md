@@ -168,9 +168,11 @@ cached ones are instant.
 safe. The check prints the error's text and asks such a citation once more, 10 s later; it fails
 only if the second answer is wrong too. Any other error fails at once, with no second try:
 "something went wrong" is the app's own fault (a bug, a full disk, a locked database), and its
-traceback is in the host's error log. On 2026-12-19 a first run on a copy with an empty data
-folder failed 2 of 7 this way (after 20 s and 38 s; the check did not retry then) and the second
-run passed: most likely Sefaria answering slowly, though the error's text was not printed then.
+traceback is in the host's error log. On 2026-12-18 (01:18 IST; reported 12-19) a first run on a
+copy with an empty data folder failed 2 of 7 (after 20 s and 38 s; the check did not retry then)
+and the second run, a minute later, passed. It was Sefaria not answering, not the app: the
+copy's log has no traceback, and the two answers' sizes (106 and 112 bytes) are those of
+"Sefaria didn't answer" for those citations ("something went wrong" would be 79 and 85).
 If "Sefaria didn't answer" still fails it, run it again a minute later; one that stays is
 Sefaria's or the host's network. A "something went wrong" is not retried: read the traceback
 before going live.

@@ -111,7 +111,7 @@ if "CITENORM_DEMO_SALT" not in os.environ:
         fails.append("the default salt is guessable, not kept, or readable by others")
 
 # 10. check_demo.py asks a citation once more only when Sefaria didn't answer (never cached: a cold
-#     first run met a slow Sefaria, girsa-demo-operator 2026-12-19), prints the error, and still
+#     first run met Sefaria not answering, girsa-demo-operator 2026-12-18), prints the error, and still
 #     fails when the second answer is an error too; the app's own fault fails at once
 import check_demo  # noqa: E402
 app._resolve_common = outage
