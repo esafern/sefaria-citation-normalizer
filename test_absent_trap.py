@@ -3,7 +3,8 @@
 must stay unlinked.
 
 data/absent_works_trap.json (built by pipeline/build_absent_trap.py) holds real
-Halachipedia citations of the 71 works on the most-wanted list. A link for any of them is
+Halachipedia citations of 70 of the 71 works on the most-wanted list (Rokeach left out, see
+pipeline/build_absent_trap.py). A link for any of them is
 a mislink by construction, usually a dropped word (`Chazon Ish OC 6:10` -> the Shulchan
 Arukh) or a look-alike title.
 

@@ -89,8 +89,10 @@ and link disagree (a typo'd verse, a commentary named but the verse linked). A f
 resolver issues, tracked. What stays unlinked is mostly genuinely ambiguous, or needs knowledge
 the rules don't have (English titles of works, rare works). Details: [EVALUATION.md](EVALUATION.md).
 
-A further test: 468 real citations of the 71 works that Halachipedia cites and Sefaria doesn't
-have. Any link there is wrong by construction. citenorm links none of them.
+A further test: 462 real citations of 70 of the 71 works that Halachipedia cites and Sefaria
+doesn't have (Rokeach is left out: Sefaria's "Rokeach on Song of Songs", a different work, makes
+the live presence check skip it). Any link there is wrong by construction. citenorm links none
+of them.
 
 ## What else it found
 

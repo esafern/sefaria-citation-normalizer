@@ -94,6 +94,15 @@ _AMBIGUOUS = {
 }
 
 
+# Works left out of the trap whole. Still absent from Sefaria, but the live presence check
+# (pipeline/presence.py) now matches a different work Sefaria has, so test_absent_trap.py
+# would only ever skip them.
+_LEFT_OUT_WORKS = {
+    "Rokeach": "Sefaria has 'Rokeach on Song of Songs', which the presence check matches "
+               "(the owner, 2026-12-19: remove)",
+}
+
+
 def main():
     mw = json.load(open(os.path.join(ROOT, "data", "sefaria_most_wanted.json")))
     pool = set()
@@ -104,6 +113,9 @@ def main():
     works, dropped = [], []
     for w in mw["absent_ranked"]:
         name = _clean_work(w["work"])
+        if name in _LEFT_OUT_WORKS:
+            print(f"  left out the work {name!r}: {_LEFT_OUT_WORKS[name]}")
+            continue
         n = len(name.split())
         hits = []
         for s in pool:
