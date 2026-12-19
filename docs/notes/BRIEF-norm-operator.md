@@ -123,5 +123,6 @@ A session writes only as its own role:
 `docs/notes/STATE-norm-operator.md`, 6,000 bytes at most: merged and pushed through which
 commit, the tags set, the pin, what waits on the reviewer, how to resume. Each by commit, no
 history. Rewritten in place when it changes and at the end of a session, and committed on `main`;
-it goes out with the next push the reviewer allows. A session ends with nothing of this role's
+it goes out with the next push the reviewer allows, never asked as a push of its own (recording
+that push would make one more commit to push; the reviewer, 2026-12-19). A session ends with nothing of this role's
 uncommitted and the line `The session is ready to clear and exit.`
