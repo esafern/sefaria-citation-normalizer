@@ -6,9 +6,10 @@ footer link on the home page (section 6), already live.
 
 ## Changes since the last deployed archive (636f114b, 0.3.0, live since 2026-12-19)
 
-- `check_demo.py` prints an "error" answer's text and asks that citation once more, 10 s later,
-  before failing it (section 5). The app and the package are unchanged: nothing to redeploy for
-  this alone.
+- `check_demo.py` prints an "error" answer's text. When Sefaria didn't answer, it asks that
+  citation once more, 10 s later, before failing it; the app's own "something went wrong" fails
+  at once (section 5). `app.py` only names its "Sefaria didn't answer" text once (`NO_ANSWER`);
+  what visitors see is unchanged, and the resolver too: nothing to redeploy for this alone.
 - This file: section 5 on "error" answers during the check; section 3, the host's own
   `passenger_wsgi.py` stays.
 
@@ -165,11 +166,14 @@ cached ones are instant.
 (the title list, 60 s). One that takes longer, or fails, makes the whole citation an "error"
 ("Sefaria didn't answer; please try again shortly"), and nothing is cached, so asking again is
 safe. The check prints the error's text and asks such a citation once more, 10 s later; it fails
-only if the second answer is wrong too. On 2026-12-19 a first run on a copy with an empty data
+only if the second answer is wrong too. Any other error fails at once, with no second try:
+"something went wrong" is the app's own fault (a bug, a full disk, a locked database), and its
+traceback is in the host's error log. On 2026-12-19 a first run on a copy with an empty data
 folder failed 2 of 7 this way (after 20 s and 38 s; the check did not retry then) and the second
 run passed: most likely Sefaria answering slowly, though the error's text was not printed then.
-If it still fails, run it again a minute later; an error that stays is Sefaria's or the host's
-network (`"something went wrong"` is the app's own: its traceback is in the host's error log).
+If "Sefaria didn't answer" still fails it, run it again a minute later; one that stays is
+Sefaria's or the host's network. A "something went wrong" is not retried: read the traceback
+before going live.
 
 **What goes public:** the page contains no email addresses or home-folder paths (the build
 refuses them). It does name the GitHub repository, whose URL includes the account name

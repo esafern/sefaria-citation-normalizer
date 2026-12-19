@@ -53,6 +53,9 @@ PER_IP_NEW = 20          # uncached citations per visitor per minute (each costs
 PER_IP_ALL = 120         # all citations per visitor per minute
 GLOBAL_NEW = 60          # uncached citations per minute across all visitors
 POLITE = 0.25            # seconds between this app's requests to Sefaria
+# The answer's "error" text when Sefaria didn't answer (never cached; asking again is safe).
+# check_demo.py retries only on this text and names it too; test_demo_offline.py ties the two.
+NO_ANSWER = "Sefaria didn't answer; please try again shortly"
 
 
 def _db():
@@ -124,7 +127,7 @@ def resolve_one(q, conventions, ip):
             url = _resolve_common(q, cache=cache, polite=POLITE)
         except ResolverUnavailable:
             return {"citation": q, "status": "error",
-                    "error": "Sefaria didn't answer; please try again shortly"}, "200 OK"
+                    "error": NO_ANSWER}, "200 OK"
         except Exception:
             # a bug, a full disk, a locked database: not Sefaria's. The traceback goes to the host's
             # error log (it names the code, not the visitor); the visitor is not told to retry.

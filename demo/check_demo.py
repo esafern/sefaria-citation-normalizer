@@ -7,10 +7,11 @@
 Exit 0 if everything matches, 1 otherwise. Each citation costs Sefaria requests
 the first time (then it's cached on the server), so don't run it in a loop.
 
-An answer with status "error" (Sefaria didn't answer one of the demo's requests within 15 s,
-or something went wrong) is never cached, so it's asked once more after RETRY_WAIT seconds;
-the error's text is printed either way. A first run on a fresh install meets Sefaria cold
-(girsa-demo-operator, 2026-12-19: 2 of 7 failed on a first run, the second run passed).
+An answer with status "error" is printed with its text. If the text is NO_ANSWER (Sefaria didn't
+answer one of the demo's requests within 15 s; never cached), the citation is asked once more
+after RETRY_WAIT seconds: a first run on a fresh install can meet a slow Sefaria
+(girsa-demo-operator, 2026-12-19: 2 of 7 failed on a first run, the second run passed). Any
+other error ("something went wrong" is the app's own fault) fails at once, without a retry.
 """
 import json
 import sys
@@ -36,17 +37,20 @@ def get(base, path, raw=False):
         return (r.status, r.headers.get("Content-Type", ""), body) if raw else json.loads(body)
 
 
-RETRY_WAIT = 10   # seconds before asking a citation again after an "error" answer
+RETRY_WAIT = 10   # seconds before asking a citation again after Sefaria didn't answer
+# app.py's NO_ANSWER, named here too: this script runs against a remote demo and imports nothing
+# of it. test_demo_offline.py checks the two are equal.
+NO_ANSWER = "Sefaria didn't answer; please try again shortly"
 
 
 def check_one(base, q, conv, want_status, want_ref, fetch=None, wait=time.sleep):
-    """Ask the demo for one citation; once more if the answer is an error. (ok, line)."""
+    """Ask the demo for one citation; once more if Sefaria didn't answer. (ok, line)."""
     fetch = fetch or get
     note = ""
     t = time.time()
     path = "api/resolve?" + urllib.parse.urlencode({"q": q, "conventions": conv})
     r = fetch(base, path)
-    if r.get("status") == "error":
+    if r.get("status") == "error" and r.get("error") == NO_ANSWER:
         note = f"  [first answer after {time.time() - t:.1f}s: error {r.get('error')!r}; asked again]"
         wait(RETRY_WAIT)
         t = time.time()
