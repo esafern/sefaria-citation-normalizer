@@ -19,7 +19,11 @@ The cold-start failure (#56: 2 of 7 on a first run on a copy, 2026-12-18 01:18 I
 here (1.4 s and 6.5 s).
 This session runs under agents.sh from the main clone (tmux `norm`; presence file in the main
 clone's `.night/pi-sessions/`). Tag `dataset-v2` at a513266.
-Open: the absent trap skips 'Rokeach' (now matches 'Rokeach on Song of Songs'), to review.
+Absent trap: Rokeach left out on the owner's word (2026-12-19, 60bfaf5): 70 works, 462
+citations, live 0 linked, none skipped. Only the trap: the most-wanted list keeps it (Sefaria still
+lacks Sefer HaRokeach). The builder names it in `_LEFT_OUT_WORKS`; the JSON was edited, not
+rebuilt: a rebuild today also changes Igrot Moshe's sampled citations (its inputs are tracked and
+unchanged, so most likely Sefaria's title list moved). Open: whether to rebuild the trap.
 
 ## Next: the demo from 0.3.0 (Board #46, #52; each step on the owner's word)
 
