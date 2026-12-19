@@ -9,12 +9,10 @@ merged in: fast-forward. Then merged and pushed through **d3e06bb** (Board #54; 
 and origin/main contain it), DEPLOY's note at 636f114 included; `main` (ffebd8b) merged in,
 fast-forward. The demo 636f114b is live since 2026-12-19 (#56: health 0.3.0, check 7/7, reasons
 on; tag demo-2026-12-19 on 636f114, norm-operator's). `main` (its state, 3 commits) merged in.
-Waiting (merge request sent, 2026-12-19): fa94e09, check_demo.py retries an "error" answer once
-and prints its text, with an offline test (fails with the retry removed); DEPLOY section 5 on a
-cold first check, section 3 the host's own passenger_wsgi.py; plus this STATE note.
-#58 sent it back: retry only on "Sefaria didn't answer" (app.py's NO_ANSWER, named in check_demo.py
-too, tied by a test); "something went wrong" fails at once. Done after merging main (4a1ee6c);
-request sent again (#60), then again with #59's cause in DEPLOY section 5.
+Merged and pushed through **5334c97** (#60, #61; checked 2026-12-19: main and origin/main at
+5334c97): check_demo.py retries once only on "Sefaria didn't answer" (app.py's NO_ANSWER, named in
+check_demo.py too, tied by a test), "something went wrong" fails at once; DEPLOY section 5 (the
+cause, below), section 3 (the host's own passenger_wsgi.py). Waiting: only this STATE note.
 The cold-start failure (#56: 2 of 7 on a first run on a copy, 2026-12-18 01:18 IST; second run
 7/7) was Sefaria not answering (#59: the copy's log has no traceback; the answers' sizes, 106 and
 112 bytes, are "Sefaria didn't answer"'s for those citations, checked here). Not reproduced cold
