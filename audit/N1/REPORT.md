@@ -118,6 +118,7 @@ None.
   `build_final.py` exit before writing. (confirmed by a run with a stand-in; whether any current trap
   work hits #4186 was not checked: no network. The first release-check run of 2026-12-17 failed on
   one unanswered trap check, which this would explain, but that is not shown.)
+- **Live (addendum):** no current trap work hits it; moved to Nice.
 - **Fix:** Do what `web_pairs._name` does: on `HTTPError` 500 with `citenorm.resolve._sefaria_up()`
   true, answer `{"present": False, "match": None}`; keep `None` for real outages. One offline case.
 - **If we skip it:** One title that crashes Sefaria's name lookup blocks the gate for `known-good`
@@ -235,3 +236,44 @@ Lean: -223 lines possible (`classify_mostwanted.py`, `refine_mostwanted.py`, `ve
   only: they send no User-Agent and write their caches plainly.
 - The data files' contents were not checked, only how code writes and reads them.
 - The role guard refused no command (the Mishmeret pins were checked out as briefed).
+
+## Addendum, 2026-12-20 06:45-06:56 UTC: the network checks
+
+Network access was opened for www.sefaria.org, girsa.net and app.girsa.net, and the four checks
+were run from a detached worktree at 5334c97 with a fresh cache folder. Every Python process ran
+under `audit/N1/harness/sitecustomize.py`, which spaces requests to Sefaria at least 1 s apart
+across processes, stops at 500 in all (the brief's limit), and adds the project's User-Agent where a
+caller sets none (finding N1). The cap reached 500 before the benchmark and the trap could finish,
+so both are partial; requests by endpoint: 253 `/api/name` (of the first 320), the rest `/api/shape`,
+`/api/v2` and the title list.
+
+| Check | Result |
+|---|---|
+| `demo/check_demo.py https://girsa.net/cite/` | **PASS**: health 0.3.0, page 200, both badges, 7/7 citations as expected (all from the demo's cache, 0.2-0.3 s each) |
+| `https://girsa.net/cite` (no slash) | 301 to `https://girsa.net/cite/`: finding 7 holds on the live host |
+| `benchmark.py --strict` | **Partial, 66 of 139** (317 requests, 06:46-06:51): 45 correct, 1 finer, 20 unresolved, **0 WRONG**. Stopped by the cap at `Pirkei Avot 4:5:7`; the 66 answers were kept in the cache (finding 8 holds live). About 4.8 requests per citation, so a full run needs roughly 670. |
+| `presence.check` on all 71 trap works (`p10_live_presence.py`, 71 requests) | 70 still absent, **0 answer present=None**, 1 skipped: `Rokeach` matches `Rokeach on Song of Songs` |
+| `test_absent_trap.py` | **Partial**: 19 citations checked, **0 linked**; then the cap was reached and it exited 2 ("unreachable for 70 checks") |
+| `release_check.py` (cap already reached, so no request to Sefaria went out) | Offline suites all ok, `test_rules_offline.py` **236/236** with Sefaria's real title list; benchmark and trap FAIL (no requests left); **web sample ok**: scored at HEAD's code (6ebdeb4b61), 6 WRONG, all in `docs/known_wrong.json`, 0 request errors, 0 rows unscored; no uncommitted changes; HEAD contains `known-good` (667ca48). Verdict NOT READY, from the two capped checks only. |
+
+What this changes:
+- **S2 becomes Nice.** No trap work hits Sefaria's per-input 500 today (0 of 71 returned
+  present=None), so the gate is not blocked now. The handling is still wrong for the next such
+  title; the fix stays as written.
+- **N4 is confirmed live.** `Rokeach` is skipped with its 6 citations, and the trap still exits 0 for
+  it. Whether `Rokeach on Song of Songs` is the same work needs a person.
+- **S3**: the suite passes 236/236 once the real title list is present; the finding (it downloads that
+  list) stands.
+- **New Nice N8. `release_check.py` shows no reason when the benchmark fails** (`release_check.py:25-28`,
+  `benchmark.py:102`). `run()` keeps the last line of stdout, but the benchmark's
+  `sys.exit("Sefaria unreachable at ...")` writes to stderr, so the gate printed
+  `FAIL benchmark.py --strict` and an empty reason (seen in this run). Fix: fall back to the last line of
+  stderr when stdout's is empty, or print stderr's last line too.
+
+**Counts after the addendum:** the 12-15 items are unchanged (17 findings: 15 FIXED, 2 PARTLY, 0 NOT;
+7 smaller: 6 FIXED, 1 NOT). New findings: Must 0, **Should 2** (S1, S3), **Nice 9** (N1-N8 and the
+former S2).
+
+Still not checked: a full `benchmark.py --strict` (139) and a full `test_absent_trap.py` (468
+citations of 71 works); together they need well over the 500-request limit. Both caches are per code
+version, so a later run with a larger limit asks only what is left.
