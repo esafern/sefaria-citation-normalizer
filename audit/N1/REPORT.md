@@ -277,3 +277,24 @@ former S2).
 Still not checked: a full `benchmark.py --strict` (139) and a full `test_absent_trap.py` (468
 citations of 71 works); together they need well over the 500-request limit. Both caches are per code
 version, so a later run with a larger limit asks only what is left.
+
+## Second addendum, 2026-12-20 06:57-07:15 UTC: the limit raised by 1,000
+
+Same harness and worktree, from the kept caches, with 1,000 more requests to Sefaria (1,500 in all),
+still at least 1 s apart.
+
+| Check | Result |
+|---|---|
+| `benchmark.py --strict` | **Finished: 139/139, exit 0.** Resolved 102/139 (73%): correct 100, coarser 1, finer 1, **WRONG 0**; unresolved 37. 361 requests (06:57-07:03). |
+| `release_check.py` | **NOT READY**, from the absent trap alone: offline suites ok (rules 236/236, cache 22/22, demo, hp_review, API); benchmark ok (from its cache, no requests); web sample ok (6 WRONG, all reviewed, 0 errors, 0 unscored); `test_absent_trap.py` FAIL because the limit was reached partway ("Sefaria unreachable for 55 checks"). |
+| `test_absent_trap.py` (inside release_check) | **Partial: 140 of 468 citations answered, 0 linked**; 20 of 71 works fully checked. It used the remaining 639 requests (07:03-07:15). |
+
+The trap costs about 5 requests per citation plus 71 presence checks a run, so the 328 citations
+left need roughly 1,700 more requests (about half an hour at one a second). Its cache is per code
+version, so a rerun with that many asks only for what is left. Nothing else changed: the counts stand
+at 17 findings 15 FIXED / 2 PARTLY / 0 NOT, 7 smaller items 6 FIXED / 1 NOT, new findings Must 0,
+Should 2, Nice 9.
+
+**Verdict on the network checks:** every completed check passed (live demo 7/7; benchmark 0 WRONG
+on all 139; web sample at HEAD's code with no new WRONG), and no trap citation checked so far links.
+`release_check.py` cannot say PASS until the trap finishes.
