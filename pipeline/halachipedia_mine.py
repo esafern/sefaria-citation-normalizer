@@ -13,6 +13,7 @@ find-refs concurrency (ML). Everything cached.
 import hashlib, json, os, re, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 import threading
+from jsonio import MISSING, dump_atomic, load_cached   # atomic cache writes (audit 2026-12-20, finding 9)
 
 HERE = os.path.dirname(__file__)
 WIKI = "https://www.halachipedia.com/api.php"
@@ -48,12 +49,11 @@ def list_pages(n):
 
 def footnote_text(title):
     key = os.path.join(CACHE, "pg_" + re.sub(r"\W+", "_", title)[:80] + ".json")
-    if os.path.exists(key):
-        wt = json.load(open(key))
-    else:
+    wt = load_cached(key)
+    if wt is MISSING:
         d = wiki("action=parse&page=" + urllib.parse.quote(title) + "&prop=wikitext")
         wt = d.get("parse", {}).get("wikitext", {}).get("*", "")
-        json.dump(wt, open(key, "w"))
+        dump_atomic(wt, key)
         time.sleep(0.3)
     refs = re.findall(r"<ref[^>]*>(.*?)</ref>", wt, re.S)
     clean = []
@@ -72,8 +72,9 @@ def find_refs(body):
     # so cache keys built from it are unreadable on any later run. mine_wide.py
     # already learned this the hard way; match it.
     key = os.path.join(CACHE, "fr_" + hashlib.md5(body.encode()).hexdigest() + ".json")
-    if os.path.exists(key):
-        return json.load(open(key))
+    cached = load_cached(key)
+    if cached is not MISSING:
+        return cached
     req = urllib.request.Request(SEF + "/api/find-refs",
         data=json.dumps({"text": {"title": "", "body": body}}).encode(),
         headers={"Content-Type": "application/json", **UA})
@@ -87,7 +88,7 @@ def find_refs(body):
                 res = json.loads(res)
             body_r = res.get("body", res) if isinstance(res, dict) else {}
             results = body_r.get("results", []) if isinstance(body_r, dict) else []
-            json.dump(results, open(key, "w"), ensure_ascii=False)
+            dump_atomic(results, key)
             return results
     return []
 
@@ -124,7 +125,7 @@ def main():
     with ThreadPoolExecutor(FR_WORKERS) as ex:
         list(ex.map(mine, pages))
     out = sorted(failed)
-    json.dump(out, open(os.path.join(HERE, "hp_failures.json"), "w"), ensure_ascii=False, indent=0)
+    dump_atomic(out, os.path.join(HERE, "hp_failures.json"), indent=0)
     log(f"\nDONE: {detected[0]} citations detected, {len(out)} distinct unresolved -> hp_failures.json")
 
 

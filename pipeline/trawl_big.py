@@ -7,6 +7,7 @@ import hashlib
 import json, os, re, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 import threading
+from jsonio import MISSING, dump_atomic, load_cached   # atomic cache writes (audit 2026-12-20, finding 9)
 
 BASE = "https://www.sefaria.org"
 CACHE = os.path.join(os.path.dirname(__file__), "mine_cache")
@@ -37,11 +38,12 @@ STOP = {"Chapter", "Source", "Sources", "Verse", "Part", "Section", "Oral", "Tor
 
 def cached_get(url, tag):
     key = os.path.join(CACHE, tag + "_" + re.sub(r"\W+", "_", url)[-80:] + ".json")
-    if os.path.exists(key):
-        return json.load(open(key))
+    cached = load_cached(key)
+    if cached is not MISSING:
+        return cached
     req = urllib.request.Request(url, headers={"User-Agent": "citation-research/0.1"})
     d = json.loads(urllib.request.urlopen(req, timeout=30).read())
-    json.dump(d, open(key, "w"))
+    dump_atomic(d, key)
     time.sleep(0.3)
     return d
 
@@ -67,8 +69,9 @@ def find_refs(body):
     # md5, not the builtin hash(): hash() is randomized per process
     # (PYTHONHASHSEED), so keys built from it are unfindable on any later run.
     key = os.path.join(CACHE, "fr_" + hashlib.md5(body.encode()).hexdigest() + ".json")
-    if os.path.exists(key):
-        return json.load(open(key))
+    cached = load_cached(key)
+    if cached is not MISSING:
+        return cached
     req = urllib.request.Request(BASE + "/api/find-refs",
         data=json.dumps({"text": {"title": "", "body": body}}).encode(),
         headers={"Content-Type": "application/json", "User-Agent": "citation-research/0.1"})
@@ -82,7 +85,7 @@ def find_refs(body):
                 res = json.loads(res)
             body_r = res.get("body", res) if isinstance(res, dict) else {}
             results = body_r.get("results", []) if isinstance(body_r, dict) else []
-            json.dump(results, open(key, "w"), ensure_ascii=False)
+            dump_atomic(results, key)
             return results
     return []
 
@@ -136,8 +139,8 @@ def main():
 
     allf = sorted(failed)
     cands = sorted(c for c in allf if is_candidate(c))
-    json.dump(allf, open(os.path.join(os.path.dirname(__file__), "v3_all_failures.json"), "w"), ensure_ascii=False, indent=0)
-    json.dump(cands, open(os.path.join(os.path.dirname(__file__), "v3_candidates.json"), "w"), ensure_ascii=False, indent=0)
+    dump_atomic(allf, os.path.join(os.path.dirname(__file__), "v3_all_failures.json"), indent=0)
+    dump_atomic(cands, os.path.join(os.path.dirname(__file__), "v3_candidates.json"), indent=0)
     log(f"\nDONE: {len(allf)} distinct EN failures; {len(cands)} plausible candidates for labeling")
 
 

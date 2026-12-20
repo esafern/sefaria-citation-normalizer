@@ -14,6 +14,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 import threading
 from build_mostwanted import work_name
+from jsonio import MISSING, dump_atomic, load_cached   # atomic cache writes (audit 2026-12-20, finding 9)
 
 BASE = "https://www.sefaria.org"
 CACHE = os.path.join(os.path.dirname(__file__), "sheet_cache")
@@ -42,11 +43,12 @@ STOP = {"Chapter", "Source", "Sources", "Verse", "Part", "Section", "Oral", "Tor
 
 def cached_get(url, tag):
     key = os.path.join(CACHE, tag + "_" + re.sub(r"\W+", "_", url)[-80:] + ".json")
-    if os.path.exists(key):
-        return json.load(open(key))
+    cached = load_cached(key)
+    if cached is not MISSING:
+        return cached
     req = urllib.request.Request(url, headers={"User-Agent": "citation-research/0.1"})
     d = json.loads(urllib.request.urlopen(req, timeout=30).read())
-    json.dump(d, open(key, "w"))
+    dump_atomic(d, key)
     time.sleep(0.12)
     return d
 
@@ -72,8 +74,9 @@ def find_refs(body):
     # md5, not the builtin hash(): hash() is randomized per process
     # (PYTHONHASHSEED), so keys built from it are unfindable on any later run.
     key = os.path.join(CACHE, "fr_" + hashlib.md5(body.encode()).hexdigest() + ".json")
-    if os.path.exists(key):
-        return json.load(open(key))
+    cached = load_cached(key)
+    if cached is not MISSING:
+        return cached
     req = urllib.request.Request(BASE + "/api/find-refs",
         data=json.dumps({"text": {"title": "", "body": body}}).encode(),
         headers={"Content-Type": "application/json", "User-Agent": "citation-research/0.1"})
@@ -93,7 +96,7 @@ def find_refs(body):
                 res = json.loads(res)
             body_r = res.get("body", res) if isinstance(res, dict) else {}
             results = body_r.get("results", []) if isinstance(body_r, dict) else []
-            json.dump(results, open(key, "w"), ensure_ascii=False)
+            dump_atomic(results, key)
             return results
     return []
 
@@ -155,7 +158,7 @@ def main():
            "works": [{"work": w, "count": c, "example": surface.get(w, "")}
                      for w, c in freq.most_common()]}
     path = os.path.join(os.path.dirname(__file__), "sheet_work_freq.json")
-    json.dump(out, open(path, "w"), ensure_ascii=False, indent=1)
+    dump_atomic(out, path, indent=1)
     log(f"\nDONE: {len(texts)} sheets, {len(freq)} distinct unresolved works -> {path}")
     log("top 25 unresolved (pre-classification):")
     for w, c in freq.most_common(25):

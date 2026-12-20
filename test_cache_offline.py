@@ -402,6 +402,22 @@ except TypeError:
 assert json.load(open(path, encoding="utf-8")) == {"a": "\u05d0"}
 assert os.listdir(os.environ["CITENORM_CACHE"]) == ["c.json"], os.listdir(os.environ["CITENORM_CACHE"])
 ''',
+    "a broken per-item cache file reads as missing; threads writing one file leave it whole": r'''
+sys.path[:0] = [os.path.join(HERE, "pipeline")]
+import threading
+from jsonio import MISSING, dump_atomic, load_cached
+d = os.environ["CITENORM_CACHE"]
+p = os.path.join(d, "fr_x.json")
+assert load_cached(p) is MISSING
+open(p, "w", encoding="utf-8").write('[{"refs": ["Berakh')
+assert load_cached(p) is MISSING, "a broken file was read"
+dump_atomic([], p)
+assert load_cached(p) == [], "an empty answer is an answer, not missing"
+ts = [threading.Thread(target=dump_atomic, args=([{"n": i, "t": "\u05d0" * 50000}], p)) for i in range(8)]
+[t.start() for t in ts]; [t.join() for t in ts]
+assert load_cached(p)[0]["t"] == "\u05d0" * 50000
+assert os.listdir(d) == ["fr_x.json"], os.listdir(d)
+''',
     "benchmark keeps its answers when Sefaria fails mid-run": r'''
 import benchmark as B
 path = os.path.join(os.environ["CITENORM_CACHE"], "verify.json")
@@ -456,6 +472,7 @@ REQUIRES = {
     "hp_labels import: Sefaria not answering is not 'isn't a reference'": "pipeline",
     "the absent trap fails on an unreviewed match, checks a reviewed one, ends with its summary": "test_absent_trap.py",
     "a pipeline cache write that fails leaves the old file whole": "pipeline",
+    "a broken per-item cache file reads as missing; threads writing one file leave it whole": "pipeline",
     "benchmark keeps its answers when Sefaria fails mid-run": "benchmark.py",
     "the release check refuses an empty, partial or unscored web sample": "release_check.py",
 }

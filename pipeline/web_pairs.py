@@ -442,7 +442,7 @@ def consistent_he(raw, tref):
 
 def verify_he():
     """Hebrew-script anchors (any CC BY-SA source) -> RAW/web_pairs_he.json, verified like verify()."""
-    cache = json.load(open(NAME_CACHE)) if os.path.exists(NAME_CACHE) else {}
+    cache = json.load(open(NAME_CACHE, encoding="utf-8")) if os.path.exists(NAME_CACHE) else {}
     rows = []
     # Hebrew-script anchors from every CC BY-SA source (Hebrew Wikipedia, Wikisource and Wiktionary,
     # but also Mi Yodeya and English Wikipedia); Common Crawl pairs (cc_*) keep their own licenses
@@ -463,13 +463,13 @@ def verify_he():
         out.append(r)
     dump_atomic(cache, NAME_CACHE)
     path = os.path.join(RAW, "web_pairs_he.json")
-    json.dump({"source": "Hebrew Wikipedia anchor-text -> href pairs", "license": "CC BY-SA",
-               "pairs": out}, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    dump_atomic({"source": "Hebrew Wikipedia anchor-text -> href pairs", "license": "CC BY-SA",
+                 "pairs": out}, path, indent=1)
     print(f"hebrew: {len(rows)} raw, {len(out)} kept -> {path}")
 
 
 def verify(per_source):
-    cache = json.load(open(NAME_CACHE)) if os.path.exists(NAME_CACHE) else {}
+    cache = json.load(open(NAME_CACHE, encoding="utf-8")) if os.path.exists(NAME_CACHE) else {}
     rows = []
     first = ["miyodeya_pairs.jsonl", "wikipedia_en_pairs.jsonl", "wikipedia_he_pairs.jsonl"]  # then the rest, alphabetically
     # CC BY-SA sources only: Common Crawl pairs (cc_*) carry each site's own license, so they're
@@ -477,7 +477,7 @@ def verify(per_source):
     files = [f for f in os.listdir(RAW) if f.endswith("_pairs.jsonl") and not f.startswith("cc_")]
     for fn in sorted(files, key=lambda f: (f not in first, first.index(f) if f in first else 0, f)):
         if fn.endswith("_pairs.jsonl"):
-            rows += [json.loads(l) for l in open(os.path.join(RAW, fn))]
+            rows += [json.loads(l) for l in open(os.path.join(RAW, fn), encoding="utf-8")]
     # dedup on (raw, tref); Latin-script anchors only for now (Hebrew is a later tier)
     seen, uniq = set(), []
     for r in rows:
@@ -515,9 +515,10 @@ def verify(per_source):
             kept += 1
         print(f"{src}: {len(rs)} unique pairs, kept {kept} with a live gold ref", flush=True)
     dump_atomic(cache, NAME_CACHE)
-    json.dump({"source": "anchor-text -> href pairs from CC BY-SA sources; see `where` per row",
-               "license": "CC BY-SA (attribution: `where` URL per row)",
-               "pairs": out}, open(OUT, "w"), ensure_ascii=False, indent=1)
+    # atomic and UTF-8: a stop mid-write left a broken data/web_pairs.json (audit 2026-12-20, finding 9)
+    dump_atomic({"source": "anchor-text -> href pairs from CC BY-SA sources; see `where` per row",
+                 "license": "CC BY-SA (attribution: `where` URL per row)",
+                 "pairs": out}, OUT, indent=1)
     m = sum(1 for r in out if not r["clean"])
     print(f"wrote {len(out)} pairs ({m} mangled, {len(out) - m} clean) -> {OUT}")
 

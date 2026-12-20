@@ -16,6 +16,7 @@ import json, os, re, time, urllib.parse, urllib.request
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 import threading
+from jsonio import MISSING, dump_atomic, load_cached   # atomic cache writes (audit 2026-12-20, finding 9)
 
 WS = "https://he.wikisource.org/w/api.php"
 SEF = "https://www.sefaria.org"
@@ -38,10 +39,11 @@ LOC = re.compile(r'\s*(?:סימן|ס"?ק|דף|פרק|עמוד|הלכה|סעיף|
 
 def cached_get(url, tag):
     key = os.path.join(CACHE, tag + "_" + re.sub(r"\W+", "_", url)[-90:] + ".json")
-    if os.path.exists(key):
-        return json.load(open(key))
+    cached = load_cached(key)
+    if cached is not MISSING:
+        return cached
     d = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30).read())
-    json.dump(d, open(key, "w"), ensure_ascii=False)
+    dump_atomic(d, key)
     time.sleep(0.15)
     return d
 
@@ -72,8 +74,9 @@ def find_refs(body):
     # md5, not the builtin hash(): hash() is randomized per process
     # (PYTHONHASHSEED), so keys built from it are unfindable on any later run.
     key = os.path.join(CACHE, "fr_" + hashlib.md5(body.encode()).hexdigest() + ".json")
-    if os.path.exists(key):
-        return json.load(open(key))
+    cached = load_cached(key)
+    if cached is not MISSING:
+        return cached
     req = urllib.request.Request(SEF + "/api/find-refs",
         data=json.dumps({"text": {"title": "", "body": body}}).encode(),
         headers={"Content-Type": "application/json", "User-Agent": UA["User-Agent"]})
@@ -89,7 +92,7 @@ def find_refs(body):
             continue
         if d.get("ready"):
             r = d["result"]["body"]["results"]
-            json.dump(r, open(key, "w"), ensure_ascii=False)
+            dump_atomic(r, key)
             return r
     return []
 
@@ -152,7 +155,7 @@ def main():
                          for w, c in works.most_common(60)],
            "top_surfaces": [{"surface": s, "count": c} for s, c in surf.most_common(40)]}
     path = os.path.join(os.path.dirname(__file__), "wiki_freq.json")
-    json.dump(out, open(path, "w"), ensure_ascii=False, indent=1)
+    dump_atomic(out, path, indent=1)
     rr = stats["resolved"] / max(stats["detected"], 1)
     log(f"\nDONE: {stats['pages']} pages | detected {stats['detected']} | "
         f"resolved {stats['resolved']} ({rr:.0%}) | unresolved {stats['unresolved']}")

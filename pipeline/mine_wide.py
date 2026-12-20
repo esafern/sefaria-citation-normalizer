@@ -16,6 +16,7 @@ Writes to hp_failures_wide.json — does NOT touch the committed hp_failures.jso
 Usage: python3 mine_wide.py [START] [COUNT]   (default START=250 COUNT=250)
 """
 import hashlib, json, os, re, sys, time, urllib.parse, urllib.request
+from jsonio import MISSING, dump_atomic, load_cached   # atomic cache writes (audit 2026-12-20, finding 9)
 
 HERE = os.path.dirname(__file__)
 WIKI = "https://www.halachipedia.com/api.php"
@@ -55,12 +56,11 @@ def list_pages(n):
 
 def footnote_text(title):
     key = os.path.join(CACHE, "pg_" + re.sub(r"\W+", "_", title)[:80] + ".json")
-    if os.path.exists(key):
-        wt = json.load(open(key))
-    else:
+    wt = load_cached(key)
+    if wt is MISSING:
         d = wiki("action=parse&page=" + urllib.parse.quote(title) + "&prop=wikitext")
         wt = d.get("parse", {}).get("wikitext", {}).get("*", "")
-        json.dump(wt, open(key, "w"))
+        dump_atomic(wt, key)
         time.sleep(PAGE_DELAY)
     refs = re.findall(r"<ref[^>]*>(.*?)</ref>", wt, re.S)
     clean = []
@@ -76,8 +76,9 @@ def footnote_text(title):
 
 def find_refs(body):
     key = os.path.join(CACHE, "fr_" + hashlib.md5(body.encode()).hexdigest() + ".json")
-    if os.path.exists(key):
-        return json.load(open(key))
+    cached = load_cached(key)
+    if cached is not MISSING:
+        return cached
     time.sleep(FR_SUBMIT_DELAY)
     req = urllib.request.Request(SEF + "/api/find-refs",
         data=json.dumps({"text": {"title": "", "body": body}}).encode(),
@@ -92,7 +93,7 @@ def find_refs(body):
                 res = json.loads(res)
             body_r = res.get("body", res) if isinstance(res, dict) else {}
             results = body_r.get("results", []) if isinstance(body_r, dict) else []
-            json.dump(results, open(key, "w"), ensure_ascii=False)
+            dump_atomic(results, key)
             return results
     return []
 
@@ -120,10 +121,8 @@ def main():
         done += 1
         if done % 10 == 0:
             log(f"  {done}/{len(pages)} pages | detected {detected} | distinct failures {len(failed)}")
-            json.dump(sorted(failed), open(os.path.join(HERE, "hp_failures_wide.json"), "w"),
-                      ensure_ascii=False, indent=0)
-    json.dump(sorted(failed), open(os.path.join(HERE, "hp_failures_wide.json"), "w"),
-              ensure_ascii=False, indent=0)
+            dump_atomic(sorted(failed), os.path.join(HERE, "hp_failures_wide.json"), indent=0)
+    dump_atomic(sorted(failed), os.path.join(HERE, "hp_failures_wide.json"), indent=0)
     log(f"\nDONE: {detected} citations detected across {len(pages)} pages, "
         f"{len(failed)} distinct unresolved -> hp_failures_wide.json")
 
