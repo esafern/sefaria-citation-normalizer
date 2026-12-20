@@ -58,8 +58,13 @@
 
 Merged and pushed through **ee6d5d0** (#65, #66; checked 2026-12-20: main and origin/main at
 c166a28, which contains ee6d5d0; norm-builder fast-forwarded to c166a28, offline suites pass).
-Not merged (requested 2026-12-20): c166a28..norm-builder, the audit-N1 fixes (item 6 above) and
-STATE notes.
+Then through **d3dddc9** (#68, #69; checked 2026-12-21: main and origin/main at d3dddc9): the
+audit-N1 fixes. norm-operator is running release_check.py --tag at d3dddc9 (the trap, ~2,000
+requests): no heavy Sefaria job here until its note. Next, release 0.4.0 (#69), each step on the
+reviewer's word in this pane: (1) the full set at 43a09ee71e, `python3 pipeline/web_pairs.py eval
+--out pipeline/web_pairs_raw/web_pairs_full.json` (CPU check first), review new WRONG; (2) the
+version commit (__version__ 0.4.0, CHANGELOG's Unreleased as 0.4.0 with its date); (3) a merge
+request. Not merged: STATE notes after d3dddc9.
 Done since 0.2.0, all merged: release 0.3.0 at a43c716 (tag v0.3.0, known-good; GitHub release),
 the demo 636f114b live at girsa.net/cite since 2026-12-19 (health 0.3.0, check 7/7, reasons view
 on; tag demo-2026-12-19 on 636f114; rollback on the host: the 2ccd85ea app, a week),
