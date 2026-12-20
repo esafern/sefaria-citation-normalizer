@@ -6,7 +6,10 @@ completion's title begins with the query words (fuzzy per word, to absorb
 transliteration: Pri Megadim -> 'Pri Megadim on Yoreh De'ah', Ben Ish Chai ->
 'Ben Ish Hai'). Only a PersonTopic/Topic (or an unrelated title) => ABSENT.
 """
-import difflib, json, re, time, urllib.parse, urllib.request
+import difflib, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from citenorm.resolve import USER_AGENT, _sefaria_up  # noqa: E402
 
 REF_TYPES = {"ref", "book"}
 
@@ -45,8 +48,18 @@ def check(work, cache=None, delay=0.25):
         return cache[work]
     r = {"present": False, "match": None}
     try:
-        d = json.loads(urllib.request.urlopen(
-            "https://www.sefaria.org/api/name/" + urllib.parse.quote(work), timeout=15).read())
+        req = urllib.request.Request("https://www.sefaria.org/api/name/" + urllib.parse.quote(work),
+                                     headers={"User-Agent": USER_AGENT})   # audit 2026-12-20, N1
+        try:
+            d = json.loads(urllib.request.urlopen(req, timeout=15).read())
+        except urllib.error.HTTPError as e:
+            # a 500 while Sefaria otherwise answers is about this name (Sefaria issue #4186), as
+            # in resolve._name_json and web_pairs._name: no work by that name, not an outage
+            # (audit 2026-12-20, former S2)
+            if e.code == 500 and _sefaria_up():
+                d = {}
+            else:
+                raise
         if d.get("is_ref") and d.get("url"):
             r = {"present": True, "match": d.get("ref")}
         else:

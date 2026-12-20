@@ -1,6 +1,7 @@
 {
  "note": "Citations of works Sefaria does not have (data/sefaria_most_wanted.json). Each must stay unlinked; test_absent_trap.py checks it live, and first re-checks that the work is still absent. Built by pipeline/build_absent_trap.py.",
  "source": "Citation strings from Halachipedia (short source references only; see data/README.md).",
+ "reviewed_matches": {},
  "works": [
   {
    "work": "Yalkut Yosef",

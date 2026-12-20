@@ -351,11 +351,14 @@ def _name(q, cache, path=NAME_CACHE):
     in `cache`, saved to `path` (each caller's own file) every 50 new answers and before an outage
     stops the run."""
     if q not in cache:
-        url = "https://www.sefaria.org/api/name/" + urllib.parse.quote(q) + "?limit=0"
+        from citenorm.resolve import USER_AGENT
+        # the project's User-Agent, as every citenorm request has (audit 2026-12-20, N1)
+        req = urllib.request.Request("https://www.sefaria.org/api/name/" + urllib.parse.quote(q)
+                                     + "?limit=0", headers={"User-Agent": USER_AGENT})
         err = None
         for attempt in range(4):
             try:
-                d = json.load(urllib.request.urlopen(url, timeout=30))
+                d = json.load(urllib.request.urlopen(req, timeout=30))
                 break
             except urllib.error.HTTPError as e:
                 # a 500 while Sefaria otherwise answers is about this input (Sefaria issue #4186)

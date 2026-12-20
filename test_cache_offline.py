@@ -294,6 +294,69 @@ cache = {}
 r = presence.check("Ben Ish Chai", cache=cache)
 assert r["present"] is None and cache == {}, (r, cache)
 ''',
+    # audit 2026-12-20: former S2 and N1
+    "presence: a 500 on one name while Sefaria answers is absent; down, an outage; our User-Agent": r'''
+sys.path[:0] = [os.path.join(HERE, "pipeline")]
+import io, urllib.error, presence
+presence.time.sleep = lambda s: None
+agents = []
+def err500(req, timeout=15):
+    agents.append(req.get_header("User-agent"))
+    raise urllib.error.HTTPError(req.full_url, 500, "server error", {}, io.BytesIO())
+presence.urllib.request.urlopen = err500
+presence._sefaria_up = lambda: True
+cache = {}
+r = presence.check("Chizkuni Bereshis", cache=cache)
+assert r == {"present": False, "match": None} and "Chizkuni Bereshis" in cache, (r, cache)
+presence._sefaria_up = lambda: False
+r = presence.check("Ben Ish Chai", cache=cache)
+assert r["present"] is None and "Ben Ish Chai" not in cache, (r, cache)
+assert agents and all(a == R.USER_AGENT for a in agents), agents
+''',
+    "web_pairs asks Sefaria with the project's User-Agent": r'''
+sys.path[:0] = [os.path.join(HERE, "pipeline")]
+import io, web_pairs as W
+W.time.sleep = lambda s: None
+agents = []
+def ok(req, timeout=30):
+    agents.append(req.get_header("User-agent"))
+    return io.BytesIO(json.dumps({"is_ref": True, "ref": "Berakhot 2a"}).encode())
+W.urllib.request.urlopen = ok
+assert W._name("Berakhot 2a", {}, os.path.join(os.environ["CITENORM_CACHE"], "n.json")) == "Berakhot 2a"
+assert agents == [R.USER_AGENT], agents
+''',
+    "the absent trap fails on an unreviewed match, checks a reviewed one, ends with its summary": r'''
+import contextlib, io
+sys.path[:0] = [HERE, os.path.join(HERE, "pipeline")]
+import test_absent_trap as T
+d = os.environ["CITENORM_CACHE"]
+trap = {"reviewed_matches": {"Rokeach": {"match": "Rokeach on Song of Songs", "note": "test"}},
+        "works": [{"work": "Yalkut Yosef", "citations": ["Yalkut Yosef 1:1"]},
+                  {"work": "Rokeach", "citations": ["Rokeach 12"]},
+                  {"work": "Chazon Ish", "citations": ["Chazon Ish OC 6:10"]}]}
+p = os.path.join(d, "trap.json")
+json.dump(trap, open(p, "w", encoding="utf-8"))
+matches = {"Rokeach": "Rokeach on Song of Songs", "Chazon Ish": "Chazon Ish on Something"}
+T.presence.check = lambda w, delay=0: ({"present": True, "match": matches[w]} if w in matches
+                                        else {"present": False, "match": None})
+asked = []
+T.resolve = lambda c, cache=None, polite=0: asked.append(c)
+def run():
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        code = T.main(p, R.Cache(os.path.join(d, "c.json")))
+    return code, out.getvalue().strip().splitlines()
+code, lines = run()
+assert code == 3, (code, lines)
+assert asked == ["Yalkut Yosef 1:1", "Rokeach 12"], asked
+assert lines[-1].startswith("absent-works trap: 2 citations of 2 works checked (1 with a reviewed match), "
+                            "0 linked (must be 0), 1 works skipped, not reviewed"), lines[-1]
+matches["Chazon Ish"] = None
+T.presence.check = lambda w, delay=0: ({"present": True, "match": matches[w]} if matches.get(w)
+                                        else {"present": False, "match": None})
+asked.clear()
+assert run()[0] == 0 and len(asked) == 3
+''',
     "a pipeline cache write that fails leaves the old file whole": r'''
 sys.path[:0] = [os.path.join(HERE, "pipeline")]
 from jsonio import dump_atomic
@@ -347,6 +410,9 @@ for p in ("docs/known_wrong.json", "benchmark.py", "data/web_pairs_scored.json")
 REQUIRES = {
     "web_pairs: an outage stops the run, keeps the answers so far, records nothing for it": "pipeline",
     "presence: an outage is not cached as absent": "pipeline",
+    "presence: a 500 on one name while Sefaria answers is absent; down, an outage; our User-Agent": "pipeline",
+    "web_pairs asks Sefaria with the project's User-Agent": "pipeline",
+    "the absent trap fails on an unreviewed match, checks a reviewed one, ends with its summary": "test_absent_trap.py",
     "a pipeline cache write that fails leaves the old file whole": "pipeline",
     "benchmark keeps its answers when Sefaria fails mid-run": "benchmark.py",
     "the release check refuses an empty, partial or unscored web sample": "release_check.py",

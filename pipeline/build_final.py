@@ -6,8 +6,14 @@ cited works, minus a small set of works I verified present under an abbreviation
 or embedded layer that the trie can't reach by prefix. Emits JSON + a readable
 markdown brief for Sefaria, tiered into public-domain (digitize) vs modern
 (license).
+
+A script only: it builds on import (module-level code), so importing it is refused.
 """
 import json, os, re, sys
+
+if __name__ != "__main__":
+    # importing it ran the whole networked build (2026-12-20, found checking an import)
+    raise ImportError("pipeline/build_final.py is a script: run it, don't import it")
 import presence
 from jsonio import dump_atomic
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))

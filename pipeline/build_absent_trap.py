@@ -102,6 +102,13 @@ _LEFT_OUT_WORKS = {
                "(the owner, 2026-12-19: remove)",
 }
 
+# Works the live presence check matches to a title Sefaria has, reviewed by a person as a
+# *different* work: test_absent_trap.py checks their citations anyway. Any other match fails the
+# trap until it is reviewed: listed here (then rebuild), or the work left out above, or the
+# most-wanted list rebuilt (audit 2026-12-20, N4: a skip used to pass quietly).
+# Form: {work: {"match": Sefaria's title, "note": who decided, when, why}}
+_REVIEWED_MATCHES = {}
+
 
 def main():
     mw = json.load(open(os.path.join(ROOT, "data", "sefaria_most_wanted.json")))
@@ -134,6 +141,7 @@ def main():
                 "re-checks that the work is still absent. Built by pipeline/build_absent_trap.py.",
         "source": "Citation strings from Halachipedia (short source references only; "
                   "see data/README.md).",
+        "reviewed_matches": _REVIEWED_MATCHES,
         "works": works,
     }
     with open(OUT, "w", encoding="utf-8") as f:
