@@ -38,14 +38,28 @@
    lines: this file's - fixed -, demo/app.py's docstring, README's "offline, fast"), N6 (outages
    as answers: wikidata_deathdates.py, hp_labels.py), N7 (check_demo.py: 429 traceback, version
    not compared), N8 (release_check.py: no reason when the benchmark fails on stderr).
-   Which to fix: the reviewer's word, not yet given.
-7. Nothing else in hand. Further work: "Priorities now" below (the REST API not to start, #47).
+   Which to fix: the owner, 2026-12-20: "fix them all". Done the same day: S1 and N2 (46d3b23),
+   S3 (db1d038), ex-S2, N1, N4 (3a6b1e4), N8 (9a60b1e), N7 (bf95a17), N5 (92108b8, 9b47280;
+   README's line is true again after S3), N6 (7ee0527), finding 9's rest (72f53d6), N3 (cf15ab9:
+   REQUEST_BUDGET 150; benchmark at 43a09ee71e 0 WRONG, counts as at 5334c97; web sample
+   rescored, all 1,588 answers equal, 789ac14; per citation max 15 benchmark, 56 web sample).
+   Not done, as agreed before: the find-refs helper copies (old 15), HEAD's body (old s2). Not
+   run: test_absent_trap.py at the new code (~2,000 requests; the budget can only unlink).
+   Found along the way and fixed: build_final.py ran its whole networked build on import (an
+   import check of mine started it; killed after 30 s, nothing written; it now refuses import);
+   wikidata_deathdates.py and build_absent_trap.py read UTF-8 files in the locale's encoding.
+   Rule slip: one import check ran behind `timeout` (the #35 interim rule); not to get past a
+   refusal. Not again.
+7. The owner's question on the project's direction (2026-12-20): analysis in
+   private/direction-after-linker-2026-12-20.md (gitignored). Proposals there, none started.
+8. Nothing else in hand. Further work: "Priorities now" below (the REST API not to start, #47).
 
 ## Merge status
 
 Merged and pushed through **ee6d5d0** (#65, #66; checked 2026-12-20: main and origin/main at
 c166a28, which contains ee6d5d0; norm-builder fast-forwarded to c166a28, offline suites pass).
-Not merged: STATE notes after c166a28 only (ride with the next milestone).
+Not merged (requested 2026-12-20): c166a28..norm-builder, the audit-N1 fixes (item 6 above) and
+STATE notes.
 Done since 0.2.0, all merged: release 0.3.0 at a43c716 (tag v0.3.0, known-good; GitHub release),
 the demo 636f114b live at girsa.net/cite since 2026-12-19 (health 0.3.0, check 7/7, reasons view
 on; tag demo-2026-12-19 on 636f114; rollback on the host: the 2ccd85ea app, a week),
