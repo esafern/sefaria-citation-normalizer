@@ -3,6 +3,10 @@
 
   python3 check_demo.py https://girsa.net/cite/       # a deployed copy
   python3 check_demo.py http://127.0.0.1:8765/         # local (python3 demo/app.py)
+  python3 check_demo.py https://girsa.net/cite/ --version 0.3.0   # and health must say 0.3.0
+
+An HTTP error from the demo (a 429 from its limits, a 5xx) is a FAIL line with its code, not a
+traceback; with --version, the health answer's version must equal it (audit 2026-12-20, N7).
 
 Exit 0 if everything matches, 1 otherwise. Each citation costs Sefaria requests
 the first time (then it's cached on the server), so don't run it in a loop.
@@ -17,6 +21,7 @@ other error ("something went wrong" is the app's own fault) fails at once, witho
 import json
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -31,11 +36,18 @@ EXPECT = [   # (citation, conventions, expected status, expected ref or None)
 ]
 
 
-def get(base, path, raw=False):
+def get(base, path, raw=False, opener=None):
+    """(status, content type, body) with raw, else the JSON answer. An HTTP error is returned, not
+    raised: raw, its status; else {"status": "http <code>", "error": ...}, which no check accepts."""
     req = urllib.request.Request(urllib.parse.urljoin(base, path), headers={"User-Agent": "citenorm-demo-check"})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        body = r.read()
-        return (r.status, r.headers.get("Content-Type", ""), body) if raw else json.loads(body)
+    try:
+        with (opener or urllib.request.urlopen)(req, timeout=120) as r:
+            body = r.read()
+            return (r.status, r.headers.get("Content-Type", ""), body) if raw else json.loads(body)
+    except urllib.error.HTTPError as e:
+        if raw:
+            return e.code, e.headers.get("Content-Type", "") if e.headers else "", b""
+        return {"status": f"http {e.code}", "error": f"HTTP {e.code} {e.reason}"}
 
 
 RETRY_WAIT = 10   # seconds before asking a citation again after Sefaria didn't answer
@@ -61,8 +73,17 @@ def check_one(base, q, conv, want_status, want_ref, fetch=None, wait=time.sleep)
     return ok, f"{'ok  ' if ok else 'FAIL'} {q!r:32} {conv:6} -> {got}  ({time.time() - t:.1f}s){note}"
 
 
-def main():
-    base = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8765/"
+def main(argv=None):
+    args = list(sys.argv[1:] if argv is None else argv)
+    version = None
+    if "--version" in args:
+        i = args.index("--version")
+        version = args[i + 1] if i + 1 < len(args) else None
+        if not version:
+            print("--version needs a version, e.g. --version 0.3.0", file=sys.stderr)
+            return 2
+        del args[i:i + 2]
+    base = args[0] if args else "http://127.0.0.1:8765/"
     if not base.endswith("/"):
         base += "/"
     fails = []
@@ -70,6 +91,9 @@ def main():
     print("health:", h)
     if not h.get("ok"):
         fails.append("health")
+    if version is not None and h.get("version") != version:
+        print(f"FAIL version: health says {h.get('version')!r}, expected {version!r}")
+        fails.append("version")
     st, ct, body = get(base, "", raw=True)
     print(f"page: {st} {ct} {len(body)} bytes")
     if st != 200 or b"Citation linker for Sefaria" not in body:

@@ -12,6 +12,9 @@ footer link on the home page (section 6), already live.
   what visitors see is unchanged, and the resolver too: nothing to redeploy for this alone.
 - This file: section 5 on "error" answers during the check; section 3, the host's own
   `passenger_wsgi.py` stays.
+- `check_demo.py`: an HTTP error from the demo (a 429 from its limits, a 5xx) is a FAIL line with
+  its code, not a traceback; `--version X` also fails unless `/api/health` reports version X
+  (section 5). Checking only: nothing to redeploy for this alone.
 
 ## Earlier changes
 
@@ -151,6 +154,7 @@ cd ~/citenorm_app
 CITENORM_DEMO_DATA=/tmp/citenorm_check python3 app.py 8765 &     # local copy
 python3 check_demo.py http://127.0.0.1:8765/
 python3 check_demo.py https://girsa.net/cite/                    # live
+python3 check_demo.py https://girsa.net/cite/ --version 0.3.0    # live, and the deployed version
 ```
 
 `check_demo.py` checks the health endpoint, the page, both badges, and 7 citations with

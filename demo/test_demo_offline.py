@@ -143,6 +143,36 @@ ok, line = check_demo.check_one("x/", "Berachos 5a", "common", "linked", "Berakh
 if ok or waits or "something went wrong" not in line:
     fails.append(f"check_demo: the app's own error was retried or passed: {ok} {waits} {line}")
 
+# 10b. an HTTP error from the demo (a 429) is a FAIL line, not a traceback; --version is compared
+#      with the health answer (audit 2026-12-20, N7)
+import io, contextlib, urllib.error, urllib.parse  # noqa: E401,E402
+def too_many(req, timeout=120):
+    raise urllib.error.HTTPError(req.full_url, 429, "Too Many Requests", {}, None)
+r429 = check_demo.get("http://x/", "api/resolve?q=a", opener=too_many)
+raw429 = check_demo.get("http://x/", "", raw=True, opener=too_many)
+ok, line = check_demo.check_one("x/", "Berachos 5a", "common", "linked", "Berakhot 5a",
+                                fetch=lambda b, p: r429, wait=lambda s: None)
+if ok or "429" not in line or raw429[0] != 429:
+    fails.append(f"check_demo: a 429 passed or lost its code: {r429} {raw429} {line}")
+_real_get = check_demo.get
+def fake_get(base, path, raw=False):
+    if path == "api/health":
+        return {"ok": True, "version": "0.3.0"}
+    if raw:
+        ct = "image/png" if path.startswith("static/") else "text/html"
+        return 200, ct, b"Citation linker for Sefaria"
+    q = urllib.parse.parse_qs(path.split("?", 1)[1])
+    want = {(c, v): (s, ref) for c, v, s, ref in check_demo.EXPECT}[(q["q"][0], q["conventions"][0])]
+    return {"status": want[0], "ref": want[1]}
+check_demo.get = fake_get
+for argv, want in ((["http://x/"], 0), (["http://x/", "--version", "0.3.0"], 0),
+                   (["http://x/", "--version", "0.4.0"], 1), (["http://x/", "--version"], 2)):
+    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+        got = check_demo.main(argv)
+    if got != want:
+        fails.append(f"check_demo.main({argv}): exit {got}, expected {want}")
+check_demo.get = _real_get
+
 # 6. the answer cache is named after the resolver's code, so a deploy with changed rules shows no
 #    answer cached by older code (audit 2026-12-15, finding 2)
 from citenorm import code_fingerprint  # noqa: E402
