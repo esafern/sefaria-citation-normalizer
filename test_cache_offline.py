@@ -403,6 +403,13 @@ assert not RC.web_sample_check(meta, wrong, pairs, set(), "fp")[0], "a new WRONG
 assert RC.web_sample_check(meta, wrong, pairs, {("A 1", "u")}, "fp")[0], "a reviewed WRONG failed"
 for p in ("docs/known_wrong.json", "benchmark.py", "data/web_pairs_scored.json"):
     assert p in RC.CHECKED_PATHS, p
+# a failing check's reason on stderr is shown (audit 2026-12-20, N8)
+ok, tail = RC.run(sys.executable, "-c", "import sys; print('partial'); sys.exit('Sefaria unreachable at X')")
+assert not ok and tail == "partial | Sefaria unreachable at X", tail
+ok, tail = RC.run(sys.executable, "-c", "import sys; sys.exit('Sefaria unreachable at X')")
+assert not ok and tail == "Sefaria unreachable at X", tail
+ok, tail = RC.run(sys.executable, "-c", "import sys; print('fine'); sys.stderr.write('a warning')")
+assert ok and tail == "fine", tail
 ''',
 }
 

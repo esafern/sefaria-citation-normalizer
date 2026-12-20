@@ -23,8 +23,14 @@ from citenorm import code_fingerprint  # noqa: E402
 
 
 def run(*cmd):
+    """(passed, the line to show): stdout's last line, or on a failure stderr's when it has one
+    (benchmark.py exits with its reason on stderr, and the gate printed an empty reason: audit
+    2026-12-20, N8)."""
     r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
     tail = (r.stdout.strip().splitlines() or [""])[-1]
+    err = (r.stderr.strip().splitlines() or [""])[-1]
+    if r.returncode != 0 and err:
+        tail = f"{tail} | {err}" if tail else err
     return r.returncode == 0, tail
 
 
@@ -65,7 +71,7 @@ def main():
                 ["python3", "demo/test_demo_offline.py"], ["python3", "test_hp_review_offline.py"], ["python3", "test_api_offline.py"],
                 ["python3", "benchmark.py", "--strict"], ["python3", "test_absent_trap.py"]):
         ok, tail = run(*cmd)
-        print(f"{'ok  ' if ok else 'FAIL'} {' '.join(cmd[1:]):32} {tail[:100]}")
+        print(f"{'ok  ' if ok else 'FAIL'} {' '.join(cmd[1:]):32} {tail[:200]}")
         ok_all &= ok
 
     meta_path = os.path.join(ROOT, "data", "web_pairs_scored.meta.json")
