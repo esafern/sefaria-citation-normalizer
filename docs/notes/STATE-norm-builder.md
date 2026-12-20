@@ -10,6 +10,7 @@
    test_absent_trap.py's docstring), plus STATE notes (fbd323a, 3b6095b, this one) and adb82ec (a
    merge of main). Offline suites passed at 3b6095b. norm-operator's #64 still lists Rokeach as
    waiting on the reviewer: it is done; say so in the request.
+   Merged and pushed 2026-12-20 (#66).
 3. Open, the owner's to decide: rebuild the absent trap? The JSON was edited, not rebuilt: a
    rebuild today also changes Igrot Moshe's sampled citations (inputs tracked and unchanged, so
    most likely Sefaria's title list moved; not traced).
@@ -19,9 +20,9 @@
 
 ## Merge status
 
-Merged and pushed through **5334c97** (#61, #63; checked 2026-12-19: main and origin/main at
-5334c97). Not merged (requested 2026-12-20): 5334c97..norm-builder - 60bfaf5 (Rokeach out of the
-absent trap), STATE notes (fbd323a, 3b6095b, 628d19e, this one), merges of main (adb82ec, 2710c34).
+Merged and pushed through **ee6d5d0** (#65, #66; checked 2026-12-20: main and origin/main at
+c166a28, which contains ee6d5d0; norm-builder fast-forwarded to c166a28, offline suites pass).
+Not merged: STATE notes after c166a28 only (ride with the next milestone).
 Done since 0.2.0, all merged: release 0.3.0 at a43c716 (tag v0.3.0, known-good; GitHub release),
 the demo 636f114b live at girsa.net/cite since 2026-12-19 (health 0.3.0, check 7/7, reasons view
 on; tag demo-2026-12-19 on 636f114; rollback on the host: the 2ccd85ea app, a week),
