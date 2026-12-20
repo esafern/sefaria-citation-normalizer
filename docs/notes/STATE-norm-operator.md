@@ -9,15 +9,20 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 - Then 5334c97 (#60, #61; the word 2026-12-19): check_demo.py retries once only when Sefaria
   didn't answer (app.py's NO_ANSWER, tied by a test); DEPLOY.md with the confirmed cause.
 - Then ee6d5d0 (#65; the word 2026-12-20): 60bfaf5 leaves Rokeach out of the absent-works
-  trap (70 works, 462 citations); the rest state notes and merges of main. No resolver
-  change. Suites at ee6d5d0: rules 236/236, cache 22/22, api PASS, demo PASS.
-- Pushed 2026-12-20, on the reviewer's word: main through ee6d5d0 and this file's commit.
-  This file rides with the next push, never asked alone (the brief).
+  trap (70 works, 462 citations).
+- Then d3dddc9 (#68; the word 2026-12-21): the fixes for Girsa's audit N1 of 2026-12-20
+  (report on origin branch audit/round-2026-12-20-N1, 66db5c2, not merged), on the reviewer's
+  "fix them all". Resolver change: a request budget, 150 per citation (cf15ab9), code
+  43a09ee71e. Suites at d3dddc9: rules 236/236, cache 29/29, api PASS, demo PASS.
+- Pushed 2026-12-21, on the reviewer's word, through d3dddc9 (git ls-remote). After it, mine
+  only: this file's commits; they ride with the next push, never asked alone (the brief).
 
 ## Tags
 
 v0.1.0 (dce6ee7), v0.2.0 (aa7f552), v0.3.0 (a43c716; GitHub release "citenorm 0.3.0"),
-known-good (a43c716, by `release_check.py --tag`; GitHub logged a ruleset bypass),
+known-good (d3dddc9, 2026-12-21, on the reviewer's word, by `release_check.py --tag`: PASS,
+code 43a09ee71e, benchmark 0 WRONG, trap 462 citations of 70 works 0 linked, web sample 6
+WRONG all reviewed; GitHub logged a ruleset bypass),
 demo-2026-12-19 (636f114), dataset-v1 (9b9bde6), dataset-v2 (a513266); all pushed. No
 `beta-rc*`, `stage` or `prod` tag: each waits on the reviewer's word and what it marks.
 
@@ -39,7 +44,7 @@ Board's last (cite `#N`). 2026-12-18: its main 499cb0d, newest pin 15a2e06.
 
 Sent to it via the reviewer: setup_project.py's agent template writes no `initialPrompt`
 (Mishmeret's #1203; Norm's own fix 5816a8a: without it every agents.sh start sat idle until the
-owner typed); and, 2026-12-19, the state-file push loop (its operator brief has the same gap).
+owner typed). The state-file push loop: the note given again 2026-12-21 (Open, below).
 
 ## Board
 
@@ -70,17 +75,18 @@ The reviewer, 2026-12-16: `guard.foreign` kept until Mishmeret reads a local con
   the host (2ccd85ea) kept a week. The next archive carries 5334c97's check_demo.py.
 - The REST API at api.girsa.net: asked 2026-12-16; no DNS record yet; no deploy steps yet
   (API.md "Deploying (open)"). Who deploys, the owner's. Tags `api-v1`, `prod-YYYY-MM-DD`.
-- Notes to paste to Mishmeret's operator, if not done: the state-file push loop (2026-12-19).
-- Audit N1 (Girsa's round of 2026-12-20, read-only, main at 5334c97): origin branch
-  audit/round-2026-12-20-N1 (66db5c2), audit/N1/REPORT.md; not merged. Must 0, Should 2 (S1,
-  S3), Nice 9. Sent to norm-builder (#67); which to fix, the reviewer's. Its release_check.py
-  at 5334c97: PASS, so `known-good` could move; only by `release_check.py --tag` at HEAD
-  (needs Sefaria, about an hour), on the reviewer's word. Its question (Girsa #490, Rokeach)
-  is settled by 60bfaf5.
+- Release 0.4.0 (the reviewer, 2026-12-21: "0.4"). norm-builder's, on the reviewer's word
+  in its pane (told the steps, #69): the full set at 43a09ee71e, its review, the version
+  commit (`__version__` is outside the code fingerprint), a merge request. Then mine: merge,
+  `release_check.py`, tag v0.4.0, push it, `gh release create`, `release_check.py --tag`.
+- Notes to paste, given 2026-12-21: to Girsa's operator (audit N1 fixed at d3dddc9; its #490
+  settled by 60bfaf5; 7e3917f was unpushed when it audited); to Mishmeret's operator (the
+  state-file push loop). Whether pasted, the reviewer's.
 
 ## Resume
 
-Session 2026-12-20: #65 merged and pushed (ee6d5d0), norm-builder told. Next start:
+Session 2026-12-20/21: #65 and #68 merged and pushed (d3dddc9); known-good at d3dddc9;
+norm-builder told (#66, #69). Next start:
 `bash agents.sh`; since 5816a8a each role's agent file sends its brief's read as the first
 message. Read the brief and the inbox; act on each open message. Nothing needed from the
 scratch folder: each message is on the Board.
