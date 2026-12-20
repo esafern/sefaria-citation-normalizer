@@ -43,6 +43,7 @@ import random
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -345,8 +346,14 @@ def _read_labels():
     return cur
 
 
+class SefariaDidntAnswer(RuntimeError):
+    """No answer from Sefaria (network, timeout, a 5xx): not "isn't a reference" (audit 2026-12-20, N6)."""
+
+
 def _canonical(answer):
-    """A Sefaria reference typed or pasted by the labeler -> Sefaria's form, or None."""
+    """A Sefaria reference typed or pasted by the labeler -> Sefaria's form, or None when Sefaria
+    says it isn't one (a 4xx: /api/v3/texts answers a non-reference with 404 and an error, checked
+    2026-12-20). Raises SefariaDidntAnswer when Sefaria doesn't answer."""
     a = answer.strip()
     if "sefaria.org/" in a:
         a = urllib.parse.unquote(a.split("sefaria.org/", 1)[1]).split("?")[0]
@@ -354,8 +361,12 @@ def _canonical(answer):
     url = "https://www.sefaria.org/api/v3/texts/" + urllib.parse.quote(a)
     try:
         d = json.load(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30))
-    except Exception:
-        return None
+    except urllib.error.HTTPError as e:
+        if 400 <= e.code < 500:
+            return None
+        raise SefariaDidntAnswer(f"HTTP {e.code} for {a!r}") from e
+    except Exception as e:
+        raise SefariaDidntAnswer(f"{e} for {a!r}") from e
     return d.get("ref") if not d.get("error") else None
 
 
@@ -373,7 +384,11 @@ def do_import(path):
         if kind in KINDS:
             ref = None
         else:
-            ref = _canonical(a)
+            try:
+                ref = _canonical(a)
+            except SefariaDidntAnswer as e:
+                print(f"Sefaria didn't answer ({e}); nothing imported: rerun later")
+                return 2
             if not ref:
                 errors.append(f"line {n}: {a!r} isn't a Sefaria reference (or one of {', '.join(KINDS)})")
                 continue

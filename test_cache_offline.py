@@ -313,6 +313,39 @@ r = presence.check("Ben Ish Chai", cache=cache)
 assert r["present"] is None and "Ben Ish Chai" not in cache, (r, cache)
 assert agents and all(a == R.USER_AGENT for a in agents), agents
 ''',
+    # audit 2026-12-20, N6
+    "wikidata_deathdates: a failed lookup stops the run and writes no findings": r'''
+sys.path[:0] = [os.path.join(HERE, "pipeline")]
+import wikidata_deathdates as W
+W.lookup = lambda name: {"error": "HTTP Error 429: Too Many Requests"}
+def no_write(*a, **k):
+    raise AssertionError("findings written during an outage")
+W.dump_atomic = no_write
+try:
+    W.main()
+    raise AssertionError("an outage passed")
+except SystemExit as e:
+    assert "unanswered" in str(e.code), e.code
+''',
+    "hp_labels import: Sefaria not answering is not 'isn't a reference'": r'''
+sys.path[:0] = [os.path.join(HERE, "pipeline")]
+import csv, io, urllib.error, hp_labels as H
+d = os.environ["CITENORM_CACHE"]
+H.LABELS = os.path.join(d, "labels.jsonl")
+sheet = os.path.join(d, "sheet.csv")
+with open(sheet, "w", encoding="utf-8-sig", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=H.COLUMNS); w.writeheader()
+    w.writerow({"page": "https://halachipedia.com/index.php?title=P", "footnote": "", "citation": "c",
+                "answer": "Berakhot 2a", "note": "", "key": "k"})
+def down(req, timeout=30):
+    raise urllib.error.URLError("network down")
+H.urllib.request.urlopen = down
+assert H.do_import(sheet) == 2 and not os.path.exists(H.LABELS)
+def not_found(req, timeout=30):
+    raise urllib.error.HTTPError(req.full_url, 404, "Not Found", {}, io.BytesIO(b"{}"))
+H.urllib.request.urlopen = not_found
+assert H.do_import(sheet) == 1 and not os.path.exists(H.LABELS)
+''',
     "web_pairs asks Sefaria with the project's User-Agent": r'''
 sys.path[:0] = [os.path.join(HERE, "pipeline")]
 import io, web_pairs as W
@@ -419,6 +452,8 @@ REQUIRES = {
     "presence: an outage is not cached as absent": "pipeline",
     "presence: a 500 on one name while Sefaria answers is absent; down, an outage; our User-Agent": "pipeline",
     "web_pairs asks Sefaria with the project's User-Agent": "pipeline",
+    "wikidata_deathdates: a failed lookup stops the run and writes no findings": "pipeline",
+    "hp_labels import: Sefaria not answering is not 'isn't a reference'": "pipeline",
     "the absent trap fails on an unreviewed match, checks a reviewed one, ends with its summary": "test_absent_trap.py",
     "a pipeline cache write that fails leaves the old file whole": "pipeline",
     "benchmark keeps its answers when Sefaria fails mid-run": "benchmark.py",

@@ -111,10 +111,10 @@ _REVIEWED_MATCHES = {}
 
 
 def main():
-    mw = json.load(open(os.path.join(ROOT, "data", "sefaria_most_wanted.json")))
+    mw = json.load(open(os.path.join(ROOT, "data", "sefaria_most_wanted.json"), encoding="utf-8"))
     pool = set()
     for fn in sorted(glob.glob(os.path.join(HERE, "hp_failures*.json"))):
-        pool |= {s.strip() for s in json.load(open(fn)) if isinstance(s, str)}
+        pool |= {s.strip() for s in json.load(open(fn, encoding="utf-8")) if isinstance(s, str)}
     pool = sorted(pool)
     titles = _title_heads()
     works, dropped = [], []

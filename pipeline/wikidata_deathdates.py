@@ -38,7 +38,7 @@ CURRENT_YEAR = date.today().year
 PD_THRESHOLD = CURRENT_YEAR - 70  # author must have died on/before this year to be PD
 
 cache_path = os.path.join(HERE, "wikidata_deathdate_cache.json")
-cache = json.load(open(cache_path)) if os.path.exists(cache_path) else {}
+cache = json.load(open(cache_path, encoding="utf-8")) if os.path.exists(cache_path) else {}
 
 RABBI_KEYWORDS = re.compile(
     r"rabbi|posek|halakh|talmudist|rosh yeshiva|yeshiva|hasidic|haredi|"
@@ -247,9 +247,10 @@ def lookup(name):
 # --- main -----------------------------------------------------------------
 
 def main():
-    mw = json.load(open(os.path.join(HERE, "..", "data", "sefaria_most_wanted.json")))
+    mw = json.load(open(os.path.join(HERE, "..", "data", "sefaria_most_wanted.json"), encoding="utf-8"))
     findings = {"tier_flips": [], "year_mismatches": [], "no_name_recorded": [],
                 "no_wikidata_match": [], "low_confidence": [], "confirmed": []}
+    unanswered = []   # Wikidata failed (rate limit, timeout): not "no match" (audit 2026-12-20, N6)
 
     for entry in mw["absent_ranked"]:
         work, tier, author_raw = entry["work"], entry["tier"], entry["author"]
@@ -261,7 +262,10 @@ def main():
             continue
 
         wd = lookup(name)
-        if not wd or wd.get("error") or not wd.get("qid"):
+        if wd and wd.get("error"):
+            unanswered.append((work, name, wd["error"]))
+            continue
+        if not wd or not wd.get("qid"):
             findings["no_wikidata_match"].append({"work": work, "author": author_raw, "searched": name})
             continue
 
@@ -290,8 +294,15 @@ def main():
         else:
             findings["confirmed"].append(row)
 
+    if unanswered:
+        # an outage is not a finding: write nothing; the answers so far are cached, so a rerun
+        # asks only for these
+        for work, name, err in unanswered:
+            print(f"  Wikidata didn't answer for {name!r} ({work}): {err[:80]}")
+        raise SystemExit(f"{len(unanswered)} lookups unanswered; data/wikidata_deathdate_findings.json "
+                         f"not written; rerun later")
     out_path = os.path.join(HERE, "..", "data", "wikidata_deathdate_findings.json")
-    json.dump(findings, open(out_path, "w"), ensure_ascii=False, indent=1)
+    dump_atomic(findings, out_path, indent=1)
 
     print(f"=== Wikidata author death-date check (PD threshold: died <= {PD_THRESHOLD}, "
           f"i.e. 70+ years before {CURRENT_YEAR}) ===\n")
