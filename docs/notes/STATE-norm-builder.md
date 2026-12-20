@@ -2,10 +2,9 @@
 
 ## Start of the next session (written 2026-12-19, at the reviewer's "finish and exit", #64)
 
-1. Read the Board inbox. Then `git -C ~/work/sefaria-citation-normalizer-builder merge main`
-   (main is 2+ commits past 5334c97: norm-operator's state and brief), run the offline suites,
-   commit.
-2. Send a merge request (after the merge of main) for what is not on main: **60bfaf5** (Rokeach
+1. Done 2026-12-20: inbox empty; main (7e3917f) merged in 2710c34; offline suites pass there
+   (rules 236/236, cache 22/22, API, demo).
+2. Done 2026-12-20: merge request sent to norm-operator on the Board for what is not on main: **60bfaf5** (Rokeach
    out of the absent trap, on the owner's word 2026-12-19: "remove rokeach"; 70 works, 462
    citations, live 0 linked, none skipped; builder's `_LEFT_OUT_WORKS`; METHOD.md, data/README.md,
    test_absent_trap.py's docstring), plus STATE notes (fbd323a, 3b6095b, this one) and adb82ec (a
@@ -21,7 +20,8 @@
 ## Merge status
 
 Merged and pushed through **5334c97** (#61, #63; checked 2026-12-19: main and origin/main at
-5334c97). Not merged: 60bfaf5 and the STATE notes after 5334c97 (item 2 above).
+5334c97). Not merged (requested 2026-12-20): 5334c97..norm-builder - 60bfaf5 (Rokeach out of the
+absent trap), STATE notes (fbd323a, 3b6095b, 628d19e, this one), merges of main (adb82ec, 2710c34).
 Done since 0.2.0, all merged: release 0.3.0 at a43c716 (tag v0.3.0, known-good; GitHub release),
 the demo 636f114b live at girsa.net/cite since 2026-12-19 (health 0.3.0, check 7/7, reasons view
 on; tag demo-2026-12-19 on 636f114; rollback on the host: the 2ccd85ea app, a week),
