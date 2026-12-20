@@ -7,11 +7,12 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 - Merged norm-builder's branch through a43c716 (#51; the word 2026-12-17), release 0.3.0.
   `release_check.py` at a43c716: PASS (code 6ebdeb4b61).
 - Then 5334c97 (#60, #61; the word 2026-12-19): check_demo.py retries once only when Sefaria
-  didn't answer (app.py's NO_ANSWER, tied by a test); DEPLOY.md with the confirmed cause. No
-  resolver change. Suites at 5334c97: rules 236/236, cache 22/22, api PASS, demo PASS.
-- Pushed 2026-12-19, on the reviewer's word, through 5334c97 (git ls-remote). After it, mine
-  only: a6ac87c, 7b5c100 (the brief: this file rides with the next push, never asked alone)
-  and this file's later commits.
+  didn't answer (app.py's NO_ANSWER, tied by a test); DEPLOY.md with the confirmed cause.
+- Then ee6d5d0 (#65; the word 2026-12-20): 60bfaf5 leaves Rokeach out of the absent-works
+  trap (70 works, 462 citations); the rest state notes and merges of main. No resolver
+  change. Suites at ee6d5d0: rules 236/236, cache 22/22, api PASS, demo PASS.
+- Pushed 2026-12-20, on the reviewer's word: main through ee6d5d0 and this file's commit.
+  This file rides with the next push, never asked alone (the brief).
 
 ## Tags
 
@@ -65,8 +66,6 @@ in place on the reviewer's word.
 The reviewer, 2026-12-16: `guard.foreign` kept until Mishmeret reads a local config;
 `guard.handover` stays out.
 
-- 'Rokeach' now matches 'Rokeach on Song of Songs' (the absent trap skips it; likely a
-  different work); shipped in 0.3.0. Review, or hand to norm-builder: the reviewer's call.
 - The demo: 0.3.0 (636f114) live at girsa.net/cite/ since 2026-12-19 15:58 UTC; rollback on
   the host (2ccd85ea) kept a week. The next archive carries 5334c97's check_demo.py.
 - The REST API at api.girsa.net: asked 2026-12-16; no DNS record yet; no deploy steps yet
@@ -75,7 +74,7 @@ The reviewer, 2026-12-16: `guard.foreign` kept until Mishmeret reads a local con
 
 ## Resume
 
-Finished 2026-12-19 on the reviewer's word; norm-builder told the same (#64). Next start:
+Session 2026-12-20: #65 merged and pushed (ee6d5d0), norm-builder told. Next start:
 `bash agents.sh`; since 5816a8a each role's agent file sends its brief's read as the first
 message. Read the brief and the inbox; act on each open message. Nothing needed from the
 scratch folder: each message is on the Board.
