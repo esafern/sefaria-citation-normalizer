@@ -9,9 +9,11 @@
 One citation per request (the page loops), so a request takes seconds, not minutes.
 
 Built for shared hosting where workers are forked and share no memory (LiteSpeed /
-Passenger): the answer cache and the rate limits live in one SQLite file under
-CITENORM_DEMO_DATA (default ~/citenorm_demo_data), which also holds citenorm's
-download cache (Sefaria's title list).
+Passenger): the answer cache and the rate limits live in SQLite under CITENORM_DEMO_DATA
+(default ~/citenorm_demo_data), one file per resolver version (demo.<code fingerprint>.sqlite3,
+so a deploy with changed rules starts a fresh cache; older files are deleted by hand, DEPLOY.md
+section 3). The folder also holds `salt` (made once when CITENORM_DEMO_SALT is unset) and
+citenorm's download cache (Sefaria's title list).
 
 Privacy: no request is logged by this app; the cache keeps citations and their
 answers only (no IP, no time per visitor); rate limiting keeps a salted hash of the
