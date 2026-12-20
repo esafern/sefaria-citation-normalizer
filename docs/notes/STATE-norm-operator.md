@@ -71,6 +71,12 @@ The reviewer, 2026-12-16: `guard.foreign` kept until Mishmeret reads a local con
 - The REST API at api.girsa.net: asked 2026-12-16; no DNS record yet; no deploy steps yet
   (API.md "Deploying (open)"). Who deploys, the owner's. Tags `api-v1`, `prod-YYYY-MM-DD`.
 - Notes to paste to Mishmeret's operator, if not done: the state-file push loop (2026-12-19).
+- Audit N1 (Girsa's round of 2026-12-20, read-only, main at 5334c97): origin branch
+  audit/round-2026-12-20-N1 (66db5c2), audit/N1/REPORT.md; not merged. Must 0, Should 2 (S1,
+  S3), Nice 9. Sent to norm-builder (#67); which to fix, the reviewer's. Its release_check.py
+  at 5334c97: PASS, so `known-good` could move; only by `release_check.py --tag` at HEAD
+  (needs Sefaria, about an hour), on the reviewer's word. Its question (Girsa #490, Rokeach)
+  is settled by 60bfaf5.
 
 ## Resume
 
