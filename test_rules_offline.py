@@ -9,9 +9,35 @@ benchmark (2026-11-23/24). Two kinds:
   CANDIDATES: citenorm.rules.candidates(raw) must (or must not) propose a string.
 
 Run: python3 test_rules_offline.py   (exit 1 on any failure)
+
+No network, and none of the user's caches: the suite runs on a stand-in title list in a temporary
+CITENORM_CACHE, and any request to Sefaria or elsewhere fails the run (audit 2026-12-20, S3: the
+GUESSED cases reached _has_responsa, which downloaded Sefaria's title list when it wasn't cached).
 """
+import atexit
+import json
 import os
+import shutil
 import sys
+import tempfile
+import urllib.request
+
+_CACHE = tempfile.mkdtemp(prefix="citenorm-rules-test-")
+atexit.register(shutil.rmtree, _CACHE, True)
+os.environ["CITENORM_CACHE"] = _CACHE
+# the list must pass resolve._MIN_TITLES; no case depends on a real title (checked: the same results
+# with Sefaria's whole list)
+with open(os.path.join(_CACHE, "titles.json"), "w", encoding="utf-8") as _f:
+    json.dump({"books": [f"Stand-in Work {i}" for i in range(10000)]}, _f)
+
+
+def _no_network(*args, **kwargs):
+    raise RuntimeError(f"test_rules_offline.py made a network request: {args[:1]!r}")
+
+
+urllib.request.urlopen = _no_network
+import citenorm.resolve as _R  # noqa: E402
+_R._get_json = _no_network
 
 from citenorm.resolve import _keeps_all_words, _book_group, _guessed_something, _convention_used, _guard_reason, _guess_reason
 from citenorm.rules import candidates
