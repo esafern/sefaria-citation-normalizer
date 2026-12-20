@@ -1,5 +1,24 @@
 # Changelog
 
+## Unreleased
+
+From the audit of 2026-12-20.
+
+- Resolver: at most 150 requests to Sefaria for one citation (`REQUEST_BUDGET`); past it the
+  citation is left unlinked, and `--explain` says why. The 48-spelling cap bounded spellings, not
+  requests. On the web sample the most any citation used is 56 (median 3), so no answer changes.
+- `demo/check_demo.py`: an HTTP error from the demo (a 429) is a FAIL line, not a traceback;
+  `--version X` fails unless the demo reports version X.
+- `test_rules_offline.py` runs without the network (it downloaded Sefaria's title list when it
+  wasn't cached, so CI asked Sefaria for it).
+- `test_absent_trap.py`: a work Sefaria may now have fails the run (exit 3) until a person reviews
+  the match; the summary counts skipped works. `release_check.py` shows a failing check's reason
+  from stderr.
+- Pipeline: the per-name HTTP 500 of Sefaria's issue #4186 is "absent" in the presence check, not
+  an outage; outages are no longer recorded as answers in `wikidata_deathdates.py` and
+  `hp_labels.py`; the miners' caches are written atomically; two old most-wanted scripts and
+  `verify_cluster.py` deleted.
+
 ## 0.3.0 (2026-12-17)
 
 On the 7,250 web citations not in Sefaria's own form: correct 2,776 -> 2,871, unlinked 2,370 ->

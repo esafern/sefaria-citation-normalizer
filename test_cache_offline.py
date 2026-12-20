@@ -195,6 +195,45 @@ for _ in range(3):
         pass
 assert len(n) == 3, f"{len(n)} requests for 3 lookups while down"
 ''',
+    # audit 2026-12-20, N3
+    "a citation stops at REQUEST_BUDGET requests, unlinked and cached; a check cannot swallow the stop": r'''
+n = [0]
+def api(path, timeout=15):
+    if path == "/api/index/titles":
+        return FAKE
+    n[0] += 1
+    return {"is_ref": False, "completions": [], "completion_objects": []}
+def counted(path, timeout=15):
+    if path != "/api/index/titles":
+        R._spend()
+    return api(path, timeout)
+R._get_json = counted
+R.REQUEST_BUDGET = 5
+steps = R.explain('see Koheles to Shemos (B"M 2 3', polite=0)["steps"]
+assert n[0] == 5, f"{n[0]} requests with a budget of 5"
+assert any(s["step"] == "budget" for s in steps), steps
+c = R.Cache(os.path.join(os.environ["CITENORM_CACHE"], "b.json"))
+n[0] = 0
+assert R.resolve('see Koheles to Shemos (B"M 2 3', cache=c, polite=0) is None and n[0] == 5
+assert 'see Koheles to Shemos (B"M 2 3' in c, "a budget stop is an answer (unlinked), cached"
+# a check that catches Exception around a lookup does not catch the stop
+def swallow(*a, **k):
+    try:
+        R._spend()
+    except Exception:
+        return None
+    return None
+R.REQUEST_BUDGET = 0
+tok = R._SPENT.set([0])
+try:
+    swallow()
+    raise SystemExit("the stop was swallowed")
+except R._OverBudget:
+    pass
+finally:
+    R._SPENT.reset(tok)
+R._spend()          # no budget outside a resolve: never stops
+''',
     "numbered parts: 'Moreh Nevuchim 3:53:2' finds 'Moreh Nevukhim, Part 3', no other book's": r'''
 R._load_titles = lambda: FAKE["books"] + ["Moreh Nevukhim, Part 3", "Nefesh HaChayim, Gate I",
                                           "Noda BiYehudah I", "Sefer Kuzari"]

@@ -57,6 +57,27 @@ class ResolverUnavailable(Exception):
     Raised instead of returning None, so an outage is never cached as "unlinked"."""
 
 
+# Requests to Sefaria for one citation: the 48-candidate cap bounds spellings, not requests, and the
+# fallback passes ask again per candidate (audit 2026-12-20, N3). Every lookup counts, from the memo
+# or the network, so the same code gives the same answer either way. The most a citation of the
+# benchmark or the web sample used: see REQUEST_BUDGET's commit; the budget is far above it.
+REQUEST_BUDGET = 150
+_SPENT = contextvars.ContextVar("citenorm_requests", default=None)
+
+
+class _OverBudget(BaseException):
+    """One citation reached REQUEST_BUDGET. A BaseException, so that no `except Exception` in a
+    check can take it for a failed lookup and let an answer through unchecked."""
+
+
+def _spend():
+    spent = _SPENT.get()
+    if spent is not None:
+        spent[0] += 1
+        if spent[0] > REQUEST_BUDGET:
+            raise _OverBudget()
+
+
 def _write_json_atomic(path, obj, ascii_only=False):
     """Write JSON as UTF-8 to a temporary file, then rename it over `path`, so a failed
     write never leaves a partial file. (On a host whose locale isn't UTF-8, a plain
@@ -122,6 +143,8 @@ def _pause(polite):
 def _get_json(path, timeout=15):
     """GET a Sefaria API path (e.g. "/api/name/Berakhot 2a") as JSON, with our User-Agent."""
     global _API_MEMO_DIRTY, _LAST_FETCH_WAS_NETWORK
+    if path != "/api/index/titles":       # the title list is one download for every citation
+        _spend()
     memo = _api_memo() if not path.startswith("/api/index/") else None
     if memo is not None and path in memo:
         _LAST_FETCH_WAS_NETWORK = False
@@ -1261,6 +1284,7 @@ def _has_text(url, polite=0.2):
     ref = urllib.parse.unquote(url.split("sefaria.org/", 1)[-1]).split("?", 1)[0]
     path = "/api/v3/texts/" + urllib.parse.quote(ref, safe=",_'.:-") + "?return_format=text_only"
     key = path + "#has_text"
+    _spend()
     memo = _api_memo()
     if memo is not None and key in memo:
         _LAST_FETCH_WAS_NETWORK = False
@@ -1391,6 +1415,22 @@ def _resolve_common(citation, cache=None, online=True, polite=0.2):
         return cache.get(citation)
     if not online:
         raise NotCached(citation)
+    token = _SPENT.set([0])
+    try:
+        url = _search(citation, polite)
+    except _OverBudget:
+        _note("budget", f"stopped after {REQUEST_BUDGET} requests to Sefaria for this citation; "
+              f"left unlinked", reason="request budget")
+        url = None
+    finally:
+        _SPENT.reset(token)
+    if cache is not None:
+        cache.set(citation, url)
+    return url
+
+
+def _search(citation, polite):
+    """The spellings, Sefaria's suggestions, the title list, then the checks: the URL or None."""
     url = None
     cands = rules.candidates(citation)
     _note("candidates", f"{len(cands)} spellings to try", candidates=cands)
@@ -1421,6 +1461,4 @@ def _resolve_common(citation, cache=None, online=True, polite=0.2):
     if why:
         _note("rejected", f"{_short(url)}: rejected, {why}", reason=why)
         url = None
-    if cache is not None:
-        cache.set(citation, url)
     return url
