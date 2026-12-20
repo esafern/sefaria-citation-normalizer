@@ -24,7 +24,22 @@
    `.135` -> HTTP 500 (twice each; `.66.2` answers), where `/api/name` says is_ref true: past the
    default node's end in a work with named sibling parts. The owner's to decide whether to use it
    or report the 500.
-6. Nothing else in hand. Further work: "Priorities now" below (the REST API not to start, #47).
+6. Audit round 2026-12-20, N1 (#67, read-only report on origin's branch
+   audit/round-2026-12-20-N1, head 66db5c2, file audit/N1/REPORT.md; of main at 5334c97; not to
+   merge or edit). release_check.py at 5334c97: PASS (trap 0 linked on 462; Rokeach skipped, out
+   since 60bfaf5). The 12-15 audit: 15 FIXED, 2 PARTLY (9: five miners' per-item caches and
+   `web_pairs verify` write plainly; 15: find-refs helper copies kept), smaller items 6/7.
+   New: Should S1 (delete classify_mostwanted.py and refine_mostwanted.py: they overwrite
+   data/sefaria_most_wanted.json in the old format and cache outages; fix HANDOFF's line),
+   S3 (test_rules_offline downloads the title list via `_has_responsa`: give it a stand-in
+   titles.json in a temporary CITENORM_CACHE). Nice: ex-S2 (presence.check takes a per-input 500
+   for an outage), N1 (no User-Agent: presence.py, web_pairs.py), N2 (delete verify_cluster.py),
+   N3 (request budget per citation), N4 (trap: count skips, fail on an unreviewed one), N5 (stale
+   lines: this file's - fixed -, demo/app.py's docstring, README's "offline, fast"), N6 (outages
+   as answers: wikidata_deathdates.py, hp_labels.py), N7 (check_demo.py: 429 traceback, version
+   not compared), N8 (release_check.py: no reason when the benchmark fails on stderr).
+   Which to fix: the reviewer's word, not yet given.
+7. Nothing else in hand. Further work: "Priorities now" below (the REST API not to start, #47).
 
 ## Merge status
 
@@ -112,8 +127,8 @@ audit) - fixed in e08ac69. Then the rest, on the owner's "explain open findings 
 14 (6603f4e; benchmark and web sample rescored at fae0d4abaa, every answer equal to c543fe2987's),
 10 and 17 (3d601df), 15 (e08ac69), 16 (3156cd3). Not done, with reasons in the commits: cli.py's
 `__main__` block kept (`python3 -m citenorm.cli` uses it); web_pairs.gematria kept (not equal to
-hebrew.number); the nine copies of the find-refs helper kept. The audit's 7 smaller items (end of
-the report) are not done. 1 measured: candidate lists unchanged on all 2,030 citations in
+hebrew.number); the nine copies of the find-refs helper kept. The audit's 7 smaller items: all but
+the HEAD body done (d06f3da, below). 1 measured: candidate lists unchanged on all 2,030 citations in
 `data/` and on 44,957 of 44,962 in the wider pipeline sets (the 5 reach the cap; 2 are in the full
 web sample, unresolved before); benchmark --strict 0 WRONG, all 139 answers as before; web sample
 rescored at c543fe2987 (6 mangled WRONG, all known; 1,571 answers equal the previous code's; 5
