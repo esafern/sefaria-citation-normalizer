@@ -393,8 +393,10 @@ A fresh sample eval on current code (`sample_eval.log`) is running.
   14,511 detections → 3,520 distinct works. `hp_failures.json` (8,990 distinct unresolved),
   `hp_resolve.py` (since 2026-12-16 `auto_resolve.py hp`) auto-resolved 200 via rules (a 2% hit rate — the honest cross-genre
   generalization finding).
-- **Most-wanted list** — `pipeline/build_final.py` (+ `presence.py`, `build_mostwanted.py`,
-  `classify_mostwanted.py`) → `data/SEFARIA-MOST-WANTED.md` + `sefaria_most_wanted.json`.
+- **Most-wanted list** — `pipeline/build_final.py` (+ `presence.py`, `build_mostwanted.py`)
+  → `data/SEFARIA-MOST-WANTED.md` + `sefaria_most_wanted.json` (the earlier stages
+  `classify_mostwanted.py` and `refine_mostwanted.py` were deleted 2026-12-20: they wrote the same
+  file in an older format and cached outages as answers; audit 2026-12-20 N1, S1).
   Now built from the **full 640-page Halachipedia corpus** (38,195 detections): **71 absent
   works / 6,771 citations**, tiered public-domain (21) vs modern (50), fully era-classified,
   36 false-absents filtered out. See `CORPUS-COMPARISON.md` for the full-vs-250-page diff.
