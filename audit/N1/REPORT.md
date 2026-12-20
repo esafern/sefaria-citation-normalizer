@@ -298,3 +298,35 @@ Should 2, Nice 9.
 **Verdict on the network checks:** every completed check passed (live demo 7/7; benchmark 0 WRONG
 on all 139; web sample at HEAD's code with no new WRONG), and no trap citation checked so far links.
 `release_check.py` cannot say PASS until the trap finishes.
+
+## Third addendum, 2026-12-20 07:16-07:42 UTC: the absent trap finished
+
+Same harness and worktree, from the kept caches, with up to 2,000 more requests to Sefaria (still at
+least 1 s apart); 1,565 were used (3,065 in all across the three runs).
+
+`release_check.py` at 5334c97 (code 6ebdeb4b61): **PASS, exit 0.**
+
+```
+ok   test_rules_offline.py            236/236 passed
+ok   test_cache_offline.py            22/22 passed
+ok   demo/test_demo_offline.py        demo offline checks: PASS
+ok   test_hp_review_offline.py        PASS
+ok   test_api_offline.py              PASS
+ok   benchmark.py --strict            resolved 102/139 (73%): correct 100, coarser 1, finer 1, WRONG 0; unresolved 37
+ok   test_absent_trap.py                now on Sefaria? 'Rokeach' matches 'Rokeach on Song of Songs': skipped; review, then rebuild (pipel
+ok   web sample (mangled)            6 WRONG, 0 not in docs/known_wrong.json, 0 request errors, 0 rows unscored
+
+PASS: 5334c97a (code 6ebdeb4b61)
+```
+
+- **Absent trap:** 462 of 468 citations checked, **0 linked**. The 6 not checked are `Rokeach`'s,
+  skipped because `presence.check` matches it to `Rokeach on Song of Songs`. This is Nice N4 seen in
+  the gate itself: the gate's line for the trap shows only that skip note, not the
+  "0 linked" summary, and the check passes with a work left out.
+- No uncommitted changes; HEAD contains `known-good` (667ca48), so the tag could move forward to
+  5334c97 by the project's own rule. Moving it is the operator's step; this audit did not.
+
+**Final verdict on the network checks:** all four pass: live demo 7/7, benchmark 0 WRONG on all 139,
+absent trap 0 linked on 462 of 468 (6 skipped as above), and `release_check.py` PASS. Counts are
+unchanged: the 12-15 audit's 17 findings 15 FIXED / 2 PARTLY / 0 NOT, its 7 smaller items 6 FIXED /
+1 NOT; new findings Must 0, Should 2, Nice 9.
