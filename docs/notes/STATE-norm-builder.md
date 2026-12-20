@@ -16,7 +16,15 @@
    most likely Sefaria's title list moved; not traced).
 4. Keep `dist/citenorm-demo-636f114b.tar.gz` (untracked) until the demo's rollback week is over,
    2026-12-26; then delete it.
-5. Nothing else in hand. Further work: "Priorities now" below (the REST API not to start, #47).
+5. Sefaria's Ref API (`/api/ref/<url_ref>`, live; checked 2026-12-20, by hand, a few calls): per
+   ref it gives is_ref, normalized, node_type, depth, address types, section names, start/end
+   indexes, path to root, first_available_section_ref, prev/next section or segment. It could
+   replace the structure checks' `/api/shape` + raw-index calls (per work) with one call per
+   answer; not measured. Seen: `Genesis.80.1` -> is_ref false (200), but `Chayei_Adam.70` and
+   `.135` -> HTTP 500 (twice each; `.66.2` answers), where `/api/name` says is_ref true: past the
+   default node's end in a work with named sibling parts. The owner's to decide whether to use it
+   or report the 500.
+6. Nothing else in hand. Further work: "Priorities now" below (the REST API not to start, #47).
 
 ## Merge status
 
