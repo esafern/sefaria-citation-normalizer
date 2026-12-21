@@ -17,8 +17,9 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 - Then 8245416 (#71; the reviewer's "0.4", 2026-12-21): release 0.4.0, version commit 089f362;
   norm-builder's full set at 43a09ee71e: every answer equal to 0.3.0's. Suites at 8245416:
   rules 236/236, cache 29/29, api PASS, demo PASS.
-- Pushed 2026-12-21, on the reviewer's word, through 8245416 (git ls-remote). After it, mine
-  only: this file's commits; they ride with the next push, never asked alone (the brief).
+- Pushed 2026-12-21, on the reviewer's word, through b91af48 (git ls-remote): 8245416, then
+  9a727ca (the guard fails closed) and this file's commits. Later ones ride with the next
+  push (the brief).
 
 ## Tags
 
@@ -85,8 +86,8 @@ The reviewer, 2026-12-16: `guard.foreign` kept until Mishmeret reads a local con
   note's merge, release_check, the archive, its REQUEST to paste, then tag demo-YYYY-MM-DD.
 - The REST API at api.girsa.net: asked 2026-12-16; no DNS record yet; no deploy steps yet
   (API.md "Deploying (open)"). Who deploys, the owner's. Tags `api-v1`, `prod-YYYY-MM-DD`.
-- A note to paste to Girsa's operator, given 2026-12-21: audit N1 fixed at d3dddc9; its #490
-  settled by 60bfaf5; 7e3917f was unpushed when it audited. Whether pasted, the reviewer's.
+- Girsa's operator told (pasted 2026-12-21): audit N1 fixed at d3dddc9; its #490 settled by
+  60bfaf5. Closing #490 on Girsa's Board, the reviewer's.
 
 ## Resume
 
