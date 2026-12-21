@@ -14,15 +14,19 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
   (report on origin branch audit/round-2026-12-20-N1, 66db5c2, not merged), on the reviewer's
   "fix them all". Resolver change: a request budget, 150 per citation (cf15ab9), code
   43a09ee71e. Suites at d3dddc9: rules 236/236, cache 29/29, api PASS, demo PASS.
-- Pushed 2026-12-21, on the reviewer's word, through d3dddc9 (git ls-remote). After it, mine
+- Then 8245416 (#71; the reviewer's "0.4", 2026-12-21): release 0.4.0, version commit 089f362;
+  norm-builder's full set at 43a09ee71e: every answer equal to 0.3.0's. Suites at 8245416:
+  rules 236/236, cache 29/29, api PASS, demo PASS.
+- Pushed 2026-12-21, on the reviewer's word, through 8245416 (git ls-remote). After it, mine
   only: this file's commits; they ride with the next push, never asked alone (the brief).
 
 ## Tags
 
 v0.1.0 (dce6ee7), v0.2.0 (aa7f552), v0.3.0 (a43c716; GitHub release "citenorm 0.3.0"),
-known-good (d3dddc9, 2026-12-21, on the reviewer's word, by `release_check.py --tag`: PASS,
-code 43a09ee71e, benchmark 0 WRONG, trap 462 citations of 70 works 0 linked, web sample 6
-WRONG all reviewed; GitHub logged a ruleset bypass),
+v0.4.0 (8245416, 2026-12-21; GitHub release "citenorm 0.4.0", notes the CHANGELOG entry),
+known-good (8245416, by `release_check.py --tag`: PASS, code 43a09ee71e, benchmark 0 WRONG,
+trap 462 citations of 70 works 0 linked, web sample 6 WRONG all reviewed; GitHub logs a
+ruleset bypass at each move),
 demo-2026-12-19 (636f114), dataset-v1 (9b9bde6), dataset-v2 (a513266); all pushed. No
 `beta-rc*`, `stage` or `prod` tag: each waits on the reviewer's word and what it marks.
 
@@ -74,20 +78,17 @@ The reviewer, 2026-12-16: `guard.foreign` kept until Mishmeret reads a local con
 `guard.handover` stays out.
 
 - The demo: 0.3.0 (636f114) live at girsa.net/cite/ since 2026-12-19 15:58 UTC; rollback on
-  the host (2ccd85ea) kept a week. The next archive carries 5334c97's check_demo.py.
+  the host (2ccd85ea) kept a week. A 0.4.0 archive (fresh cache, demo.43a09ee71e.sqlite3)
+  and girsa-demo-operator's deploy wait on the reviewer's word (RELEASING "A demo deploy").
 - The REST API at api.girsa.net: asked 2026-12-16; no DNS record yet; no deploy steps yet
   (API.md "Deploying (open)"). Who deploys, the owner's. Tags `api-v1`, `prod-YYYY-MM-DD`.
-- Release 0.4.0 (the reviewer, 2026-12-21: "0.4"). norm-builder's, on the reviewer's word
-  in its pane (told the steps, #69): the full set at 43a09ee71e, its review, the version
-  commit (`__version__` is outside the code fingerprint), a merge request. Then mine: merge,
-  `release_check.py`, tag v0.4.0, push it, `gh release create`, `release_check.py --tag`.
 - A note to paste to Girsa's operator, given 2026-12-21: audit N1 fixed at d3dddc9; its #490
   settled by 60bfaf5; 7e3917f was unpushed when it audited. Whether pasted, the reviewer's.
 
 ## Resume
 
-Session 2026-12-20/21: #65 and #68 merged and pushed (d3dddc9); known-good at d3dddc9;
-norm-builder told (#66, #69). Next start:
+Session 2026-12-20/21: #65, #68 and #71 merged and pushed (8245416); release 0.4.0 tagged
+and published; known-good at 8245416; norm-builder told. Next start:
 `bash agents.sh`; since 5816a8a each role's agent file sends its brief's read as the first
 message. Read the brief and the inbox; act on each open message. Nothing needed from the
 scratch folder: each message is on the Board.
