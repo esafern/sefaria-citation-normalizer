@@ -51,8 +51,8 @@ The guard fails closed since 9a727ca (Mishmeret's 1d97e9e; checked on scratch co
 
 Newest pin 19c38a7 (2026-12-21, P): a pre-push hook; at a move past it run `ref_hook.py
 --install`. It refuses every push that moves a remote tag, so known-good's moves would need
-the reviewer's `! git push --no-verify`. Asked Mishmeret's operator (via the reviewer,
-2026-12-21) for tags the operator may move forward; no move past it before its answer.
+the reviewer's `! git push --no-verify`. A question for its operator (tags the operator may
+move forward) given to the reviewer to paste, 2026-12-21; no move past it before the answer.
 
 Sent to it, now in Mishmeret: no `initialPrompt` in the agent template (#1203; Norm's 5816a8a);
 the state-file push loop (#1530, dbb4eb9).
