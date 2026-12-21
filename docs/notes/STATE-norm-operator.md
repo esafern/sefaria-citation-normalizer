@@ -45,16 +45,17 @@ assignment, a newline, then `tmux kill-server` (a known hole: it kills the live 
 project's sessions; Mishmeret's #103 fixes it; #55). At the next move past 05ffece:
 `"nickname": "Norm"` in the move's own commit, never before; newly refused then: a script
 behind nohup, env, X=1 or check.py's `--` read as if bare, a Board number 1-20 ahead of the
-Board's last (cite `#N`). 2026-12-21: its current pin c9bd423.
+Board's last (cite `#N`).
 
-The guard fails closed since 9a727ca (its note, 2026-12-21; Mishmeret's 1d97e9e): the hook entry
-has `"onFailure": "block"`, checked on scratch copies (hook exit 1: ran without it, blocked
-with it; a hang: blocked). Newer pins write it (`setup.weak_hooks` names a missing one).
+The guard fails closed since 9a727ca (Mishmeret's 1d97e9e; checked on scratch copies).
 
-Sent to it via the reviewer: setup_project.py's agent template writes no `initialPrompt`
-(Mishmeret's #1203; Norm's own fix 5816a8a: without it every agents.sh start sat idle until the
-owner typed). The state-file push loop (its #1530): in Mishmeret's dbb4eb9 (briefs/operator.md
-13-14), so Norm gets it at its next pin move.
+Newest pin 19c38a7 (2026-12-21, P): a pre-push hook; at a move past it run `ref_hook.py
+--install`. It refuses every push that moves a remote tag, so known-good's moves would need
+the reviewer's `! git push --no-verify`. Asked Mishmeret's operator (via the reviewer,
+2026-12-21) for tags the operator may move forward; no move past it before its answer.
+
+Sent to it, now in Mishmeret: no `initialPrompt` in the agent template (#1203; Norm's 5816a8a);
+the state-file push loop (#1530, dbb4eb9).
 
 ## Board
 
