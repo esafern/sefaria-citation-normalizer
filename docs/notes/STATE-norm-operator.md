@@ -44,7 +44,9 @@ Board's last (cite `#N`). 2026-12-18: its main 499cb0d, newest pin 15a2e06.
 
 Sent to it via the reviewer: setup_project.py's agent template writes no `initialPrompt`
 (Mishmeret's #1203; Norm's own fix 5816a8a: without it every agents.sh start sat idle until the
-owner typed). The state-file push loop: the note given again 2026-12-21 (Open, below).
+owner typed). The state-file push loop (its #1530): Mishmeret took the rule in dbb4eb9
+(briefs/operator.md 13-14, linked into every project operator's start reads), so Norm gets
+it at its next pin move; not taken, Norm's wording "pushed through X and this file's commit".
 
 ## Board
 
@@ -79,9 +81,8 @@ The reviewer, 2026-12-16: `guard.foreign` kept until Mishmeret reads a local con
   in its pane (told the steps, #69): the full set at 43a09ee71e, its review, the version
   commit (`__version__` is outside the code fingerprint), a merge request. Then mine: merge,
   `release_check.py`, tag v0.4.0, push it, `gh release create`, `release_check.py --tag`.
-- Notes to paste, given 2026-12-21: to Girsa's operator (audit N1 fixed at d3dddc9; its #490
-  settled by 60bfaf5; 7e3917f was unpushed when it audited); to Mishmeret's operator (the
-  state-file push loop). Whether pasted, the reviewer's.
+- A note to paste to Girsa's operator, given 2026-12-21: audit N1 fixed at d3dddc9; its #490
+  settled by 60bfaf5; 7e3917f was unpushed when it audited. Whether pasted, the reviewer's.
 
 ## Resume
 
