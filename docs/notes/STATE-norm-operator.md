@@ -44,18 +44,21 @@ assignment, a newline, then `tmux kill-server` (a known hole: it kills the live 
 project's sessions; Mishmeret's #103 fixes it; #55). At the next move past 05ffece:
 `"nickname": "Norm"` in the move's own commit, never before; newly refused then: a script
 behind nohup, env, X=1 or check.py's `--` read as if bare, a Board number 1-20 ahead of the
-Board's last (cite `#N`). 2026-12-18: its main 499cb0d, newest pin 15a2e06.
+Board's last (cite `#N`). 2026-12-21: its current pin c9bd423.
+
+The guard fails closed since 9a727ca (its note, 2026-12-21; Mishmeret's 1d97e9e): the hook entry
+has `"onFailure": "block"`, checked on scratch copies (hook exit 1: ran without it, blocked
+with it; a hang: blocked). Newer pins write it (`setup.weak_hooks` names a missing one).
 
 Sent to it via the reviewer: setup_project.py's agent template writes no `initialPrompt`
 (Mishmeret's #1203; Norm's own fix 5816a8a: without it every agents.sh start sat idle until the
-owner typed). The state-file push loop (its #1530): Mishmeret took the rule in dbb4eb9
-(briefs/operator.md 13-14, linked into every project operator's start reads), so Norm gets
-it at its next pin move; not taken, Norm's wording "pushed through X and this file's commit".
+owner typed). The state-file push loop (its #1530): in Mishmeret's dbb4eb9 (briefs/operator.md
+13-14), so Norm gets it at its next pin move.
 
 ## Board
 
 Since a8a9da6: `~/work/norm-board`, port 8452; `.claude/board/board.py` and `board_server.py`.
-No page started: the data-call fix (#123) not confirmed. Inbox empty at the finish.
+No page started: the data-call fix (#123) not confirmed.
 
 The roles' sessions: the config's sessions part (282da8a; tmux session `norm`, launchd prefix
 `com.norm`), `agents.sh` and `agents-morning.sh` (d36058c), `.night/` ignored. The watch
@@ -64,8 +67,7 @@ agents.sh`; stop: `tmux kill-session -t norm`. It starts every role in the main 
 Mishmeret's design; a worktree role names its worktree in every command. The watch rings only a
 pane agents.sh tagged (@role), and knows norm-builder runs only by its presence file in the
 main tree's `.night/pi-sessions/`, so a hand-started norm-builder risks a second one (its brief,
-8a61ac5). The watch starts only on-call roles; Norm's have none. No finish commands in the
-config: a role finishes by committing its state and its closing line.
+8a61ac5).
 
 The record is a private git repository of its own (the reviewer, 2026-12-14): `~/work/norm-board`,
 no remote, never pushed; `commit_record.py` run hourly by launchd `com.norm.board-record`. It
@@ -78,8 +80,9 @@ The reviewer, 2026-12-16: `guard.foreign` kept until Mishmeret reads a local con
 `guard.handover` stays out.
 
 - The demo: 0.3.0 (636f114) live at girsa.net/cite/ since 2026-12-19 15:58 UTC; rollback on
-  the host (2ccd85ea) kept a week. A 0.4.0 archive (fresh cache, demo.43a09ee71e.sqlite3)
-  and girsa-demo-operator's deploy wait on the reviewer's word (RELEASING "A demo deploy").
+  the host (2ccd85ea) kept a week. To 0.4.0 (the reviewer, 2026-12-21: 0.4.0's code as is,
+  its request budget the slowdown fix): steps sent to norm-builder (#73); then its DEPLOY
+  note's merge, release_check, the archive, its REQUEST to paste, then tag demo-YYYY-MM-DD.
 - The REST API at api.girsa.net: asked 2026-12-16; no DNS record yet; no deploy steps yet
   (API.md "Deploying (open)"). Who deploys, the owner's. Tags `api-v1`, `prod-YYYY-MM-DD`.
 - A note to paste to Girsa's operator, given 2026-12-21: audit N1 fixed at d3dddc9; its #490
