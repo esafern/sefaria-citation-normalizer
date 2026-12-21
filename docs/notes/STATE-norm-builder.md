@@ -15,7 +15,8 @@
    rebuild today also changes Igrot Moshe's sampled citations (inputs tracked and unchanged, so
    most likely Sefaria's title list moved; not traced).
 4. Keep `dist/citenorm-demo-636f114b.tar.gz` (untracked) until the demo's rollback week is over,
-   2026-12-26; then delete it.
+   2026-12-26; then delete it. Changed by #73: if 0.4.0 is deployed, it is that deploy's rollback,
+   so keep it until a week after the new demo is confirmed.
 5. Sefaria's Ref API (`/api/ref/<url_ref>`, live; checked 2026-12-20, by hand, a few calls): per
    ref it gives is_ref, normalized, node_type, depth, address types, section names, start/end
    indexes, path to root, first_available_section_ref, prev/next section or segment. It could
@@ -66,7 +67,16 @@ merged in ed35c0c. Release 0.4.0 (#69), on the owner's "go" (2026-12-21): steps 
 baseline copy web_pairs_full_scored.6ebdeb4b61.json; version commit 089f362), step 3 sent (#71).
 **Released** (#72, checked 2026-12-21): main and origin/main at 8245416; v0.4.0 and known-good on
 8245416 (release_check PASS there); GitHub release "citenorm 0.4.0". The branch fast-forwarded to
-main's 228e367. The demo still runs 0.3.0 (636f114); a demo archive waits on the reviewer's word.
+main's 228e367. The demo still runs 0.3.0 (636f114). Demo to 0.4.0 (#73), each step on the
+reviewer's word in this pane (not yet given): (1) DEPLOY.md's "Changes since the last deployed
+ archive (636f114b)": the request budget (unlinked past it, with a reason in the reasons view), a
+new fingerprint so a fresh demo.43a09ee71e.sqlite3 (first answers from Sefaria; delete older
+demo.*.sqlite3 after, section 3), health 0.4.0, check_demo.py --version 0.4.0; merge request
+naming the commit; (2) demo/build.py from it, checked as 636f114b was (extracted, offline
+checks, local run with CITENORM_DEMO_REASONS=1 and a fresh data folder, check_demo --version
+0.4.0); (3) a draft REQUEST for girsa-demo-operator (archive, commit, sha256, reasons view on,
+rollback to 636f114b) sent to norm-operator. Keep the 636f114b archive until the new demo's
+rollback week is over (not 2026-12-26 if the deploy comes first).
 The steps were: (1) the full set at 43a09ee71e, `python3 pipeline/web_pairs.py eval
 --out pipeline/web_pairs_raw/web_pairs_full.json` (CPU check first), review new WRONG; (2) the
 version commit (__version__ 0.4.0, CHANGELOG's Unreleased as 0.4.0 with its date); (3) a merge
