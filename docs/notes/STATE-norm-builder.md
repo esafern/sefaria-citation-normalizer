@@ -61,8 +61,10 @@ c166a28, which contains ee6d5d0; norm-builder fast-forwarded to c166a28, offline
 Then through **d3dddc9** (#68, #69; checked 2026-12-21: main and origin/main at d3dddc9): the
 audit-N1 fixes. release_check.py at d3dddc9 (43a09ee71e): PASS, trap 462 citations of 70 works,
 0 linked, 0 skipped; known-good moved to d3dddc9 (#70). main (d5b33be, the operator's state)
-merged in ed35c0c. Next, release 0.4.0 (#69), each step on the
-reviewer's word in this pane: (1) the full set at 43a09ee71e, `python3 pipeline/web_pairs.py eval
+merged in ed35c0c. Release 0.4.0 (#69), on the owner's "go" (2026-12-21): steps 1-2 done
+(full set: all 19,227 answers equal 0.3.0's, no new WRONG, log full_eval_43a09ee71e{,.fill}.log,
+baseline copy web_pairs_full_scored.6ebdeb4b61.json; version commit 089f362), step 3 sent (#71).
+The steps were: (1) the full set at 43a09ee71e, `python3 pipeline/web_pairs.py eval
 --out pipeline/web_pairs_raw/web_pairs_full.json` (CPU check first), review new WRONG; (2) the
 version commit (__version__ 0.4.0, CHANGELOG's Unreleased as 0.4.0 with its date); (3) a merge
 request. Not merged: STATE notes after d3dddc9.
