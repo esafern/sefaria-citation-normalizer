@@ -1,6 +1,6 @@
 """citenorm: normalize messy Torah citations to Sefaria references (propose, then verify)."""
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 
 def code_fingerprint():

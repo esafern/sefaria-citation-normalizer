@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.4.0 (2026-12-21)
 
-From the audit of 2026-12-20.
+From the audit of 2026-12-20. Answers unchanged: on all 19,227 web citations every answer equals
+0.3.0's (7,250 not in Sefaria's own form: correct 2,871, wrong 65, unlinked 2,295).
 
 - Resolver: at most 150 requests to Sefaria for one citation (`REQUEST_BUDGET`); past it the
   citation is left unlinked, and `--explain` says why. The 48-spelling cap bounded spellings, not
