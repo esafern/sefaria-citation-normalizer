@@ -55,7 +55,7 @@ it at its next pin move; not taken, Norm's wording "pushed through X and this fi
 ## Board
 
 Since a8a9da6: `~/work/norm-board`, port 8452; `.claude/board/board.py` and `board_server.py`.
-No page started: the data-call fix (#123) not confirmed. Inbox empty at the finish.
+No page started: the data-call fix (#123) not confirmed.
 
 The roles' sessions: the config's sessions part (282da8a; tmux session `norm`, launchd prefix
 `com.norm`), `agents.sh` and `agents-morning.sh` (d36058c), `.night/` ignored. The watch
