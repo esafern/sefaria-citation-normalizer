@@ -78,8 +78,9 @@ The reviewer, 2026-12-16: `guard.foreign` kept until Mishmeret reads a local con
 `guard.handover` stays out.
 
 - The demo: 0.3.0 (636f114) live at girsa.net/cite/ since 2026-12-19 15:58 UTC; rollback on
-  the host (2ccd85ea) kept a week. A 0.4.0 archive (fresh cache, demo.43a09ee71e.sqlite3)
-  and girsa-demo-operator's deploy wait on the reviewer's word (RELEASING "A demo deploy").
+  the host (2ccd85ea) kept a week. To 0.4.0 (the reviewer, 2026-12-21: 0.4.0's code as is,
+  its request budget the slowdown fix): steps sent to norm-builder (#73); then its DEPLOY
+  note's merge, release_check, the archive, its REQUEST to paste, then tag demo-YYYY-MM-DD.
 - The REST API at api.girsa.net: asked 2026-12-16; no DNS record yet; no deploy steps yet
   (API.md "Deploying (open)"). Who deploys, the owner's. Tags `api-v1`, `prod-YYYY-MM-DD`.
 - A note to paste to Girsa's operator, given 2026-12-21: audit N1 fixed at d3dddc9; its #490
