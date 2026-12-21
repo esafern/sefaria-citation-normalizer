@@ -67,7 +67,7 @@ agents.sh`; stop: `tmux kill-session -t norm`. It starts every role in the main 
 Mishmeret's design; a worktree role names its worktree in every command. The watch rings only a
 pane agents.sh tagged (@role), and knows norm-builder runs only by its presence file in the
 main tree's `.night/pi-sessions/`, so a hand-started norm-builder risks a second one (its brief,
-8a61ac5). The watch starts only on-call roles; Norm's have none.
+8a61ac5).
 
 The record is a private git repository of its own (the reviewer, 2026-12-14): `~/work/norm-board`,
 no remote, never pushed; `commit_record.py` run hourly by launchd `com.norm.board-record`. It
