@@ -24,10 +24,11 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 
 v0.1.0 (dce6ee7), v0.2.0 (aa7f552), v0.3.0 (a43c716; GitHub release "citenorm 0.3.0"),
 v0.4.0 (8245416, 2026-12-21; GitHub release "citenorm 0.4.0", notes the CHANGELOG entry),
-known-good (8245416, by `release_check.py --tag`: PASS, code 43a09ee71e, benchmark 0 WRONG,
+known-good (b6841a0, 2026-12-21, the demo archive's code plus notes; by
+`release_check.py --tag`: PASS, code 43a09ee71e, benchmark 0 WRONG,
 trap 462 citations of 70 works 0 linked, web sample 6 WRONG all reviewed; GitHub logs a
 ruleset bypass at each move),
-demo-2026-12-19 (636f114), dataset-v1 (9b9bde6), dataset-v2 (a513266); all pushed. No
+demo-2026-12-19 (636f114), demo-2026-12-21 (81465dd), dataset-v1 (9b9bde6), dataset-v2 (a513266); all pushed. No
 `beta-rc*`, `stage` or `prod` tag: each waits on the reviewer's word and what it marks.
 
 ## Mishmeret pin
@@ -79,11 +80,9 @@ in place on the reviewer's word.
 The reviewer, 2026-12-16: `guard.foreign` kept until Mishmeret reads a local config;
 `guard.handover` stays out.
 
-- The demo: 0.3.0 (636f114) live at girsa.net/cite/ since 2026-12-19 15:58 UTC; rollback on
-  the host (2ccd85ea) kept a week. To 0.4.0 (0.4.0's code as is; its request budget the
-  slowdown fix): archive citenorm-demo-81465ddd.tar.gz in the builder worktree (sha256
-  99547992...db217c); its REQUEST for girsa-demo-operator given to the reviewer 2026-12-21.
-  On girsa-demo-operator's confirmation: tag demo-YYYY-MM-DD on 81465dd.
+- The demo: 0.4.0 (81465dd, archive citenorm-demo-81465ddd.tar.gz) live at girsa.net/cite/
+  since 2026-12-21 (the reviewer's word); 20:37 UTC: health 0.4.0, check_demo.py --version
+  0.4.0 live 7/7; tagged demo-2026-12-21. Rollback: the 636f114b archive, kept a week.
 - The REST API at api.girsa.net: asked 2026-12-16; no DNS record yet; no deploy steps yet
   (API.md "Deploying (open)"). Who deploys, the owner's. Tags `api-v1`, `prod-YYYY-MM-DD`.
 - Girsa's operator told (pasted 2026-12-21): audit N1 fixed at d3dddc9; its #490 settled by
