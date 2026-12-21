@@ -15,8 +15,9 @@
    rebuild today also changes Igrot Moshe's sampled citations (inputs tracked and unchanged, so
    most likely Sefaria's title list moved; not traced).
 4. Keep `dist/citenorm-demo-636f114b.tar.gz` (untracked) until the demo's rollback week is over,
-   2026-12-26; then delete it. Changed by #73: if 0.4.0 is deployed, it is that deploy's rollback,
-   so keep it until a week after the new demo is confirmed.
+   2026-12-26; then delete it. Changed by #73 and #78: 0.4.0's demo went live 2026-12-21, and
+   636f114b is its rollback: keep it until 2026-12-28, then delete it. Keep
+   dist/citenorm-demo-81465ddd.tar.gz (the live one).
 5. Sefaria's Ref API (`/api/ref/<url_ref>`, live; checked 2026-12-20, by hand, a few calls): per
    ref it gives is_ref, normalized, node_type, depth, address types, section names, start/end
    indexes, path to root, first_available_section_ref, prev/next section or segment. It could
@@ -75,8 +76,9 @@ CITENORM_DEMO_REASONS=1 and a fresh data folder: check_demo --version 0.4.0 7/7 
 --version 0.3.0 fails, Shmuel 23:8's reason shown, Hebrew 'ברכות ה ע"א' -> Berakhot 5a; (3) merge
 request and the draft REQUEST sent (#75). Merged at 2d19ff4, release_check PASS there; pushed
 (#77; checked: origin/main 5e25304 contains 81465dd); REQUEST given to the reviewer (#76).
-Branch fast-forwarded to main's 5e25304. Then girsa-demo-operator deploys; norm-operator tags
-demo-YYYY-MM-DD on 81465dd. Keep both archives in dist/ through the rollback week.
+**Live** since 2026-12-21 (#78): health 0.4.0 (checked here too), check_demo --version 0.4.0
+7/7 from the main clone; tag demo-2026-12-21 on 81465dd; known-good at b6841a0 (release_check
+PASS). main merged in b767ac2.
 The steps were: (1) DEPLOY.md's "Changes since the last deployed
  archive (636f114b)": the request budget (unlinked past it, with a reason in the reasons view), a
 new fingerprint so a fresh demo.43a09ee71e.sqlite3 (first answers from Sefaria; delete older
