@@ -51,8 +51,11 @@ The guard fails closed since 9a727ca (Mishmeret's 1d97e9e; checked on scratch co
 
 Newest pin 19c38a7 (2026-12-21, P): a pre-push hook; at a move past it run `ref_hook.py
 --install`. It refuses every push that moves a remote tag, so known-good's moves would need
-the reviewer's `! git push --no-verify`. A question for its operator (tags the operator may
-move forward) given to the reviewer to paste, 2026-12-21; no move past it before the answer.
+the reviewer's `! git push --no-verify`. The reviewer's decision (2026-12-21, via its operator):
+known-good becomes a branch (refs/heads/known-good: forward only, never deleted). norm-builder:
+release_check.py, RELEASING, HANDOFF (#79). Then mine, each on the word: guard.refs, my brief,
+the branch at b6841a0, local tag dropped, branch pushed; the reviewer deletes the remote tag.
+No pin move past 19c38a7 before that; at the move, check forward passes, backward refused.
 
 Sent to it, now in Mishmeret: no `initialPrompt` in the agent template (#1203; Norm's 5816a8a);
 the state-file push loop (#1530, dbb4eb9).
@@ -72,9 +75,7 @@ main tree's `.night/pi-sessions/`, so a hand-started norm-builder risks a second
 8a61ac5).
 
 The record is a private git repository of its own (the reviewer, 2026-12-14): `~/work/norm-board`,
-no remote, never pushed; `commit_record.py` run hourly by launchd `com.norm.board-record`. It
-holds the 96 `refusal` lines a guard replay appended 2026-12-14 (`"session": "replay"`), left
-in place on the reviewer's word.
+no remote, never pushed; `commit_record.py` run hourly by launchd `com.norm.board-record`.
 
 ## Open, the reviewer's
 
