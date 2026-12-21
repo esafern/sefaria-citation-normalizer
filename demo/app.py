@@ -100,8 +100,9 @@ SHOW_REASONS = os.environ.get("CITENORM_DEMO_REASONS") == "1"
 
 
 def _reason(steps):
-    """One line on why nothing was linked: an ambiguity first, else the first suggestion refused."""
-    for kind in ("ambiguous", "rejected", "convention", "server error"):
+    """One line on why nothing was linked: the request budget if the search stopped there (0.4.0),
+    else an ambiguity, else the first suggestion refused."""
+    for kind in ("budget", "ambiguous", "rejected", "convention", "server error"):
         for st in steps:
             if st.get("step") == kind:
                 return st["text"][:240]

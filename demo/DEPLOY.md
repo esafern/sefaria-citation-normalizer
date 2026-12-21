@@ -6,6 +6,34 @@ footer link on the home page (section 6), already live.
 
 ## Changes since the last deployed archive (636f114b, 0.3.0, live since 2026-12-19)
 
+This archive is release 0.4.0 (v0.4.0) plus this note and one change to `app.py`: the reasons view
+names the request budget when a search stopped there (below). The resolver is 0.4.0's, and its
+answers are 0.3.0's: on all 19,227 web citations every answer is the same.
+
+For the deploy:
+
+1. **A fresh answer cache.** The resolver's code changed (the request budget), so the cache is
+   now `demo.43a09ee71e.sqlite3` (section 3); the live `demo.6ebdeb4b61.sqlite3` is no longer
+   read. The new file starts empty: the first lookups after the deploy go to Sefaria (about
+   1-20 s each). Once `check_demo.py` passes live, delete the older `demo.*.sqlite3` files.
+   Keep `titles.json` and `salt`.
+2. **The reasons view stays on:** `CITENORM_DEMO_REASONS=1`, as now (section 7).
+3. **The live check:** `python3 check_demo.py https://girsa.net/cite/ --version 0.4.0` (section 5):
+   it also fails unless `/cite/api/health` reports 0.4.0.
+4. **Unchanged:** the URL, the startup file and entry point (the host's own `passenger_wsgi.py`
+   stays, section 3), `CITENORM_DEMO_DATA`, the limits, the home-page link. No new dependency,
+   no new file in the archive.
+
+What visitors and the host see:
+
+- At most 150 requests to Sefaria for one citation. A citation that would need more (none of
+  the 19,227 tested needs more than 56) is left unlinked, and the reasons view says "stopped
+  after 150 requests to Sefaria for this citation". Before, one such citation could hold a
+  worker for a minute or more.
+- `/cite/api/health` reports version 0.4.0.
+
+For the check (no change to what visitors see):
+
 - `check_demo.py` prints an "error" answer's text. When Sefaria didn't answer, it asks that
   citation once more, 10 s later, before failing it; the app's own "something went wrong" fails
   at once (section 5). `app.py` only names its "Sefaria didn't answer" text once (`NO_ANSWER`);

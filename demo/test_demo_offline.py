@@ -69,6 +69,11 @@ if "adds 'I'" not in obj.get("reason", ""):
 obj, _ = app.resolve_one("Shmuel 23:9", "common", "198.51.100.22")
 if not obj.get("cached") or "adds 'I'" not in obj.get("reason", ""):
     fails.append(f"the reason was lost for a cached answer: {obj}")
+# a search stopped by the request budget says so, ahead of any refusal seen before the stop (0.4.0)
+if app._reason([{"step": "rejected", "text": "it adds 'I'"},
+                {"step": "budget", "text": "stopped after 150 requests to Sefaria"}]) \
+        != "stopped after 150 requests to Sefaria":
+    fails.append("the request budget's stop is not the reason shown")
 
 # 7. mounted at /cite, a request for /cite is sent to /cite/ (the page's links are relative); with no
 #    mount, an empty path is the page (audit 2026-12-15, finding 7)
