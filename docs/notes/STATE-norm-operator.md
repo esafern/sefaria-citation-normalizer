@@ -4,12 +4,8 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 
 ## Main and pushes
 
-- Merged norm-builder's branch through a43c716 (#51; the word 2026-12-17), release 0.3.0.
-  `release_check.py` at a43c716: PASS (code 6ebdeb4b61).
-- Then 5334c97 (#60, #61; the word 2026-12-19): check_demo.py retries once only when Sefaria
-  didn't answer (app.py's NO_ANSWER, tied by a test); DEPLOY.md with the confirmed cause.
-- Then ee6d5d0 (#65; the word 2026-12-20): 60bfaf5 leaves Rokeach out of the absent-works
-  trap (70 works, 462 citations).
+- Merged through a43c716 (#51, release 0.3.0), 5334c97 (#60, #61: check_demo.py's retry),
+  ee6d5d0 (#65: Rokeach out of the absent trap; 70 works, 462 citations).
 - Then d3dddc9 (#68; the word 2026-12-21): the fixes for Girsa's audit N1 of 2026-12-20
   (report on origin branch audit/round-2026-12-20-N1, 66db5c2, not merged), on the reviewer's
   "fix them all". Resolver change: a request budget, 150 per citation (cf15ab9), code
@@ -17,6 +13,9 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 - Then 8245416 (#71; the reviewer's "0.4", 2026-12-21): release 0.4.0, version commit 089f362;
   norm-builder's full set at 43a09ee71e: every answer equal to 0.3.0's. Suites at 8245416:
   rules 236/236, cache 29/29, api PASS, demo PASS.
+- Then 2d19ff4 (#75; the reviewer's "new demo 0.4"): 81465dd, the demo archive's commit
+  (DEPLOY's 0.4.0 note; the reasons view names the budget's stop). release_check.py at
+  2d19ff4: PASS (code 43a09ee71e). Not pushed: waits on the reviewer's word.
 - Pushed 2026-12-21, on the reviewer's word, through b91af48 (git ls-remote): 8245416, then
   9a727ca (the guard fails closed) and this file's commits. Later ones ride with the next
   push (the brief).
@@ -81,9 +80,10 @@ The reviewer, 2026-12-16: `guard.foreign` kept until Mishmeret reads a local con
 `guard.handover` stays out.
 
 - The demo: 0.3.0 (636f114) live at girsa.net/cite/ since 2026-12-19 15:58 UTC; rollback on
-  the host (2ccd85ea) kept a week. To 0.4.0 (the reviewer, 2026-12-21: 0.4.0's code as is,
-  its request budget the slowdown fix): steps sent to norm-builder (#73); then its DEPLOY
-  note's merge, release_check, the archive, its REQUEST to paste, then tag demo-YYYY-MM-DD.
+  the host (2ccd85ea) kept a week. To 0.4.0 (0.4.0's code as is; its request budget the
+  slowdown fix): archive citenorm-demo-81465ddd.tar.gz in the builder worktree (sha256
+  99547992...db217c); its REQUEST for girsa-demo-operator given to the reviewer 2026-12-21.
+  On girsa-demo-operator's confirmation: tag demo-YYYY-MM-DD on 81465dd.
 - The REST API at api.girsa.net: asked 2026-12-16; no DNS record yet; no deploy steps yet
   (API.md "Deploying (open)"). Who deploys, the owner's. Tags `api-v1`, `prod-YYYY-MM-DD`.
 - Girsa's operator told (pasted 2026-12-21): audit N1 fixed at d3dddc9; its #490 settled by
