@@ -17,8 +17,9 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 - Then 8245416 (#71; the reviewer's "0.4", 2026-12-21): release 0.4.0, version commit 089f362;
   norm-builder's full set at 43a09ee71e: every answer equal to 0.3.0's. Suites at 8245416:
   rules 236/236, cache 29/29, api PASS, demo PASS.
-- Pushed 2026-12-21, on the reviewer's word, through 8245416 (git ls-remote). After it, mine
-  only: this file's commits; they ride with the next push, never asked alone (the brief).
+- Pushed 2026-12-21, on the reviewer's word, through b91af48 (git ls-remote): 8245416, then
+  9a727ca (the guard fails closed) and this file's commits. Later ones ride with the next
+  push (the brief).
 
 ## Tags
 
