@@ -67,8 +67,14 @@ merged in ed35c0c. Release 0.4.0 (#69), on the owner's "go" (2026-12-21): steps 
 baseline copy web_pairs_full_scored.6ebdeb4b61.json; version commit 089f362), step 3 sent (#71).
 **Released** (#72, checked 2026-12-21): main and origin/main at 8245416; v0.4.0 and known-good on
 8245416 (release_check PASS there); GitHub release "citenorm 0.4.0". The branch fast-forwarded to
-main's 228e367. The demo still runs 0.3.0 (636f114). Demo to 0.4.0 (#73), each step on the
-reviewer's word in this pane (not yet given): (1) DEPLOY.md's "Changes since the last deployed
+main's 228e367. The demo still runs 0.3.0 (636f114). Demo to 0.4.0 (#73), on the owner's "go"
+(2026-12-21): done, (1) DEPLOY.md and the reasons view's budget line, 81465dd; (2) archive
+dist/citenorm-demo-81465ddd.tar.gz (sha256 99547992...db217c), checked: same file list as
+636f114b's, extracted offline checks pass (demo PASS, cache 18/18, 11 skipped), a local run with
+CITENORM_DEMO_REASONS=1 and a fresh data folder: check_demo --version 0.4.0 7/7 PASS (cold),
+--version 0.3.0 fails, Shmuel 23:8's reason shown, Hebrew 'ברכות ה ע"א' -> Berakhot 5a; (3) merge
+request and the draft REQUEST sent (#75). Then girsa-demo-operator deploys; norm-operator tags.
+The steps were: (1) DEPLOY.md's "Changes since the last deployed
  archive (636f114b)": the request budget (unlinked past it, with a reason in the reasons view), a
 new fingerprint so a fresh demo.43a09ee71e.sqlite3 (first answers from Sefaria; delete older
 demo.*.sqlite3 after, section 3), health 0.4.0, check_demo.py --version 0.4.0; merge request
