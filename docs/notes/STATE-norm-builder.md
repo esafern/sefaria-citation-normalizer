@@ -64,6 +64,9 @@ audit-N1 fixes. release_check.py at d3dddc9 (43a09ee71e): PASS, trap 462 citatio
 merged in ed35c0c. Release 0.4.0 (#69), on the owner's "go" (2026-12-21): steps 1-2 done
 (full set: all 19,227 answers equal 0.3.0's, no new WRONG, log full_eval_43a09ee71e{,.fill}.log,
 baseline copy web_pairs_full_scored.6ebdeb4b61.json; version commit 089f362), step 3 sent (#71).
+**Released** (#72, checked 2026-12-21): main and origin/main at 8245416; v0.4.0 and known-good on
+8245416 (release_check PASS there); GitHub release "citenorm 0.4.0". The branch fast-forwarded to
+main's 228e367. The demo still runs 0.3.0 (636f114); a demo archive waits on the reviewer's word.
 The steps were: (1) the full set at 43a09ee71e, `python3 pipeline/web_pairs.py eval
 --out pipeline/web_pairs_raw/web_pairs_full.json` (CPU check first), review new WRONG; (2) the
 version commit (__version__ 0.4.0, CHANGELOG's Unreleased as 0.4.0 with its date); (3) a merge
