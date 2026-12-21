@@ -73,7 +73,10 @@ dist/citenorm-demo-81465ddd.tar.gz (sha256 99547992...db217c), checked: same fil
 636f114b's, extracted offline checks pass (demo PASS, cache 18/18, 11 skipped), a local run with
 CITENORM_DEMO_REASONS=1 and a fresh data folder: check_demo --version 0.4.0 7/7 PASS (cold),
 --version 0.3.0 fails, Shmuel 23:8's reason shown, Hebrew 'ברכות ה ע"א' -> Berakhot 5a; (3) merge
-request and the draft REQUEST sent (#75). Then girsa-demo-operator deploys; norm-operator tags.
+request and the draft REQUEST sent (#75). Merged at 2d19ff4, release_check PASS there, not yet
+pushed (origin/main b91af48; push on the reviewer's word); REQUEST given to the reviewer (#76).
+Branch fast-forwarded to main's 5e25304. Then girsa-demo-operator deploys; norm-operator tags
+demo-YYYY-MM-DD on 81465dd. Keep both archives in dist/ through the rollback week.
 The steps were: (1) DEPLOY.md's "Changes since the last deployed
  archive (636f114b)": the request budget (unlinked past it, with a reason in the reasons view), a
 new fingerprint so a fresh demo.43a09ee71e.sqlite3 (first answers from Sefaria; delete older
