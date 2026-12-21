@@ -24,7 +24,8 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 
 v0.1.0 (dce6ee7), v0.2.0 (aa7f552), v0.3.0 (a43c716; GitHub release "citenorm 0.3.0"),
 v0.4.0 (8245416, 2026-12-21; GitHub release "citenorm 0.4.0", notes the CHANGELOG entry),
-known-good (8245416, by `release_check.py --tag`: PASS, code 43a09ee71e, benchmark 0 WRONG,
+known-good (b6841a0, 2026-12-21, the demo archive's code plus notes; by
+`release_check.py --tag`: PASS, code 43a09ee71e, benchmark 0 WRONG,
 trap 462 citations of 70 works 0 linked, web sample 6 WRONG all reviewed; GitHub logs a
 ruleset bypass at each move),
 demo-2026-12-19 (636f114), dataset-v1 (9b9bde6), dataset-v2 (a513266); all pushed. No
