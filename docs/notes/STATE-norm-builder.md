@@ -79,6 +79,17 @@ request and the draft REQUEST sent (#75). Merged at 2d19ff4, release_check PASS 
 **Live** since 2026-12-21 (#78): health 0.4.0 (checked here too), check_demo --version 0.4.0
 7/7 from the main clone; tag demo-2026-12-21 on 81465dd; known-good at b6841a0 (release_check
 PASS). main merged in b767ac2.
+
+**known-good becomes a branch** (#79; on the reviewer's word in this pane, not yet given). Why:
+Mishmeret's push hook (pin 19c38a7) refuses any push that moves a remote tag; the reviewer chose
+a branch, refs/heads/known-good, moved forward only. Mine: (1) release_check.py reads and moves
+refs/heads/known-good (full ref names: origin holds the tag too until the reviewer deletes it):
+forward check, `git update-ref refs/heads/known-good HEAD <old>`, `git push origin
+refs/heads/known-good:refs/heads/known-good`, no -f; a missing branch fails or creates (my call;
+norm-operator creates it at b6841a0 first); the tag's message printed or logged; --tag's name
+mine; (2) RELEASING.md: out of the tags table, a branch moved only by release_check.py, rollback
+unchanged; (3) HANDOFF 67-70, the brief's tag list, any test of the tag step; (4) merge request.
+Not mine: creating or moving the branch, the config's guard.refs, tags, pushes.
 The steps were: (1) DEPLOY.md's "Changes since the last deployed
  archive (636f114b)": the request budget (unlinked past it, with a reason in the reasons view), a
 new fingerprint so a fresh demo.43a09ee71e.sqlite3 (first answers from Sefaria; delete older
