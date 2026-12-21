@@ -15,8 +15,8 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
   rules 236/236, cache 29/29, api PASS, demo PASS.
 - Then 2d19ff4 (#75; the reviewer's "new demo 0.4"): 81465dd, the demo archive's commit
   (DEPLOY's 0.4.0 note; the reasons view names the budget's stop). release_check.py at
-  2d19ff4: PASS (code 43a09ee71e). Not pushed: waits on the reviewer's word.
-- Pushed 2026-12-21, on the reviewer's word, through b91af48 (git ls-remote): 8245416, then
+  2d19ff4: PASS (code 43a09ee71e).
+- Pushed 2026-12-21, on the reviewer's word, through 5e25304 (git ls-remote): 2d19ff4,
   9a727ca (the guard fails closed) and this file's commits. Later ones ride with the next
   push (the brief).
 
