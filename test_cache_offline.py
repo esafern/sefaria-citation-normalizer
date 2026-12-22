@@ -480,6 +480,10 @@ C.R.resolve = down
 code, out = go("2026-01-29T0000Z")
 assert code == 2 and "--resume" in out, (code, out)
 assert C.previous(os.path.join(C.RUNS, "2026-02-05T0000Z")).endswith("2026-01-22T0000Z")
+for name, books in (("2026-01-01T0000Z", ["A", "B"]), ("2026-01-08T0000Z", ["B", "C", "D"])):
+    json.dump({"books": books}, open(os.path.join(C.RUNS, name, "titles.json"), "w", encoding="utf-8"))
+assert C.titles_diff(*(os.path.join(C.RUNS, n) for n in ("2026-01-01T0000Z", "2026-01-08T0000Z"))) == [
+    "titles added: 2 (e.g. C, D)", "titles dropped: 1 (e.g. A)"]
 ''',
     "a pipeline cache write that fails leaves the old file whole": r'''
 sys.path[:0] = [os.path.join(HERE, "pipeline")]

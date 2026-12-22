@@ -53,6 +53,7 @@ def run(folder, bench, trap):
     """Ask Sefaria everything afresh, with the folder's own title list and answer cache. Returns the
     result (also written to folder/result.json)."""
     os.makedirs(folder, exist_ok=True)
+    commit, fingerprint = _commit(), code_fingerprint()     # at the start: HEAD may move during the run
     old_env = os.environ.get("CITENORM_CACHE")
     os.environ["CITENORM_CACHE"] = folder          # the title list: fresh, in this run's folder
     cache = R.Cache(os.path.join(folder, "answers_cache.json"))
@@ -97,7 +98,7 @@ def run(folder, bench, trap):
         else:
             os.environ["CITENORM_CACHE"] = old_env
     result = {"finished": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-              "code_fingerprint": code_fingerprint(), "commit": _commit(), "titles": n_titles,
+              "code_fingerprint": fingerprint, "commit": commit, "titles": n_titles,
               "benchmark": bench_out, "presence": presence_out, "trap": trap_out,
               "now_present": now_present, "unavailable": unavailable}
     R._write_json_atomic(os.path.join(folder, "result.json"), result)
@@ -149,6 +150,18 @@ def compare(old, new):
     return lines
 
 
+def titles_diff(old_folder, new_folder):
+    """Titles added to and dropped from Sefaria's list between two runs (the counts alone can hide
+    both), with a few of each."""
+    try:
+        a, b = (set(json.load(open(os.path.join(f, "titles.json"), encoding="utf-8"))["books"])
+                for f in (old_folder, new_folder))
+    except (OSError, ValueError, KeyError):
+        return []
+    return [f"titles {name}: {len(s)}" + (f" (e.g. {', '.join(sorted(s)[:5])})" if s else "")
+            for name, s in (("added", b - a), ("dropped", a - b)) if s]
+
+
 def _load(folder):
     with open(os.path.join(folder, "result.json"), encoding="utf-8") as f:
         return json.load(f)
@@ -170,7 +183,7 @@ def report(folder, res):
     if prev is None:
         lines.append("no previous completed run to compare with")
     else:
-        diff = compare(_load(prev), res)
+        diff = compare(_load(prev), res) + titles_diff(prev, folder)
         lines.append(f"against {os.path.relpath(prev, ROOT)}: "
                      + (f"{len(diff)} differences" if diff else "no differences"))
         lines += ["  " + x for x in diff]
@@ -182,7 +195,7 @@ def report(folder, res):
 
 def main(argv):
     if argv[:1] == ["--compare"] and len(argv) == 3:
-        diff = compare(_load(argv[1]), _load(argv[2]))
+        diff = compare(_load(argv[1]), _load(argv[2])) + titles_diff(argv[1], argv[2])
         print("\n".join(diff) if diff else "no differences")
         return 4 if diff else 0
     if argv[:1] == ["--resume"] and len(argv) == 2:
