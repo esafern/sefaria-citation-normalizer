@@ -12,7 +12,9 @@
 4. Keep `dist/citenorm-demo-636f114b.tar.gz` (untracked) until the demo's rollback week is over,
    2026-12-26; then delete it. Changed by #73 and #78: 0.4.0's demo went live 2026-12-21, and
    636f114b is its rollback: keep it until 2026-12-28, then delete it. Keep
-   dist/citenorm-demo-81465ddd.tar.gz (the live one).
+   dist/citenorm-demo-81465ddd.tar.gz (the live one). Also untracked in dist/, not named before:
+   citenorm-demo-3d601dfb.tar.gz and citenorm-demo-d06f3da7.tar.gz (older builds, never live as far
+   as this file records): the owner's to say whether to delete.
 5. Sefaria's Ref API (`/api/ref/<url_ref>`, live; checked 2026-12-20, by hand, a few calls): per
    ref it gives is_ref, normalized, node_type, depth, address types, section names, start/end
    indexes, path to root, first_available_section_ref, prev/next section or segment. It could
@@ -89,7 +91,8 @@ branch (no deletion, no force push, no bypass), added here 2026-12-22 on the own
 back from GitHub's API, not tried with a refused push. The owner deleted the remote tag 2026-12-22.
 
 Not merged: RELEASING.md's line on that ruleset, the brief's "How a session ends" (#84), and STATE
-notes (ride with the next milestone).
+notes: merge request sent 2026-12-22 17:45 (range main..norm-builder, docs only, offline suites
+pass at the head).
 
 Done since 0.2.0, all merged: release 0.3.0 at a43c716 (tag v0.3.0, known-good; GitHub release),
 the demo 636f114b live at girsa.net/cite since 2026-12-19 (health 0.3.0, check 7/7, reasons view
