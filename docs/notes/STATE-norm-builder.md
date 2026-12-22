@@ -3,9 +3,9 @@
 ## Start of the next session (written 2026-12-21, at the owner's "finish and restart. then make k-g a branch")
 
 1. Read the Board inbox; merge main if it moved (offline suites, commit).
-2. known-good is a branch (#79, #82): done 2026-12-22. Write refs/heads/known-good, never the bare
-   name, and `git fetch --no-tags` while origin still holds the old tag (the reviewer's to
-   delete): a plain fetch tries to bring it back, and the ref hook refuses it.
+2. known-good is a branch (#79, #82): done 2026-12-22; the old tag is gone from origin (checked).
+   The finish hook is on main (#84): the brief's "How a session ends"; it works in this role's
+   session only after a restart, and its close is untried.
 3. Open, the owner's to decide: rebuild the absent trap? The JSON was edited, not rebuilt: a
    rebuild today also changes Igrot Moshe's sampled citations (inputs tracked and unchanged, so
    most likely Sefaria's title list moved; not traced).
@@ -86,9 +86,10 @@ branch fails the check; the code fingerprint goes to the output and the reflog. 
 test_cache_offline.py on scratch repositories. Why: Mishmeret's push hook (pin 19c38a7) refuses
 any push that moves a remote tag. GitHub ruleset 30230859 on the
 branch (no deletion, no force push, no bypass), added here 2026-12-22 on the owner's word; read
-back from GitHub's API, not tried with a refused push. Open, the owner's: delete the remote tag.
+back from GitHub's API, not tried with a refused push. The owner deleted the remote tag 2026-12-22.
 
-Not merged: RELEASING.md's line on that ruleset, and STATE notes (ride with the next milestone).
+Not merged: RELEASING.md's line on that ruleset, the brief's "How a session ends" (#84), and STATE
+notes (ride with the next milestone).
 
 Done since 0.2.0, all merged: release 0.3.0 at a43c716 (tag v0.3.0, known-good; GitHub release),
 the demo 636f114b live at girsa.net/cite since 2026-12-19 (health 0.3.0, check 7/7, reasons view

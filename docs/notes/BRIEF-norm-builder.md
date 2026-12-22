@@ -138,3 +138,18 @@ repos are read-only references; check which one is current before copying from i
   (LESSONS 5). Give each run its own cache (LESSONS 13); stop background jobs by PID (LESSONS 14).
 - Keep Sefaria traffic polite: default pacing, cached, serial.
 - Update `docs/notes/STATE-norm-builder.md` when an item finishes or the order changes.
+
+## How a session ends
+
+With nothing of this role's uncommitted, `STATE-norm-builder.md` saying where the next session
+starts, and a closing sentence, alone, as the message's last line (the reviewer, 2026-12-22; #84):
+
+- `The session is ready to clear.` normally: the finish hook clears the session and starts the
+  role again in its pane.
+- `The session is ready to clear and exit.` only when the reviewer says to stop for good: the
+  pane's session closes and nothing starts.
+
+The hook (`.claude/hooks/finish_hook.py`, norm-operator's; `pi_guard.ts` runs it here) acts 120
+seconds later. So neither line ends any other message, and nothing is begun after one: at this pin
+a new prompt or a ring from the watch in those 120 seconds does not reliably stop the close, and
+that turn can be lost. "Waiting on you" goes above the closing sentence.
