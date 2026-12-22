@@ -136,16 +136,13 @@ offline suites pass. known-good stays at 1ffcb7c.
 
 Merge requests #87 and #88 (head 9ee6018) sent back (#89): STATE wording about the owner's
 dealings with outside orgs had to leave the unpushed commits. Rebuilt on main's fac7904, no
-merge commits; the code commits' patches unchanged (hashes changed). Waiting (merge request sent
-2026-12-22, after this note): fac7904..HEAD -
-- 8895577, 21b4ee0, 1db3424: canary.py, its offline test (test_cache_offline.py), RELEASING,
-  EVALUATION, CHANGELOG (Unreleased), .gitignore (pipeline/canary/) (were 0158146, 628b8ad,
-  243219d);
-- de506f6: pipeline/linker_eval.py --run NAME and diff (pipeline tooling, not the resolver)
-  (was 0993467);
-- e6792a4: pipeline/linker_calibrate.py (was 6e270c9);
-- canary.py without CITENORM_API_MEMO, and its test;
-- this STATE-norm-builder note (all of the old STATE-only commits' content, less the wording).
+merge commits; the code commits' patches unchanged (hashes changed: 0158146, 628b8ad, 0993467,
+243219d, 6e270c9 are now 8895577, 21b4ee0, de506f6, 1db3424, e6792a4), plus dd18e54 (canary.py
+without CITENORM_API_MEMO). Then through **f63e613** (#90, #91; checked 2026-12-22: main and
+origin/main contain f63e613). The weekly canary is norm-operator's launchd job com.norm.canary
+(main clone, Sundays 09:00 or the next wake, ~22 min of Sefaria requests, first 2026-12-27): no
+Sefaria job of this role's at that time. To do: merge main (78ef9e2, the operator's brief and
+state) into this branch after the linker job (#91).
 
 Done since 0.2.0, all merged: release 0.3.0 at a43c716 (tag v0.3.0, known-good; GitHub release),
 the demo 636f114b live at girsa.net/cite since 2026-12-19 (health 0.3.0, check 7/7, reasons view
