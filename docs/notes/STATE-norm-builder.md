@@ -1,28 +1,63 @@
 # State: norm-builder
 
-## Start of the next session (written 2026-12-21, at the owner's "finish and restart. then make k-g a branch")
+## Start of the next session (updated 2026-12-22 evening)
 
-1. Read the Board inbox; merge main if it moved (offline suites, commit).
+0. **Running:** the linker rerun on the dev set (direction step 1), started 2026-12-22 about 20:57 IST,
+   PID 16417 (caffeinate on it): `python3 pipeline/linker_eval.py dev --run 2026-12-22`, log
+   pipeline/linker_eval/2026-12-22/dev_run.log, answers cached in pipeline/link_cache/2026-12-22/
+   (~18 s a batch, 698 batches: ~3.5 h). Same 17,435 citations and batches of 25 as December's
+   run. If stopped, rerun the same command (it resumes; append to the log with `>>`). Then, in
+   order: `linker_eval.py context --run 2026-12-22`, `isolate --run 2026-12-22` (reads the log's
+   skipped and crashed batches), `merge --run 2026-12-22`, and `linker_eval.py diff dev_alone.json
+   2026-12-22/dev_alone.json` (offline): December's final answers against today's. Then
+   `linker_confidence.py 2026-12-22/dev_alone` for step 4's features. Report: what changed since
+   the 759 titles and case-insensitive matching; every new WRONG read.
+   Done: step 3, the canary (`canary.py`, 8895577..1db3424; RELEASING.md "The canary"). First run
+   2026-12-22 18:32-18:54 UTC (pipeline/canary/2026-12-22T1832Z/; its result.json says commit
+   0993467, read at the end by the code it ran; it started at 0158146; code 43a09ee71e either way;
+   both hashes are of the branch before #89's rewrite: now de506f6 and 8895577, same code):
+   PASS, benchmark correct 100, coarser 1, finer 1, WRONG 0, unresolved 37; trap 462 checked,
+   0 linked, 0 skipped. All 139 benchmark answers equal the 2026-12-20 cache's, though Sefaria's
+   title list grew from 67,472 (our cached copy, 2026-11-24) to 71,659 (4,187 added, 0 dropped).
+   Weekly: approved by the reviewer (#89); the launchd job is norm-operator's, after the merge.
+   canary.py now runs without CITENORM_API_MEMO (#89), as without CITENORM_CACHE.
+1. Read the Board inbox; merge main if it moved (offline suites, commit). The branch is built on
+   main's fac7904 (#89's rewrite).
+   Next after step 1: step 4 (a calibrated confidence model).
+   Begun 2026-12-22 (e6792a4, after merge request #87): `pipeline/linker_calibrate.py FIT [CHECK]`,
+   a logistic model on answer-time debug features (never the label or clean/mangled). On
+   December's dev_alone.json, 5-fold CV by citation (development, not held out; 15,041 distinct
+   linked citations): calibrated (each band's mean confidence within ~1 point of its right %);
+   0.99+ band 4,927 answers 99.6% right, 0.98-0.99 98.0%, 0.95-0.98 96.5%, below 0.5 139 at 28%;
+   Brier 0.0214 vs 0.0259 for a constant. Output kept in private/calibration_dev_alone_2026-12-22.txt.
+   To do: refit on 2026-12-22/dev_alone.json once step 1 is done; run the linker on the held-out
+   web set (`linker_eval.py holdout --run 2026-12-22`, ~715 citations, ~29 batches, after step 1:
+   one Sefaria job at a time) and check the model there (`linker_calibrate.py
+   2026-12-22/dev_alone.json 2026-12-22/holdout.json`).
 2. known-good is a branch (#79, #82): done 2026-12-22; the old tag is gone from origin (checked).
    The finish hook is on main (#84): the brief's "How a session ends"; it works in this role's
-   session only after a restart, and its close is untried.
-3. Open, the owner's to decide: rebuild the absent trap? The JSON was edited, not rebuilt: a
-   rebuild today also changes Igrot Moshe's sampled citations (inputs tracked and unchanged, so
-   most likely Sefaria's title list moved; not traced).
+   session only after a restart. Its close and restart worked here at 21:04:20 on 2026-12-22
+   (#89); the linker job went on through it.
+3. Absent trap: the JSON was edited, not rebuilt: a rebuild today also changes Igrot Moshe's
+   sampled citations. The owner, 2026-12-22: keep the file and trace it. Traced (offline,
+   private/trace_trap_igrot.py, writes nothing): not Sefaria's title list (the cached list is of
+   2026-11-24, older than the trap; no Igrot string is dropped as a Sefaria title). The code of
+   59b2642, which built the trap, rebuilds the held list exactly; today's finds 348 Igrot Moshe
+   candidates, not 349: 'Iggerot Mosh 5:14' no longer matches, since 3bdb905 (2026-11-30: a
+   final vowel keeps words apart, Tosfot != Tosefta, so Mosh != Moshe). The even spread over
+   348 picks 4 other strings. All 6 held citations are still candidates: the file stays valid.
 4. Keep `dist/citenorm-demo-636f114b.tar.gz` (untracked) until the demo's rollback week is over,
    2026-12-26; then delete it. Changed by #73 and #78: 0.4.0's demo went live 2026-12-21, and
    636f114b is its rollback: keep it until 2026-12-28, then delete it. Keep
-   dist/citenorm-demo-81465ddd.tar.gz (the live one). Also untracked in dist/, not named before:
-   citenorm-demo-3d601dfb.tar.gz and citenorm-demo-d06f3da7.tar.gz (older builds, never live as far
-   as this file records): the owner's to say whether to delete.
-5. Sefaria's Ref API (`/api/ref/<url_ref>`, live; checked 2026-12-20, by hand, a few calls): per
+   dist/citenorm-demo-81465ddd.tar.gz (the live one). Two older builds, citenorm-demo-3d601dfb and
+   -d06f3da7, deleted 2026-12-22 on the owner's word.
+5. Decided (owner, 2026-12-22): not used. Kept for the record: Sefaria's Ref API (`/api/ref/<url_ref>`, live; checked 2026-12-20, by hand, a few calls): per
    ref it gives is_ref, normalized, node_type, depth, address types, section names, start/end
    indexes, path to root, first_available_section_ref, prev/next section or segment. It could
    replace the structure checks' `/api/shape` + raw-index calls (per work) with one call per
    answer; not measured. Seen: `Genesis.80.1` -> is_ref false (200), but `Chayei_Adam.70` and
    `.135` -> HTTP 500 (twice each; `.66.2` answers), where `/api/name` says is_ref true: past the
-   default node's end in a work with named sibling parts. The owner's to decide whether to use it
-   or report the 500.
+   default node's end in a work with named sibling parts.
 6. Audit round 2026-12-20, N1 (#67, read-only report on origin's branch
    audit/round-2026-12-20-N1, head 66db5c2, file audit/N1/REPORT.md; of main at 5334c97; not to
    merge or edit). release_check.py at 5334c97: PASS (trap 0 linked on 462; Rokeach skipped, out
@@ -50,7 +85,11 @@
    Rule slip: one import check ran behind `timeout` (the #35 interim rule); not to get past a
    refusal. Not again.
 7. The owner's question on the project's direction (2026-12-20): analysis in
-   private/direction-after-linker-2026-12-20.md (gitignored). Proposals there, none started.
+   private/direction-after-linker-2026-12-20.md (gitignored). The owner, 2026-12-22: do its
+   steps 1 (rerun the linker on the dev set, diff against December's run) and 3 (a weekly live
+   canary of /api/name: benchmark + trap), then step 4 (a calibrated confidence model, fit on
+   step 1's fresh features, checked on held-out); step 2 not chosen. The trap trace: done (item
+   3). Order, on the owner's word (2026-12-22): step 3 (done), step 1 (running, item 0), step 4.
 8. Done since 2026-12-19 (history in Merge status): Rokeach out of the trap (#66), the audit-N1
    fixes (#69), release 0.4.0 (#72), the 0.4.0 demo live (#78).
 9. Nothing else in hand. Further work: "Priorities now" below (the REST API not to start, #47).
@@ -90,9 +129,23 @@ any push that moves a remote tag. GitHub ruleset 30230859 on the
 branch (no deletion, no force push, no bypass), added here 2026-12-22 on the owner's word; read
 back from GitHub's API, not tried with a refused push. The owner deleted the remote tag 2026-12-22.
 
-Not merged: RELEASING.md's line on that ruleset, the brief's "How a session ends" (#84), and STATE
-notes: merge request sent 2026-12-22 17:45 (range main..norm-builder, docs only, offline suites
-pass at the head).
+Then through **36a84df** (#85, #86; checked 2026-12-22: main and origin/main at 82b8460, which
+contains 36a84df): RELEASING's ruleset line, the brief's "How a session ends" (#84), STATE notes.
+main (82b8460: guard.refs drops the old known-good tag; the operator's state) merged in a556126,
+offline suites pass. known-good stays at 1ffcb7c.
+
+Merge requests #87 and #88 (head 9ee6018) sent back (#89): STATE wording about the owner's
+dealings with outside orgs had to leave the unpushed commits. Rebuilt on main's fac7904, no
+merge commits; the code commits' patches unchanged (hashes changed). Waiting (merge request sent
+2026-12-22, after this note): fac7904..HEAD -
+- 8895577, 21b4ee0, 1db3424: canary.py, its offline test (test_cache_offline.py), RELEASING,
+  EVALUATION, CHANGELOG (Unreleased), .gitignore (pipeline/canary/) (were 0158146, 628b8ad,
+  243219d);
+- de506f6: pipeline/linker_eval.py --run NAME and diff (pipeline tooling, not the resolver)
+  (was 0993467);
+- e6792a4: pipeline/linker_calibrate.py (was 6e270c9);
+- canary.py without CITENORM_API_MEMO, and its test;
+- this STATE-norm-builder note (all of the old STATE-only commits' content, less the wording).
 
 Done since 0.2.0, all merged: release 0.3.0 at a43c716 (tag v0.3.0, known-good; GitHub release),
 the demo 636f114b live at girsa.net/cite since 2026-12-19 (health 0.3.0, check 7/7, reasons view
@@ -201,16 +254,12 @@ reported it - and a rerun filled it):
 
 ## Priorities now (2026-12-13, the owner)
 
-1. Support Sefaria's developer (Noah) and answer his questions: the owner has written to him and
-   waits for his reply; nothing to start before it. Material we hold that may matter to him: the
-   find-refs confidence table and crash findings (linker run sections below), the structure
-   findings (EVALUATION.md, 2026-12-08), issue #4186.
+1. (Removed, #89: the owner's dealings with outside orgs stay out of this repository.)
 2. Release: the next one (CHANGELOG "Unreleased") only after the ongoing work is finished (owner,
    2026-12-13). Releases are norm-operator's; this is the owner's timing.
 3. Halachipedia hand sample (owner: go, 2026-12-13): the fetch got HTTP 403 on the page texts
    (the article list still answers: 902 articles, 583 not held) and was stopped by PID after two
-   retries; the third refusal after 2026-12-02 and 12-03. Nothing more without the site's leave
-   (support@halachipedia.com; an outside org: the owner's). Held: 336 pages, 188 held-out citations.
+   retries; the third refusal after 2026-12-02 and 12-03. Nothing more fetched (owner). Held: 336 pages, 188 held-out citations.
 4. Hebrew Wikipedia template pairs (owner: go, 2026-12-13): `hewiki_templates.py verify` and
    `eval` (new), running; see the end of this file.
 5. Rule tweaks: deferred unless a clear, large win (valued at the end of this file). Exception
@@ -413,11 +462,11 @@ records, need live find-refs on the footnotes instead. SEFARIA-MOST-WANTED reche
 1. Linker run on the dev set: running in the background, resumable (cached per batch). If stopped,
    rerun `python3 pipeline/linker_eval.py dev`; when done, results in pipeline/linker_eval/dev.json.
    Skipped batches (HTTP 500 three times each) are listed in dev_run.log: split them to find the
-   citations that crash find-refs, and report the crash upstream.
+   citations that crash find-refs.
 2. Confidence table: `python3 pipeline/linker_confidence.py dev` after the run (written and tried
    on the 500-citation pilot); it groups dev answers by debug features (options considered, context used, parts
    rewritten, part classes, matched title vs canonical), count right/wrong per group; flag answers
-   whose context came from another line. Send the table and data to the linker's developers.
+   whose context came from another line.
 3. Replace the webpages records with live find-refs on the Halachipedia footnotes (319 pages in
    pipeline/hp_labels/pages.json) for the agreement set and hp_check (the records are stale; LESSONS 21).
 4. Resolver bugs from the mislink review (above): "<tractate> Chapter N", "Ber N", "Likutei Moharan
@@ -436,7 +485,7 @@ citations, skipped after HTTP 500 three times each - list in pipeline/linker_eva
   two options 31.6% (54/171); three or more 2/10. Context used: 46% right (63/137), with context
   from another line of the batch in 87 of them (a batch artifact). Matched the canonical title
   97.7%; another title 96.4%. Best group: one option, no context, canonical title, 99.1% (7,179/7,246).
-Next: isolate the citations that crash find-refs (the skipped batches); send the table upstream.
+Next: isolate the citations that crash find-refs (the skipped batches).
 Context crosses lines regardless of separator (newline, blank line, ruled line all give IBID from
 the line before). Rerunning the 137 context answers one per request: pipeline/linker_eval/context_alone.json
 (script /tmp/ctx_alone.py; if lost: linker_eval.link(cites, batch=1, pause=10) on dev answers whose
@@ -490,7 +539,7 @@ parenthesis (`Ezekiel (7:13`, `Moed katan (21b`, `Mishnah (Oholot 7:6`); of the 
 only 4 have one, each with words after the "(" that aren't a number (`Rif (12b in Dafei HaRif`,
 `Shulchan Aruch O.C. 143:4 (Mechaber`). Checked live: 5 crashing citations with ")" added all answer
 (Moed Katan 21b, Ezekiel 7:13, Mishnah Oholot 7:6 link; `Rashi (21:11)` and `Moreh Nevuchim (3:49)`
-don't). Report upstream with the list. Our own dev pairs carry these cut-off parentheses from
+don't). Our own dev pairs carry these cut-off parentheses from
 mining (the writer's ")" fell outside the link text).
 **Confidence table recomputed** (2026-12-07; `linker_eval.py merge` -> dev_alone.json, the 747
 citations answered alone in place of their batch answers; `linker_confidence.py dev_alone` ->
@@ -526,8 +575,7 @@ footnotes; nothing fetched from Halachipedia): 4,753 references; 3 requests cras
   hold, so a different 600): linked 61 (was 41), flagged 33 (was 26), all live.
 - Mislink review sheet re-exported (pipeline/mislink_review.csv, 128 rows: web 95, hp 33; none
   answered). The hp rows are new (1 citation in common with the old 26); the suggested-verdicts
-  copy (~/Downloads/mislink_review_suggested.csv) still covers the old 120. For the helper:
-  give him the plain sheet, not the suggested copy (owner: fine to send Halachipedia footnotes).
+  copy (~/Downloads/mislink_review_suggested.csv) still covers the old 120.
 - Resolver bug, from the new web row: `Vayikra Rabba 6:5(6` -> Vayikra Rabbah 6:56 (the writer:
   6:5). Already fixed on 2026-12-02 in df7ca90 (the sheet was exported from scores of the code
   before it, 5610c54585).
@@ -578,7 +626,7 @@ WRONG), SA section abbreviations (11%), Wikipedia locators (7%). The Shulchan Ar
 prevents 1 WRONG and loses 27 links: an owner decision.
 
 **Rule tweaks deferred (owner, 2026-12-12, Board #6 and the owner's pane: diminishing returns;
-only a clear, large win; the priority is supporting Sefaria's developer).** Valued on development
+only a clear, large win).** Valued on development
 (mangled: 4,638 good links, 65 WRONG; clean: 142 WRONG), none is large:
 - tighten "trim to first ref": <= 7 WRONG prevented (0 on held-out), a few coarser lost;
 - drop the Shulchan Arukh section refusal: +27 links (0.6%), +1 WRONG, against a principle;
