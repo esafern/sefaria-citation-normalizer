@@ -19,7 +19,13 @@ cached (pipeline/link_cache/, by batch text), so a rerun asks only for batches n
                                                         # batches skipped in dev_run.log, one per request
   python3 pipeline/linker_eval.py merge                 # after both: dev.json with those answers sent
                                                         # alone in place of the batch ones -> dev_alone.json
-Options: --batch 25 (citations per request), --pause 10 (seconds between requests).
+  python3 pipeline/linker_eval.py diff OLD NEW          # offline: two runs' per-citation answers
+                                                        # (e.g. dev_alone.json 2026-12-22/dev_alone.json)
+Options: --batch 25 (citations per request), --pause 10 (seconds between requests),
+--run NAME (a fresh run: its own answer cache, pipeline/link_cache/NAME/, and its own outputs,
+pipeline/linker_eval/NAME/; without it, the first run's, which a rerun only resumes).
+A rerun to see Sefaria's changes takes --run, with the same batch size, so its batches are the
+same texts as before; log the dev step to pipeline/linker_eval/NAME/dev_run.log (isolate reads it).
 Polite by default: one request at a time, 10 s apart, answers polled at widening intervals (3 s up
 to 20 s); a slow answer waits 2, then 4 minutes; HTTP 403/429 or three batches in a row without an
 answer end the run. A batch that gets HTTP 500 while a known-good probe answers is a crash of that
@@ -78,13 +84,14 @@ def link(citations, batch=25, pause=10.0, crash_log=None):
     A batch that gets HTTP 500 twice while a known-good probe answers is recorded as crashing
     ({"crashed": True} for each of its lines, and one line in crash_log) and the run goes on; only
     failures with the probe also failing count toward the three-in-a-row stop."""
-    from link_readiness import find_refs_debug, CACHE
+    import link_readiness as LR
+    from link_readiness import find_refs_debug
     import urllib.error
     out, misses = {}, 0
     for i in range(0, len(citations), batch):
         lines = [c.replace("\n", " ") for c in citations[i:i + batch]]
         body = "\n".join(lines)
-        cached = os.path.exists(os.path.join(CACHE, "dbg-" + __import__("hashlib").md5(body.encode()).hexdigest() + ".json"))
+        cached = os.path.exists(os.path.join(LR.CACHE, "dbg-" + __import__("hashlib").md5(body.encode()).hexdigest() + ".json"))
         crashed, errors500, ans = False, 0, None
         for attempt in range(3):
             try:
@@ -190,11 +197,20 @@ def _print(tally):
 
 def main(argv):
     sys.path[:0] = [ROOT, HERE]
-    if not argv or argv[0] not in ("dev", "holdout", "failures", "context", "isolate", "merge"):
+    if not argv or argv[0] not in ("dev", "holdout", "failures", "context", "isolate", "merge", "diff"):
         print(__doc__)
         return 2
     which = argv[0]
+    if which == "diff":
+        return _diff(argv[1:])
     opt = {k: float(argv[argv.index(f"--{k}") + 1]) for k in ("limit", "batch", "pause") if f"--{k}" in argv}
+    if "--run" in argv:
+        global OUT
+        import link_readiness as LR
+        name = argv[argv.index("--run") + 1]
+        OUT = os.path.join(HERE, "linker_eval", name)
+        LR.CACHE = os.path.join(HERE, "link_cache", name)
+        os.makedirs(LR.CACHE, exist_ok=True)
     os.makedirs(OUT, exist_ok=True)
     crash_log = os.path.join(OUT, f"{which}_crashes.jsonl")
     if which in ("context", "isolate"):
@@ -240,9 +256,11 @@ def _alone(which, opt, crash_log):
         cites = sorted({r["raw"].replace("\n", " ") for r in rows if r.get("linker_ref")
                         and any(x.get("context_type") for x in (r.get("linker_debug") or []))})
     else:
+        # the batches skipped (no answer) and, since the crash check of 2026-12-06, the ones that crashed
         dev = sorted({r["raw"].replace("\n", " ") for r in rows})
         log = open(os.path.join(OUT, "dev_run.log"), encoding="utf-8").read()
-        cites = [c for a, b in re.findall(r"skipped lines (\d+)-(\d+)", log) for c in dev[int(a) - 1:int(b)]]
+        cites = [c for a, b in re.findall(r"(?:skipped|crashed) lines (\d+)-(\d+)", log)
+                 for c in dev[int(a) - 1:int(b)]]
     if "limit" in opt:
         cites = cites[:int(opt["limit"])]
     print(f"{which}: {len(cites)} citations, one per request", flush=True)
@@ -284,6 +302,50 @@ def _merge():
     print("citenorm vs linker, mangled (ours, linker):", dict(compare(rows)))
     print(f"-> {os.path.join(OUT, 'dev_alone.json')} ({len(sub)} rows answered alone)")
     return 0
+
+
+def _diff(argv):
+    """Per citation, the linker's outcome in two runs (dev.json or dev_alone.json files; a bare name
+    is read in pipeline/linker_eval/): counts per kind, the moves between outcomes, and every
+    citation that became WRONG or stopped being WRONG. Offline."""
+    if len(argv) != 2:
+        print("usage: linker_eval.py diff OLD NEW")
+        return 2
+    paths = [p if os.path.isabs(p) or os.path.exists(p) else os.path.join(HERE, "linker_eval", p) for p in argv]
+    old, new = ({r["raw"]: r for r in json.load(open(p, encoding="utf-8"))} for p in paths)
+    print(diff_rows(old, new))
+    return 0
+
+
+def diff_rows(old, new):
+    """The text of _diff's report, from two {raw: row} maps."""
+    good = ("correct", "coarser", "finer", "label_noise")
+    def kind(o):
+        return None if o is None else "right" if o in good else o
+    out = []
+    common = sorted(set(old) & set(new))
+    out.append(f"{len(common)} citations in both; {len(set(old) - set(new))} only in OLD, "
+               f"{len(set(new) - set(old))} only in NEW")
+    for part in ("mangled", "clean"):
+        rows = [c for c in common if bool(new[c].get("clean")) == (part == "clean")]
+        a = collections.Counter(old[c].get("linker_outcome") for c in rows)
+        b = collections.Counter(new[c].get("linker_outcome") for c in rows)
+        out.append(f"{part} n={len(rows)}: " + ", ".join(
+            f"{k} {a[k]} -> {b[k]}" for k in ("correct", "coarser", "finer", "label_noise", "WRONG",
+                                              "unresolved", "crashed")))
+        moves = collections.Counter((kind(old[c].get("linker_outcome")), kind(new[c].get("linker_outcome")))
+                                    for c in rows)
+        out += [f"   {x} -> {y}: {n}" for (x, y), n in sorted(moves.items(), key=lambda m: -m[1]) if x != y]
+        same_kind_moved = sum(1 for c in rows if kind(old[c].get("linker_outcome")) == kind(new[c].get("linker_outcome"))
+                              and old[c].get("linker_ref") != new[c].get("linker_ref"))
+        out.append(f"   same kind, another reference: {same_kind_moved}")
+    for title, test in (("became WRONG", lambda x, y: y == "WRONG" != x),
+                        ("no longer WRONG", lambda x, y: x == "WRONG" != y)):
+        hits = [c for c in common if test(old[c].get("linker_outcome"), new[c].get("linker_outcome"))]
+        out.append(f"{title}: {len(hits)}")
+        out += [f"   {c!r} [{new[c].get('sefaria_ref')}]: {old[c].get('linker_ref')} ({old[c].get('linker_outcome')})"
+                f" -> {new[c].get('linker_ref')} ({new[c].get('linker_outcome')})" for c in hits]
+    return "\n".join(out)
 
 
 if __name__ == "__main__":
