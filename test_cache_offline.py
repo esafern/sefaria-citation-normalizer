@@ -429,6 +429,58 @@ T.presence.check = lambda w, delay=0: ({"present": True, "match": matches[w]} if
 asked.clear()
 assert run()[0] == 0 and len(asked) == 3
 ''',
+    "the canary asks afresh in its own folder, fails on a WRONG or a trap link, lists what changed": r'''
+import contextlib, io
+sys.path[:0] = [HERE, os.path.join(HERE, "pipeline")]
+import canary as C
+d = os.environ["CITENORM_CACHE"]
+C.RUNS = os.path.join(d, "runs")
+bench = [{"raw": "Gen 1:1", "sefaria_ref": "Genesis 1:1"}, {"raw": "Ber 2a", "sefaria_ref": "Berakhot 2a"}]
+trap = {"reviewed_matches": {}, "works": [{"work": "Chazon Ish", "citations": ["Chazon Ish OC 6:10"]},
+                                       {"work": "New Work", "citations": ["New Work 1"]}]}
+answers = {"Gen 1:1": "https://www.sefaria.org/Genesis.1.1", "Ber 2a": None, "Chazon Ish OC 6:10": None}
+seen_cache_dirs = []
+def res(c, cache=None, polite=0):
+    seen_cache_dirs.append(os.environ["CITENORM_CACHE"])
+    cache.set(c, answers[c])
+    return answers[c]
+C.R.resolve = res
+C.R._load_titles = lambda: ["t"] * 5
+matches = {"New Work": "New Work Commentary"}
+C.presence.check = lambda w, delay=0: {"present": w in matches, "match": matches.get(w)}
+def go(name):
+    folder = os.path.join(C.RUNS, name)
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        code = C.report(folder, C.run(folder, bench, trap))
+    return code, out.getvalue()
+code, out = go("2026-01-01T0000Z")
+assert code == 3, (code, out)                      # an unreviewed match
+assert "no previous completed run" in out, out
+assert set(seen_cache_dirs) == {os.path.join(C.RUNS, "2026-01-01T0000Z")}, seen_cache_dirs
+assert os.environ["CITENORM_CACHE"] == d           # put back
+assert os.path.exists(os.path.join(C.RUNS, "2026-01-01T0000Z", "answers_cache.json"))
+del matches["New Work"]
+answers["New Work 1"] = None
+answers["Ber 2a"] = "https://www.sefaria.org/Berakhot.2a"
+code, out = go("2026-01-08T0000Z")
+assert code == 4, (code, out)                      # passes, but answers changed
+assert "Ber 2a" in out and "(correct)" in out and "presence 'New Work'" in out, out
+answers["Chazon Ish OC 6:10"] = "https://www.sefaria.org/Shulchan_Arukh,_Orach_Chayim.6.10"
+code, out = go("2026-01-15T0000Z")
+assert code == 1 and "LINKED 'Chazon Ish OC 6:10'" in out, (code, out)
+answers["Gen 1:1"] = "https://www.sefaria.org/Exodus.1.1"
+answers["Chazon Ish OC 6:10"] = None
+code, out = go("2026-01-22T0000Z")
+assert code == 1 and "WRONG 'Gen 1:1'" in out, (code, out)
+# a run Sefaria didn't finish says so and is not compared against later
+def down(c, cache=None, polite=0):
+    raise C.R.ResolverUnavailable("down")
+C.R.resolve = down
+code, out = go("2026-01-29T0000Z")
+assert code == 2 and "--resume" in out, (code, out)
+assert C.previous(os.path.join(C.RUNS, "2026-02-05T0000Z")).endswith("2026-01-22T0000Z")
+''',
     "a pipeline cache write that fails leaves the old file whole": r'''
 sys.path[:0] = [os.path.join(HERE, "pipeline")]
 from jsonio import dump_atomic
@@ -572,6 +624,7 @@ REQUIRES = {
     "hp_labels import: Sefaria not answering is not 'isn't a reference'": "pipeline",
     "the absent trap fails on an unreviewed match, checks a reviewed one, ends with its summary": "test_absent_trap.py",
     "a pipeline cache write that fails leaves the old file whole": "pipeline",
+    "the canary asks afresh in its own folder, fails on a WRONG or a trap link, lists what changed": "canary.py",
     "a broken per-item cache file reads as missing; threads writing one file leave it whole": "pipeline",
     "benchmark keeps its answers when Sefaria fails mid-run": "benchmark.py",
     "the release check refuses an empty, partial or unscored web sample": "release_check.py",

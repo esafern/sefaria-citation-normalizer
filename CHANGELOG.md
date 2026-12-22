@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- `canary.py`: a live check of whether Sefaria's answers changed under citenorm. It asks the
+  benchmark and the absent-works trap afresh (its own title list and answer cache per run, in
+  `pipeline/canary/`), fails on a WRONG or a trap link, and lists every answer that differs from
+  the previous run. Answer caches and the cached title list otherwise freeze Sefaria's behavior.
+
 ## 0.4.0 (2026-12-21)
 
 From the audit of 2026-12-20. Answers unchanged: on all 19,227 web citations every answer equals

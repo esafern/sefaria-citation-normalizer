@@ -247,6 +247,7 @@ Two causes, each reproduced on examples built from the template's form (not on t
 ```bash
 python3 test_rules_offline.py                        # offline
 python3 benchmark.py --strict                        # networked, ~minutes with a warm cache
+python3 canary.py                                    # networked: benchmark + trap asked afresh, diff vs last run (RELEASING.md)
 python3 pipeline/web_pairs.py eval                   # networked; per-output cache in pipeline/web_pairs_raw/
 python3 pipeline/web_pairs.py eval --out pipeline/web_pairs_raw/web_pairs_full.json   # the full set; hours
 ```

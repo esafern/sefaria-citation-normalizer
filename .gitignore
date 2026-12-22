@@ -65,5 +65,7 @@ pipeline/hp_check/
 pipeline/linker_eval/
 pipeline/link_cache/
 pipeline/hp_labels/
+# live canary runs (canary.py): fresh title list, answers, result per run
+pipeline/canary/
 .claude/skills/mishmeret-*
 .night/

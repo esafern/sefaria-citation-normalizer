@@ -58,6 +58,20 @@ On a cold cache it takes about a day; Sefaria's answers are memoized across runs
 only what is new. It is run before a release, not for every `known-good`. (The `full_run.sh` named
 here before is not in the repository: its folder is not tracked.)
 
+## The canary: has Sefaria changed?
+
+The caches above freeze Sefaria's behavior: answers are kept per code version, and the title list
+(`~/.cache/citenorm/titles.json`) for good. So the full check at an unchanged commit says nothing
+about Sefaria's changes (new titles, a release, `/api/name` moving onto its linker), which can
+change citenorm's answers with no citenorm release. `python3 canary.py` asks the benchmark and the
+absent-works trap afresh, with a new title list and answer cache in its own folder
+(`pipeline/canary/<UTC time>/`, gitignored), and lists every answer, trap presence match and
+title count that differs from the previous completed run. Exit 0: nothing failed or changed;
+1: a benchmark WRONG or a trap link; 2: Sefaria didn't answer some checks (`--resume DIR`);
+3: a trap work Sefaria may now have; 4: answers changed (read the list). Run it weekly, on
+Sefaria's release tags, and before a demo deploy; tens of minutes at the trap's pacing.
+`--compare A B` compares two runs offline.
+
 ## A release
 
 1. Full check passes; also run the full set, and review any new WRONG (add to
