@@ -1,16 +1,12 @@
 # State: norm-builder
 
-## Start of the next session (written 2026-12-19, at the reviewer's "finish and exit", #64)
+## Start of the next session (written 2026-12-21, at the owner's "finish and restart. then make k-g a branch")
 
-1. Done 2026-12-20: inbox empty; main (7e3917f) merged in 2710c34; offline suites pass there
-   (rules 236/236, cache 22/22, API, demo).
-2. Done 2026-12-20: merge request sent to norm-operator on the Board for what is not on main: **60bfaf5** (Rokeach
-   out of the absent trap, on the owner's word 2026-12-19: "remove rokeach"; 70 works, 462
-   citations, live 0 linked, none skipped; builder's `_LEFT_OUT_WORKS`; METHOD.md, data/README.md,
-   test_absent_trap.py's docstring), plus STATE notes (fbd323a, 3b6095b, this one) and adb82ec (a
-   merge of main). Offline suites passed at 3b6095b. norm-operator's #64 still lists Rokeach as
-   waiting on the reviewer: it is done; say so in the request.
-   Merged and pushed 2026-12-20 (#66).
+1. Read the Board inbox; merge main if it moved (offline suites, commit).
+2. **Make known-good a branch (#79): the owner's word is given** (2026-12-21, "then make k-g a
+   branch"). The work is under "known-good becomes a branch" in Merge status below:
+   release_check.py, RELEASING.md, HANDOFF 67-70, the brief's tag list, tests; then a merge
+   request. Not mine: creating, moving or pushing refs/heads/known-good, guard.refs, tags.
 3. Open, the owner's to decide: rebuild the absent trap? The JSON was edited, not rebuilt: a
    rebuild today also changes Igrot Moshe's sampled citations (inputs tracked and unchanged, so
    most likely Sefaria's title list moved; not traced).
@@ -54,7 +50,9 @@
    refusal. Not again.
 7. The owner's question on the project's direction (2026-12-20): analysis in
    private/direction-after-linker-2026-12-20.md (gitignored). Proposals there, none started.
-8. Nothing else in hand. Further work: "Priorities now" below (the REST API not to start, #47).
+8. Done since 2026-12-19 (history in Merge status): Rokeach out of the trap (#66), the audit-N1
+   fixes (#69), release 0.4.0 (#72), the 0.4.0 demo live (#78).
+9. Nothing else in hand. Further work: "Priorities now" below (the REST API not to start, #47).
 
 ## Merge status
 
@@ -89,20 +87,11 @@ refs/heads/known-good:refs/heads/known-good`, no -f; a missing branch fails or c
 norm-operator creates it at b6841a0 first); the tag's message printed or logged; --tag's name
 mine; (2) RELEASING.md: out of the tags table, a branch moved only by release_check.py, rollback
 unchanged; (3) HANDOFF 67-70, the brief's tag list, any test of the tag step; (4) merge request.
-Not mine: creating or moving the branch, the config's guard.refs, tags, pushes.
-The steps were: (1) DEPLOY.md's "Changes since the last deployed
- archive (636f114b)": the request budget (unlinked past it, with a reason in the reasons view), a
-new fingerprint so a fresh demo.43a09ee71e.sqlite3 (first answers from Sefaria; delete older
-demo.*.sqlite3 after, section 3), health 0.4.0, check_demo.py --version 0.4.0; merge request
-naming the commit; (2) demo/build.py from it, checked as 636f114b was (extracted, offline
-checks, local run with CITENORM_DEMO_REASONS=1 and a fresh data folder, check_demo --version
-0.4.0); (3) a draft REQUEST for girsa-demo-operator (archive, commit, sha256, reasons view on,
-rollback to 636f114b) sent to norm-operator. Keep the 636f114b archive until the new demo's
-rollback week is over (not 2026-12-26 if the deploy comes first).
-The steps were: (1) the full set at 43a09ee71e, `python3 pipeline/web_pairs.py eval
---out pipeline/web_pairs_raw/web_pairs_full.json` (CPU check first), review new WRONG; (2) the
-version commit (__version__ 0.4.0, CHANGELOG's Unreleased as 0.4.0 with its date); (3) a merge
-request. Not merged: STATE notes after d3dddc9.
+Not mine: creating or moving the branch, the config's guard.refs, tags, pushes. The owner's word:
+2026-12-21, for the session after the restart.
+
+Not merged: STATE notes after b767ac2 (ride with the k-g merge request).
+
 Done since 0.2.0, all merged: release 0.3.0 at a43c716 (tag v0.3.0, known-good; GitHub release),
 the demo 636f114b live at girsa.net/cite since 2026-12-19 (health 0.3.0, check 7/7, reasons view
 on; tag demo-2026-12-19 on 636f114; rollback on the host: the 2ccd85ea app, a week),
