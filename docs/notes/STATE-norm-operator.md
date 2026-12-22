@@ -73,9 +73,10 @@ The roles' sessions: the config's sessions part (282da8a; tmux session `norm`, l
 `com.norm.agents-watch` runs every minute (`.night/next.log`) and rings both ways; the rest is
 in the brief.
 
-The finish hook (Stop), added by hand 2026-12-22 (setup_project.py writes none): untried until one
-real finish of each role (then read `.night/next.log`). For 120 s after a closing sentence a ring
-doesn't stop the close; fixed in 9cefc3f, past our pin (then add board_hook.py entries by hand).
+The finish hook (Stop), added by hand 2026-12-22: norm-builder's close ran at 17:47; its restart
+(refused within 10 min of a start) and this role's are untried. For 120 s after the sentence a ring
+doesn't stop it; fixed in 9cefc3f, past our pin (then board_hook.py entries by hand). A pi started
+by hand has no guard and no hook: only `bash agents.sh norm-builder`, the reviewer's to run.
 
 ## Open, the reviewer's
 
@@ -95,5 +96,4 @@ The reviewer, 2026-12-16: `guard.foreign` kept until Mishmeret reads a local con
 Session 2026-12-22: #81, #85 merged and pushed; known-good, a branch, at 1ffcb7c. Waiting: one
 real finish of each role (the finish hook); Mishmeret's pin commit. Next start:
 `bash agents.sh`; since 5816a8a each role's agent file sends its brief's read as the first
-message. Read the brief and the inbox; act on each open message. Nothing needed from the
-scratch folder: each message is on the Board.
+message. Read the brief and the inbox; act on each open message.
