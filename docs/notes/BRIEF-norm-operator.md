@@ -48,14 +48,16 @@ As needed: `docs/notes/BRIEF-norm-builder.md` (how its work lands), "Merge statu
      read. A failure: no push; the output to the reviewer; `main` moves back only on their word.
   4. The state file; the request marked done, and a message for norm-builder on the Board:
      merged through which commit.
-- **Pushes, on the reviewer's word only:** `git push origin main`, and a tag by name. Never a
-  force, never a delete, never another branch (`next-work` stays frozen at 53d166a).
+- **Pushes, on the reviewer's word only:** `git push origin main`, a tag by name, and the
+  branch `known-good` by its full name. Never a force, never a delete, never another branch
+  (`next-work` stays frozen at 53d166a).
 - **Tags.** `beta-rc*`, `stage` and `prod`: the guard reserves them to this role. RELEASING.md
   doesn't define them yet, so each is set only on the reviewer's word, with what it marks. Also
   the tags RELEASING.md gives "the operator" (`v[0-9]*`, `dataset-v*`, `api-v*`, `prod-*`,
-  `demo-*`, `known-good`), each by its rule there; the guard (`guard.refs`) reserves these to
-  this role too (the reviewer, 2026-12-16). Annotated, and never moved, except `known-good`
-  forward by `release_check.py --tag`.
+  `demo-*`), each by its rule there; the guard (`guard.refs`) reserves these to this role too
+  (the reviewer, 2026-12-16). Annotated, and never moved.
+- **The branch `known-good`** (`refs/heads/known-good`; a tag until 2026-12-22): also reserved to
+  this role by `guard.refs`; moved forward only, by `release_check.py --move`, never deleted.
 - **This project's Mishmeret pin** (`mishmeret_commit` in `.mishmeret/config.json`), moved when
   Mishmeret's operator says what a commit brings, each step on the reviewer's word:
   1. The pin, edited by hand (setup_project.py keeps the project's own config).
