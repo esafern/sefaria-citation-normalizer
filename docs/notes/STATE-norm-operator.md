@@ -10,18 +10,16 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
   (report on origin branch audit/round-2026-12-20-N1, 66db5c2, not merged), on the reviewer's
   "fix them all". Resolver change: a request budget, 150 per citation (cf15ab9), code
   43a09ee71e. Suites at d3dddc9: rules 236/236, cache 29/29, api PASS, demo PASS.
-- Then 8245416 (#71; the reviewer's "0.4", 2026-12-21): release 0.4.0, version commit 089f362;
-  norm-builder's full set at 43a09ee71e: every answer equal to 0.3.0's. Suites at 8245416:
-  rules 236/236, cache 29/29, api PASS, demo PASS.
-- Then 2d19ff4 (#75; the reviewer's "new demo 0.4"): 81465dd, the demo archive's commit
-  (DEPLOY's 0.4.0 note; the reasons view names the budget's stop). release_check.py at
-  2d19ff4: PASS (code 43a09ee71e).
-- Then 67e5edd (#81; the reviewer's "yes, all five", 2026-12-22): known-good is a branch,
-  `release_check.py --move` (d807f0e); 1ffcb7c, guard.refs and the brief. Suites at 67e5edd:
-  rules 236/236, cache 30/30, api, demo and hp_review PASS.
-- Then 36a84df (#85; the reviewer's word 2026-12-22): docs only; the four suites pass there.
-- Pushed 2026-12-22, on the reviewer's word: main through this file's commit after 36a84df.
-  Later ones ride with the next push (the brief).
+- Then 8245416 (#71, 2026-12-21): release 0.4.0; 2d19ff4 (#75): 81465dd, the demo archive's commit.
+- Then 67e5edd (#81, 2026-12-22): known-good is a branch (`release_check.py --move`); 36a84df
+  (#85), docs only.
+- Then f63e613 (#90; the reviewer's word 2026-12-22; #87 and #88 sent back for STATE wording):
+  canary.py, linker_eval.py --run and diff, linker_calibrate.py; code still 43a09ee71e. Suites
+  there: rules 236/236, cache 31/31, api, demo and hp_review PASS.
+- Pushed 2026-12-22, on the reviewer's word, through f63e613 (git ls-remote). Later commits ride
+  with the next push (the brief).
+- The weekly canary: `com.norm.canary` loaded 2026-12-22 (the brief); its first run, Sunday
+  2026-12-27 09:00, has no earlier run in the main clone to compare with.
 
 ## Tags
 
@@ -73,8 +71,8 @@ The roles' sessions: the config's sessions part (282da8a; tmux session `norm`, l
 `com.norm.agents-watch` runs every minute (`.night/next.log`) and rings both ways; the rest is
 in the brief.
 
-The finish hook (Stop), added by hand 2026-12-22: norm-builder's close ran at 17:47; its restart
-(refused within 10 min of a start) and this role's are untried. For 120 s after the sentence a ring
+The finish hook (Stop), added by hand 2026-12-22: norm-builder's close and restart worked at
+21:04:20; this role's is untried. No restart within 10 min of a start. For 120 s after the sentence a ring
 doesn't stop it; fixed in 9cefc3f, past our pin (then board_hook.py entries by hand). A pi started
 by hand has no guard and no hook: use `bash agents.sh norm-builder` (the reviewer).
 
@@ -93,7 +91,7 @@ The reviewer, 2026-12-16: `guard.foreign` kept until Mishmeret reads a local con
 
 ## Resume
 
-Session 2026-12-22: #81, #85 merged and pushed; known-good, a branch, at 1ffcb7c. Waiting: one
-real finish of each role (the finish hook); Mishmeret's pin commit. Next start:
+Session 2026-12-22: #81, #85, #90 merged and pushed; known-good, a branch, at 1ffcb7c. Waiting:
+this role's first close by the hook; the canary's first run; Mishmeret's pin commit. Next start:
 `bash agents.sh`; since 5816a8a each role's agent file sends its brief's read as the first
 message. Read the brief and the inbox; act on each open message.
