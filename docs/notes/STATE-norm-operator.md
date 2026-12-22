@@ -73,8 +73,9 @@ The roles' sessions: the config's sessions part (282da8a; tmux session `norm`, l
 `com.norm.agents-watch` runs every minute (`.night/next.log`) and rings both ways; the rest is
 in the brief.
 
-No finish hook here (setup_project.py writes none; no Stop entry), so a closing sentence clears
-nothing. Asked Mishmeret's operator for one or why (to the reviewer to paste, 2026-12-22).
+The finish hook (Stop), added by hand 2026-12-22 (setup_project.py writes none): untried until one
+real finish of each role (then read `.night/next.log`). For 120 s after a closing sentence a ring
+doesn't stop the close; fixed in 9cefc3f, past our pin (then add board_hook.py entries by hand).
 
 ## Open, the reviewer's
 
