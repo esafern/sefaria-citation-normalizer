@@ -127,4 +127,12 @@ commit, the tags set, the pin, what waits on the reviewer, how to resume. Each b
 history. Rewritten in place when it changes and at the end of a session, and committed on `main`;
 it goes out with the next push the reviewer allows, never asked as a push of its own (recording
 that push would make one more commit to push; the reviewer, 2026-12-19). A session ends with nothing of this role's
-uncommitted and the line `The session is ready to clear and exit.`
+uncommitted and a closing sentence, alone, as the message's last line (the reviewer, 2026-12-22):
+
+- `The session is ready to clear.` normally: the finish hook clears the session and starts the
+  role again in its pane.
+- `The session is ready to clear and exit.` only when the reviewer says to stop for good: the
+  pane's session closes and nothing starts.
+
+The hook acts on it 120 seconds later, so neither line ends any other message, and nothing is
+begun after one.
