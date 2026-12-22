@@ -55,8 +55,8 @@ def run(folder, bench, trap):
     os.makedirs(folder, exist_ok=True)
     old_env = os.environ.get("CITENORM_CACHE")
     os.environ["CITENORM_CACHE"] = folder          # the title list: fresh, in this run's folder
+    cache = R.Cache(os.path.join(folder, "answers_cache.json"))
     try:
-        cache = R.Cache(os.path.join(folder, "answers_cache.json"))
         unavailable = []
         try:
             n_titles = len(R._load_titles())
@@ -90,8 +90,8 @@ def run(folder, bench, trap):
                 except R.ResolverUnavailable:
                     unavailable.append(c)
             cache.save()
-        cache.save()
     finally:
+        cache.save()                               # on any exit: --resume asks only what is left
         if old_env is None:
             os.environ.pop("CITENORM_CACHE", None)
         else:
