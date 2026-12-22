@@ -77,7 +77,7 @@ As needed: `docs/notes/BRIEF-norm-builder.md` (how its work lands), "Merge statu
   `git merge --ff-only`, and the worktree removed.
 - **The weekly canary's schedule** (the reviewer, 2026-12-22): launchd's `com.norm.canary`
   (`~/Library/LaunchAgents/com.norm.canary.plist`) runs `canary.py` in the main clone, Sundays at
-  09:00 or at the next wake; log `.night/canary.log`, a notification when its exit isn't 0. At a
+  09:00 or at the next wake; log `.night/canary.log`, a dialog box when its exit isn't 0 (a notification wasn't shown). At a
   session's start, read the last run's end: 2 (no answer to some checks) is finished with
   `python3 canary.py --resume <its folder>`; 1, 3 or 4 goes to the reviewer and norm-builder.
   Exit codes: RELEASING.md, "The canary".
