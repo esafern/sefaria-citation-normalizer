@@ -16,20 +16,24 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 - Then 2d19ff4 (#75; the reviewer's "new demo 0.4"): 81465dd, the demo archive's commit
   (DEPLOY's 0.4.0 note; the reasons view names the budget's stop). release_check.py at
   2d19ff4: PASS (code 43a09ee71e).
-- Pushed 2026-12-21, on the reviewer's word, through 5e25304 (git ls-remote): 2d19ff4,
-  9a727ca (the guard fails closed) and this file's commits. Later ones ride with the next
-  push (the brief).
+- Then 67e5edd (#81; the reviewer's "yes, all five", 2026-12-22): known-good is a branch,
+  `release_check.py --move` (d807f0e); 1ffcb7c, guard.refs and the brief. Suites at 67e5edd:
+  rules 236/236, cache 30/30, api, demo and hp_review PASS.
+- Pushed 2026-12-22, on the reviewer's word, through 1ffcb7c (git ls-remote). This file's later
+  commits ride with the next push (the brief).
 
 ## Tags
 
 v0.1.0 (dce6ee7), v0.2.0 (aa7f552), v0.3.0 (a43c716; GitHub release "citenorm 0.3.0"),
 v0.4.0 (8245416, 2026-12-21; GitHub release "citenorm 0.4.0", notes the CHANGELOG entry),
-known-good (b6841a0, 2026-12-21, the demo archive's code plus notes; by
-`release_check.py --tag`: PASS, code 43a09ee71e, benchmark 0 WRONG,
-trap 462 citations of 70 works 0 linked, web sample 6 WRONG all reviewed; GitHub logs a
-ruleset bypass at each move),
 demo-2026-12-19 (636f114), demo-2026-12-21 (81465dd), dataset-v1 (9b9bde6), dataset-v2 (a513266); all pushed. No
 `beta-rc*`, `stage` or `prod` tag: each waits on the reviewer's word and what it marks.
+
+The branch known-good: 1ffcb7c here and on origin (2026-12-22, `release_check.py --move`: PASS,
+code 43a09ee71e, benchmark 0 WRONG, trap 462 citations of 70 works 0 linked, web sample 6 WRONG
+all reviewed); created at b6841a0. The local tag is dropped; origin's waits on the reviewer to
+delete it, and until then a fetch can bring it back. After that: drop `refs/tags/known-good`
+from guard.refs.
 
 ## Mishmeret pin
 
@@ -52,11 +56,9 @@ The guard fails closed since 9a727ca (Mishmeret's 1d97e9e; checked on scratch co
 Newest pins: 19c38a7 (P: a pre-push hook refusing any push that moves a remote tag) and
 9261002 (2026-12-22: both hook texts `#!/bin/sh -p`; ours, `#!/bin/sh`, lets an exported
 function skip the hook's rules until the move and `ref_hook.py --install`). Its operator: wait
-for its `env 'A%=1'` guard fix, then one move brings both; it sends that commit. Before or
-with the move, known-good becomes a branch (the reviewer, 2026-12-21; forward only, never
-deleted). norm-builder: release_check.py, RELEASING, HANDOFF (#79). Then mine, each on the
-word: guard.refs, my brief, the branch at b6841a0, local tag dropped, branch pushed; the
-reviewer deletes the remote tag. At the move, check forward passes, backward refused.
+for its `env 'A%=1'` guard fix, then one move brings both; it sends that commit. known-good
+is a branch since 2026-12-22 (Tags), so that no longer holds the move. At the move, check that
+a forward push of known-good passes and a backward one is refused.
 
 Sent to it, now in Mishmeret: no `initialPrompt` in the agent template (#1203; Norm's 5816a8a);
 the state-file push loop (#1530, dbb4eb9).
@@ -89,8 +91,8 @@ The reviewer, 2026-12-16: `guard.foreign` kept until Mishmeret reads a local con
 
 ## Resume
 
-Session 2026-12-20/22: #65, #68, #71, #75 merged, pushed through 5e25304; 0.4.0 released, its
-demo live; known-good at b6841a0. Waiting: #79's merge request, then my steps (pin). Next start:
+Session 2026-12-22: #81 merged, pushed through 1ffcb7c; known-good, a branch, at 1ffcb7c.
+Waiting: the remote tag's deletion (then guard.refs); Mishmeret's pin commit. Next start:
 `bash agents.sh`; since 5816a8a each role's agent file sends its brief's read as the first
 message. Read the brief and the inbox; act on each open message. Nothing needed from the
 scratch folder: each message is on the Board.
