@@ -68,7 +68,6 @@
       "refs/tags/api-v*": "norm-operator",
       "refs/tags/prod-*": "norm-operator",
       "refs/tags/demo-*": "norm-operator",
-      "refs/tags/known-good": "norm-operator",
       "refs/heads/known-good": "norm-operator"
     },
     "sensitive_paths": [

@@ -19,8 +19,9 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 - Then 67e5edd (#81; the reviewer's "yes, all five", 2026-12-22): known-good is a branch,
   `release_check.py --move` (d807f0e); 1ffcb7c, guard.refs and the brief. Suites at 67e5edd:
   rules 236/236, cache 30/30, api, demo and hp_review PASS.
-- Pushed 2026-12-22, on the reviewer's word, through 1ffcb7c (git ls-remote). This file's later
-  commits ride with the next push (the brief).
+- Then 36a84df (#85; the reviewer's word 2026-12-22): docs only; the four suites pass there.
+- Pushed 2026-12-22, on the reviewer's word: main through this file's commit after 36a84df.
+  Later ones ride with the next push (the brief).
 
 ## Tags
 
@@ -31,9 +32,8 @@ demo-2026-12-19 (636f114), demo-2026-12-21 (81465dd), dataset-v1 (9b9bde6), data
 
 The branch known-good: 1ffcb7c here and on origin (2026-12-22, `release_check.py --move`: PASS,
 code 43a09ee71e, benchmark 0 WRONG, trap 462 citations of 70 works 0 linked, web sample 6 WRONG
-all reviewed); created at b6841a0. The local tag is dropped; origin's waits on the reviewer to
-delete it, and until then a fetch can bring it back. After that: drop `refs/tags/known-good`
-from guard.refs.
+all reviewed); created at b6841a0. The old tag is gone, here, on origin and from guard.refs. GitHub
+ruleset 30230859 on the branch: no deletion, no force push, no bypass (#83).
 
 ## Mishmeret pin
 
@@ -92,8 +92,8 @@ The reviewer, 2026-12-16: `guard.foreign` kept until Mishmeret reads a local con
 
 ## Resume
 
-Session 2026-12-22: #81 merged, pushed through 1ffcb7c; known-good, a branch, at 1ffcb7c.
-Waiting: the remote tag's deletion (then guard.refs); Mishmeret's pin commit. Next start:
+Session 2026-12-22: #81, #85 merged and pushed; known-good, a branch, at 1ffcb7c. Waiting: one
+real finish of each role (the finish hook); Mishmeret's pin commit. Next start:
 `bash agents.sh`; since 5816a8a each role's agent file sends its brief's read as the first
 message. Read the brief and the inbox; act on each open message. Nothing needed from the
 scratch folder: each message is on the Board.
