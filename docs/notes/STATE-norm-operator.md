@@ -49,13 +49,14 @@ Board's last (cite `#N`).
 
 The guard fails closed since 9a727ca (Mishmeret's 1d97e9e; checked on scratch copies).
 
-Newest pin 19c38a7 (2026-12-21, P): a pre-push hook; at a move past it run `ref_hook.py
---install`. It refuses every push that moves a remote tag, so known-good's moves would need
-the reviewer's `! git push --no-verify`. The reviewer's decision (2026-12-21, via its operator):
-known-good becomes a branch (refs/heads/known-good: forward only, never deleted). norm-builder:
-release_check.py, RELEASING, HANDOFF (#79). Then mine, each on the word: guard.refs, my brief,
-the branch at b6841a0, local tag dropped, branch pushed; the reviewer deletes the remote tag.
-No pin move past 19c38a7 before that; at the move, check forward passes, backward refused.
+Newest pins: 19c38a7 (P: a pre-push hook refusing any push that moves a remote tag) and
+9261002 (2026-12-22: both hook texts `#!/bin/sh -p`; ours, `#!/bin/sh`, lets an exported
+function skip the hook's rules until the move and `ref_hook.py --install`). Its operator: wait
+for its `env 'A%=1'` guard fix, then one move brings both; it sends that commit. Before or
+with the move, known-good becomes a branch (the reviewer, 2026-12-21; forward only, never
+deleted). norm-builder: release_check.py, RELEASING, HANDOFF (#79). Then mine, each on the
+word: guard.refs, my brief, the branch at b6841a0, local tag dropped, branch pushed; the
+reviewer deletes the remote tag. At the move, check forward passes, backward refused.
 
 Sent to it, now in Mishmeret: no `initialPrompt` in the agent template (#1203; Norm's 5816a8a);
 the state-file push loop (#1530, dbb4eb9).
@@ -67,12 +68,8 @@ No page started: the data-call fix (#123) not confirmed.
 
 The roles' sessions: the config's sessions part (282da8a; tmux session `norm`, launchd prefix
 `com.norm`), `agents.sh` and `agents-morning.sh` (d36058c), `.night/` ignored. The watch
-`com.norm.agents-watch` runs every minute (`.night/next.log`) and rings both ways. Start: `bash
-agents.sh`; stop: `tmux kill-session -t norm`. It starts every role in the main clone, by
-Mishmeret's design; a worktree role names its worktree in every command. The watch rings only a
-pane agents.sh tagged (@role), and knows norm-builder runs only by its presence file in the
-main tree's `.night/pi-sessions/`, so a hand-started norm-builder risks a second one (its brief,
-8a61ac5).
+`com.norm.agents-watch` runs every minute (`.night/next.log`) and rings both ways; the rest is
+in the brief.
 
 No finish hook here (setup_project.py writes none; no Stop entry), so a closing sentence clears
 nothing. Asked Mishmeret's operator for one or why (to the reviewer to paste, 2026-12-22).
