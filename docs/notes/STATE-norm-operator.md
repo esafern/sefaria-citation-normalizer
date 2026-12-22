@@ -92,8 +92,8 @@ The reviewer, 2026-12-16: `guard.foreign` kept until Mishmeret reads a local con
 
 ## Resume
 
-Session 2026-12-20/21: #65, #68 and #71 merged and pushed (8245416); release 0.4.0 tagged
-and published; known-good at 8245416; norm-builder told. Next start:
+Session 2026-12-20/22: #65, #68, #71, #75 merged, pushed through 5e25304; 0.4.0 released, its
+demo live; known-good at b6841a0. Waiting: #79's merge request, then my steps (pin). Next start:
 `bash agents.sh`; since 5816a8a each role's agent file sends its brief's read as the first
 message. Read the brief and the inbox; act on each open message. Nothing needed from the
 scratch folder: each message is on the Board.
