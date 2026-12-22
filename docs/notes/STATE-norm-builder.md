@@ -3,10 +3,8 @@
 ## Start of the next session (written 2026-12-21, at the owner's "finish and restart. then make k-g a branch")
 
 1. Read the Board inbox; merge main if it moved (offline suites, commit).
-2. **Make known-good a branch (#79): the owner's word is given** (2026-12-21, "then make k-g a
-   branch"). The work is under "known-good becomes a branch" in Merge status below:
-   release_check.py, RELEASING.md, HANDOFF 67-70, the brief's tag list, tests; then a merge
-   request. Not mine: creating, moving or pushing refs/heads/known-good, guard.refs, tags.
+2. known-good as a branch (#79): built in d807f0e, merge request sent (Merge status below).
+   Check that it was merged, then that refs/heads/known-good is on origin.
 3. Open, the owner's to decide: rebuild the absent trap? The JSON was edited, not rebuilt: a
    rebuild today also changes Igrot Moshe's sampled citations (inputs tracked and unchanged, so
    most likely Sefaria's title list moved; not traced).
@@ -78,7 +76,13 @@ request and the draft REQUEST sent (#75). Merged at 2d19ff4, release_check PASS 
 7/7 from the main clone; tag demo-2026-12-21 on 81465dd; known-good at b6841a0 (release_check
 PASS). main merged in b767ac2.
 
-**known-good becomes a branch** (#79; on the reviewer's word in this pane, not yet given). Why:
+**known-good becomes a branch** (#79; the owner's word 2026-12-21): **built, d807f0e**.
+`release_check.py --move` (replaces `--tag`, which is refused, as is any unknown flag) moves
+refs/heads/known-good forward by update-ref with the old value, then pushes it unforced; a missing
+branch fails the check; the code fingerprint goes to the output and the reflog. Offline test in
+test_cache_offline.py on scratch repositories. Not run: the full networked release_check.py at
+d807f0e (it fails until the branch exists; resolver code unchanged, 43a09ee71e). Open: GitHub's
+ruleset covers tags only, so nothing there protects the branch. The plan as it was. Why:
 Mishmeret's push hook (pin 19c38a7) refuses any push that moves a remote tag; the reviewer chose
 a branch, refs/heads/known-good, moved forward only. Mine: (1) release_check.py reads and moves
 refs/heads/known-good (full ref names: origin holds the tag too until the reviewer deletes it):
@@ -90,7 +94,7 @@ unchanged; (3) HANDOFF 67-70, the brief's tag list, any test of the tag step; (4
 Not mine: creating or moving the branch, the config's guard.refs, tags, pushes. The owner's word:
 2026-12-21, for the session after the restart.
 
-Not merged: STATE notes after b767ac2 (ride with the k-g merge request).
+Not merged: d807f0e (above) and STATE notes; main (b36aa31) merged in 506e603. Request sent.
 
 Done since 0.2.0, all merged: release 0.3.0 at a43c716 (tag v0.3.0, known-good; GitHub release),
 the demo 636f114b live at girsa.net/cite since 2026-12-19 (health 0.3.0, check 7/7, reasons view
