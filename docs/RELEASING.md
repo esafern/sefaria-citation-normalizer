@@ -25,8 +25,9 @@ fingerprint of the check that moved it is in the command's output and in this cl
 rather than create it: `git fetch origin refs/heads/known-good:refs/heads/known-good`.
 
 It was a tag of the same name before; while a clone still holds that tag, git reads the bare name
-`known-good` as the tag, so write `refs/heads/known-good`. The ruleset above covers tags only: it
-does not protect this branch.
+`known-good` as the tag, so write `refs/heads/known-good`. The ruleset above covers tags only;
+the branch has its own, "known-good: no deletion, no force push", which nobody bypasses, admins
+included: to get past it, the owner would have to change the ruleset.
 
 ## The full check
 

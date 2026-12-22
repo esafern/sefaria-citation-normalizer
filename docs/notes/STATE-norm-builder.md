@@ -84,10 +84,11 @@ at 1ffcb7c here and on origin; norm-operator's release_check.py --move there: PA
 refs/heads/known-good forward by update-ref with the old value, then pushes it unforced; a missing
 branch fails the check; the code fingerprint goes to the output and the reflog. Offline test in
 test_cache_offline.py on scratch repositories. Why: Mishmeret's push hook (pin 19c38a7) refuses
-any push that moves a remote tag. Open, the owner's: delete the remote tag; a GitHub rule for the
-branch (the ruleset covers tags only).
+any push that moves a remote tag. GitHub ruleset 30230859 on the
+branch (no deletion, no force push, no bypass), added here 2026-12-22 on the owner's word; read
+back from GitHub's API, not tried with a refused push. Open, the owner's: delete the remote tag.
 
-Not merged: this STATE note and main's merge (rides with the next milestone).
+Not merged: RELEASING.md's line on that ruleset, and STATE notes (ride with the next milestone).
 
 Done since 0.2.0, all merged: release 0.3.0 at a43c716 (tag v0.3.0, known-good; GitHub release),
 the demo 636f114b live at girsa.net/cite since 2026-12-19 (health 0.3.0, check 7/7, reasons view
