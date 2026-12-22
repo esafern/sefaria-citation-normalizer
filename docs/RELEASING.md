@@ -14,11 +14,23 @@ is what keeps those disciplined.
 | `api-v<n>` | A version of the REST API (planned). A consumer pins it; never move what a customer depends on. | Never | The operator, when an API version ships |
 | `prod-YYYY-MM-DD[.n]` | The commit deployed as the REST API's production service, one per deploy (`.2` for a second deploy that day): the history and the way back. | Never | The operator, when a deploy is confirmed |
 | `demo-YYYY-MM-DD[.n]` | The commit whose demo archive (`dist/citenorm-demo-<commit>.tar.gz`) is live at girsa.net/cite/. girsa-demo-operator deploys it but can't push here, so this repository's operator tags it when girsa-demo-operator confirms the deploy. (Girsa's own `demo-good` tag marks its side.) | Never | The operator |
-| `known-good` | The last commit whose full check passed: the commit to roll back to. | Yes, forward, only by `release_check.py --tag` | The operator |
+
+## `known-good`
+
+A branch, not a tag (since 2026-12): the last commit whose full check passed, the commit to roll
+back to. Only `python3 release_check.py --move` moves it, run by the operator: forward only, here
+and on origin, never forced. Never commit on it, check it out to work on, or delete it. The code
+fingerprint of the check that moved it is in the command's output and in this clone's reflog
+(`git reflog show refs/heads/known-good`). If the branch is missing in a clone, the check fails
+rather than create it: `git fetch origin refs/heads/known-good:refs/heads/known-good`.
+
+It was a tag of the same name before; while a clone still holds that tag, git reads the bare name
+`known-good` as the tag, so write `refs/heads/known-good`. The ruleset above covers tags only: it
+does not protect this branch.
 
 ## The full check
 
-`python3 release_check.py` (exit 0 means HEAD may become `known-good`):
+`python3 release_check.py` (exit 0 means `known-good` may move to HEAD):
 
 1. Offline suites: `test_rules_offline.py` (rule and guard cases), `test_cache_offline.py`
    (non-UTF-8 locale, stub files, outages), `demo/test_demo_offline.py` (limits, headers),
@@ -31,7 +43,7 @@ is what keeps those disciplined.
    `docs/known_wrong.json`, and no request errors.
 4. Nothing it covers is uncommitted (`release_check.CHECKED_PATHS`: the resolver, the demo, the
    benchmark, the samples and their scores, the reviewed list, the suites), and HEAD contains
-   `known-good`'s commit, so the tag only moves forward.
+   `known-good`'s commit, so the branch only moves forward.
 
 The checks' answer caches are named after a fingerprint of the resolver code
 (`citenorm.code_fingerprint()`), so a code change always starts a fresh cache: no check ever
@@ -51,7 +63,7 @@ here before is not in the repository: its folder is not tracked.)
    `docs/known_wrong.json` only if it's a convention or writer-side noise; otherwise fix it).
 2. Bump `__version__`, add the `CHANGELOG.md` entry, commit.
 3. `git tag -a v<version> -m "..."`, push the tag, `gh release create v<version>`.
-4. `python3 release_check.py --tag` to move `known-good` to the release.
+4. `python3 release_check.py --move` to move `known-good` to the release.
 
 ## A demo deploy (girsa.net/cite/)
 

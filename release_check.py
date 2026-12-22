@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The full check: decides whether HEAD may be tagged `known-good` (docs/RELEASING.md).
+"""The full check: decides whether the branch `known-good` may move to HEAD (docs/RELEASING.md).
 
   1. the offline suites: test_rules_offline.py, test_cache_offline.py, demo/test_demo_offline.py,
      test_hp_review_offline.py, test_api_offline.py
@@ -9,8 +9,8 @@
      reviewed list in docs/known_wrong.json, and no request errors.
      `python3 pipeline/web_pairs.py eval` produces it (hours on a cold cache, minutes on a warm one).
 
-Run: python3 release_check.py           exit 0 = HEAD may be tagged known-good
-     python3 release_check.py --tag     ...and move the tag (needs the repository admin's rights)
+Run: python3 release_check.py           exit 0 = known-good may move to HEAD
+     python3 release_check.py --move    ...and move it, here and on origin (the operator's)
 """
 import json
 import os
@@ -34,7 +34,7 @@ def run(*cmd):
     return r.returncode == 0, tail
 
 
-# Files whose uncommitted changes would put the tag on a commit that does not hold what was checked:
+# Files whose uncommitted changes would put known-good on a commit that does not hold what was checked:
 # the resolver and demo, the scorer and its reviewed list, the samples and the suites themselves.
 CHECKED_PATHS = ["citenorm", "demo", "benchmark.py", "release_check.py", "docs/known_wrong.json",
                  "data/citation_dataset.json", "data/web_pairs.json", "data/web_pairs_scored.json",
@@ -65,7 +65,39 @@ def web_sample_check(meta, rows, pairs, known, fp):
     return ok, lines
 
 
+# A branch, by its full name: origin also held a tag `known-good` until 2026-12, and git reads the
+# bare name as the tag.
+KNOWN_GOOD = "refs/heads/known-good"
+
+
+def known_good_check():
+    """(known-good's commit, or None; why it may not move to HEAD, or None). It only moves forward:
+    HEAD must contain it. A missing branch is a failure, not created here: without it there is
+    nothing to hold "forward" against."""
+    r = subprocess.run(["git", "rev-parse", "-q", "--verify", KNOWN_GOOD + "^{commit}"], cwd=ROOT,
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        return None, f"no branch {KNOWN_GOOD} here (docs/RELEASING.md, \"known-good\")"
+    old = r.stdout.strip()
+    if subprocess.run(["git", "merge-base", "--is-ancestor", old, "HEAD"], cwd=ROOT).returncode != 0:
+        return old, "HEAD does not contain known-good: the branch would move backward or sideways"
+    return old, None
+
+
+def move_known_good(old, fp):
+    """Move known-good from `old` to HEAD, here and on origin. Never forced: update-ref refuses if the
+    branch is no longer at `old`, and origin refuses a move that isn't forward. If the push fails, the
+    branch here has moved already; run again to push it."""
+    subprocess.run(["git", "update-ref", "--create-reflog", "-m", f"full check passed: code {fp}",
+                    KNOWN_GOOD, "HEAD", old], cwd=ROOT, check=True)
+    subprocess.run(["git", "push", "origin", f"{KNOWN_GOOD}:{KNOWN_GOOD}"], cwd=ROOT, check=True)
+
+
 def main():
+    # refused before the long checks: `--tag` moved the old tag, and ignoring it would look like a move
+    unknown = [a for a in sys.argv[1:] if a != "--move"]
+    if unknown:
+        sys.exit(f"unknown argument {' '.join(unknown)}; the only one is --move (it replaced --tag)")
     ok_all = True
     for cmd in (["python3", "test_rules_offline.py"], ["python3", "test_cache_offline.py"],
                 ["python3", "demo/test_demo_offline.py"], ["python3", "test_hp_review_offline.py"], ["python3", "test_api_offline.py"],
@@ -93,19 +125,14 @@ def main():
     if dirty:
         print("FAIL uncommitted changes in what the check covers:\n" + dirty)
         ok_all = False
-    # known-good only moves forward (docs/RELEASING.md): HEAD must contain where it is now
-    has_tag = subprocess.run(["git", "rev-parse", "-q", "--verify", "refs/tags/known-good"], cwd=ROOT,
-                             capture_output=True).returncode == 0
-    if has_tag and subprocess.run(["git", "merge-base", "--is-ancestor", "known-good", "HEAD"],
-                                  cwd=ROOT).returncode != 0:
-        print("FAIL HEAD does not contain known-good: the tag would move backward or sideways")
+    old, why_not = known_good_check()
+    if why_not:
+        print("FAIL " + why_not)
         ok_all = False
     print(f"\n{'PASS' if ok_all else 'NOT READY'}: {head} (code {fp})")
-    if ok_all and "--tag" in sys.argv:
-        subprocess.run(["git", "tag", "-f", "-a", "known-good", "-m",
-                        f"full check passed: code {fp}"], cwd=ROOT, check=True)
-        subprocess.run(["git", "push", "-f", "origin", "known-good"], cwd=ROOT, check=True)
-        print("known-good ->", head)
+    if ok_all and "--move" in sys.argv:
+        move_known_good(old, fp)
+        print(f"known-good {old[:8]} -> {head} (full check passed: code {fp})")
     return 0 if ok_all else 1
 
 

@@ -63,8 +63,8 @@ As needed: `docs/EVALUATION.md`, `docs/API.md`, `docs/RELEASING.md` (tags and wh
   `~/work/CLAUDE.md`, `~/.pi/agent/`, another project's tree) is the owner's: propose the exact edit, don't make it. When the owner's "always"
   could reach other roles, ask whether it is for this role alone or all roles.
 - **norm-operator** reviews, merges `norm-builder` into `main`, and pushes.
-- Tags (`v*`, `dataset-v*`, `api-v*`, `prod-*`, `demo-*`, `known-good`, `beta-rc*`, `stage`,
-  `prod`) are not this role's to set; see `docs/RELEASING.md`.
+- Tags (`v*`, `dataset-v*`, `api-v*`, `prod-*`, `demo-*`, `beta-rc*`, `stage`,
+  `prod`) and the branch `known-good` are not this role's to set or move; see `docs/RELEASING.md`.
 - Deploys (the girsa.net demo, the REST API) are not this role's: prepare the archive, checks and
   instructions, then hand off (LESSONS 18).
 - This repository is public. Nothing about the owner's dealings with outside orgs goes into

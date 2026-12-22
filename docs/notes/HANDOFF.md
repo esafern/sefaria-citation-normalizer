@@ -64,10 +64,10 @@ Sefaria-Project issue #4150 links to evidence files on that branch. Don't move o
   raises `ResolverUnavailable` and caches nothing (seven places used to turn an outage into a
   cached "unlinked").
 - **Tags:** the GitHub ruleset "Protected release and deploy tags" (`v[0-9]*`, `dataset-v*`,
-  `api-v*` (REST API planned), `prod-*`, `demo-*`, `known-good`); scheme and roles in
+  `api-v*` (REST API planned), `prod-*`, `demo-*`, and `known-good`, a tag until 2026-12, now a branch); scheme and roles in
   `docs/RELEASING.md`. The full check is `release_check.py`, with reviewed WRONGs in
   `docs/known_wrong.json`. Answer caches are now named by `citenorm.code_fingerprint()`.
-  `known-good` is set once the sample eval at HEAD finishes.
+  `known-good` moves only by `release_check.py --move`.
 
 **2026-11-27 (norm-builder):** full rescore on current code (mangled WRONG 156 -> 104, 163 links
 lost to unlinked; `docs/EVALUATION.md`), the absent-works trap (0 of 468 linked; in

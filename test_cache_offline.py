@@ -499,6 +499,67 @@ assert not ok and tail == "Sefaria unreachable at X", tail
 ok, tail = RC.run(sys.executable, "-c", "import sys; print('fine'); sys.stderr.write('a warning')")
 assert ok and tail == "fine", tail
 ''',
+    "known-good, a branch, moves only forward, here and on origin; a tag of its name is not read": r'''
+import subprocess, tempfile
+import release_check as RC
+tmp = tempfile.mkdtemp(dir=os.environ["CITENORM_CACHE"])
+repo, origin = os.path.join(tmp, "repo"), os.path.join(tmp, "origin.git")
+# no user or system git settings (signing, hooks) in the scratch repositories
+os.environ.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+for who in ("AUTHOR", "COMMITTER"):
+    os.environ.update({f"GIT_{who}_NAME": "t", f"GIT_{who}_EMAIL": "t@example.org"})
+def git(*a, cwd=repo):
+    return subprocess.run(["git", *a], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
+def commit(m):
+    git("commit", "-q", "--allow-empty", "-m", m)
+    return git("rev-parse", "HEAD")
+def at(cwd=repo):
+    return git("rev-parse", "refs/heads/known-good", cwd=cwd)
+git("init", "-q", "--bare", origin, cwd=tmp)
+git("init", "-q", repo, cwd=tmp)
+git("remote", "add", "origin", origin)
+RC.ROOT = repo
+a, b, c = commit("a"), commit("b"), commit("c")
+git("tag", "known-good", c)
+old, why = RC.known_good_check()
+assert old is None and "no branch" in why, ("the tag was read for the branch", old, why)
+git("update-ref", "refs/heads/known-good", a)
+git("push", "-q", "origin", "refs/heads/known-good")
+assert RC.known_good_check() == (a, None)
+RC.move_known_good(a, "fp")
+assert at() == at(origin) == c, "not moved here and on origin"
+assert "code fp" in git("reflog", "show", "refs/heads/known-good"), "the check's code is not in the reflog"
+assert git("for-each-ref", "refs/tags", cwd=origin) == "", "a tag was pushed"
+RC.move_known_good(c, "fp")  # already there: nothing to do, no error
+# backward, then sideways: refused
+git("checkout", "-q", "--detach", b)
+assert RC.known_good_check()[1], "backward passed"
+d = commit("d")
+assert RC.known_good_check()[1], "sideways passed"
+# moved since it was read: refused, and nothing changes
+try:
+    RC.move_known_good(a, "fp")
+    raise SystemExit("moved from a commit the branch was not at")
+except subprocess.CalledProcessError:
+    pass
+assert at() == at(origin) == c
+# origin is elsewhere (this clone is behind): the push is not forced
+git("update-ref", "refs/heads/known-good", b)
+try:
+    RC.move_known_good(b, "fp")
+    raise SystemExit("origin moved sideways")
+except subprocess.CalledProcessError:
+    pass
+assert at(origin) == c, "origin was forced"
+# the old flag is refused before any check runs
+RC.run = lambda *a: (_ for _ in ()).throw(AssertionError("a check ran"))
+sys.argv = ["release_check.py", "--tag"]
+try:
+    RC.main()
+    raise AssertionError("--tag accepted")
+except SystemExit as e:
+    assert "--move" in str(e), e
+''',
 }
 
 # cases that need the repository's own scripts, not only the package and the demo
@@ -514,6 +575,7 @@ REQUIRES = {
     "a broken per-item cache file reads as missing; threads writing one file leave it whole": "pipeline",
     "benchmark keeps its answers when Sefaria fails mid-run": "benchmark.py",
     "the release check refuses an empty, partial or unscored web sample": "release_check.py",
+    "known-good, a branch, moves only forward, here and on origin; a tag of its name is not read": "release_check.py",
 }
 assert set(REQUIRES) <= set(CASES), set(REQUIRES) - set(CASES)
 
