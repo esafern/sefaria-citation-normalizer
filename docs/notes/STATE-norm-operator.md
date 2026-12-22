@@ -45,16 +45,21 @@ assignment, a newline, then `tmux kill-server` (a known hole: it kills the live 
 project's sessions; Mishmeret's #103 fixes it; #55). At the next move past 05ffece:
 `"nickname": "Norm"` in the move's own commit, never before; newly refused then: a script
 behind nohup, env, X=1 or check.py's `--` read as if bare, a Board number 1-20 ahead of the
-Board's last (cite `#N`). 2026-12-21: its current pin c9bd423.
+Board's last (cite `#N`).
 
-The guard fails closed since 9a727ca (its note, 2026-12-21; Mishmeret's 1d97e9e): the hook entry
-has `"onFailure": "block"`, checked on scratch copies (hook exit 1: ran without it, blocked
-with it; a hang: blocked). Newer pins write it (`setup.weak_hooks` names a missing one).
+The guard fails closed since 9a727ca (Mishmeret's 1d97e9e; checked on scratch copies).
 
-Sent to it via the reviewer: setup_project.py's agent template writes no `initialPrompt`
-(Mishmeret's #1203; Norm's own fix 5816a8a: without it every agents.sh start sat idle until the
-owner typed). The state-file push loop (its #1530): in Mishmeret's dbb4eb9 (briefs/operator.md
-13-14), so Norm gets it at its next pin move.
+Newest pins: 19c38a7 (P: a pre-push hook refusing any push that moves a remote tag) and
+9261002 (2026-12-22: both hook texts `#!/bin/sh -p`; ours, `#!/bin/sh`, lets an exported
+function skip the hook's rules until the move and `ref_hook.py --install`). Its operator: wait
+for its `env 'A%=1'` guard fix, then one move brings both; it sends that commit. Before or
+with the move, known-good becomes a branch (the reviewer, 2026-12-21; forward only, never
+deleted). norm-builder: release_check.py, RELEASING, HANDOFF (#79). Then mine, each on the
+word: guard.refs, my brief, the branch at b6841a0, local tag dropped, branch pushed; the
+reviewer deletes the remote tag. At the move, check forward passes, backward refused.
+
+Sent to it, now in Mishmeret: no `initialPrompt` in the agent template (#1203; Norm's 5816a8a);
+the state-file push loop (#1530, dbb4eb9).
 
 ## Board
 
@@ -63,17 +68,11 @@ No page started: the data-call fix (#123) not confirmed.
 
 The roles' sessions: the config's sessions part (282da8a; tmux session `norm`, launchd prefix
 `com.norm`), `agents.sh` and `agents-morning.sh` (d36058c), `.night/` ignored. The watch
-`com.norm.agents-watch` runs every minute (`.night/next.log`) and rings both ways. Start: `bash
-agents.sh`; stop: `tmux kill-session -t norm`. It starts every role in the main clone, by
-Mishmeret's design; a worktree role names its worktree in every command. The watch rings only a
-pane agents.sh tagged (@role), and knows norm-builder runs only by its presence file in the
-main tree's `.night/pi-sessions/`, so a hand-started norm-builder risks a second one (its brief,
-8a61ac5).
+`com.norm.agents-watch` runs every minute (`.night/next.log`) and rings both ways; the rest is
+in the brief.
 
-The record is a private git repository of its own (the reviewer, 2026-12-14): `~/work/norm-board`,
-no remote, never pushed; `commit_record.py` run hourly by launchd `com.norm.board-record`. It
-holds the 96 `refusal` lines a guard replay appended 2026-12-14 (`"session": "replay"`), left
-in place on the reviewer's word.
+No finish hook here (setup_project.py writes none; no Stop entry), so a closing sentence clears
+nothing. Asked Mishmeret's operator for one or why (to the reviewer to paste, 2026-12-22).
 
 ## Open, the reviewer's
 
@@ -90,8 +89,8 @@ The reviewer, 2026-12-16: `guard.foreign` kept until Mishmeret reads a local con
 
 ## Resume
 
-Session 2026-12-20/21: #65, #68 and #71 merged and pushed (8245416); release 0.4.0 tagged
-and published; known-good at 8245416; norm-builder told. Next start:
+Session 2026-12-20/22: #65, #68, #71, #75 merged, pushed through 5e25304; 0.4.0 released, its
+demo live; known-good at b6841a0. Waiting: #79's merge request, then my steps (pin). Next start:
 `bash agents.sh`; since 5816a8a each role's agent file sends its brief's read as the first
 message. Read the brief and the inbox; act on each open message. Nothing needed from the
 scratch folder: each message is on the Board.
