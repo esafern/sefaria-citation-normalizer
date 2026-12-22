@@ -76,7 +76,7 @@ in the brief.
 The finish hook (Stop), added by hand 2026-12-22: norm-builder's close ran at 17:47; its restart
 (refused within 10 min of a start) and this role's are untried. For 120 s after the sentence a ring
 doesn't stop it; fixed in 9cefc3f, past our pin (then board_hook.py entries by hand). A pi started
-by hand has no guard and no hook: only `bash agents.sh norm-builder`, the reviewer's to run.
+by hand has no guard and no hook: use `bash agents.sh norm-builder` (the reviewer).
 
 ## Open, the reviewer's
 
