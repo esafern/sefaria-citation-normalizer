@@ -74,8 +74,8 @@ pane agents.sh tagged (@role), and knows norm-builder runs only by its presence 
 main tree's `.night/pi-sessions/`, so a hand-started norm-builder risks a second one (its brief,
 8a61ac5).
 
-The record is a private git repository of its own (the reviewer, 2026-12-14): `~/work/norm-board`,
-no remote, never pushed; `commit_record.py` run hourly by launchd `com.norm.board-record`.
+No finish hook here (setup_project.py writes none; no Stop entry), so a closing sentence clears
+nothing. Asked Mishmeret's operator for one or why (to the reviewer to paste, 2026-12-22).
 
 ## Open, the reviewer's
 
