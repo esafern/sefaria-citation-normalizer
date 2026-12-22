@@ -439,9 +439,12 @@ bench = [{"raw": "Gen 1:1", "sefaria_ref": "Genesis 1:1"}, {"raw": "Ber 2a", "se
 trap = {"reviewed_matches": {}, "works": [{"work": "Chazon Ish", "citations": ["Chazon Ish OC 6:10"]},
                                        {"work": "New Work", "citations": ["New Work 1"]}]}
 answers = {"Gen 1:1": "https://www.sefaria.org/Genesis.1.1", "Ber 2a": None, "Chazon Ish OC 6:10": None}
-seen_cache_dirs = []
+seen_cache_dirs, seen_memo = [], []
+os.environ["CITENORM_API_MEMO"] = os.path.join(d, "memo.json")
 def res(c, cache=None, polite=0):
     seen_cache_dirs.append(os.environ["CITENORM_CACHE"])
+    seen_memo.append(os.environ.get("CITENORM_API_MEMO"))
+    assert C.R._api_memo() is None                 # no stored answers replayed
     cache.set(c, answers[c])
     return answers[c]
 C.R.resolve = res
@@ -459,6 +462,8 @@ assert code == 3, (code, out)                      # an unreviewed match
 assert "no previous completed run" in out, out
 assert set(seen_cache_dirs) == {os.path.join(C.RUNS, "2026-01-01T0000Z")}, seen_cache_dirs
 assert os.environ["CITENORM_CACHE"] == d           # put back
+assert set(seen_memo) == {None}, seen_memo          # the memo is off for the run
+assert os.environ["CITENORM_API_MEMO"] == os.path.join(d, "memo.json")   # and put back
 assert os.path.exists(os.path.join(C.RUNS, "2026-01-01T0000Z", "answers_cache.json"))
 del matches["New Work"]
 answers["New Work 1"] = None
@@ -484,6 +489,7 @@ for name, books in (("2026-01-01T0000Z", ["A", "B"]), ("2026-01-08T0000Z", ["B",
     json.dump({"books": books}, open(os.path.join(C.RUNS, name, "titles.json"), "w", encoding="utf-8"))
 assert C.titles_diff(*(os.path.join(C.RUNS, n) for n in ("2026-01-01T0000Z", "2026-01-08T0000Z"))) == [
     "titles added: 2 (e.g. C, D)", "titles dropped: 1 (e.g. A)"]
+os.environ.pop("CITENORM_API_MEMO")
 ''',
     "a pipeline cache write that fails leaves the old file whole": r'''
 sys.path[:0] = [os.path.join(HERE, "pipeline")]

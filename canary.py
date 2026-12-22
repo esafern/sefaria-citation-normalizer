@@ -55,6 +55,7 @@ def run(folder, bench, trap):
     os.makedirs(folder, exist_ok=True)
     commit, fingerprint = _commit(), code_fingerprint()     # at the start: HEAD may move during the run
     old_env = os.environ.get("CITENORM_CACHE")
+    old_memo = os.environ.pop("CITENORM_API_MEMO", None)   # a memo would replay stored answers
     os.environ["CITENORM_CACHE"] = folder          # the title list: fresh, in this run's folder
     cache = R.Cache(os.path.join(folder, "answers_cache.json"))
     try:
@@ -97,6 +98,8 @@ def run(folder, bench, trap):
             os.environ.pop("CITENORM_CACHE", None)
         else:
             os.environ["CITENORM_CACHE"] = old_env
+        if old_memo is not None:
+            os.environ["CITENORM_API_MEMO"] = old_memo
     result = {"finished": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
               "code_fingerprint": fingerprint, "commit": commit, "titles": n_titles,
               "benchmark": bench_out, "presence": presence_out, "trap": trap_out,
