@@ -7,17 +7,17 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 - Merged through a43c716 (#51, release 0.3.0), 5334c97 (#60, #61: check_demo.py's retry),
   ee6d5d0 (#65: Rokeach out of the absent trap; 70 works, 462 citations).
 - Then d3dddc9 (#68; the word 2026-12-21): the fixes for Girsa's audit N1 of 2026-12-20
-  (report on origin branch audit/round-2026-12-20-N1, 66db5c2, not merged), on the reviewer's
-  "fix them all". Resolver change: a request budget, 150 per citation (cf15ab9), code
-  43a09ee71e. Suites at d3dddc9: rules 236/236, cache 29/29, api PASS, demo PASS.
+  (report on origin branch audit/round-2026-12-20-N1, 66db5c2, not merged). Resolver change: a
+  request budget, 150 per citation (cf15ab9), code 43a09ee71e.
 - Then 8245416 (#71, 2026-12-21): release 0.4.0; 2d19ff4 (#75): 81465dd, the demo archive's commit.
 - Then 67e5edd (#81, 2026-12-22): known-good is a branch (`release_check.py --move`); 36a84df
   (#85), docs only.
-- Then f63e613 (#90; the reviewer's word 2026-12-22; #87 and #88 sent back for STATE wording):
-  canary.py, linker_eval.py --run and diff, linker_calibrate.py; code still 43a09ee71e. Suites
-  there: rules 236/236, cache 31/31, api, demo and hp_review PASS.
-- Pushed 2026-12-22, on the reviewer's word, through f63e613 (git ls-remote). Later commits ride
-  with the next push (the brief).
+- Then f63e613 (#90): canary.py, linker_eval.py --run and diff, linker_calibrate.py.
+- Then 258e9e5 (#92; the reviewer's word 2026-12-23): docs only (EVALUATION.md: Sefaria's linker
+  measured directly); code still 43a09ee71e. Suites there: rules 236/236, cache 31/31, api, demo
+  and hp_review PASS. Then 24e0b50, the pin move (below).
+- Pushed 2026-12-22 through f63e613. The push of 2026-12-23, on the reviewer's word, was to carry
+  this file's commit: check with `git ls-remote origin main`. Later commits ride with the next.
 - The weekly canary: `com.norm.canary` loaded 2026-12-22 (the brief); its first run, Sunday
   2026-12-27 09:00, has no earlier run in the main clone to compare with.
 
@@ -26,7 +26,8 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 v0.1.0 (dce6ee7), v0.2.0 (aa7f552), v0.3.0 (a43c716; GitHub release "citenorm 0.3.0"),
 v0.4.0 (8245416, 2026-12-21; GitHub release "citenorm 0.4.0", notes the CHANGELOG entry),
 demo-2026-12-19 (636f114), demo-2026-12-21 (81465dd), dataset-v1 (9b9bde6), dataset-v2 (a513266); all pushed. No
-`beta-rc*`, `stage` or `prod` tag: each waits on the reviewer's word and what it marks.
+`beta-rc*`, `stage` or `prod` tag: each waits on the reviewer's word and what it marks (a tag
+that must move can't be pushed since the pin move: make it a branch).
 
 The branch known-good: 1ffcb7c here and on origin (2026-12-22, `release_check.py --move`: PASS,
 code 43a09ee71e, benchmark 0 WRONG, trap 462 citations of 70 works 0 linked, web sample 6 WRONG
@@ -35,31 +36,22 @@ ruleset 30230859 on the branch: no deletion, no force push, no bypass (#83).
 
 ## Mishmeret pin
 
-At 943c99a (57b3009, 2026-12-15), the Norm fix (M65). Shim: 943c99a's project_shim.py (adds
-`--sh`). Tracked files are edited with the edit tool (an in-place sed is refused). Done for the
-move: `role_guard.py --tools`, `ref_hook.py --install`, `link_skills.py`. `guard.handover` not
-added, on the reviewer's word.
+At b9f9389 (24e0b50, 2026-12-23, the reviewer's word), from 943c99a: the env and `$(...)` push
+fixes, the pre-push hook, both hooks `#!/bin/sh -p`, two Board and start-script fixes; nickname
+Norm; the shim that lets reads pass with no pin (the shipped file); `.claude/briefs/` ignored.
+Done: `ref_hook.py --install` (it wrote pre-push too), `link_skills.py`, `role_guard.py --tools`.
+On a scratch clone: the notice's four hidden pushes refused for norm-builder; the push hook
+passes a forward known-good, refuses a backward one, a delete and a moved tag.
+norm-builder runs the old pin's pi_guard.ts until it restarts.
 
-Mishmeret's operator (via the reviewer): stay on 943c99a and move once, when its guard-hole
-fixes land (it sends that commit). Until then, for every role here: no refused command after
-check.py's `--`, no script behind env, nohup, timeout or an assignment (#35); never an
-assignment, a newline, then `tmux kill-server` (a known hole: it kills the live server, every
-project's sessions; Mishmeret's #103 fixes it; #55). At the next move past 05ffece:
-`"nickname": "Norm"` in the move's own commit, never before; newly refused then: a script
-behind nohup, env, X=1 or check.py's `--` read as if bare, a Board number 1-20 ahead of the
-Board's last (cite `#N`).
-
-The guard fails closed since 9a727ca (Mishmeret's 1d97e9e; checked on scratch copies).
-
-Newest pins: 19c38a7 (P: a pre-push hook refusing any push that moves a remote tag) and
-9261002 (2026-12-22: both hook texts `#!/bin/sh -p`; ours, `#!/bin/sh`, lets an exported
-function skip the hook's rules until the move and `ref_hook.py --install`). Its operator: wait
-for its `env 'A%=1'` guard fix, then one move brings both; it sends that commit. known-good
-is a branch since 2026-12-22 (Tags), so that no longer holds the move. At the move, check that
-a forward push of known-good passes and a backward one is refused.
-
-Sent to it, now in Mishmeret: no `initialPrompt` in the agent template (#1203; Norm's 5816a8a);
-the state-file push loop (#1530, dbb4eb9).
+- Newly refused, every role: a file written by a heredoc through cat or tee (use the write tool);
+  `git push --no-verify`; a refused command after `(cd X && ...);`; a command not judged in 12 s.
+- A known gap: write `cd X && git ...`, never `cd X; git ...`. Tracked files: the edit tool.
+- The notice: `~/work/mishmeret/.night/operator-keep/norm-env-fix-landed.txt`. Newer pins exist
+  (2f4759b, 2026-12-23); none sent to us. `start_reads` (shared briefs) not taken.
+- The reviewer's USB push key, when set up: each push waits for a touch, so tell them just before.
+  The saved GitHub login becomes read-only then: `gh release create` (RELEASING.md) would stop;
+  Mishmeret's operator is to be told.
 
 ## Board
 
@@ -68,30 +60,25 @@ No page started: the data-call fix (#123) not confirmed.
 
 The roles' sessions: the config's sessions part (282da8a; tmux session `norm`, launchd prefix
 `com.norm`), `agents.sh` and `agents-morning.sh` (d36058c), `.night/` ignored. The watch
-`com.norm.agents-watch` runs every minute (`.night/next.log`) and rings both ways; the rest is
-in the brief.
+`com.norm.agents-watch` runs every minute (`.night/next.log`) and rings both ways.
 
-The finish hook (Stop), added by hand 2026-12-22: norm-builder's close and restart worked at
-21:04:20; this role's on 2026-12-23 at 07:55:03. No restart within 10 min of a start. For 120 s after the sentence a ring
-doesn't stop it; fixed in 9cefc3f, past our pin (then board_hook.py entries by hand). A pi started
-by hand has no guard and no hook: use `bash agents.sh norm-builder` (the reviewer).
+The finish hook (Stop) works for both roles (this one 2026-12-23 07:55:03). No restart within
+10 min of a start. Since 24e0b50, board_hook.py (UserPromptSubmit, SessionStart) lets a prompt or
+ring in the 120 s stop the close: not yet seen live. A pi started by hand has no guard and no
+hook: use `bash agents.sh norm-builder` (the reviewer).
 
 ## Open, the reviewer's
 
 The reviewer, 2026-12-16: `guard.foreign` kept until Mishmeret reads a local config;
 `guard.handover` stays out.
 
-- The demo: 0.4.0 (81465dd, archive citenorm-demo-81465ddd.tar.gz) live at girsa.net/cite/
-  since 2026-12-21 (the reviewer's word); 20:37 UTC: health 0.4.0, check_demo.py --version
-  0.4.0 live 7/7; tagged demo-2026-12-21. Rollback: the 636f114b archive, kept a week.
+- The demo: 0.4.0 (81465dd) live at girsa.net/cite/ since 2026-12-21, tagged demo-2026-12-21.
+  Rollback: the 636f114b archive, kept a week.
 - The REST API at api.girsa.net: asked 2026-12-16; no DNS record yet; no deploy steps yet
   (API.md "Deploying (open)"). Who deploys, the owner's. Tags `api-v1`, `prod-YYYY-MM-DD`.
-- Girsa's operator told (pasted 2026-12-21): audit N1 fixed at d3dddc9; its #490 settled by
-  60bfaf5. Closing #490 on Girsa's Board, the reviewer's.
+- Closing Girsa's #490 on its Board (settled by 60bfaf5; Girsa's operator told 2026-12-21).
 
 ## Resume
 
-Session 2026-12-22: #81, #85, #90 merged and pushed; known-good, a branch, at 1ffcb7c. Waiting:
-the canary's first run; Mishmeret's pin commit. Next start:
-`bash agents.sh`; since 5816a8a each role's agent file sends its brief's read as the first
-message. Read the brief and the inbox; act on each open message.
+Waiting: norm-builder's restart on the new pin, its brief's start line; the canary's first run.
+Next start: `bash agents.sh`. Read the brief and the inbox; act on each open message.
