@@ -242,6 +242,36 @@ Two causes, each reproduced on examples built from the template's form (not on t
   `ספר X, פרק Y, פסוק Z`). Outside the templates they are rare: 1 in 2,000 in Sefaria's
   Hebrew development sample.
 
+## Sefaria's linker (find-refs), measured directly (2026-12-03, rerun 2026-12-22)
+
+`pipeline/linker_eval.py` sends the development citations to find-refs (25 per request, one per
+line), scores its answers like citenorm's, and resends alone the answers that used context (in a
+batch, the context can come from a neighboring line). Each run has its own folder and answer cache
+(`--run NAME`); `diff OLD NEW` compares two runs per citation.
+
+Development, all 19,227 citations (17,435 distinct), final answers:
+
+| Run | Mangled correct | coarser | WRONG | unresolved | crashed | Clean WRONG |
+|---|---|---|---|---|---|---|
+| 2026-12-03/07 | 2,839 | 1,638 | 161 | 2,276 | 81 | 263 |
+| 2026-12-22 | 2,869 | 1,655 | 162 | 2,308 | 0 | 263 |
+
+Between the runs (distinct citations): the 81 crashes (HTTP 500 on a line ending inside an unclosed
+"(") are gone - 43 now right, 37 unresolved, 1 WRONG (`Shulchan Aruch OC (100:1`, read as the
+Shulchan Arukh; the writer linked Mishnah Berurah 100:1) - and 5 unresolved became right. No other
+citation changed its outcome or its reference, though Sefaria's title list grew by 4,187 titles
+between 2026-11-24 and 2026-12-22. One option considered: 98.1% right (16,391/16,710); two: 27.9% (41/147).
+
+A confidence for each find-refs answer (`pipeline/linker_calibrate.py`): a logistic model on
+features of the answer's debug record (options considered, context, part classes, matched title,
+range, commentary), never the label. Fit on the 2026-12-22 development answers (15,090 linked):
+in 5-fold cross-validation each band's mean confidence is within about a point of its right %
+(0.99+: 99.6% of 4,946; 0.95-0.98: 96.5% of 5,004; below 0.5: 28% of 139). Checked on the
+held-out web pairs (find-refs run 2026-12-22, batch mode; 523 linked answers, 98.5% right):
+0.99+: 136 of 136 right; 0.98-0.99: 257 of 258; 0.95-0.98: 121 of 125; below 0.5: 0 of 3.
+Keeping answers at 0.98 or above keeps 75% of them with 1 wrong of 394 (all answers: 8 of 523).
+Brier 0.0098 against 0.0151 for a constant. One held-out answer used context; it is wrong.
+
 ## Running it
 
 ```bash
