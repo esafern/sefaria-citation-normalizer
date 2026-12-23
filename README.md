@@ -93,8 +93,7 @@ explain("Shmuel 23:8")["steps"]                           # [{"step": "rejected"
 `/v1/openapi.json`) with rate limits, optional API keys and CORS: see [docs/API.md](docs/API.md).
 Not yet deployed publicly.
 
-Planned: batch CSV files, linking running text, an offline mode
-([docs/ROADMAP.md](docs/ROADMAP.md)).
+Planned: batch CSV files and linking running text ([docs/ROADMAP.md](docs/ROADMAP.md)).
 
 ### Conventions: `common` (default) or `strict`
 
