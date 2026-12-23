@@ -72,7 +72,7 @@ The roles' sessions: the config's sessions part (282da8a; tmux session `norm`, l
 in the brief.
 
 The finish hook (Stop), added by hand 2026-12-22: norm-builder's close and restart worked at
-21:04:20; this role's is untried. No restart within 10 min of a start. For 120 s after the sentence a ring
+21:04:20; this role's on 2026-12-23 at 07:55:03. No restart within 10 min of a start. For 120 s after the sentence a ring
 doesn't stop it; fixed in 9cefc3f, past our pin (then board_hook.py entries by hand). A pi started
 by hand has no guard and no hook: use `bash agents.sh norm-builder` (the reviewer).
 
@@ -92,7 +92,6 @@ The reviewer, 2026-12-16: `guard.foreign` kept until Mishmeret reads a local con
 ## Resume
 
 Session 2026-12-22: #81, #85, #90 merged and pushed; known-good, a branch, at 1ffcb7c. Waiting:
-this role's first close by the hook (at this session's end: read `.night/next.log` at the start and
-tell the reviewer); the canary's first run; Mishmeret's pin commit. Next start:
+the canary's first run; Mishmeret's pin commit. Next start:
 `bash agents.sh`; since 5816a8a each role's agent file sends its brief's read as the first
 message. Read the brief and the inbox; act on each open message.
