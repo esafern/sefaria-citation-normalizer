@@ -68,4 +68,5 @@ pipeline/hp_labels/
 # live canary runs (canary.py): fresh title list, answers, result per run
 pipeline/canary/
 .claude/skills/mishmeret-*
+.claude/briefs/
 .night/

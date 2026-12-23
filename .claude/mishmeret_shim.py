@@ -39,12 +39,13 @@ def tree(kind):
         cfg = json.load(fh)
     checkout = os.path.expanduser(os.environ.get("MISHMERET_DIR") or "~/work/mishmeret")
     if not os.path.isdir(checkout):
-        raise Missing(f"Mishmeret is not at {checkout}: in your own terminal, clone {cfg['repository']} there, or set "
-                      f"MISHMERET_DIR to its checkout.")
+        raise Missing(f"Mishmeret is not at {checkout}: from a terminal on this machine, clone {cfg['repository']} "
+                      f"there, or set MISHMERET_DIR to its checkout.")
     sha = cfg["mishmeret_commit"]
     pin = os.path.join(checkout, ".pins", sha)
     if not os.path.isdir(os.path.join(pin, "mishmeret")):
-        raise Missing(f"Mishmeret's pinned commit {sha} has no worktree at {pin}: in your own terminal, run\n"
+        raise Missing(f"Mishmeret's pinned commit {sha} has no worktree at {pin}: from a terminal on this "
+                      f"machine, run\n"
                       f"git -C {checkout} fetch\nthen\ngit -C {checkout} worktree add --detach {pin} {sha}")
     return pin
 
@@ -69,6 +70,66 @@ def _fail(old, kind, said):
     sys.exit(KINDS[kind])
 
 
+# NO GUARD TO RUN, its checkout or its pin missing (notes/PLAN-MISSING-PIN.md; Board #153 A): a cloud session, or a
+# clone on a computer where Mishmeret is not set up. These tools alone pass, only inside this clone, and only while no
+# `guard.sensitive_paths` entry lies inside it: narrower than the guard, held to it one way by a test. Every other tool
+# is refused.
+# TO ADD THIS TO A SHIM THAT DIFFERS, two steps: copy the lines from here to `stand_in` and put them above that shim's
+# own `stand_in`; in it, make `_without_guard(old, module, e)` the first line under its first `except Missing as e:`.
+# They use the shim's own CONFIG, ROOT and _fail.
+READS = ("Read", "Grep", "Glob", "ToolSearch")
+
+
+def _inside(path, root):
+    path, root = os.path.realpath(path).casefold(), os.path.realpath(root).casefold().rstrip(os.sep)
+    return path == root or path.startswith(root + os.sep)
+
+
+def _reads_pass(event):
+    """True when the guard's hook may let `event`'s call through with no guard to run. A fault is the caller's."""
+    import glob                                 # here, so the block brings what it needs
+    tool, args, cwd = event.get("tool_name"), event.get("tool_input") or {}, event.get("cwd")
+    if tool not in READS:
+        return False
+    if tool == "ToolSearch":                    # a query: no file, nothing sent out
+        return True
+    with open(CONFIG, encoding="utf-8") as fh:
+        listed = json.load(fh).get("guard", {}).get("sensitive_paths", [])
+    files = [q for p in listed for q in glob.glob(os.path.expanduser(p))] + [os.path.expanduser(p) for p in listed]
+    if any(_inside(f, ROOT) for f in files):    # a secret inside the clone: nothing passes
+        return False
+    path = os.path.expanduser(args.get("file_path" if tool == "Read" else "path") or ("" if tool == "Read" else "."))
+    if not path or not (os.path.isabs(path) or cwd):
+        return False                            # no base for a relative path
+    path = os.path.join(cwd or "", path)
+    if tool == "Glob":                          # the pattern joined and normalized: a `..` may not climb out
+        pattern = os.path.normpath(os.path.join(path, os.path.expanduser(args.get("pattern") or "")))
+        if not _inside(pattern, ROOT):
+            return False
+    if not _inside(path, ROOT):
+        return False
+    # a hard link inside the clone to a secret outside it (a Glob gives names alone)
+    return tool == "Glob" or not any(os.path.exists(f) and os.path.exists(path) and os.path.samefile(f, path)
+                                     for f in files)
+
+
+def _without_guard(old, module, missing):
+    """For the guard's own hook alone: exit 0 on a call `_reads_pass` passes, else refuse it, saying what passes."""
+    if module != "role_guard":
+        return
+    tool, fault = "call", ""
+    try:                                        # any fault refuses: uncaught it would exit 1, a pass
+        event = json.loads("{}" if sys.stdin.isatty() else sys.stdin.read())
+        tool = event.get("tool_name") or tool
+        if _reads_pass(event):
+            sys.exit(0)
+    except Exception as e:
+        fault = f" (This check failed: {type(e).__name__}: {e}.)"
+    _fail(old, "refuses", f"This {tool} is refused: Mishmeret, which guards this project, cannot run here. "
+                          f"Read, Grep and Glob inside {ROOT}, and ToolSearch, pass, so a session that only reads can "
+                          f"go on.{fault}\n{missing}")
+
+
 def stand_in(name, old, module, kind):
     """Run (`name` is "__main__") or stand in for (imported) the moved `module`; `old` is this path, from the root."""
     if kind not in KINDS:
@@ -82,6 +143,7 @@ def stand_in(name, old, module, kind):
     try:
         pkg = _prepare(old, kind)
     except Missing as e:
+        _without_guard(old, module, e)
         _fail(old, kind, str(e))
     except Exception:
         _fail(old, kind, "Mishmeret could not be found: " + traceback.format_exc().strip())
