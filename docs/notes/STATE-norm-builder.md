@@ -1,21 +1,25 @@
 # State: norm-builder
 
-## Start of the next session (updated 2026-12-23 morning)
+## Start of the next session (updated 2026-12-23)
 
-0. The linker rerun on the dev set (direction step 1): `python3 pipeline/linker_eval.py dev --run
-   2026-12-22` done 2026-12-22 23:58 (log pipeline/linker_eval/2026-12-22/dev_run.log, answers
-   dev.json; answers cached in pipeline/link_cache/2026-12-22/). Same 17,435 citations and batches
-   of 25 as December's run. No batch skipped, 0 crashed (December: 81, the unclosed "("; Sefaria's
-   fix looks deployed). Batch numbers, before the context rerun: mangled n=7,250 correct 2,904,
-   coarser 1,660, WRONG 235, unresolved 2,192, multiple_refs 68; clean n=11,977 WRONG 263,
-   unresolved 59. **Running:** `linker_eval.py context --run 2026-12-22` (153 answers that used
-   context, one per request, ~15 s each), started 2026-12-23 07:55 IST, PID 97186 (caffeinate
-   on it), log pipeline/linker_eval/2026-12-22/context_run.log; it resumes if rerun. Then, in
-   order: `isolate --run 2026-12-22` (reads the log's
-   skipped and crashed batches), `merge --run 2026-12-22`, and `linker_eval.py diff dev_alone.json
-   2026-12-22/dev_alone.json` (offline): December's final answers against today's. Then
-   `linker_confidence.py 2026-12-22/dev_alone` for step 4's features. Report: what changed since
-   the 759 titles and case-insensitive matching; every new WRONG read.
+0. Direction steps 1, 3 and 4 are done (the owner's order of 2026-12-22); nothing running. Results
+   in EVALUATION.md, "Sefaria's linker (find-refs), measured directly". Next: the owner's word.
+   Step 1, the linker rerun on the dev set (pipeline/linker_eval/2026-12-22/, gitignored; answers
+   cached in pipeline/link_cache/2026-12-22/): `dev --run 2026-12-22` done 2026-12-22 23:58, no
+   batch skipped, 0 crashed; `context` (153 answers resent alone, 2026-12-23 07:55-08:35: linked
+   35, unlinked 118; in the batch 74 of them were WRONG, alone 1); `isolate` (0 citations);
+   `merge` -> dev_alone.json; `diff dev_alone.json 2026-12-22/dev_alone.json` (output
+   private/linker_diff_2026-12-22.txt): only the 81 crashes and 5 unresolved moved (43 + 5 right,
+   37 unresolved, 1 WRONG); no reference changed. The new WRONG, read: `Shulchan Aruch OC (100:1`
+   -> Shulchan Arukh OC 100:1, the writer linked Mishnah Berurah 100:1: the linker reads the
+   text as written. So the 759 titles and case-insensitive matching moved nothing on this set.
+   `linker_confidence.py 2026-12-22/dev_alone`: one option 98.1%, two 27.9% (as December).
+   Step 4: refit on 2026-12-22/dev_alone.json (CV as December's to the point;
+   private/calibration_dev_alone_2026-12-23.txt); held-out find-refs run `holdout --run
+   2026-12-22` (677 distinct citations, batch mode, not rerun alone: 1 answer used context, it is
+   WRONG); the model checked there (private/calibration_holdout_2026-12-23.txt): 523 linked,
+   98.5% right, 0.98+ keeps 394 with 1 wrong, Brier 0.0098 vs 0.0151. Model file:
+   pipeline/linker_eval/calibration_model.json (gitignored).
    Done: step 3, the canary (`canary.py`, 8895577..1db3424; RELEASING.md "The canary"). First run
    2026-12-22 18:32-18:54 UTC (pipeline/canary/2026-12-22T1832Z/; its result.json says commit
    0993467, read at the end by the code it ran; it started at 0158146; code 43a09ee71e either way;
@@ -27,17 +31,13 @@
    canary.py now runs without CITENORM_API_MEMO (#89), as without CITENORM_CACHE.
 1. Read the Board inbox; merge main if it moved (offline suites, commit). The branch is built on
    main's fac7904 (#89's rewrite).
-   Next after step 1: step 4 (a calibrated confidence model).
-   Begun 2026-12-22 (e6792a4, after merge request #87): `pipeline/linker_calibrate.py FIT [CHECK]`,
+   Step 4's tool (e6792a4): `pipeline/linker_calibrate.py FIT [CHECK]`,
    a logistic model on answer-time debug features (never the label or clean/mangled). On
    December's dev_alone.json, 5-fold CV by citation (development, not held out; 15,041 distinct
    linked citations): calibrated (each band's mean confidence within ~1 point of its right %);
    0.99+ band 4,927 answers 99.6% right, 0.98-0.99 98.0%, 0.95-0.98 96.5%, below 0.5 139 at 28%;
    Brier 0.0214 vs 0.0259 for a constant. Output kept in private/calibration_dev_alone_2026-12-22.txt.
-   To do: refit on 2026-12-22/dev_alone.json once step 1 is done; run the linker on the held-out
-   web set (`linker_eval.py holdout --run 2026-12-22`, ~715 citations, ~29 batches, after step 1:
-   one Sefaria job at a time) and check the model there (`linker_calibrate.py
-   2026-12-22/dev_alone.json 2026-12-22/holdout.json`).
+   Refit and held-out check done 2026-12-23 (item 0).
 2. known-good is a branch (#79, #82): done 2026-12-22; the old tag is gone from origin (checked).
    The finish hook is on main (#84): the brief's "How a session ends"; it works in this role's
    session only after a restart. Its close and restart worked here at 21:04:20 on 2026-12-22
@@ -93,7 +93,7 @@
    steps 1 (rerun the linker on the dev set, diff against December's run) and 3 (a weekly live
    canary of /api/name: benchmark + trap), then step 4 (a calibrated confidence model, fit on
    step 1's fresh features, checked on held-out); step 2 not chosen. The trap trace: done (item
-   3). Order, on the owner's word (2026-12-22): step 3 (done), step 1 (running, item 0), step 4.
+   3). Order, on the owner's word (2026-12-22): step 3, step 1, step 4: all done (item 0).
 8. Done since 2026-12-19 (history in Merge status): Rokeach out of the trap (#66), the audit-N1
    fixes (#69), release 0.4.0 (#72), the 0.4.0 demo live (#78).
 9. Nothing else in hand. Further work: "Priorities now" below (the REST API not to start, #47).
@@ -145,8 +145,14 @@ merge commits; the code commits' patches unchanged (hashes changed: 0158146, 628
 without CITENORM_API_MEMO). Then through **f63e613** (#90, #91; checked 2026-12-22: main and
 origin/main contain f63e613). The weekly canary is norm-operator's launchd job com.norm.canary
 (main clone, Sundays 09:00 or the next wake, ~22 min of Sefaria requests, first 2026-12-27): no
-Sefaria job of this role's at that time. To do: merge main (78ef9e2, the operator's brief and
-state) into this branch after the linker job (#91).
+Sefaria job of this role's at that time. main (47c2e3c: the operator's brief and state) merged in
+c35df8c, offline suites pass.
+
+Waiting (merge request sent 2026-12-23, after this note): f63e613..HEAD -
+- 8bb26fb, f823a72, this note: STATE-norm-builder only;
+- c35df8c: main merged in (the operator's brief and state);
+- the EVALUATION.md section on find-refs measured directly (December and 2026-12-22 runs, the
+  calibration model on development and held-out).
 
 Done since 0.2.0, all merged: release 0.3.0 at a43c716 (tag v0.3.0, known-good; GitHub release),
 the demo 636f114b live at girsa.net/cite since 2026-12-19 (health 0.3.0, check 7/7, reasons view
