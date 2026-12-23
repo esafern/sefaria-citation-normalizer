@@ -1,13 +1,17 @@
 # State: norm-builder
 
-## Start of the next session (updated 2026-12-22 evening)
+## Start of the next session (updated 2026-12-23 morning)
 
-0. **Running:** the linker rerun on the dev set (direction step 1), started 2026-12-22 about 20:57 IST,
-   PID 16417 (caffeinate on it): `python3 pipeline/linker_eval.py dev --run 2026-12-22`, log
-   pipeline/linker_eval/2026-12-22/dev_run.log, answers cached in pipeline/link_cache/2026-12-22/
-   (~18 s a batch, 698 batches: ~3.5 h). Same 17,435 citations and batches of 25 as December's
-   run. If stopped, rerun the same command (it resumes; append to the log with `>>`). Then, in
-   order: `linker_eval.py context --run 2026-12-22`, `isolate --run 2026-12-22` (reads the log's
+0. The linker rerun on the dev set (direction step 1): `python3 pipeline/linker_eval.py dev --run
+   2026-12-22` done 2026-12-22 23:58 (log pipeline/linker_eval/2026-12-22/dev_run.log, answers
+   dev.json; answers cached in pipeline/link_cache/2026-12-22/). Same 17,435 citations and batches
+   of 25 as December's run. No batch skipped, 0 crashed (December: 81, the unclosed "("; Sefaria's
+   fix looks deployed). Batch numbers, before the context rerun: mangled n=7,250 correct 2,904,
+   coarser 1,660, WRONG 235, unresolved 2,192, multiple_refs 68; clean n=11,977 WRONG 263,
+   unresolved 59. **Running:** `linker_eval.py context --run 2026-12-22` (153 answers that used
+   context, one per request, ~15 s each), started 2026-12-23 07:55 IST, PID 97186 (caffeinate
+   on it), log pipeline/linker_eval/2026-12-22/context_run.log; it resumes if rerun. Then, in
+   order: `isolate --run 2026-12-22` (reads the log's
    skipped and crashed batches), `merge --run 2026-12-22`, and `linker_eval.py diff dev_alone.json
    2026-12-22/dev_alone.json` (offline): December's final answers against today's. Then
    `linker_confidence.py 2026-12-22/dev_alone` for step 4's features. Report: what changed since
