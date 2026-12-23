@@ -21,7 +21,7 @@ norm-builder session has ended); stopped with `tmux kill-session -t norm`. For t
 types `cd '<main clone>' && ` plus the pin's `pi_start.py norm-builder` line, run from the main
 clone (paths shortened to `~`):
 
-    pi --no-extensions --name norm-builder --role norm-builder -e ~/work/mishmeret/.pins/943c99a404c0e92346cf34fa669a47cd9e868d25/mishmeret/pi_guard.ts --append-system-prompt ~/work/sefaria-citation-normalizer/.claude/agents/norm-builder.md --skill ~/work/mishmeret/.pins/943c99a404c0e92346cf34fa669a47cd9e868d25/mishmeret/skills/mishmeret-sessions --skill ~/work/mishmeret/.pins/943c99a404c0e92346cf34fa669a47cd9e868d25/mishmeret/skills/mishmeret-push-and-pin --skill ~/work/mishmeret/.pins/943c99a404c0e92346cf34fa669a47cd9e868d25/mishmeret/skills/mishmeret-review --presence ~/work/sefaria-citation-normalizer/.night/pi-sessions 'Read `~/work/sefaria-citation-normalizer-builder/docs/notes/BRIEF-norm-builder.md` in full and follow it: it is the brief for this role.'
+    pi --no-extensions --name norm-builder --role norm-builder -e ~/work/mishmeret/.pins/b9f9389ee6de81d348ce15e79801a008166c99d7/mishmeret/pi_guard.ts --append-system-prompt ~/work/sefaria-citation-normalizer/.claude/agents/norm-builder.md --skill ~/work/mishmeret/.pins/b9f9389ee6de81d348ce15e79801a008166c99d7/mishmeret/skills/mishmeret-sessions --skill ~/work/mishmeret/.pins/b9f9389ee6de81d348ce15e79801a008166c99d7/mishmeret/skills/mishmeret-push-and-pin --skill ~/work/mishmeret/.pins/b9f9389ee6de81d348ce15e79801a008166c99d7/mishmeret/skills/mishmeret-review --presence ~/work/sefaria-citation-normalizer/.night/pi-sessions 'Read `~/work/sefaria-citation-normalizer-builder/docs/notes/BRIEF-norm-builder.md` in full and follow it: it is the brief for this role.'
 
 The last argument is pi's first message, from the agent file's `initialPrompt` (5816a8a): `agents.sh`
 types no opening prompt, so without it the session sits idle until the owner types.
@@ -35,12 +35,19 @@ and `--skill` paths hold the Mishmeret commit the config pins; when the pin move
 and in `.claude/agents/norm-builder.md` (check against `pi_start.py`).
 
 The other role is **norm-operator** (main clone, `~/work/sefaria-citation-normalizer`). Roles
-and the guard are set in `.mishmeret/config.json` (Mishmeret's role guard, pinned at 943c99a);
+and the guard are set in `.mishmeret/config.json` (Mishmeret's role guard, pinned at b9f9389);
 the guard refuses what isn't this role's, and says why. Since b330abc it also refuses an
 interpreter's in-place edit of a tracked file (a `python3` heredoc or `-c` that rewrites it),
 `awk -i inplace`, and reads `find -delete`, `dd of=`, `xargs` and `bash -c`: edit tracked files
 with pi's `edit` tool. Since 943c99a it also refuses a push or role variable behind a shell
 wrapper, an abbreviated or quoted `--role`, and `board.py send` under another role's name.
+Since b9f9389 (#93) it also refuses a file written by `cat` or `tee` from a heredoc (use pi's
+`write` tool), `git push` in any spelling (a hook's too, and `--no-verify`), a refused command in
+the main clone after a `cd` in parentheses (`(cd X && ...); git ...`), and any command it has not
+judged within 12 seconds. Write `cd <folder> && git ...`, never `cd <folder>; git ...`: after a
+failed `cd`, the git command runs where the shell was. A prompt or a ring in the 120 seconds after
+the closing sentence should now stop the close (tried by the operator on a scratch clone only as
+far as the hook running).
 
 ## Start reads, in order
 
@@ -150,6 +157,6 @@ starts, and a closing sentence, alone, as the message's last line (the reviewer,
   pane's session closes and nothing starts.
 
 The hook (`.claude/hooks/finish_hook.py`, norm-operator's; `pi_guard.ts` runs it here) acts 120
-seconds later. So neither line ends any other message, and nothing is begun after one: at this pin
-a new prompt or a ring from the watch in those 120 seconds does not reliably stop the close, and
-that turn can be lost. "Waiting on you" goes above the closing sentence.
+seconds later. So neither line ends any other message, and nothing is begun after one: since
+b9f9389 a new prompt or a ring from the watch in those 120 seconds should stop the close
+(`.claude/hooks/board_hook.py`), but that is not yet proven in a live session, and the turn could be lost. "Waiting on you" goes above the closing sentence.

@@ -29,8 +29,9 @@
    title list grew from 67,472 (our cached copy, 2026-11-24) to 71,659 (4,187 added, 0 dropped).
    Weekly: approved by the reviewer (#89); the launchd job is norm-operator's, after the merge.
    canary.py now runs without CITENORM_API_MEMO (#89), as without CITENORM_CACHE.
-1. Read the Board inbox; merge main if it moved (offline suites, commit). The branch is built on
-   main's fac7904 (#89's rewrite).
+1. Read the Board inbox; merge main if it moved (offline suites, commit). main's ddc1402 (the
+   Mishmeret pin at b9f9389, #93) merged in by fast-forward 2026-12-23; the brief's start line
+   moved to the new pin and its new refusals noted.
    Step 4's tool (e6792a4): `pipeline/linker_calibrate.py FIT [CHECK]`,
    a logistic model on answer-time debug features (never the label or clean/mangled). On
    December's dev_alone.json, 5-fold CV by citation (development, not held out; 15,041 distinct
@@ -148,11 +149,13 @@ origin/main contain f63e613). The weekly canary is norm-operator's launchd job c
 Sefaria job of this role's at that time. main (47c2e3c: the operator's brief and state) merged in
 c35df8c, offline suites pass.
 
-Waiting (merge request sent 2026-12-23, after this note): f63e613..HEAD -
-- 8bb26fb, f823a72, this note: STATE-norm-builder only;
-- c35df8c: main merged in (the operator's brief and state);
-- the EVALUATION.md section on find-refs measured directly (December and 2026-12-22 runs, the
-  calibration model on development and held-out).
+Then through **258e9e5** (#92, #93; checked 2026-12-23: main and origin/main at ddc1402, which
+contains 258e9e5): the EVALUATION.md section on find-refs measured directly, STATE notes. main
+(24e0b50: the Mishmeret pin 943c99a -> b9f9389; ddc1402: the operator's state) taken by
+fast-forward; offline suites pass (rules 236, cache 31, API, demo).
+
+Waiting (not yet requested; rides with the next milestone): ddc1402..HEAD - the brief's start
+line on the new pin and its new refusals (#93), this note.
 
 Done since 0.2.0, all merged: release 0.3.0 at a43c716 (tag v0.3.0, known-good; GitHub release),
 the demo 636f114b live at girsa.net/cite since 2026-12-19 (health 0.3.0, check 7/7, reasons view
