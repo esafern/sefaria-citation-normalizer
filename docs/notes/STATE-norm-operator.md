@@ -92,6 +92,7 @@ The reviewer, 2026-12-16: `guard.foreign` kept until Mishmeret reads a local con
 ## Resume
 
 Session 2026-12-22: #81, #85, #90 merged and pushed; known-good, a branch, at 1ffcb7c. Waiting:
-this role's first close by the hook; the canary's first run; Mishmeret's pin commit. Next start:
+this role's first close by the hook (at this session's end: read `.night/next.log` at the start and
+tell the reviewer); the canary's first run; Mishmeret's pin commit. Next start:
 `bash agents.sh`; since 5816a8a each role's agent file sends its brief's read as the first
 message. Read the brief and the inbox; act on each open message.
