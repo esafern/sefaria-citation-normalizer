@@ -247,6 +247,10 @@ def _one(q):
         raise _ClientError("400 Bad Request", "missing_q", "q is required")
     if len(q) > MAX_LEN:
         raise _ClientError("400 Bad Request", "too_long", f"a citation may be at most {MAX_LEN} characters")
+    try:
+        q.encode("utf-8")
+    except UnicodeEncodeError:      # a lone surrogate ("\ud800") made the whole batch a 500 (audit 2026-12-24, finding 10)
+        raise _ClientError("400 Bad Request", "bad_text", "a citation is not valid text (a lone surrogate)")
     return q
 
 

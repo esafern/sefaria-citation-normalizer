@@ -39,7 +39,7 @@ with `convention` still set so you can tell why.
 ## Errors
 
 JSON `{"error": {"code", "message"}}` with an HTTP status: `400` (`missing_q`, `too_long`,
-`bad_conventions`, `bad_citations`, `too_many`, `bad_json`), `401` (`bad_key`), `404`,
+`bad_text` (a lone surrogate), `bad_conventions`, `bad_citations`, `too_many`, `bad_json`), `401` (`bad_key`), `404`,
 `405`, `413`, `429` (`rate_limited`, with `Retry-After: 60`), `500`.
 
 ## Limits

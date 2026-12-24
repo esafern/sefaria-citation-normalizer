@@ -130,6 +130,9 @@ st, h, b = call("POST", "/v1/resolve", body={"citations": ["a"] * (api.MAX_BATCH
 check("400 too_many", st == 400 and b["error"]["code"] == "too_many")
 st, h, b = call("POST", "/v1/resolve", body={"citations": "Berachos 5a"})
 check("400 bad_citations", st == 400 and b["error"]["code"] == "bad_citations")
+# a lone surrogate is the client's text, not our 500 for the whole batch (audit 2026-12-24, finding 10)
+st, h, b = call("POST", "/v1/resolve", body={"citations": ["Genesis 1:1", "\ud800"]})
+check("400 bad_text for a lone surrogate", st == 400 and b["error"]["code"] == "bad_text")
 # a body that is JSON but not an object is the client's mistake, not ours (audit 2026-12-15, finding 5)
 for body in ([], "x", None):
     raw = json.dumps(body).encode()
