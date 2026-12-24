@@ -145,10 +145,6 @@ def _explain_text(c, r, max_rejected=5):
     return "\n".join(out) + "\n"
 
 
-if __name__ == "__main__":
-    sys.exit(main())
-
-
 def _cache_command(a):
     if not a.cache:
         print("citenorm: no cache (--cache '')", file=sys.stderr)
@@ -180,4 +176,10 @@ def _cache_command(a):
         print(f"citenorm {__version__}, code {code_fingerprint()}: a cache named by --cache keeps answers "
               f"from the code that made them; after an upgrade, --cache-clear")
     return 0
+
+
+# last, so every function above is defined: above _cache_command, `python3 -m citenorm.cli
+# --cache-info` was a NameError (audit 2026-12-24, finding 11)
+if __name__ == "__main__":
+    sys.exit(main())
 

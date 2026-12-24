@@ -370,6 +370,9 @@ r = run0("--offline", "Berachos 5a")
 assert r.returncode == 1 and "Berachos 5a\t?" in r.stdout, r     # the old file's answer is not read
 r = run0("--cache-info")
 assert f"resolve.{code_fingerprint()}.json" in r.stdout and "older code's cache" in r.stdout and old in r.stdout, r
+# python3 -m citenorm.cli works as python3 -m citenorm does (audit 2026-12-24, finding 11: a NameError)
+r = subprocess.run([sys.executable, "-m", "citenorm.cli", "--cache-info"], capture_output=True, text=True, cwd=HERE)
+assert r.returncode == 0 and "answers" in r.stdout and "Traceback" not in r.stderr, r
 ''',
     "a cache file that is valid JSON but not an object is set aside, not a crash": r'''
 p = os.path.join(os.environ["CITENORM_CACHE"], "list.json")
