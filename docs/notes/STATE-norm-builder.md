@@ -154,9 +154,9 @@ contains 258e9e5): the EVALUATION.md section on find-refs measured directly, STA
 (24e0b50: the Mishmeret pin 943c99a -> b9f9389; ddc1402: the operator's state) taken by
 fast-forward; offline suites pass (rules 236, cache 31, API, demo).
 
-Waiting (not yet requested; rides with the next milestone): ddc1402..HEAD - the brief's start
-line on the new pin and its new refusals (#93), README's stale "Planned: ... an offline mode"
-(done; ROADMAP says so), these notes.
+Waiting, requested 2026-12-24 on the owner's "merge": ddc1402..HEAD - the brief's start line on
+the new pin and its new refusals (#93), README's stale "Planned: ... an offline mode" (done;
+ROADMAP says so), these notes.
 
 Done since 0.2.0, all merged: release 0.3.0 at a43c716 (tag v0.3.0, known-good; GitHub release),
 the demo 636f114b live at girsa.net/cite since 2026-12-19 (health 0.3.0, check 7/7, reasons view
