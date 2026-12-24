@@ -25,7 +25,8 @@ at the trap's pacing (0.3 s): tens of minutes.
 
 Exit: 0 no failure and nothing changed; 1 a benchmark WRONG or a trap link; 2 Sefaria didn't
 answer some checks (rerun with --resume); 3 a trap work Sefaria may now have, not reviewed;
-4 no failure, but answers changed since the previous run (read the list).
+4 no failure, but answers changed since the previous run (read the list). A change to Sefaria's
+title list alone is printed, not exit 4.
 """
 import datetime
 import json
@@ -134,13 +135,15 @@ def summary(res):
 
 
 def compare(old, new):
-    """Lines for every difference between two runs' results."""
-    lines = []
+    """(changes, notes) between two runs' results: changes are answers, trap links and presence
+    matches that differ (exit 4); notes are the code and the title list's count, printed but not a
+    change by themselves (audit 2026-12-24, finding 4: Sefaria adds titles most weeks)."""
+    lines, notes = [], []
     if old["code_fingerprint"] != new["code_fingerprint"]:
-        lines.append(f"code changed too ({old['code_fingerprint']} -> {new['code_fingerprint']}): "
-                     f"a difference below may be citenorm's, not Sefaria's")
+        notes.append(f"code changed too ({old['code_fingerprint']} -> {new['code_fingerprint']}): "
+                     f"a difference above may be citenorm's, not Sefaria's")
     if old["titles"] != new["titles"]:
-        lines.append(f"title list: {old['titles']} -> {new['titles']} titles")
+        notes.append(f"title list: {old['titles']} -> {new['titles']} titles")
     for part, show in (("benchmark", lambda v: f"{v['url']} ({v['outcome']})"),
                        ("trap", lambda v: str(v)), ("presence", lambda v: repr(v))):
         a, b = old[part], new[part]
@@ -150,7 +153,7 @@ def compare(old, new):
         gone = len(set(a) - set(b))
         if gone:
             lines.append(f"{part}: {gone} checked before, not this time")
-    return lines
+    return lines, notes
 
 
 def titles_diff(old_folder, new_folder):
@@ -186,10 +189,11 @@ def report(folder, res):
     if prev is None:
         lines.append("no previous completed run to compare with")
     else:
-        diff = compare(_load(prev), res) + titles_diff(prev, folder)
+        diff, notes = compare(_load(prev), res)
+        notes += titles_diff(prev, folder)
         lines.append(f"against {os.path.relpath(prev, ROOT)}: "
-                     + (f"{len(diff)} differences" if diff else "no differences"))
-        lines += ["  " + x for x in diff]
+                     + (f"{len(diff)} answers changed" if diff else "no answer changed"))
+        lines += ["  " + x for x in diff + notes]
         if diff and code == 0:
             code = 4
     print("\n".join(lines))
@@ -198,8 +202,9 @@ def report(folder, res):
 
 def main(argv):
     if argv[:1] == ["--compare"] and len(argv) == 3:
-        diff = compare(_load(argv[1]), _load(argv[2])) + titles_diff(argv[1], argv[2])
-        print("\n".join(diff) if diff else "no differences")
+        diff, notes = compare(_load(argv[1]), _load(argv[2]))
+        notes += titles_diff(argv[1], argv[2])
+        print("\n".join(diff + notes) if diff or notes else "no differences")
         return 4 if diff else 0
     if argv[:1] == ["--resume"] and len(argv) == 2:
         folder = os.path.abspath(argv[1])

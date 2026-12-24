@@ -471,6 +471,10 @@ answers["Ber 2a"] = "https://www.sefaria.org/Berakhot.2a"
 code, out = go("2026-01-08T0000Z")
 assert code == 4, (code, out)                      # passes, but answers changed
 assert "Ber 2a" in out and "(correct)" in out and "presence 'New Work'" in out, out
+# Sefaria's title list grew, no answer changed: printed, not exit 4 (audit 2026-12-24, finding 4)
+C.R._load_titles = lambda: ["t"] * 6
+code, out = go("2026-01-10T0000Z")
+assert code == 0 and "title list: 5 -> 6" in out and "no answer changed" in out, (code, out)
 answers["Chazon Ish OC 6:10"] = "https://www.sefaria.org/Shulchan_Arukh,_Orach_Chayim.6.10"
 code, out = go("2026-01-15T0000Z")
 assert code == 1 and "LINKED 'Chazon Ish OC 6:10'" in out, (code, out)

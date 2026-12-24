@@ -68,7 +68,8 @@ about Sefaria's changes (new titles, a release, `/api/name` moving onto its link
 change citenorm's answers with no citenorm release. `python3 canary.py` asks the benchmark and the
 absent-works trap afresh, with a new title list and answer cache in its own folder
 (`pipeline/canary/<UTC time>/`, gitignored; `CITENORM_API_MEMO` is set aside for the run), and lists every answer, trap presence match and
-title count that differs from the previous completed run. Exit 0: nothing failed or changed;
+title count that differs from the previous completed run. Exit 0: nothing failed and no answer
+changed (a change to the title list alone is listed, not counted: Sefaria adds titles most weeks);
 1: a benchmark WRONG or a trap link; 2: Sefaria didn't answer some checks (`--resume DIR`);
 3: a trap work Sefaria may now have; 4: answers changed (read the list). Run it weekly, on
 Sefaria's release tags, and before a demo deploy; tens of minutes at the trap's pacing.
