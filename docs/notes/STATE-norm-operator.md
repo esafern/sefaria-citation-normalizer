@@ -16,7 +16,8 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 - Then 258e9e5 (#92; the reviewer's word 2026-12-23): docs only (EVALUATION.md: Sefaria's linker
   measured directly); code still 43a09ee71e. Suites there: rules 236/236, cache 31/31, api, demo
   and hp_review PASS. Then 24e0b50, the pin move (below).
-- Pushed 2026-12-22 through f63e613. The push of 2026-12-23, on the reviewer's word, was to carry
+- Then b0ba61f (#94; the word 2026-12-24): README and norm-builder's notes; the same suites PASS.
+- Pushed 2026-12-23 through ddc1402. The push of 2026-12-24, on the reviewer's word, was to carry
   this file's commit: check with `git ls-remote origin main`. Later commits ride with the next.
 - The weekly canary: `com.norm.canary` loaded 2026-12-22 (the brief); its first run, Sunday
   2026-12-27 09:00, has no earlier run in the main clone to compare with.
@@ -42,7 +43,7 @@ Norm; the shim that lets reads pass with no pin (the shipped file); `.claude/bri
 Done: `ref_hook.py --install` (it wrote pre-push too), `link_skills.py`, `role_guard.py --tools`.
 On a scratch clone: the notice's four hidden pushes refused for norm-builder; the push hook
 passes a forward known-good, refuses a backward one, a delete and a moved tag.
-norm-builder runs the old pin's pi_guard.ts until it restarts.
+norm-builder closed and started again after the move (2026-12-23 23:20:51).
 
 - Newly refused, every role: a file written by a heredoc through cat or tee (use the write tool);
   `git push --no-verify`; a refused command after `(cd X && ...);`; a command not judged in 12 s.
@@ -80,5 +81,7 @@ The reviewer, 2026-12-16: `guard.foreign` kept until Mishmeret reads a local con
 
 ## Resume
 
-Waiting: norm-builder's restart on the new pin, its brief's start line; the canary's first run.
+Waiting: the canary's first run; the reviewer's word on norm-builder's next work; Mishmeret's
+operator told of the pin move and `gh release create` (a note given to the reviewer 2026-12-24).
+Origin's two `claude/*` branches hold nothing that main lacks: deleting them is the reviewer's.
 Next start: `bash agents.sh`. Read the brief and the inbox; act on each open message.
