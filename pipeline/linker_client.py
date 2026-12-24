@@ -29,6 +29,12 @@ Offline. Writes nothing but its report to stdout.
 
   python3 pipeline/linker_client.py 2026-12-22/dev_alone.json        # development
   python3 pipeline/linker_client.py 2026-12-22/holdout.json          # held out: once, counts only
+
+The held-out rows hold no citenorm answer; first (networked, polite, cached per code version):
+  python3 pipeline/linker_client.py citenorm 2026-12-22/holdout.json
+resolves each citation with the current code and scores it as linker_eval scores the linker
+(benchmark.classify, web_pairs._layer_noise), writing <file>.citenorm.<fingerprint>.json beside
+it; the measurement then reads citenorm's outcomes from there.
 """
 import collections
 import json
@@ -59,8 +65,53 @@ def _no_network(req, timeout):
     raise _MemoMiss(getattr(req, "full_url", req))
 
 
-R._urlopen = _no_network          # the structure check reads the memo only; a miss raises
-R._POLITE.set(0)
+def _memo_only():
+    """From here on the structure check reads the memo only; a miss raises (never the network)."""
+    R._urlopen = _no_network
+    R._POLITE.set(0)
+
+
+def _citenorm_path(path):
+    from citenorm import code_fingerprint
+    return path[:-len(".json")] + f".citenorm.{code_fingerprint()}.json"
+
+
+def score_citenorm(path):
+    """Resolve each citation of `path` with the current code; {raw: outcome} beside it. Networked."""
+    from citenorm import code_fingerprint
+    from benchmark import classify
+    from web_pairs import _layer_noise
+    from sefaria_pairs import _SUPER
+    # as holdout.py evaluate() asks: its own memo and its cache for this code (so the two agree)
+    os.environ["CITENORM_API_MEMO"] = os.path.join(HERE, "holdout", "api_memo.json")
+    R._API_MEMO = None
+    rows = tally(json.load(open(path, encoding="utf-8")))
+    cache = R.Cache(os.path.join(HERE, "holdout", f"resolve_cache.{code_fingerprint()}.json"))
+    out = {}
+    for i, r in enumerate(rows, 1):
+        raw = r["raw"].replace("\n", " ")
+        try:
+            url = R.resolve(raw.translate(_SUPER), cache=cache, polite=0.3)
+        except R.ResolverUnavailable as e:
+            cache.save()
+            R.save_api_memo()
+            sys.exit(f"Sefaria didn't answer at {raw!r} ({e}); answers so far are cached: run again")
+        k = "unresolved" if not url else classify(url, r["sefaria_ref"])
+        if k == "WRONG" and _layer_noise(raw, url, r["sefaria_ref"]):
+            k = "label_noise"
+        out[raw] = {"ours": url, "outcome": k}
+        if i % 50 == 0:
+            cache.save()
+            R.save_api_memo()
+            print(f"  {i}/{len(rows)}", flush=True)
+    cache.save()
+    R.save_api_memo()
+    dest = _citenorm_path(path)
+    with open(dest, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    print(f"{len(out)} citations -> {os.path.relpath(dest, HERE)}")
+    return 0
+
 
 
 def ref_url(ref):
@@ -119,10 +170,22 @@ def bucket(outcome):
 
 
 def main(argv):
+    if argv[:1] == ["citenorm"] and len(argv) == 2:
+        p = argv[1] if os.path.exists(argv[1]) else os.path.join(OUT, argv[1])
+        return score_citenorm(p)
     if len(argv) != 1:
         sys.exit(__doc__)
+    _memo_only()
     path = argv[0] if os.path.exists(argv[0]) else os.path.join(OUT, argv[0])
     rows = tally(json.load(open(path, encoding="utf-8")))
+    if any("outcome" not in r for r in rows):
+        side = _citenorm_path(path)
+        if not os.path.exists(side):
+            sys.exit(f"no citenorm answers in {path}: run  python3 pipeline/linker_client.py citenorm {argv[0]}")
+        ours = json.load(open(side, encoding="utf-8"))
+        for r in rows:
+            r.update(ours[r["raw"].replace("\n", " ")])
+        print(f"citenorm's answers from {os.path.relpath(side, HERE)}")
     held_out = "holdout" in os.path.basename(path)
     model = json.load(open(os.path.join(OUT, "calibration_model.json"), encoding="utf-8"))
     weights = model["weights"]
