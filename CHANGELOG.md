@@ -6,6 +6,9 @@
   benchmark and the absent-works trap afresh (its own title list and answer cache per run, in
   `pipeline/canary/`), fails on a WRONG or a trap link, and lists every answer that differs from
   the previous run. Answer caches and the cached title list otherwise freeze Sefaria's behavior.
+- Demo page: lines it doesn't look up are counted, not dropped silently: past the first 20 ("5
+  more lines were not checked: the page checks the first 20 lines at a time"), or after the
+  server's "please wait" ("... the server asked to wait. Try them again in a minute.").
 
 ## 0.4.0 (2026-12-21)
 

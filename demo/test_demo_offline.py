@@ -184,6 +184,14 @@ from citenorm import code_fingerprint  # noqa: E402
 if os.path.basename(app.DB) != f"demo.{code_fingerprint()}.sqlite3":
     fails.append(f"the answer cache is not per code version: {app.DB}")
 
+# 7. lines the page does not look up (past the first 20, or after a 429) are counted on the page,
+#    not dropped silently (audit 2026-12-24, finding 2; tried in headless Chrome with a stand-in fetch)
+page = call("/")[2].decode("utf-8")
+for needle in ('id="left"', "var MAX_LINES = 20", "slice(0, MAX_LINES)", "not checked: ",
+               "the server asked to wait", "all.length - done"):
+    if needle not in page:
+        fails.append(f"the page does not count the lines it skips (no {needle!r})")
+
 for f in fails:
     print("FAIL", f)
 print("demo offline checks:", "PASS" if not fails else f"{len(fails)} failed")

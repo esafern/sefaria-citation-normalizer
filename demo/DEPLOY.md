@@ -4,6 +4,16 @@ For girsa-demo-operator. This is a separate, self-contained web app; it doesn't 
 Girsa demo at app.girsa.net or its wrapper. The one change to existing Girsa files is a
 footer link on the home page (section 6), already live.
 
+## In the repository, not in an archive yet
+
+For the next archive after 67e07578; each needs the reviewer's go, being visible.
+
+- The page counts the lines it doesn't look up. Past the first 20 it says "5 more lines were not
+  checked: the page checks the first 20 lines at a time. Paste the rest to check them."; after
+  the server's "please wait" (a 429) it says "... the server asked to wait. Try them again in a
+  minute." Before, those lines vanished with no message. Muted text under the answers; nothing
+  else on the page moves.
+
 ## Changes since the last deployed archive (81465ddd, 0.4.0, live since 2026-12-21)
 
 One change to the resolver: a slow pattern in `citenorm/rules.py`'s `candidates()` is fixed. The
