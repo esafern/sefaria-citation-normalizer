@@ -45,14 +45,21 @@ def main():
         tar.add(version, arcname="citenorm-demo/VERSION", filter=anonymous)
     # what goes public: no email addresses, no home-folder paths
     import re
+    why = None
     with tarfile.open(out) as tar:
         for m in tar.getmembers():
             if m.uname or m.gname or m.uid or m.gid:
-                sys.exit(f"refusing: {m.name} names an owner ({m.uname}:{m.gname}, {m.uid}:{m.gid})")
-            if m.isfile() and not m.name.endswith(".png"):
+                why = f"{m.name} names an owner ({m.uname}:{m.gname}, {m.uid}:{m.gid})"
+            elif m.isfile() and not m.name.endswith(".png"):
                 text = tar.extractfile(m).read().decode("utf-8", "replace")
                 if re.search(r"[\w.+-]+@[\w-]+\.[\w.]+|/Users/|/home/", text):
-                    sys.exit(f"refusing: {m.name} contains an email address or a home-folder path")
+                    why = f"{m.name} contains an email address or a home-folder path"
+            if why:
+                break
+    if why:
+        # a refused archive is deleted, not left in dist/ looking like a build (it was, 2026-12-24)
+        os.remove(out)
+        sys.exit(f"refusing: {why}; {os.path.basename(out)} deleted")
     print(out, f"({os.path.getsize(out) // 1024} KB)")
 
 

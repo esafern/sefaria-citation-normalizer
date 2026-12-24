@@ -55,8 +55,10 @@
    348 picks 4 other strings. All 6 held citations are still candidates: the file stays valid.
 4. Keep `dist/citenorm-demo-636f114b.tar.gz` (untracked) until the demo's rollback week is over,
    2026-12-26; then delete it. Changed by #73 and #78: 0.4.0's demo went live 2026-12-21, and
-   636f114b is its rollback: keep it until 2026-12-28, then delete it. Keep
-   dist/citenorm-demo-81465ddd.tar.gz (the live one). Two older builds, citenorm-demo-3d601dfb and
+   636f114b is its rollback: keep it until 2026-12-28, then delete it. Since 2026-12-24 (#104)
+   the live one is dist/citenorm-demo-67e07578.tar.gz and 81465ddd is its rollback: keep both.
+   The refused build citenorm-demo-c5812a5b deleted 2026-12-24 (build.py now deletes a refused
+   archive itself). Two older builds, citenorm-demo-3d601dfb and
    -d06f3da7, deleted 2026-12-22 on the owner's word.
 5. Decided (owner, 2026-12-22): not used. Kept for the record: Sefaria's Ref API (`/api/ref/<url_ref>`, live; checked 2026-12-20, by hand, a few calls): per
    ref it gives is_ref, normalized, node_type, depth, address types, section names, start/end
@@ -166,20 +168,18 @@ Then through **5a7b95c** (#97, #98; checked 2026-12-24 12:38: main at 8d39c7e, w
 the release from a link) and the ruleset line, asked in #96; main's 5637418 merged in (d5d67f9).
 main (8d39c7e: the operator's state) taken by fast-forward; offline suites pass.
 
-Then through **ffb77bb** (#100, #101; merged into main 2026-12-24 on the reviewer's word, NOT
-pushed: the push and the tag demo-YYYY-MM-DD on 67e0757 wait for the deploy of
-dist/citenorm-demo-67e07578.tar.gz, each on the reviewer's word): a slow pattern in
-candidates() (audit #99, finding 1; details in private/, not here, until the demo runs it and
-norm-operator says main is pushed), DEPLOY's changes since 81465ddd, the test identity
-build.py refused. main (f6585c0: the operator's state) taken by fast-forward.
-
-Then through **ecb0fb7** (#102, #103; merged into main 2026-12-24, NOT pushed, waits with
-finding 1 for the deploy): audit findings 2-12. main (9ee7daf: the operator's state) taken by
-fast-forward.
+Then through **ffb77bb** (#100, #101) and **ecb0fb7** (#102, #103), pushed 2026-12-24 after the
+deploy (#104; checked: origin/main b5b4f26 contains ecb0fb7): audit finding 1 (candidates()
+backtracked exponentially on repeated words in the Rambam-sections pattern; public since the
+push), findings 2-12, DEPLOY's changes, the test identity build.py refused. **Demo 67e07578
+live** at girsa.net/cite since 2026-12-24 14:34 (check_demo 7/7; tag demo-2026-12-24 on
+67e0757); rollback: dist/citenorm-demo-81465ddd.tar.gz (keep). main (b5b4f26) merged in a8ef911.
 
 Waiting (not yet requested): 9ee7daf..HEAD - trawl_big logs and counts a text find-refs didn't
 answer for (#103's leftover, c864687); HEAD gets no body in the demo and the API (76e3d24,
-option 9's last part); these notes.
+option 9's last part); pipeline/linker_client.py (47d3639, 9879afb); build.py deletes a refused
+archive; DEPLOY's headings moved to 67e07578 and finding 1 named there and in CHANGELOG; these
+notes.
 
 **Audit 2026-12-24 (#99, 12 findings, of main at 8d39c7e): all done.** The owner, 2026-12-24:
 the audit findings first, then options 9 (find-refs helper copies - done by finding 9 -, HEAD
@@ -187,28 +187,7 @@ body), 10 (delete the 636f114b archive, from 2026-12-28), 1 (direction step 2: c
 careful client of find-refs), 2 (the confidence model as an opt-in linker fallback), 3
 (alternate titles upstream), 7 (dataset v3 with the Hebrew templates). Option 9 done (HEAD,
 76e3d24). Next: 1, 2, 3, 7; 10 on 2026-12-28.
-
-**Option 1 (direction step 2) and 2 (confidence fallback), in progress.** `pipeline/linker_client.py`
-(47d3639, 9879afb): which cached find-refs answers citenorm's checks accept (one reading, no
-context, _guess_reason, the title-words guard on citenorm's own spellings, _structure_reason
-from the API memo only). Development (2026-12-22/dev_alone.json, distinct citations; output
-private/linker_client_dev_2026-12-24.txt), mangled n=6,986, good / WRONG (% of linked):
-- linker as it answers 4,304 / 159 (3.38%); all checks 3,225 / 28 (0.82%); all but words
-  4,266 / 125 (2.70%); citenorm alone 4,398 / 63 (1.34%);
-- citenorm, else the linker with all checks: 4,428 / 64 (+30 good, +1 WRONG);
-- citenorm, else the linker without the words check: 4,952 / 121 (+554, +58: ~9% of the added
-  links wrong); with confidence >= 0.99: 4,513 / 68 (+115, +5); >= 0.98: 4,682 / 91 (+284,
-  +28). The confidence is in-sample here (the model was fit on this file).
-- The words guard against the raw text refused 1,565 good (translations, abbreviations); on
-  citenorm's spellings 1,067, mostly Sefaria's alternate titles and conventions ("BM 61b",
-  "Menachos 4:1" -> the Mishnah), which citenorm accepts too when /api/name matches directly.
-- Clean: no fallback gain (citenorm leaves 74 unlinked).
-Next: the held-out run, once: `python3 pipeline/linker_client.py citenorm 2026-12-22/holdout.json`
-(networked, 678 citations at polite 0.3, ~10-15 min; held at 14:50 on 2026-12-24: the CPU was
-0-6% idle with another project's jobs), then `python3 pipeline/linker_client.py
-2026-12-22/holdout.json`. Then EVALUATION.md and the owner's decision (a fallback breaks
-"never mislinked" at some rate: whether, and at which cutoff).
-- 1 (2eefe1c): merged, not pushed (above).
+- 1 (2eefe1c): pushed and live (above).
 - 2 (0a0df66): the demo page counts the lines it doesn't look up (past 20, or after a 429);
   tried in headless Chrome with a stand-in fetch (25 lines, a 429 after 3, 5 lines; light and
   dark screenshots). A visible change: in DEPLOY's "not in an archive yet", for the reviewer's go.
@@ -235,6 +214,27 @@ Next: the held-out run, once: `python3 pipeline/linker_client.py citenorm 2026-1
   code). 11 (0861298): `python3 -m citenorm.cli` works. 12 (d740350): README and EVALUATION
   numbers current.
 Each new test fails on main's code (scratch copy /tmp/citenorm-old) and passes here.
+
+**Option 1 (direction step 2) and 2 (confidence fallback), in progress.** `pipeline/linker_client.py`
+(47d3639, 9879afb): which cached find-refs answers citenorm's checks accept (one reading, no
+context, _guess_reason, the title-words guard on citenorm's own spellings, _structure_reason
+from the API memo only). Development (2026-12-22/dev_alone.json, distinct citations; output
+private/linker_client_dev_2026-12-24.txt), mangled n=6,986, good / WRONG (% of linked):
+- linker as it answers 4,304 / 159 (3.38%); all checks 3,225 / 28 (0.82%); all but words
+  4,266 / 125 (2.70%); citenorm alone 4,398 / 63 (1.34%);
+- citenorm, else the linker with all checks: 4,428 / 64 (+30 good, +1 WRONG);
+- citenorm, else the linker without the words check: 4,952 / 121 (+554, +58: ~9% of the added
+  links wrong); with confidence >= 0.99: 4,513 / 68 (+115, +5); >= 0.98: 4,682 / 91 (+284,
+  +28). The confidence is in-sample here (the model was fit on this file).
+- The words guard against the raw text refused 1,565 good (translations, abbreviations); on
+  citenorm's spellings 1,067, mostly Sefaria's alternate titles and conventions ("BM 61b",
+  "Menachos 4:1" -> the Mishnah), which citenorm accepts too when /api/name matches directly.
+- Clean: no fallback gain (citenorm leaves 74 unlinked).
+Next: the held-out run, once: `python3 pipeline/linker_client.py citenorm 2026-12-22/holdout.json`
+(networked, 678 citations at polite 0.3, ~10-15 min; held at 14:50 on 2026-12-24: the CPU was
+0-6% idle with another project's jobs), then `python3 pipeline/linker_client.py
+2026-12-22/holdout.json`. Then EVALUATION.md and the owner's decision (a fallback breaks
+"never mislinked" at some rate: whether, and at which cutoff).
 
 Done since 0.2.0, all merged: release 0.3.0 at a43c716 (tag v0.3.0, known-good; GitHub release),
 the demo 636f114b live at girsa.net/cite since 2026-12-19 (health 0.3.0, check 7/7, reasons view

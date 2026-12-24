@@ -6,6 +6,10 @@
   benchmark and the absent-works trap afresh (its own title list and answer cache per run, in
   `pipeline/canary/`), fails on a WRONG or a trap link, and lists every answer that differs from
   the previous run. Answer caches and the cached title list otherwise freeze Sefaria's behavior.
+- Resolver: `candidates()` backtracked exponentially on repeated words in its Rambam-sections
+  pattern ("Rambam " 16 times and an "x": over 20 s), before any request to Sefaria. Fixed;
+  candidates unchanged on 27,410 held citations (audit 2026-12-24; live in the demo since
+  2026-12-24).
 - Resolver: every request to Sefaria is paced in one place, `polite` seconds after the previous
   one ended; three routes (suggested titles, ref completions, the Hilchot check) sent some
   requests back to back. Answers unchanged (benchmark, web sample).

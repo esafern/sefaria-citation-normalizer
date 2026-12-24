@@ -4,9 +4,9 @@ For girsa-demo-operator. This is a separate, self-contained web app; it doesn't 
 Girsa demo at app.girsa.net or its wrapper. The one change to existing Girsa files is a
 footer link on the home page (section 6), already live.
 
-## In the repository, not in an archive yet
+## Changes since the last deployed archive (67e07578, 0.4.0, live since 2026-12-24)
 
-For the next archive after 67e07578; each needs the reviewer's go, being visible.
+In the repository, not in an archive yet. The first item is visible, so it needs the reviewer's go.
 
 - The page counts the lines it doesn't look up. Past the first 20 it says "5 more lines were not
   checked: the page checks the first 20 lines at a time. Paste the rest to check them."; after
@@ -18,10 +18,15 @@ For the next archive after 67e07578; each needs the reviewer's go, being visible
   fingerprint changes, so the next archive starts a fresh answer cache again.
 - A HEAD request gets GET's headers and no body (it got the whole body). Not visible.
 
-## Changes since the last deployed archive (81465ddd, 0.4.0, live since 2026-12-21)
+## Earlier changes
 
-One change to the resolver: a slow pattern in `citenorm/rules.py`'s `candidates()` is fixed. The
-version stays 0.4.0. Its answers are 81465ddd's: `candidates()` gives the same list for each of
+### 81465ddd -> 67e07578 (0.4.0), live 2026-12-24 (tag demo-2026-12-24)
+
+One change to the resolver: `citenorm/rules.py`'s `candidates()` backtracked exponentially on
+repeated words in its Rambam-sections pattern ("Rambam " 16 times and an "x": over 20 s; 200
+characters of "Hil " or "Yad ": over 8 s), before any request to Sefaria, so neither the request
+budget nor the rate limits bounded it (audit 2026-12-24, finding 1; kept private until this
+archive was live). Fixed; the version stays 0.4.0. Its answers are 81465ddd's: `candidates()` gives the same list for each of
 27,410 citations held, and the benchmark's 139 and the web sample's 1,588 answers are all
 unchanged.
 
@@ -41,8 +46,6 @@ For the deploy:
    needs `release_check.py`, which is not in the archive, so it is skipped there.
 
 What visitors see: no change.
-
-## Earlier changes
 
 ### 636f114b (0.3.0) -> 81465ddd (0.4.0), live 2026-12-21
 
