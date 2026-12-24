@@ -2,10 +2,21 @@
 
 ## Start of the next session (updated 2026-12-24 evening)
 
-0. Next: option 7 (dataset v3 with the Hebrew templates); option 10 on 2026-12-28. Options 1, 2
-   and 3 are measured (EVALUATION.md); 1/2 wait on the owner's fallback decision, 3's findings
-   on the owner's word whether and how to report them. Nothing running. See "Audit 2026-12-24"
-   under Merge status.
+0. The owner's decisions of 2026-12-24 ("fb o-i at 0.99 2 ii 3 ii"), all three done:
+   - Fallback opt-in at 0.99: built (3fef930; citenorm/linker.py, `--linker-fallback`). Benchmark
+     at b944fa2646: 0 WRONG, all 139 answers equal 0a07d7a112's; web sample: all 1,588 equal
+     (only the meta's fingerprint changed). Tried live on 6 citations citenorm leaves unlinked:
+     4 linked at 0.990-0.994 (each the writer's work), `Shmuel 23:8` stays unlinked. Not in the
+     REST API or the demo (not asked). Not checked: a built wheel carries linker_model.json
+     (package-data declared; no setuptools here to build one).
+   - Option 3, form (ii), the linker patterns: draft for the owner to send,
+     private/email-sefaria-linker-patterns-v1.txt, attachments private/sefaria-linker-misses-
+     2026-12-24.csv (214 rows) and private/sefaria-alt-titles-2026-12-24.csv (63). Every example
+     quoted was rechecked live 2026-12-24 evening (all still found and not linked).
+   - Dataset v3, build and publish: built in dist/hf-dataset/ (9e31f6b; v2's build kept in
+     dist/hf-dataset-v2/). Publishing is the owner's upload (DATASET.md); then the revision hash
+     goes in DATASET.md and norm-operator tags dataset-v3 on 9e31f6b.
+   Next: option 10 on 2026-12-28. Nothing running.
    Earlier: direction steps 1, 3 and 4 are done (the owner's order of 2026-12-22). Results
    in EVALUATION.md, "Sefaria's linker (find-refs), measured directly".
    Step 1, the linker rerun on the dev set (pipeline/linker_eval/2026-12-22/, gitignored; answers
@@ -184,8 +195,9 @@ logs and counts a text find-refs didn't answer for (#103's leftover, c864687); H
 in the demo and the API (76e3d24, option 9's last part); pipeline/linker_client.py (47d3639,
 9879afb); build.py deletes a refused archive; DEPLOY's headings moved to 67e07578 and finding 1
 named there and in CHANGELOG; EVALUATION's linker-client section; these notes.
-Waiting (not yet requested): 5386636..HEAD - pipeline/alt_titles.py and its offline case,
-EVALUATION's alternate-titles section (option 3), these notes.
+Waiting: 5386636..HEAD - pipeline/alt_titles.py and its offline case, EVALUATION's
+alternate-titles section (option 3); main's ab5e98e merged in; DATASET v3 (9e31f6b); the opt-in
+linker fallback (3fef930) and the web sample's meta at its fingerprint; these notes.
 
 **Audit 2026-12-24 (#99, 12 findings, of main at 8d39c7e): all done.** The owner, 2026-12-24:
 the audit findings first, then options 9 (find-refs helper copies - done by finding 9 -, HEAD
