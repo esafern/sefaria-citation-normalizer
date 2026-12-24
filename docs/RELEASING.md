@@ -15,6 +15,8 @@ is what keeps those disciplined.
 | `prod-YYYY-MM-DD[.n]` | The commit deployed as the REST API's production service, one per deploy (`.2` for a second deploy that day): the history and the way back. | Never | The operator, when a deploy is confirmed |
 | `demo-YYYY-MM-DD[.n]` | The commit whose demo archive (`dist/citenorm-demo-<commit>.tar.gz`) is live at girsa.net/cite/. girsa-demo-operator deploys it but can't push here, so this repository's operator tags it when girsa-demo-operator confirms the deploy. (Girsa's own `demo-good` tag marks its side.) | Never | The operator |
 
+A ruleset is changed by the owner, on GitHub's settings page.
+
 ## `known-good`
 
 A branch, not a tag (since 2026-12): the last commit whose full check passed, the commit to roll
@@ -77,7 +79,15 @@ Sefaria's release tags, and before a demo deploy; tens of minutes at the trap's 
 1. Full check passes; also run the full set, and review any new WRONG (add to
    `docs/known_wrong.json` only if it's a convention or writer-side noise; otherwise fix it).
 2. Bump `__version__`, add the `CHANGELOG.md` entry, commit.
-3. `git tag -a v<version> -m "..."`, push the tag, `gh release create v<version>`.
+3. `git tag -a v<version> -m "..."` and push the tag (once the push key is on, the owner touches
+   it). Check that GitHub has it: `git ls-remote --tags origin v<version>` prints one line. Then
+   the owner makes the GitHub release. Put the version's `CHANGELOG.md` entry on the clipboard
+   (`pbcopy`) and give the owner this link:
+   `https://github.com/esafern/sefaria-citation-normalizer/releases/new?tag=v<version>&title=citenorm%20<version>`.
+   They paste the entry, see that the form takes the tag as an existing one, and press Publish
+   release. If the form offers to create the tag, they stop: the tag did not reach GitHub. Check:
+   `gh release view v<version>`. Never `gh release create`: a login that can make a release can
+   also move a branch. (Not yet tried: the first release made this way is the link's trial.)
 4. `python3 release_check.py --move` to move `known-good` to the release.
 
 ## A demo deploy (girsa.net/cite/)
