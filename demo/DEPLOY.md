@@ -16,6 +16,7 @@ For the next archive after 67e07578; each needs the reviewer's go, being visible
 - The resolver paces every request to Sefaria in one place (0.25 s after the previous one ended,
   the demo's setting); some routes sent requests back to back. Answers unchanged; the code
   fingerprint changes, so the next archive starts a fresh answer cache again.
+- A HEAD request gets GET's headers and no body (it got the whole body). Not visible.
 
 ## Changes since the last deployed archive (81465ddd, 0.4.0, live since 2026-12-21)
 

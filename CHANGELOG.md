@@ -15,6 +15,7 @@
   `unavailable` after the first failure, and none starts after 20 s (`deferred`).
 - `release_check.py`: a clean citation turned WRONG fails the check too; `docs/known_wrong.json`
   lists the 15 reviewed. `canary.py`: a title-list change alone is printed, not exit 4.
+- Demo and API: a HEAD request gets GET's headers and no body.
 - Demo page: lines it doesn't look up are counted, not dropped silently: past the first 20 ("5
   more lines were not checked: the page checks the first 20 lines at a time"), or after the
   server's "please wait" ("... the server asked to wait. Try them again in a minute.").

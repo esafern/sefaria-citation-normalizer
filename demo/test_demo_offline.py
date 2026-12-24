@@ -20,8 +20,8 @@ app._Cache(con).set("Berachos 5a", "https://www.sefaria.org/Berakhot.5a")
 con.close()
 
 
-def call(path, query="", remote="198.51.100.7", xff=None):
-    env = {"REQUEST_METHOD": "GET", "PATH_INFO": path, "QUERY_STRING": query, "REMOTE_ADDR": remote}
+def call(path, query="", remote="198.51.100.7", xff=None, method="GET"):
+    env = {"REQUEST_METHOD": method, "PATH_INFO": path, "QUERY_STRING": query, "REMOTE_ADDR": remote}
     if xff:
         env["HTTP_X_FORWARDED_FOR"] = xff
     out = {}
@@ -183,6 +183,12 @@ check_demo.get = _real_get
 from citenorm import code_fingerprint  # noqa: E402
 if os.path.basename(app.DB) != f"demo.{code_fingerprint()}.sqlite3":
     fails.append(f"the answer cache is not per code version: {app.DB}")
+
+# 8. HEAD: GET's status and headers, no body (audit 2026-12-15, a smaller item)
+for p in ("/", "/api/health"):
+    g, h = call(p), call(p, method="HEAD")
+    if h[0] != g[0] or h[2] != b"" or h[1].get("Content-Length") != g[1].get("Content-Length"):
+        fails.append(f"HEAD {p}: {h[0]}, {len(h[2])} body bytes, Content-Length {h[1].get('Content-Length')}")
 
 # 7. lines the page does not look up (past the first 20, or after a 429) are counted on the page,
 #    not dropped silently (audit 2026-12-24, finding 2; tried in headless Chrome with a stand-in fetch)

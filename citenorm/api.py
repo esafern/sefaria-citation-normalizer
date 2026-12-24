@@ -284,6 +284,13 @@ def _body(environ):
 
 
 def application(environ, start_response):
+    """The WSGI entry point. A HEAD request gets GET's status and headers (Content-Length
+    included) and no body (audit 2026-12-15, a smaller item: the demo's got the whole body)."""
+    body = _route(environ, start_response)
+    return [b""] if environ.get("REQUEST_METHOD") == "HEAD" else body
+
+
+def _route(environ, start_response):
     method = environ.get("REQUEST_METHOD", "GET")
     path = environ.get("PATH_INFO", "/") or "/"
     qs = urllib.parse.parse_qs(environ.get("QUERY_STRING", ""))

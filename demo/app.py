@@ -163,6 +163,13 @@ def resolve_one(q, conventions, ip):
 
 
 def application(environ, start_response):
+    """The WSGI entry point. A HEAD request gets GET's status and headers (Content-Length
+    included) and no body (audit 2026-12-15, a smaller item: it got the whole body)."""
+    body = _route(environ, start_response)
+    return [b""] if environ.get("REQUEST_METHOD") == "HEAD" else body
+
+
+def _route(environ, start_response):
     path = environ.get("PATH_INFO", "")
     method = environ.get("REQUEST_METHOD", "GET")
     if method not in ("GET", "HEAD"):

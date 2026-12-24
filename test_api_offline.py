@@ -173,6 +173,11 @@ st, h, b = call("GET", "/v1/explain", "q=Berachos%205a")
 check("explain", st == 200 and b["outcome"] == "linked" and b["steps"])
 st, h, b = call("GET", "/v1/openapi.json")
 check("openapi spec", st == 200 and b["openapi"].startswith("3.") and "/v1/resolve" in b["paths"])
+# HEAD: GET's status and headers, no body (audit 2026-12-15, a smaller item)
+gs, gh, _ = call("GET", "/v1/health")
+st, h, b = call("HEAD", "/v1/health")
+check("HEAD: no body, GET's status and Content-Length",
+      st == gs and b is None and h.get("Content-Length") == gh.get("Content-Length"))
 
 print(f"{'PASS' if not fails else f'{len(fails)} FAILED'}")
 sys.exit(1 if fails else 0)
