@@ -124,11 +124,11 @@ On a 1,588-pair sample, for the 616 citations Sefaria does **not** resolve as wr
 
 | correct | coarser (e.g. the chapter, not the verse) | wrong | unlinked |
 |---|---|---|---|
-| 257 (42%) | 157 (25%) | 7 (1.1%) | 177 (29%) |
+| 267 (43%) | 161 (26%) | 6 (1.0%) | 164 (27%) |
 
-(+18 where the writer's link disagrees with their own text.) Of the 7 wrong: 3 follow one of
-the conventions above, 4 are writer-side typos or link mismatches. The original 139-citation
-benchmark (`benchmark.py`): 97 correct, 3 coarser or finer, **0 wrong**.
+(+1 finer, +17 where the writer's link disagrees with their own text; scored 2026-12-24.) Of the
+6 wrong: 3 follow one of the conventions above, 3 are writer-side typos or link mismatches. The
+original 139-citation benchmark (`benchmark.py`): 100 correct, 2 coarser or finer, **0 wrong**.
 
 What stays unlinked is mostly genuinely ambiguous (no work named, `Shmuel` without I/II), or
 needs knowledge the rules don't have (English translations of titles, rare works).

@@ -31,21 +31,25 @@ Each answer is compared with the label as a reference, and gets one outcome:
 normalizing and are the real test. Clean-row WRONGs are Sefaria's own reading of text that
 already resolves, where the writer linked something else (e.g. `OC 426` linked to the Tur).
 
-## Current results (2026-11-25)
+## Current results (2026-12-24)
 
-Sample (`data/web_pairs.json`, 1,588 pairs), current code:
+Sample (`data/web_pairs.json`, 1,588 pairs), code 0a07d7a112 (`data/web_pairs_scored.json`):
 
 | | n | correct | coarser | finer | label noise | WRONG | unresolved |
 |---|---|---|---|---|---|---|---|
-| mangled | 616 | 257 | 156 | 1 | 18 | 7 | 177 |
-| clean | 972 | 675 | 250 | 0 | 31 | 15 | 1 |
+| mangled | 616 | 267 | 161 | 1 | 17 | 6 | 164 |
+| clean | 972 | 674 | 250 | 0 | 29 | 15 | 4 |
 
-The 7 mangled WRONG: 2 bare Shulchan Arukh sections and 1 Mishnah-by-default (the
-"conventions"; `strict` mode leaves them unlinked), and 4 where the writer's link disagrees with
-their own text (a typo'd verse, Christian verse numbering, "with Rashi", a commentary named but
-the verse linked).
+The 6 mangled WRONG: 2 bare Shulchan Arukh sections and 1 Mishnah-by-default (the
+"conventions"; `strict` mode leaves them unlinked), and 3 where the writer's link disagrees with
+their own text (a typo'd verse, Christian verse numbering, "with Rashi"). The 15 clean WRONG are
+reviewed too (`docs/known_wrong.json`, "clean": 5 conventions, 9 label noise, 1 writer-side), and
+`release_check.py` fails on any WRONG not listed there, mangled or clean.
 
-Benchmark (139): 97 correct, 1 coarser, 2 finer, **0 WRONG**, 39 unresolved.
+(2026-11-25 on the code of then: mangled 257 / 156 / 1 / 18 / 7 / 177, clean 675 / 250 / 0 /
+31 / 15 / 1.)
+
+Benchmark (139): 100 correct, 1 coarser, 1 finer, **0 WRONG**, 37 unresolved.
 
 Full set: a full run (19,227 pairs) on the code of 2026-11-24 found 156 mangled WRONG; every
 one was reviewed, the resolver causes were fixed (the transliteration matcher, inferred Talmud
