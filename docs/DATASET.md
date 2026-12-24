@@ -25,9 +25,22 @@ python3 pipeline/sefaria_pairs.py index                     # categories, from S
 python3 pipeline/export_dataset.py --src pipeline/web_pairs_raw/web_pairs_v2.json
 ```
 
-**For v3 (not published; the release waits until the ongoing work is finished, owner 2026-12-13):**
-a `hebrew_templates` config, 2,097 pairs from Hebrew Wikipedia's citation templates
-(`python3 pipeline/hewiki_templates.py mine`, then `verify`; the export picks it up).
+**v3 (built 2026-12-24, to publish; the owner, 2026-12-24: build and publish now):** v2's two
+parts unchanged (`test.jsonl` and `test_he.jsonl` byte for byte equal to v2's build) plus a
+`hebrew_templates` config, 2,097 pairs from Hebrew Wikipedia's citation templates (Talmud 793:
+Bavli 507, Yerushalmi 286; Tanakh 480; Shulchan Arukh 465; Mishnah 359; 613 resolve as written),
+checked live on 2026-12-13. Built from the same sources as v2 (no new mining):
+
+```bash
+python3 pipeline/hewiki_templates.py mine                   # networked, once
+python3 pipeline/hewiki_templates.py verify                 # networked: each label checked on Sefaria
+python3 pipeline/export_dataset.py --src pipeline/web_pairs_raw/web_pairs_v2.json
+```
+
+Publish (the owner's Hugging Face login), from the builder worktree, where `dist/hf-dataset/` is:
+`hf auth login`, then `hf upload esafern/torah-citations-to-sefaria dist/hf-dataset . --repo-type
+dataset`; then the revision hash goes here, and norm-operator tags `dataset-v3` on the build commit
+(docs/RELEASING.md).
 
 <!-- HF-CARD-START -->
 ---
