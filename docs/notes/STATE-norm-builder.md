@@ -4,8 +4,8 @@
 
 0. Direction steps 1, 3 and 4 are done (the owner's order of 2026-12-22); nothing running. Results
    in EVALUATION.md, "Sefaria's linker (find-refs), measured directly". Next (owner, 2026-12-24):
-   the audit of 2026-12-24's findings (all done), then options 9 (HEAD body left), 10, 1, 2, 3,
-   7: see "Audit 2026-12-24" under Merge status.
+   the audit of 2026-12-24's findings (all done), then options 9 (done), 10 (2026-12-28), 1, 2,
+   3, 7: see "Audit 2026-12-24" under Merge status.
    Step 1, the linker rerun on the dev set (pipeline/linker_eval/2026-12-22/, gitignored; answers
    cached in pipeline/link_cache/2026-12-22/): `dev --run 2026-12-22` done 2026-12-22 23:58, no
    batch skipped, 0 crashed; `context` (153 answers resent alone, 2026-12-23 07:55-08:35: linked
@@ -173,14 +173,20 @@ candidates() (audit #99, finding 1; details in private/, not here, until the dem
 norm-operator says main is pushed), DEPLOY's changes since 81465ddd, the test identity
 build.py refused. main (f6585c0: the operator's state) taken by fast-forward.
 
-Waiting, requested 2026-12-24 (#102): f6585c0..HEAD - audit findings 2-12, these notes.
+Then through **ecb0fb7** (#102, #103; merged into main 2026-12-24, NOT pushed, waits with
+finding 1 for the deploy): audit findings 2-12. main (9ee7daf: the operator's state) taken by
+fast-forward.
+
+Waiting (not yet requested): 9ee7daf..HEAD - trawl_big logs and counts a text find-refs didn't
+answer for (#103's leftover, c864687); HEAD gets no body in the demo and the API (76e3d24,
+option 9's last part); these notes.
 
 **Audit 2026-12-24 (#99, 12 findings, of main at 8d39c7e): all done.** The owner, 2026-12-24:
 the audit findings first, then options 9 (find-refs helper copies - done by finding 9 -, HEAD
 body), 10 (delete the 636f114b archive, from 2026-12-28), 1 (direction step 2: citenorm as a
 careful client of find-refs), 2 (the confidence model as an opt-in linker fallback), 3
-(alternate titles upstream), 7 (dataset v3 with the Hebrew templates). Next: option 9's HEAD
-body, then 10 (on 2026-12-28), 1, 2, 3, 7.
+(alternate titles upstream), 7 (dataset v3 with the Hebrew templates). Option 9 done (HEAD,
+76e3d24). Next: 1, 2, 3, 7; 10 on 2026-12-28.
 - 1 (2eefe1c): merged, not pushed (above).
 - 2 (0a0df66): the demo page counts the lines it doesn't look up (past 20, or after a 429);
   tried in headless Chrome with a stand-in fetch (25 lines, a 429 after 3, 5 lines; light and
