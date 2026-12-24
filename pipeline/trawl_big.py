@@ -99,22 +99,28 @@ def main():
 
     ascii_h = re.compile(r"[A-Za-z]")
     failed = set()
-    done = [0]
+    done, unanswered = [0], [0]
     def mine(t):
         try:
-            for r in find_refs(t[:4000]):
-                txt = (r.get("text") or "").strip()
-                if txt and ascii_h.search(txt) and (r.get("linkFailed") or not r.get("refs")):
-                    with _lock:
-                        failed.add(txt)
-        except Exception:
-            pass
+            found = find_refs(t[:4000])
+        except Exception as e:      # said and counted, not skipped silently (norm-operator, #103)
+            with _lock:
+                unanswered[0] += 1
+                log(f"  find-refs didn't answer ({str(e)[:60]}); text left out ({unanswered[0]} so far)")
+            found = []
+        for r in found:
+            txt = (r.get("text") or "").strip()
+            if txt and ascii_h.search(txt) and (r.get("linkFailed") or not r.get("refs")):
+                with _lock:
+                    failed.add(txt)
         with _lock:
             done[0] += 1
             if done[0] % 30 == 0:
                 log(f"  find-refs {done[0]}/{len(texts)}  (distinct failures so far: {len(failed)})")
     with ThreadPoolExecutor(FR_WORKERS) as ex:
         list(ex.map(mine, texts))
+    if unanswered[0]:
+        log(f"  {unanswered[0]} of {len(texts)} texts left out: find-refs didn't answer for them")
 
     allf = sorted(failed)
     cands = sorted(c for c in allf if is_candidate(c))
