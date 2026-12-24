@@ -25,23 +25,29 @@ UA = {"User-Agent": USER_AGENT + " link-readiness", "Content-Type": "application
 
 # --- Sefaria linker (async), cached ------------------------------------------
 def find_refs(body):
+    """find-refs results for body, cached. No answer within the polls raises, as find_refs_debug
+    does, and nothing is saved: it used to save null, which later runs read as "no citations"
+    (audit 2026-12-24, finding 8). A null saved before that is asked again."""
     key = os.path.join(CACHE, hashlib.md5(body.encode()).hexdigest() + ".json")
     if os.path.exists(key):
-        return json.load(open(key))
+        with open(key, encoding="utf-8") as f:
+            cached = json.load(f)
+        if cached is not None:
+            return cached
     req = urllib.request.Request("https://www.sefaria.org/api/find-refs",
         data=json.dumps({"text": {"title": "", "body": body}}).encode(), headers=UA)
     tid = json.loads(urllib.request.urlopen(req, timeout=30).read())["task_id"]
-    out = None
     for _ in range(30):
         time.sleep(1.0)
-        d = json.loads(urllib.request.urlopen(
-            "https://www.sefaria.org/api/async/" + tid, timeout=30).read())
+        d = json.loads(urllib.request.urlopen(urllib.request.Request(
+            "https://www.sefaria.org/api/async/" + tid, headers=UA), timeout=30).read())
         if d.get("ready"):
-            out = d["result"]["body"]["results"]
-            break
-    json.dump(out, open(key, "w"), ensure_ascii=False)
-    time.sleep(0.4)
-    return out or []
+            out = d["result"]["body"]["results"] or []
+            with open(key, "w", encoding="utf-8") as f:
+                json.dump(out, f, ensure_ascii=False)
+            time.sleep(0.4)
+            return out
+    raise RuntimeError("find-refs: no answer in 30 polls")
 
 
 def find_refs_debug(body):

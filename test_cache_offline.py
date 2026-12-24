@@ -219,6 +219,33 @@ R._resolve_common("Tosfos to Rashi to Shemos 3:4", polite=0)
 assert time.monotonic() - t < 1, time.monotonic() - t
 assert R._POLITE.get() == 0.2
 ''',
+    # audit 2026-12-24, finding 8
+    "link_readiness.find_refs: no answer in time raises and saves nothing; a saved null is asked again": r'''
+import io, urllib.request
+sys.path[:0] = [os.path.join(HERE, "pipeline")]
+import link_readiness as L
+L.CACHE = os.environ["CITENORM_CACHE"]
+L.time.sleep = lambda s: None
+ready = {"now": False}
+def urlopen(req, timeout=30):
+    url = req.full_url if hasattr(req, "full_url") else req
+    if url.endswith("/api/find-refs"):
+        return io.BytesIO(b'{"task_id": "t1"}')
+    body = {"ready": True, "result": {"body": {"results": [{"refs": ["Genesis 1:1"]}]}}} if ready["now"] else {"ready": False}
+    return io.BytesIO(json.dumps(body).encode())
+L.urllib.request.urlopen = urlopen
+try:
+    L.find_refs("Genesis 1:1")
+    raise SystemExit("expected RuntimeError")
+except RuntimeError:
+    pass
+assert not os.listdir(L.CACHE), os.listdir(L.CACHE)
+import hashlib
+open(os.path.join(L.CACHE, hashlib.md5(b"Genesis 1:1").hexdigest() + ".json"), "w").write("null")
+ready["now"] = True
+assert L.find_refs("Genesis 1:1") == [{"refs": ["Genesis 1:1"]}]
+assert L.find_refs("Genesis 1:1") == [{"refs": ["Genesis 1:1"]}]    # now from the cache
+''',
     # audit 2026-12-20, N3
     "a citation stops at REQUEST_BUDGET requests, unlinked and cached; a check cannot swallow the stop": r'''
 n = [0]
@@ -684,6 +711,8 @@ REQUIRES = {
     "benchmark keeps its answers when Sefaria fails mid-run": "benchmark.py",
     "the release check refuses an empty, partial or unscored web sample": "release_check.py",
     "known-good, a branch, moves only forward, here and on origin; a tag of its name is not read": "release_check.py",
+    "link_readiness.find_refs: no answer in time raises and saves nothing; a saved null is asked again":
+        "pipeline/link_readiness.py",
 }
 assert set(REQUIRES) <= set(CASES), set(REQUIRES) - set(CASES)
 
