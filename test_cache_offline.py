@@ -569,7 +569,7 @@ repo, origin = os.path.join(tmp, "repo"), os.path.join(tmp, "origin.git")
 # no user or system git settings (signing, hooks) in the scratch repositories
 os.environ.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
 for who in ("AUTHOR", "COMMITTER"):
-    os.environ.update({f"GIT_{who}_NAME": "t", f"GIT_{who}_EMAIL": "t@example.org"})
+    os.environ.update({f"GIT_{who}_NAME": "t", f"GIT_{who}_EMAIL": "t@localhost"})
 def git(*a, cwd=repo):
     return subprocess.run(["git", *a], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
 def commit(m):
