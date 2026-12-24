@@ -1,6 +1,6 @@
 {
- "about": "Mangled WRONG results on data/web_pairs.json that were reviewed and accepted: conventions (see conventions='strict') or writer-side label noise. release_check.py fails on any WRONG not listed here.",
- "reviewed": "2026-11-25",
+ "about": "WRONG results on data/web_pairs.json that were reviewed and accepted: conventions (see conventions='strict') or writer-side label noise. mangled: not in Sefaria's own form; clean: in it. release_check.py fails on any WRONG, mangled or clean, not listed here.",
+ "reviewed": "2026-11-25; clean 2026-12-24 (audit 2026-12-24, finding 3)",
  "mangled": [
   {
    "raw": "Ma'aser 3:7",
@@ -43,6 +43,98 @@
    "ours": "https://www.sefaria.org/Radak_on_Genesis.32.32",
    "gold": "Radak on Genesis 32:33:1",
    "why": "label noise: Christian verse numbering (Sefaria's 32:33)"
+  }
+ ],
+ "clean": [
+  {
+   "raw": "OC 4:2",
+   "ours": "https://www.sefaria.org/Shulchan_Arukh,_Orach_Chayim.4.2",
+   "gold": "Mishnah Berurah 4:2",
+   "why": "convention (bare section -> Shulchan Arukh); the writer meant the Mishnah Berurah"
+  },
+  {
+   "raw": "Bereshit 26:5",
+   "ours": "https://www.sefaria.org/Genesis.26.5",
+   "gold": "Chizkuni, Genesis 26:5:5",
+   "why": "label noise: the writer cited the verse, linked Chizkuni on it"
+  },
+  {
+   "raw": "Devarim 29:6",
+   "ours": "https://www.sefaria.org/Deuteronomy.29.6",
+   "gold": "Rabbeinu Bahya, Devarim 29:6",
+   "why": "label noise: the writer cited the verse, linked Rabbeinu Bahya on it"
+  },
+  {
+   "raw": "Berakhot 5:1.4",
+   "ours": "https://www.sefaria.org/Mishnah_Berakhot.5.1",
+   "gold": "Jerusalem Talmud Berakhot 5:1:4",
+   "why": "convention (tractate chapter:mishnah -> Mishnah); the writer meant the Yerushalmi"
+  },
+  {
+   "raw": "Sanhedrin 1:2",
+   "ours": "https://www.sefaria.org/Mishnah_Sanhedrin.1.2",
+   "gold": "Mishneh Torah, The Sanhedrin and the Penalties within Their Jurisdiction 1:2",
+   "why": "convention (tractate chapter:mishnah -> Mishnah); the writer meant the Mishneh Torah"
+  },
+  {
+   "raw": "OC 426",
+   "ours": "https://www.sefaria.org/Shulchan_Arukh,_Orach_Chayim.426",
+   "gold": "Tur, Orach Chayim 426",
+   "why": "convention (bare section -> Shulchan Arukh); the writer meant the Tur"
+  },
+  {
+   "raw": "OC 426",
+   "ours": "https://www.sefaria.org/Shulchan_Arukh,_Orach_Chayim.426",
+   "gold": "Bach, Orach Chayim 426:4:1",
+   "why": "convention (bare section -> Shulchan Arukh); the writer meant the Bach"
+  },
+  {
+   "raw": "Shemos 15:1 -2",
+   "ours": "https://www.sefaria.org/Exodus.15.1-2",
+   "gold": "Onkelos Exodus 15:1-2",
+   "why": "label noise: the writer cited the verses, linked Onkelos on them"
+  },
+  {
+   "raw": "Mishna Berura 2:2",
+   "ours": "https://www.sefaria.org/Mishnah_Berurah.2.2",
+   "gold": "Shulchan Arukh, Orach Chayim 2",
+   "why": "label noise: the writer named the Mishnah Berurah, linked the Shulchan Arukh with it alongside"
+  },
+  {
+   "raw": "Rashi on Yevamot 75b",
+   "ours": "https://www.sefaria.org/Rashi_on_Yevamot.75b",
+   "gold": "Yoma 75b:5",
+   "why": "label noise: the text says Yevamot, the link is Yoma (with Rashi)"
+  },
+  {
+   "raw": "Deut. 4:12",
+   "ours": "https://www.sefaria.org/Deuteronomy.4.12",
+   "gold": "Mishneh Torah, Human Dispositions 4:12",
+   "why": "label noise: the text says Deut. 4:12, the link is Mishneh Torah, Human Dispositions 4:12"
+  },
+  {
+   "raw": "Mishnah Berurah :8",
+   "ours": "https://www.sefaria.org/Mishnah_Berurah.8",
+   "gold": "Mishnah Berurah 444:8",
+   "why": "writer-side: the siman is missing from the text (444:8 meant); Sefaria itself reads \":8\" as siman 8"
+  },
+  {
+   "raw": "Mishnah Sanhedrin 10:1",
+   "ours": "https://www.sefaria.org/Mishnah_Sanhedrin.10.1",
+   "gold": "English Explanation of Mishnah Sanhedrin 10:1:1",
+   "why": "label noise: the writer cited the Mishnah, linked an English explanation of it"
+  },
+  {
+   "raw": "Mishnah Yoma 6.2",
+   "ours": "https://www.sefaria.org/Mishnah_Yoma.6.2",
+   "gold": "English Explanation of Mishnah Yoma 6:2",
+   "why": "label noise: the writer cited the Mishnah, linked an English explanation of it"
+  },
+  {
+   "raw": "Tosefta Challah 1:10",
+   "ours": "https://www.sefaria.org/Tosefta_Challah.1.10",
+   "gold": "Tosefta Challah (Lieberman) 1:10",
+   "why": "label noise: the writer named no edition, linked the Lieberman edition"
   }
  ]
 }

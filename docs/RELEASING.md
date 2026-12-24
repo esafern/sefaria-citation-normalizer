@@ -42,8 +42,8 @@ included: to get past it, the owner would have to change the ruleset.
 2. `benchmark.py --strict`: 0 WRONG on the 139-citation benchmark.
 3. The web sample (`data/web_pairs.json`) scored **at HEAD's code**
    (`python3 pipeline/web_pairs.py eval`; the output records the code fingerprint): a scored row
-   with an outcome for every pair of the sample, no mangled WRONG outside the reviewed list in
-   `docs/known_wrong.json`, and no request errors.
+   with an outcome for every pair of the sample, no WRONG (mangled or clean) outside the reviewed
+   list in `docs/known_wrong.json`, and no request errors.
 4. Nothing it covers is uncommitted (`release_check.CHECKED_PATHS`: the resolver, the demo, the
    benchmark, the samples and their scores, the reviewed list, the suites), and HEAD contains
    `known-good`'s commit, so the branch only moves forward.

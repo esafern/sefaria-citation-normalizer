@@ -551,6 +551,13 @@ assert not RC.web_sample_check(meta, [full[0], {"raw": "B 2", "clean": True}], p
 wrong = [dict(full[0], outcome="WRONG", ours="u"), full[1]]
 assert not RC.web_sample_check(meta, wrong, pairs, set(), "fp")[0], "a new WRONG passed"
 assert RC.web_sample_check(meta, wrong, pairs, {("A 1", "u")}, "fp")[0], "a reviewed WRONG failed"
+# a clean row turned WRONG counts too (audit 2026-12-24, finding 3)
+clean_wrong = [full[0], dict(full[1], outcome="WRONG", ours="v")]
+assert not RC.web_sample_check(meta, clean_wrong, pairs, set(), "fp")[0], "a new clean WRONG passed"
+assert RC.web_sample_check(meta, clean_wrong, pairs, {("B 2", "v")}, "fp")[0], "a reviewed clean WRONG failed"
+import json, os
+kw = json.load(open(os.path.join(HERE, "docs", "known_wrong.json"), encoding="utf-8"))
+assert kw.get("clean") and kw.get("mangled"), "docs/known_wrong.json lacks a clean or a mangled list"
 for p in ("docs/known_wrong.json", "benchmark.py", "data/web_pairs_scored.json"):
     assert p in RC.CHECKED_PATHS, p
 # a failing check's reason on stderr is shown (audit 2026-12-20, N8)

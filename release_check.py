@@ -5,8 +5,8 @@
      test_hp_review_offline.py, test_api_offline.py
   2. benchmark.py --strict: 0 WRONG on the 139-citation benchmark (networked; cached per code version)
      test_absent_trap.py: no link for any of 468 citations of works Sefaria lacks (networked; cached)
-  3. the web sample (data/web_pairs.json) scored at HEAD's code: no mangled WRONG outside the
-     reviewed list in docs/known_wrong.json, and no request errors.
+  3. the web sample (data/web_pairs.json) scored at HEAD's code: no WRONG, mangled or clean, outside
+     the reviewed list in docs/known_wrong.json, and no request errors.
      `python3 pipeline/web_pairs.py eval` produces it (hours on a cold cache, minutes on a warm one).
 
 Run: python3 release_check.py           exit 0 = known-good may move to HEAD
@@ -45,9 +45,10 @@ CHECKED_PATHS = ["citenorm", "demo", "benchmark.py", "release_check.py", "docs/k
 
 def web_sample_check(meta, rows, pairs, known, fp):
     """The scored web sample against HEAD's code: (ok, lines to print). It must be scored by this
-    code, hold a scored row for every pair of the sample, add no mangled WRONG outside the
-    reviewed list, and have had no request errors (audit 2026-12-15, finding 11: an empty or
-    partial file used to pass as "0 WRONG")."""
+    code, hold a scored row for every pair of the sample, add no WRONG outside the reviewed list,
+    and have had no request errors (audit 2026-12-15, finding 11: an empty or partial file used to
+    pass as "0 WRONG"). Clean rows count too (audit 2026-12-24, finding 3: a clean citation turned
+    WRONG used to pass)."""
     if meta.get("code_fingerprint") != fp:
         return False, [f"FAIL web sample: scored with code {meta.get('code_fingerprint')}, HEAD is {fp}; "
                        f"run python3 pipeline/web_pairs.py eval"]
@@ -55,11 +56,13 @@ def web_sample_check(meta, rows, pairs, known, fp):
         return False, [f"FAIL web sample: {len(rows)} scored rows for {len(pairs)} pairs, or not the same "
                        f"pairs; run python3 pipeline/web_pairs.py eval"]
     unscored = sum(1 for r in rows if not r.get("outcome"))
-    wrong = [(r["raw"], r.get("ours")) for r in rows if not r["clean"] and r.get("outcome") == "WRONG"]
+    wrong = [(r["raw"], r.get("ours")) for r in rows if r.get("outcome") == "WRONG"]
+    clean = sum(1 for r in rows if r.get("outcome") == "WRONG" and r.get("clean"))
     new = [w for w in wrong if w not in known]
     errs = sum(meta.get("errors", {}).values())
     ok = not new and not errs and not unscored
-    lines = [f"{'ok  ' if ok else 'FAIL'} web sample (mangled)            {len(wrong)} WRONG, "
+    lines = [f"{'ok  ' if ok else 'FAIL'} web sample                     {len(wrong)} WRONG "
+             f"({len(wrong) - clean} mangled, {clean} clean), "
              f"{len(new)} not in docs/known_wrong.json, {errs} request errors, {unscored} rows unscored"]
     lines += [f"       new WRONG: {w[0]!r} -> {w[1]}" for w in new]
     return ok, lines
@@ -112,8 +115,8 @@ def main():
     meta = json.load(open(meta_path, encoding="utf-8")) if os.path.exists(meta_path) else {}
     rows = json.load(open(scored_path, encoding="utf-8")) if os.path.exists(scored_path) else []
     pairs = json.load(open(os.path.join(ROOT, "data", "web_pairs.json"), encoding="utf-8"))["pairs"]
-    known = {(w["raw"], w["ours"]) for w in json.load(open(os.path.join(ROOT, "docs", "known_wrong.json"),
-                                                            encoding="utf-8"))["mangled"]}
+    reviewed = json.load(open(os.path.join(ROOT, "docs", "known_wrong.json"), encoding="utf-8"))
+    known = {(w["raw"], w["ours"]) for part in ("mangled", "clean") for w in reviewed.get(part, [])}
     ok, lines = web_sample_check(meta, rows, pairs, known, fp)
     print("\n".join(lines))
     ok_all &= ok
