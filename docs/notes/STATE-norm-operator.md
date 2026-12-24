@@ -13,13 +13,13 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 - Then 67e5edd (#81, 2026-12-22): known-good is a branch (`release_check.py --move`); 36a84df
   (#85), docs only.
 - Then f63e613 (#90): canary.py, linker_eval.py --run and diff, linker_calibrate.py.
-- Then 258e9e5 (#92; the reviewer's word 2026-12-23): docs only (EVALUATION.md: Sefaria's linker
-  measured directly); code still 43a09ee71e. Suites there: rules 236/236, cache 31/31, api, demo
-  and hp_review PASS. Then 24e0b50, the pin move (below).
+- Then 258e9e5 (#92; the reviewer's word 2026-12-23): docs only; suites PASS. Then 24e0b50, the
+  pin move (below).
 - Then b0ba61f (#94; the word 2026-12-24): README and norm-builder's notes; the same suites PASS.
 - Then 5a7b95c (#97; the word 2026-12-24): RELEASING.md's release step; the same suites PASS.
 - Then ffb77bb (#100; the word 2026-12-24): a slow pattern in candidates(), code 0ebc33734d; rules
-  244/244, the other suites PASS. To be pushed after the demo's deploy (Resume).
+  244/244, the other suites PASS. Then ecb0fb7 (#102): audit findings 2-12, code 0a07d7a112;
+  cache 34/34. Both to be pushed after the demo's deploy (Resume).
 - Pushed 2026-12-24 through 8d39c7e (git ls-remote). Later commits: `git ls-remote origin main`
   says whether they went; else they ride with the next push.
 - The weekly canary: `com.norm.canary` loaded 2026-12-22 (the brief); its first run, Sunday
