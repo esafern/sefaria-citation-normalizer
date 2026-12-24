@@ -187,6 +187,27 @@ body), 10 (delete the 636f114b archive, from 2026-12-28), 1 (direction step 2: c
 careful client of find-refs), 2 (the confidence model as an opt-in linker fallback), 3
 (alternate titles upstream), 7 (dataset v3 with the Hebrew templates). Option 9 done (HEAD,
 76e3d24). Next: 1, 2, 3, 7; 10 on 2026-12-28.
+
+**Option 1 (direction step 2) and 2 (confidence fallback), in progress.** `pipeline/linker_client.py`
+(47d3639, 9879afb): which cached find-refs answers citenorm's checks accept (one reading, no
+context, _guess_reason, the title-words guard on citenorm's own spellings, _structure_reason
+from the API memo only). Development (2026-12-22/dev_alone.json, distinct citations; output
+private/linker_client_dev_2026-12-24.txt), mangled n=6,986, good / WRONG (% of linked):
+- linker as it answers 4,304 / 159 (3.38%); all checks 3,225 / 28 (0.82%); all but words
+  4,266 / 125 (2.70%); citenorm alone 4,398 / 63 (1.34%);
+- citenorm, else the linker with all checks: 4,428 / 64 (+30 good, +1 WRONG);
+- citenorm, else the linker without the words check: 4,952 / 121 (+554, +58: ~9% of the added
+  links wrong); with confidence >= 0.99: 4,513 / 68 (+115, +5); >= 0.98: 4,682 / 91 (+284,
+  +28). The confidence is in-sample here (the model was fit on this file).
+- The words guard against the raw text refused 1,565 good (translations, abbreviations); on
+  citenorm's spellings 1,067, mostly Sefaria's alternate titles and conventions ("BM 61b",
+  "Menachos 4:1" -> the Mishnah), which citenorm accepts too when /api/name matches directly.
+- Clean: no fallback gain (citenorm leaves 74 unlinked).
+Next: the held-out run, once: `python3 pipeline/linker_client.py citenorm 2026-12-22/holdout.json`
+(networked, 678 citations at polite 0.3, ~10-15 min; held at 14:50 on 2026-12-24: the CPU was
+0-6% idle with another project's jobs), then `python3 pipeline/linker_client.py
+2026-12-22/holdout.json`. Then EVALUATION.md and the owner's decision (a fallback breaks
+"never mislinked" at some rate: whether, and at which cutoff).
 - 1 (2eefe1c): merged, not pushed (above).
 - 2 (0a0df66): the demo page counts the lines it doesn't look up (past 20, or after a 429);
   tried in headless Chrome with a stand-in fetch (25 lines, a 429 after 3, 5 lines; light and
