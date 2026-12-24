@@ -19,8 +19,7 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 - Then 5a7b95c (#97; the word 2026-12-24): RELEASING.md's release step; the same suites PASS.
 - Then ffb77bb (#100; the word 2026-12-24): a slow pattern in candidates(), code 0ebc33734d; rules
   244/244, the other suites PASS. Then ecb0fb7 (#102): audit findings 2-12, code 0a07d7a112;
-  cache 34/34. Both to be pushed after the demo's deploy (Resume).
-- Pushed 2026-12-24 through 8d39c7e (git ls-remote). Later commits: `git ls-remote origin main`
+  cache 34/34. Pushed after the demo's deploy, the word 2026-12-24. Later commits: `git ls-remote origin main`
   says whether they went; else they ride with the next push.
 - The weekly canary: `com.norm.canary` loaded 2026-12-22 (the brief); its first run, Sunday
   2026-12-27 09:00, has no earlier run in the main clone to compare with.
@@ -29,7 +28,7 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 
 v0.1.0 (dce6ee7), v0.2.0 (aa7f552), v0.3.0 (a43c716; GitHub release "citenorm 0.3.0"),
 v0.4.0 (8245416, 2026-12-21; GitHub release "citenorm 0.4.0", notes the CHANGELOG entry),
-demo-2026-12-19 (636f114), demo-2026-12-21 (81465dd), dataset-v1 (9b9bde6), dataset-v2 (a513266); all pushed. No
+demo-2026-12-19 (636f114), demo-2026-12-21 (81465dd), demo-2026-12-24 (67e0757), dataset-v1 (9b9bde6), dataset-v2 (a513266); all pushed. No
 `beta-rc*`, `stage` or `prod` tag: each waits on the reviewer's word and what it marks (a tag
 that must move can't be pushed since the pin move: make it a branch).
 
@@ -79,13 +78,13 @@ hook: use `bash agents.sh norm-builder` (the reviewer).
 The reviewer, 2026-12-16: `guard.foreign` kept until Mishmeret reads a local config;
 `guard.handover` stays out.
 
-- The demo: 0.4.0 (81465dd) live at girsa.net/cite/ since 2026-12-21, tagged demo-2026-12-21.
-  Rollback: the 636f114b archive, kept a week.
+- The demo: 67e0757 (0.4.0, cache demo.0ebc33734d) live at girsa.net/cite/ since 2026-12-24.
+  Rollback: 81465ddd. The page's "not checked" message and the pacing wait for the reviewer's go.
 - The REST API at api.girsa.net: asked 2026-12-16; no DNS record yet; no deploy steps yet
   (API.md "Deploying (open)"). Who deploys, the owner's. Tags `api-v1`, `prod-YYYY-MM-DD`.
 - Closing Girsa's #490 on its Board (settled by 60bfaf5; Girsa's operator told 2026-12-21).
 
 ## Resume
 
-Waiting: girsa-demo-operator's deploy of `dist/citenorm-demo-67e07578.tar.gz`, then the push and the demo tag on 67e0757; the canary's first run. Origin's two `claude/*` branches hold nothing that main lacks: deleting them is the reviewer's.
+Waiting: the canary's first run. Origin's two `claude/*` branches hold nothing that main lacks: deleting them is the reviewer's.
 Next start: `bash agents.sh`. Read the brief and the inbox; act on each open message.
