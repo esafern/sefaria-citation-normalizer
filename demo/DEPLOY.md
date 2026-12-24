@@ -4,7 +4,33 @@ For girsa-demo-operator. This is a separate, self-contained web app; it doesn't 
 Girsa demo at app.girsa.net or its wrapper. The one change to existing Girsa files is a
 footer link on the home page (section 6), already live.
 
-## Changes since the last deployed archive (636f114b, 0.3.0, live since 2026-12-19)
+## Changes since the last deployed archive (81465ddd, 0.4.0, live since 2026-12-21)
+
+One change to the resolver: a slow pattern in `citenorm/rules.py`'s `candidates()` is fixed. The
+version stays 0.4.0. Its answers are 81465ddd's: `candidates()` gives the same list for each of
+27,410 citations held, and the benchmark's 139 and the web sample's 1,588 answers are all
+unchanged.
+
+For the deploy:
+
+1. **A fresh answer cache.** The resolver's code changed, so the cache is now
+   `demo.0ebc33734d.sqlite3` (section 3); the live `demo.43a09ee71e.sqlite3` is no longer read.
+   The new file starts empty: the first lookups after the deploy go to Sefaria (about 1-20 s
+   each). Once `check_demo.py` passes live, delete the older `demo.*.sqlite3` files. Keep
+   `titles.json` and `salt`.
+2. **The reasons view stays on:** `CITENORM_DEMO_REASONS=1`, as now (section 7).
+3. **The live check:** `python3 check_demo.py https://girsa.net/cite/ --version 0.4.0`
+   (section 5).
+4. **Unchanged:** the URL, the startup file and entry point (the host's own `passenger_wsgi.py`
+   stays), `CITENORM_DEMO_DATA`, the limits, the home-page link, the page. No new dependency, no
+   new file in the archive. `test_cache_offline.py` has one new case (the `known-good` branch); it
+   needs `release_check.py`, which is not in the archive, so it is skipped there.
+
+What visitors see: no change.
+
+## Earlier changes
+
+### 636f114b (0.3.0) -> 81465ddd (0.4.0), live 2026-12-21
 
 This archive is release 0.4.0 (v0.4.0) plus this note and one change to `app.py`: the reasons view
 names the request budget when a search stopped there (below). The resolver is 0.4.0's, and its
@@ -43,8 +69,6 @@ For the check (no change to what visitors see):
 - `check_demo.py`: an HTTP error from the demo (a 429 from its limits, a 5xx) is a FAIL line with
   its code, not a traceback; `--version X` also fails unless `/api/health` reports version X
   (section 5). Checking only: nothing to redeploy for this alone.
-
-## Earlier changes
 
 ### 0.1.0 (most likely 2ccd85ea) -> 636f114b (0.3.0)
 
