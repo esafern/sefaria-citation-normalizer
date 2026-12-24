@@ -51,8 +51,9 @@ included: to get past it, the owner would have to change the ruleset.
 The checks' answer caches are named after a fingerprint of the resolver code
 (`citenorm.code_fingerprint()`), so a code change always starts a fresh cache: no check ever
 reads answers computed by older code. So are the demo's (`demo.<fingerprint>.sqlite3`) and the
-API's (rows keyed by it). The command line's default cache (`~/.cache/citenorm/resolve.json`) is
-not: it keeps answers across upgrades, and `--cache-info` says to clear it after one.
+API's (rows keyed by it), and the command line's default cache
+(`~/.cache/citenorm/resolve.<fingerprint>.json`; `--cache-info` lists older ones to delete). A
+cache named with `--cache` keeps answers across upgrades; `--cache-info` says to clear it after one.
 
 The full run scores the whole verified set (`pipeline/web_pairs_raw/web_pairs_full.json`, 19,227
 pairs): `python3 pipeline/web_pairs.py eval --out pipeline/web_pairs_raw/web_pairs_full.json`.

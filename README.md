@@ -60,7 +60,7 @@ citenorm < citations.txt              # one per line; prints citation<TAB>url (o
 citenorm --json --conventions strict "YD 289"
 citenorm --explain "Kaf Hachaim Palagi 11:23"    # why it was linked or left unlinked
 citenorm --offline < citations.txt    # cache only, no requests (e.g. in a build); "?" if not cached
-citenorm --cache-info                 # what the answer cache holds; --cache-clear after an upgrade
+citenorm --cache-info                 # what the answer cache holds (one per code version), older ones to delete
 ```
 
 `--explain` shows the spellings tried and every suggestion accepted or rejected, with the

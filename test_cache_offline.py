@@ -293,6 +293,16 @@ assert "removed 1" in run("--cache-clear", "^berachos").stdout and "1 left" in r
 r = run("--cache-clear", "Berachos (")
 assert r.returncode == 2 and "not a valid pattern" in r.stderr and "Traceback" not in r.stderr, r
 assert "1 answers" in run("--cache-info").stdout
+# the default cache is per code version, and --cache-info names older ones (audit 2026-12-24, finding 7)
+from citenorm import code_fingerprint
+d = os.environ["CITENORM_CACHE"]
+old = os.path.join(d, "resolve.json")
+open(old, "w", encoding="utf-8").write('{"Berachos 5a": "https://www.sefaria.org/Berakhot.5b"}')
+run0 = lambda *a: subprocess.run([sys.executable, "-m", "citenorm", *a], capture_output=True, text=True, cwd=HERE)
+r = run0("--offline", "Berachos 5a")
+assert r.returncode == 1 and "Berachos 5a\t?" in r.stdout, r     # the old file's answer is not read
+r = run0("--cache-info")
+assert f"resolve.{code_fingerprint()}.json" in r.stdout and "older code's cache" in r.stdout and old in r.stdout, r
 ''',
     "a cache file that is valid JSON but not an object is set aside, not a crash": r'''
 p = os.path.join(os.environ["CITENORM_CACHE"], "list.json")

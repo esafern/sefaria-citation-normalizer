@@ -7,8 +7,9 @@ tried and every suggestion accepted or rejected, with the reason.
 
 --offline answers from the cache only, never asking Sefaria (for a build that must not call
 out): a citation not in the cache prints "?" and the exit status is 1. --cache-info and
---cache-clear [PATTERN] show and empty the answer cache (after an upgrade, clear it: answers
-are kept from the code that made them).
+--cache-clear [PATTERN] show and empty the answer cache. The default cache is named after the
+resolver's code (resolve.<fingerprint>.json), so an upgrade starts a fresh one, as the demo's and
+the API's do; --cache-info lists older ones to delete.
 """
 import argparse
 import json
@@ -18,7 +19,25 @@ import sys
 from . import __version__
 import re
 
+from . import code_fingerprint
 from .resolve import Cache, resolve, explain, CONVENTIONS, ResolverUnavailable, NotCached, _cache_dir
+
+
+def default_cache():
+    """~/.cache/citenorm/resolve.<fingerprint>.json: answers of this code only (audit 2026-12-24,
+    finding 7: resolve.json outlived upgrades and served older code's answers)."""
+    return os.path.join(_cache_dir(), f"resolve.{code_fingerprint()}.json")
+
+
+def _older_caches(current):
+    """Default caches of other code versions beside `current` (and the old resolve.json)."""
+    d = os.path.dirname(current) or "."
+    try:
+        names = os.listdir(d)
+    except OSError:
+        return []
+    return sorted(os.path.join(d, n) for n in names
+                  if re.fullmatch(r"resolve(\.[0-9a-f]{10})?\.json", n) and os.path.join(d, n) != current)
 
 
 def main(argv=None):
@@ -33,8 +52,9 @@ def main(argv=None):
     ap.add_argument("--explain", action="store_true",
                     help="show why each citation was linked or left unlinked: the spellings tried, "
                          "the suggestions accepted or rejected (and why). Ignores the cache.")
-    ap.add_argument("--cache", default=os.path.join(_cache_dir(), "resolve.json"),
-                    help="answer cache (default: ~/.cache/citenorm/resolve.json; '' to disable)")
+    ap.add_argument("--cache", default=None,
+                    help="answer cache (default: ~/.cache/citenorm/resolve.<code fingerprint>.json, "
+                         "fresh after an upgrade; '' to disable)")
     ap.add_argument("--polite", type=float, default=0.3,
                     help="seconds to wait between requests to Sefaria (default 0.3)")
     ap.add_argument("--offline", action="store_true",
@@ -45,6 +65,8 @@ def main(argv=None):
                          "expression, case-insensitive)")
     ap.add_argument("--version", action="version", version=f"citenorm {__version__}")
     a = ap.parse_args(argv)
+    if a.cache is None:
+        a.cache = default_cache()
     if a.cache_info or a.cache_clear is not None:
         return _cache_command(a)
 
@@ -145,12 +167,17 @@ def _cache_command(a):
         cache.save()
         print(f"removed {len(gone)} answer(s) from {a.cache}; {len(cache.data)} left")
         return 0
-    from . import code_fingerprint
     n = len(cache.data)
     linked = sum(1 for v in cache.data.values() if v)
     size = os.path.getsize(a.cache) if os.path.exists(a.cache) else 0
     print(f"{a.cache}: {n} answers ({linked} linked, {n - linked} left unlinked), {size:,} bytes")
-    print(f"citenorm {__version__}, code {code_fingerprint()}: answers are kept from the code that made "
-          f"them; after an upgrade, --cache-clear")
+    if a.cache == default_cache():
+        print(f"citenorm {__version__}, code {code_fingerprint()}: the default cache holds this code's "
+              f"answers only; an upgrade starts a fresh one")
+        for p in _older_caches(a.cache):
+            print(f"older code's cache, no longer read (delete it): {p} ({os.path.getsize(p):,} bytes)")
+    else:
+        print(f"citenorm {__version__}, code {code_fingerprint()}: a cache named by --cache keeps answers "
+              f"from the code that made them; after an upgrade, --cache-clear")
     return 0
 
