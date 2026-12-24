@@ -4,8 +4,8 @@
 
 0. Direction steps 1, 3 and 4 are done (the owner's order of 2026-12-22); nothing running. Results
    in EVALUATION.md, "Sefaria's linker (find-refs), measured directly". Next (owner, 2026-12-24):
-   the audit of 2026-12-24's findings, then options 9, 10, 1, 2, 3, 7: see "Audit 2026-12-24"
-   under Merge status.
+   the audit of 2026-12-24's findings (all done), then options 9 (HEAD body left), 10, 1, 2, 3,
+   7: see "Audit 2026-12-24" under Merge status.
    Step 1, the linker rerun on the dev set (pipeline/linker_eval/2026-12-22/, gitignored; answers
    cached in pipeline/link_cache/2026-12-22/): `dev --run 2026-12-22` done 2026-12-22 23:58, no
    batch skipped, 0 crashed; `context` (153 answers resent alone, 2026-12-23 07:55-08:35: linked
@@ -166,19 +166,48 @@ Then through **5a7b95c** (#97, #98; checked 2026-12-24 12:38: main at 8d39c7e, w
 the release from a link) and the ruleset line, asked in #96; main's 5637418 merged in (d5d67f9).
 main (8d39c7e: the operator's state) taken by fast-forward; offline suites pass.
 
-Waiting, requested 2026-12-24 (#100): 0fb37fb..HEAD - a slow pattern in candidates() (audit
-#99, finding 1; details in private/, not here, until the demo runs it), DEPLOY's changes since
-81465ddd, the test identity build.py refused, these notes. Archive
-dist/citenorm-demo-67e07578.tar.gz, checked. Not to be pushed before the archive goes up
-(norm-operator takes the push and the deploy REQUEST to the reviewer).
+Then through **ffb77bb** (#100, #101; merged into main 2026-12-24 on the reviewer's word, NOT
+pushed: the push and the tag demo-YYYY-MM-DD on 67e0757 wait for the deploy of
+dist/citenorm-demo-67e07578.tar.gz, each on the reviewer's word): a slow pattern in
+candidates() (audit #99, finding 1; details in private/, not here, until the demo runs it and
+norm-operator says main is pushed), DEPLOY's changes since 81465ddd, the test identity
+build.py refused. main (f6585c0: the operator's state) taken by fast-forward.
 
-**Audit 2026-12-24 (#99, 12 findings, of main at 8d39c7e).** The owner, 2026-12-24: the audit
-findings first, then options 9 (find-refs helper copies, HEAD body), 10 (delete the 636f114b
-archive, from 2026-12-28), 1 (direction step 2: citenorm as a careful client of find-refs), 2
-(the confidence model as an opt-in linker fallback), 3 (alternate titles upstream), 7 (dataset
-v3 with the Hebrew templates). Done: 1 (2eefe1c). Next: 2 (demo page: say how many lines were
-not checked), 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, in the audit's order; the text is #99 on the
-Board.
+Waiting, requested 2026-12-24 (#102): f6585c0..HEAD - audit findings 2-12, these notes.
+
+**Audit 2026-12-24 (#99, 12 findings, of main at 8d39c7e): all done.** The owner, 2026-12-24:
+the audit findings first, then options 9 (find-refs helper copies - done by finding 9 -, HEAD
+body), 10 (delete the 636f114b archive, from 2026-12-28), 1 (direction step 2: citenorm as a
+careful client of find-refs), 2 (the confidence model as an opt-in linker fallback), 3
+(alternate titles upstream), 7 (dataset v3 with the Hebrew templates). Next: option 9's HEAD
+body, then 10 (on 2026-12-28), 1, 2, 3, 7.
+- 1 (2eefe1c): merged, not pushed (above).
+- 2 (0a0df66): the demo page counts the lines it doesn't look up (past 20, or after a 429);
+  tried in headless Chrome with a stand-in fetch (25 lines, a 429 after 3, 5 lines; light and
+  dark screenshots). A visible change: in DEPLOY's "not in an archive yet", for the reviewer's go.
+- 3 (ad250ed): release_check counts clean WRONG too; the 15 read and listed (5 conventions, 9
+  label noise, 1 writer-side). For the owner: `Mishnah Berurah :8` -> Mishnah Berurah 8 (the
+  writer meant 444:8; the siman is missing and Sefaria reads ":8" as siman 8): listed as
+  writer-side, but a refusal of a leading ":N" would be safer; not measured.
+- 4 (2c2a37e): canary exit 4 only for changed answers; a title change alone is printed.
+- 5 (5e300e2): every request paced in resolve._urlopen, `polite` after the last one ended;
+  benchmark 0 WRONG and all 139 answers equal, same run time; web sample at 0a07d7a112 all
+  1,588 rows equal (one Sefaria miss on 'Midrash Aggadah, Bereshit 9:3', filled by a rerun).
+- 6 (9b9ddc7): API batch in an outage: unavailable after the first failure; none started after
+  20 s (deferred).
+- 7 (f829576): CLI default cache resolve.<fingerprint>.json; --cache-info names older ones. The
+  owner's own ~/.cache/citenorm/resolve.json (1,668 bytes, older code) is now unread: delete it
+  when convenient (the owner's file).
+- 8 (230dfb7), 9 (fa87198): pipeline/findrefs.py, one find_refs; raises on a network error or
+  timeout, saves nothing; our User-Agent. linker_eval._alive and find_refs_crash_checks keep
+  their own uncached requests (a probe, a crash reproducer). Found along the way: importing
+  eng_gap.py ran it and rewrote data/english_gap.json empty (restored at once, not committed;
+  it also made a 2-byte eng_cov_cache.json, deleted); it now refuses import and refuses to
+  write with no input.
+- 10 (a164259): API lone surrogate -> 400 bad_text (was a 500 for the batch; checked on main's
+  code). 11 (0861298): `python3 -m citenorm.cli` works. 12 (d740350): README and EVALUATION
+  numbers current.
+Each new test fails on main's code (scratch copy /tmp/citenorm-old) and passes here.
 
 Done since 0.2.0, all merged: release 0.3.0 at a43c716 (tag v0.3.0, known-good; GitHub release),
 the demo 636f114b live at girsa.net/cite since 2026-12-19 (health 0.3.0, check 7/7, reasons view

@@ -13,6 +13,9 @@ For the next archive after 67e07578; each needs the reviewer's go, being visible
   the server's "please wait" (a 429) it says "... the server asked to wait. Try them again in a
   minute." Before, those lines vanished with no message. Muted text under the answers; nothing
   else on the page moves.
+- The resolver paces every request to Sefaria in one place (0.25 s after the previous one ended,
+  the demo's setting); some routes sent requests back to back. Answers unchanged; the code
+  fingerprint changes, so the next archive starts a fresh answer cache again.
 
 ## Changes since the last deployed archive (81465ddd, 0.4.0, live since 2026-12-21)
 
