@@ -302,7 +302,7 @@ def candidates(citation, _memo=None):
             add(_numbers_to_colon("Shabbat" + rest))
 
     # Rambam sections
-    mr = re.match(r"^(?:.*?\b(?:Rambam|Maimonides|Mishneh Torah|Hil(?:chot|chos|khot)?|Laws of|Yad)\b[ ,.]*)+"
+    mr = re.match(r"^.*\b(?:Rambam|Maimonides|Mishneh Torah|Hil(?:chot|chos|khot)?|Laws of|Yad)\b[ ,.]*"
                   r"(?P<sec>[A-Za-z'’ ]+?)\s*(?P<nums>\d[\d:,\- ]*)$", citation, re.I)
     if mr:
         key = re.sub(r"[^a-z]", "", mr.group("sec").lower())

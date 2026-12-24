@@ -219,6 +219,15 @@ BOUNDS = [
     'see Koheles to Shemos\' (B"M 2 3',
     "see " + "Koheles to " * 15 + 'Shemos\' (B"M 2 3',
     " on ".join("ABCDEFGHIJKLM") + " 1:2",
+    # Repeated words, up to the demo's and the API's input lengths (audit 2026-12-24).
+    "Rambam " * 14 + "x",
+    "Rambam " * 16 + "x",
+    "Rambam " * 42 + "x",
+    "Hil " * 50 + "1x",
+    "Yad " * 50 + "1!",
+    "Laws of " * 25 + "3?",
+    "Mishneh Torah, " * 13 + "1a",
+    "Mishneh Torah, " * 20 + "1a",
 ]
 # results that guess something the citation never said (resolve._guessed_something)
 # An alias matched by spelling that stands for one part of a work (_alias_picks_a_part)
