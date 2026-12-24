@@ -51,8 +51,11 @@ norm-builder closed and started again after the move (2026-12-23 23:20:51).
 - The notice: `~/work/mishmeret/.night/operator-keep/norm-env-fix-landed.txt`. Newer pins exist
   (2f4759b, 2026-12-23); none sent to us. `start_reads` (shared briefs) not taken.
 - The reviewer's USB push key, when set up: each push waits for a touch, so tell them just before.
-  The saved GitHub login becomes read-only then: `gh release create` (RELEASING.md) would stop;
-  Mishmeret's operator is to be told.
+  The saved GitHub login becomes read-only then, so every `gh` write is the owner's, on GitHub's
+  page (Mishmeret's 88dcd251, push-key-steps, step 7). A release: I push the tag, check it with
+  `git ls-remote --tags`, put the CHANGELOG entry on the clipboard and give the owner the link
+  `.../releases/new?tag=v<version>&title=citenorm%20<version>` (untried); never `gh release create`.
+  RELEASING.md's step 3 so changed: asked of norm-builder 2026-12-24.
 
 ## Board
 
@@ -81,7 +84,6 @@ The reviewer, 2026-12-16: `guard.foreign` kept until Mishmeret reads a local con
 
 ## Resume
 
-Waiting: the canary's first run; the reviewer's word on norm-builder's next work; Mishmeret's
-operator told of the pin move and `gh release create` (a note given to the reviewer 2026-12-24).
-Origin's two `claude/*` branches hold nothing that main lacks: deleting them is the reviewer's.
+Waiting: the canary's first run; the reviewer's word on norm-builder's next work; its
+RELEASING.md change (above). Origin's two `claude/*` branches hold nothing that main lacks: deleting them is the reviewer's.
 Next start: `bash agents.sh`. Read the brief and the inbox; act on each open message.
