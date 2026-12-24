@@ -159,10 +159,13 @@ contains b0ba61f): the brief's start line on the new pin (#93), README's stale "
 offline mode", STATE notes. main (05f1b41: the operator's state) taken by fast-forward; offline
 suites pass.
 
-Waiting, requested 2026-12-24 (#97): 05f1b41..HEAD - RELEASING.md's release step 3 without
-`gh release create` (the owner publishes the release from a link) and the ruleset line, asked in
-#96 (Mishmeret's operator via the reviewer; needed on main before the next release or the USB
-push key, whichever is first); main's 5637418 merged in; STATE notes.
+Then through **5a7b95c** (#97, #98; checked 2026-12-24 12:38: main at 8d39c7e, which contains
+5a7b95c; **origin/main still at 05f1b41, not yet pushed**: check `git ls-remote origin main`
+next session): RELEASING.md's release step 3 without `gh release create` (the owner publishes
+the release from a link) and the ruleset line, asked in #96; main's 5637418 merged in (d5d67f9).
+main (8d39c7e: the operator's state) taken by fast-forward; offline suites pass.
+
+Waiting: nothing but this note (rides with the next milestone).
 
 Done since 0.2.0, all merged: release 0.3.0 at a43c716 (tag v0.3.0, known-good; GitHub release),
 the demo 636f114b live at girsa.net/cite since 2026-12-19 (health 0.3.0, check 7/7, reasons view
