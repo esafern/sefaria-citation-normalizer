@@ -21,33 +21,16 @@ CACHE = os.path.join(HERE, "link_cache")
 os.makedirs(CACHE, exist_ok=True)
 sys.path.insert(0, os.path.dirname(HERE))
 from citenorm.resolve import USER_AGENT  # noqa: E402  identify ourselves, as the library does
+sys.path.insert(0, HERE)
+import findrefs  # noqa: E402
 UA = {"User-Agent": USER_AGENT + " link-readiness", "Content-Type": "application/json"}
 
 # --- Sefaria linker (async), cached ------------------------------------------
 def find_refs(body):
-    """find-refs results for body, cached. No answer within the polls raises, as find_refs_debug
-    does, and nothing is saved: it used to save null, which later runs read as "no citations"
-    (audit 2026-12-24, finding 8). A null saved before that is asked again."""
-    key = os.path.join(CACHE, hashlib.md5(body.encode()).hexdigest() + ".json")
-    if os.path.exists(key):
-        with open(key, encoding="utf-8") as f:
-            cached = json.load(f)
-        if cached is not None:
-            return cached
-    req = urllib.request.Request("https://www.sefaria.org/api/find-refs",
-        data=json.dumps({"text": {"title": "", "body": body}}).encode(), headers=UA)
-    tid = json.loads(urllib.request.urlopen(req, timeout=30).read())["task_id"]
-    for _ in range(30):
-        time.sleep(1.0)
-        d = json.loads(urllib.request.urlopen(urllib.request.Request(
-            "https://www.sefaria.org/api/async/" + tid, headers=UA), timeout=30).read())
-        if d.get("ready"):
-            out = d["result"]["body"]["results"] or []
-            with open(key, "w", encoding="utf-8") as f:
-                json.dump(out, f, ensure_ascii=False)
-            time.sleep(0.4)
-            return out
-    raise RuntimeError("find-refs: no answer in 30 polls")
+    """find-refs results for body, cached (pipeline/findrefs.py, the one copy: audit 2026-12-24,
+    finding 9). No answer within the polls raises and nothing is saved: this copy used to save
+    null, which later runs read as "no citations" (finding 8). A null saved before is asked again."""
+    return findrefs.find_refs(body, CACHE, prefix="", polls=30, poll_delay=1.0, submit_delay=0.4, timeout=30)
 
 
 def find_refs_debug(body):

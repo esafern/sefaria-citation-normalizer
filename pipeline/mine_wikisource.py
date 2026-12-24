@@ -11,12 +11,12 @@ surface-form misses of present works.
 
 Polite: descriptive UA, maxlag=5, cached, low concurrency, paced.
 """
-import hashlib
 import json, os, re, time, urllib.parse, urllib.request
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 import threading
 from jsonio import MISSING, dump_atomic, load_cached   # atomic cache writes (audit 2026-12-20, finding 9)
+import findrefs
 
 WS = "https://he.wikisource.org/w/api.php"
 SEF = "https://www.sefaria.org"
@@ -71,30 +71,9 @@ def page_text(title):
 
 
 def find_refs(body):
-    # md5, not the builtin hash(): hash() is randomized per process
-    # (PYTHONHASHSEED), so keys built from it are unfindable on any later run.
-    key = os.path.join(CACHE, "fr_" + hashlib.md5(body.encode()).hexdigest() + ".json")
-    cached = load_cached(key)
-    if cached is not MISSING:
-        return cached
-    req = urllib.request.Request(SEF + "/api/find-refs",
-        data=json.dumps({"text": {"title": "", "body": body}}).encode(),
-        headers={"Content-Type": "application/json", "User-Agent": UA["User-Agent"]})
-    try:
-        tid = json.loads(urllib.request.urlopen(req, timeout=40).read())["task_id"]
-    except Exception:
-        return []
-    for _ in range(25):
-        time.sleep(1.3)
-        try:
-            d = json.loads(urllib.request.urlopen(f"{SEF}/api/async/{tid}", timeout=40).read())
-        except Exception:
-            continue
-        if d.get("ready"):
-            r = d["result"]["body"]["results"]
-            dump_atomic(r, key)
-            return r
-    return []
+    """The one copy (audit 2026-12-24, finding 9). A failure raises (it returned [], so a page
+    Sefaria didn't answer for counted as one with no citations); mine() logs and counts it."""
+    return findrefs.find_refs(body, CACHE, polls=25, poll_delay=1.3)
 
 
 def work_key(surface):
@@ -117,7 +96,7 @@ def main():
     titles = list(dict.fromkeys(titles))
     log(f"{len(titles)} leaf pages total")
 
-    stats = {"detected": 0, "resolved": 0, "unresolved": 0, "pages": 0}
+    stats = {"detected": 0, "resolved": 0, "unresolved": 0, "pages": 0, "unanswered": 0}
     surf = Counter(); works = Counter(); example = {}
     done = [0]
 
@@ -126,7 +105,13 @@ def main():
             txt = page_text(t)
         except Exception:
             return
-        res = find_refs(txt[:3800])
+        try:
+            res = find_refs(txt[:3800])
+        except Exception as e:      # not "no citations": counted and said, not added to the counts
+            with _lock:
+                stats["unanswered"] += 1
+                log(f"  find-refs didn't answer for {t!r} ({str(e)[:60]}); page left out")
+            return
         with _lock:
             stats["pages"] += 1
             for r in res:
@@ -158,7 +143,8 @@ def main():
     dump_atomic(out, path, indent=1)
     rr = stats["resolved"] / max(stats["detected"], 1)
     log(f"\nDONE: {stats['pages']} pages | detected {stats['detected']} | "
-        f"resolved {stats['resolved']} ({rr:.0%}) | unresolved {stats['unresolved']}")
+        f"resolved {stats['resolved']} ({rr:.0%}) | unresolved {stats['unresolved']}"
+        + (f" | {stats['unanswered']} pages left out: find-refs didn't answer" if stats["unanswered"] else ""))
     log("top unresolved works (pre-classification):")
     for w, c in works.most_common(25):
         log(f"  {c:4}  {w}")

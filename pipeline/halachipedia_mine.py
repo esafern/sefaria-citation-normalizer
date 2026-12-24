@@ -10,17 +10,18 @@ detects but can't resolve.
 Polite: robots.txt allows content pages & the API; we pace fetches and cap
 find-refs concurrency (ML). Everything cached.
 """
-import hashlib, json, os, re, sys, time, urllib.parse, urllib.request
+import json, os, re, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 import threading
 from jsonio import MISSING, dump_atomic, load_cached   # atomic cache writes (audit 2026-12-20, finding 9)
+import findrefs
 
 HERE = os.path.dirname(__file__)
 WIKI = "https://www.halachipedia.com/api.php"
 SEF = "https://www.sefaria.org"
 CACHE = os.path.join(HERE, "hp_cache")
 os.makedirs(CACHE, exist_ok=True)
-UA = {"User-Agent": "citation-research/0.1 (research; contact via github)"}
+UA = {"User-Agent": findrefs.HEADERS["User-Agent"]}
 MAX_PAGES = 250
 FR_WORKERS = 2
 _lock = threading.Lock()
@@ -68,29 +69,7 @@ def footnote_text(title):
 
 
 def find_refs(body):
-    # md5, not the builtin hash(): that's per-process randomized (PYTHONHASHSEED),
-    # so cache keys built from it are unreadable on any later run. mine_wide.py
-    # already learned this the hard way; match it.
-    key = os.path.join(CACHE, "fr_" + hashlib.md5(body.encode()).hexdigest() + ".json")
-    cached = load_cached(key)
-    if cached is not MISSING:
-        return cached
-    req = urllib.request.Request(SEF + "/api/find-refs",
-        data=json.dumps({"text": {"title": "", "body": body}}).encode(),
-        headers={"Content-Type": "application/json", **UA})
-    tid = json.loads(urllib.request.urlopen(req, timeout=40).read())["task_id"]
-    for _ in range(20):
-        time.sleep(1.5)
-        d = json.loads(urllib.request.urlopen(SEF + "/api/async/" + tid, timeout=40).read())
-        if d.get("ready"):
-            res = d.get("result")
-            if isinstance(res, str):
-                res = json.loads(res)
-            body_r = res.get("body", res) if isinstance(res, dict) else {}
-            results = body_r.get("results", []) if isinstance(body_r, dict) else []
-            dump_atomic(results, key)
-            return results
-    return []
+    return findrefs.find_refs(body, CACHE)          # the one copy (audit 2026-12-24, finding 9)
 
 
 def main():

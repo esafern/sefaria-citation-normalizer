@@ -3,12 +3,17 @@
 translation on Sefaria? Count linked detections per index title, then sample each
 title's text and measure English coverage (versions-existence is too noisy — even
 Hebrew-only works carry stub/community 'en' versions)."""
-import glob, json, os, re, time, urllib.error, urllib.parse, urllib.request
+import glob, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 from collections import Counter
+
+if __name__ != "__main__":
+    # importing it ran the script and rewrote data/english_gap.json (2026-12-24, found checking an import)
+    raise ImportError("pipeline/eng_gap.py is a script: run it, don't import it")
 from jsonio import dump_atomic
+from findrefs import HEADERS
 
 HERE = os.path.dirname(__file__)
-UA = {"User-Agent": "citation-research/0.1"}
+UA = {"User-Agent": HEADERS["User-Agent"]}      # citenorm's (audit 2026-12-24, finding 9)
 _LOC = re.compile(r"[\s,]+\d+[ab]?(?:[:.\-]\d+[ab]?)*$")
 
 
@@ -59,6 +64,9 @@ for f in glob.glob(os.path.join(HERE, "hp_cache", "fr_*.json")):
         if r.get("refs"):
             for ref in r["refs"]:
                 freq[index_title(ref)] += 1
+if not freq:
+    sys.exit(f"no find-refs answers in {os.path.join(HERE, 'hp_cache')}: nothing to count; "
+             f"data/english_gap.json left as it is")
 
 cache_path = os.path.join(HERE, "eng_cov_cache.json")
 cache = json.load(open(cache_path)) if os.path.exists(cache_path) else {}
@@ -73,8 +81,8 @@ for title, n in freq.most_common(160):
 dump_atomic(cache, cache_path)
 
 gap = sorted([(t, n, c) for t, n, c in rows if 0 <= c < 0.4], key=lambda x: -x[1])
-json.dump([{"work": t, "citations": n, "en_coverage": round(c, 2)} for t, n, c in gap],
-          open(os.path.join(HERE, "..", "data", "english_gap.json"), "w"), ensure_ascii=False, indent=1)
+dump_atomic([{"work": t, "citations": n, "en_coverage": round(c, 2)} for t, n, c in gap],
+            os.path.join(HERE, "..", "data", "english_gap.json"), indent=1)
 print(f"checked {len(rows)} present index-titles; {len(gap)} with <40% English coverage")
 print("\nMOST-CITED works lacking (near-)full English translation:")
 for t, n, c in gap[:30]:

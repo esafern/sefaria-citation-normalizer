@@ -8,13 +8,13 @@ one in build_final.py). Absence + PD classification happen in a later step.
 
 Polite: cached, bounded workers, paced. Writes pipeline/sheet_work_freq.json.
 """
-import hashlib
 import json, os, re, time, urllib.parse, urllib.request
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 import threading
 from build_mostwanted import work_name
 from jsonio import MISSING, dump_atomic, load_cached   # atomic cache writes (audit 2026-12-20, finding 9)
+import findrefs
 
 BASE = "https://www.sefaria.org"
 CACHE = os.path.join(os.path.dirname(__file__), "sheet_cache")
@@ -46,7 +46,7 @@ def cached_get(url, tag):
     cached = load_cached(key)
     if cached is not MISSING:
         return cached
-    req = urllib.request.Request(url, headers={"User-Agent": "citation-research/0.1"})
+    req = urllib.request.Request(url, headers={"User-Agent": findrefs.HEADERS["User-Agent"]})
     d = json.loads(urllib.request.urlopen(req, timeout=30).read())
     dump_atomic(d, key)
     time.sleep(0.12)
@@ -71,34 +71,9 @@ def free_text(sheet):
 
 
 def find_refs(body):
-    # md5, not the builtin hash(): hash() is randomized per process
-    # (PYTHONHASHSEED), so keys built from it are unfindable on any later run.
-    key = os.path.join(CACHE, "fr_" + hashlib.md5(body.encode()).hexdigest() + ".json")
-    cached = load_cached(key)
-    if cached is not MISSING:
-        return cached
-    req = urllib.request.Request(BASE + "/api/find-refs",
-        data=json.dumps({"text": {"title": "", "body": body}}).encode(),
-        headers={"Content-Type": "application/json", "User-Agent": "citation-research/0.1"})
-    try:
-        tid = json.loads(urllib.request.urlopen(req, timeout=40).read())["task_id"]
-    except Exception:
-        return []
-    for _ in range(20):
-        time.sleep(1.5)
-        try:
-            d = json.loads(urllib.request.urlopen(f"{BASE}/api/async/{tid}", timeout=40).read())
-        except Exception:
-            continue
-        if d.get("ready"):
-            res = d.get("result")
-            if isinstance(res, str):
-                res = json.loads(res)
-            body_r = res.get("body", res) if isinstance(res, dict) else {}
-            results = body_r.get("results", []) if isinstance(body_r, dict) else []
-            dump_atomic(results, key)
-            return results
-    return []
+    """The one copy (audit 2026-12-24, finding 9). A failure raises (it returned [], so a sheet
+    Sefaria didn't answer for counted as one with no citations); mine() logs and counts it."""
+    return findrefs.find_refs(body, CACHE)
 
 
 def is_candidate(t):
@@ -134,9 +109,18 @@ def main():
     surface = {}
     done = [0]
 
+    unanswered = [0]
+
     def mine(t):
         local = []
-        for r in find_refs(t[:4000]):
+        try:
+            found = find_refs(t[:4000])
+        except Exception as e:      # not "no citations": counted and said, not added to the counts
+            with _lock:
+                unanswered[0] += 1
+                log(f"  find-refs didn't answer ({str(e)[:60]}); sheet left out ({unanswered[0]} so far)")
+            return
+        for r in found:
             txt = (r.get("text") or "").strip()
             if txt and ascii_h.search(txt) and (r.get("linkFailed") or not r.get("refs")):
                 if is_candidate(txt):
@@ -153,6 +137,8 @@ def main():
 
     with ThreadPoolExecutor(FR_WORKERS) as ex:
         list(ex.map(mine, texts))
+    if unanswered[0]:
+        log(f"  {unanswered[0]} of {len(texts)} sheets left out: find-refs didn't answer for them")
 
     out = {"n_sheets": len(texts),
            "works": [{"work": w, "count": c, "example": surface.get(w, "")}

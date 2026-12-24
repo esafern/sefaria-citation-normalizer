@@ -15,15 +15,16 @@ Writes to hp_failures_wide.json — does NOT touch the committed hp_failures.jso
 
 Usage: python3 mine_wide.py [START] [COUNT]   (default START=250 COUNT=250)
 """
-import hashlib, json, os, re, sys, time, urllib.parse, urllib.request
+import json, os, re, sys, time, urllib.parse, urllib.request
 from jsonio import MISSING, dump_atomic, load_cached   # atomic cache writes (audit 2026-12-20, finding 9)
+import findrefs
 
 HERE = os.path.dirname(__file__)
 WIKI = "https://www.halachipedia.com/api.php"
 SEF = "https://www.sefaria.org"
 CACHE = os.path.join(HERE, "hp_cache")
 os.makedirs(CACHE, exist_ok=True)
-UA = {"User-Agent": "citation-research/0.1 (research; contact via github)"}
+UA = {"User-Agent": findrefs.HEADERS["User-Agent"]}
 
 START = int(sys.argv[1]) if len(sys.argv) > 1 else 250
 COUNT = int(sys.argv[2]) if len(sys.argv) > 2 else 250
@@ -75,27 +76,8 @@ def footnote_text(title):
 
 
 def find_refs(body):
-    key = os.path.join(CACHE, "fr_" + hashlib.md5(body.encode()).hexdigest() + ".json")
-    cached = load_cached(key)
-    if cached is not MISSING:
-        return cached
-    time.sleep(FR_SUBMIT_DELAY)
-    req = urllib.request.Request(SEF + "/api/find-refs",
-        data=json.dumps({"text": {"title": "", "body": body}}).encode(),
-        headers={"Content-Type": "application/json", **UA})
-    tid = json.loads(urllib.request.urlopen(req, timeout=40).read())["task_id"]
-    for _ in range(20):
-        time.sleep(POLL_DELAY)
-        d = json.loads(urllib.request.urlopen(SEF + "/api/async/" + tid, timeout=40).read())
-        if d.get("ready"):
-            res = d.get("result")
-            if isinstance(res, str):
-                res = json.loads(res)
-            body_r = res.get("body", res) if isinstance(res, dict) else {}
-            results = body_r.get("results", []) if isinstance(body_r, dict) else []
-            dump_atomic(results, key)
-            return results
-    return []
+    # the one copy (audit 2026-12-24, finding 9)
+    return findrefs.find_refs(body, CACHE, poll_delay=POLL_DELAY, submit_delay=FR_SUBMIT_DELAY)
 
 
 def main():

@@ -219,6 +219,46 @@ R._resolve_common("Tosfos to Rashi to Shemos 3:4", polite=0)
 assert time.monotonic() - t < 1, time.monotonic() - t
 assert R._POLITE.get() == 0.2
 ''',
+    # audit 2026-12-24, finding 9
+    "findrefs.find_refs: one copy; a network error or no answer raises and saves nothing; our User-Agent": r'''
+import io, urllib.request, urllib.error
+sys.path[:0] = [os.path.join(HERE, "pipeline")]
+import findrefs as F
+F.time.sleep = lambda s: None
+d = os.environ["CITENORM_CACHE"]
+seen = []
+mode = {"m": "down"}
+def urlopen(req, timeout=40):
+    seen.append(req.get_header("User-agent"))
+    if mode["m"] == "down":
+        raise urllib.error.URLError("down")
+    if req.full_url.endswith("/api/find-refs"):
+        return io.BytesIO(b'{"task_id": "t"}')
+    if mode["m"] == "slow":
+        return io.BytesIO(b'{"ready": false}')
+    return io.BytesIO(json.dumps({"ready": True, "result": json.dumps({"body": {"results": [{"text": "Gen 1:1"}]}})}).encode())
+F.urllib.request.urlopen = urlopen
+for m, exc in (("down", urllib.error.URLError), ("slow", RuntimeError)):
+    mode["m"] = m
+    try:
+        F.find_refs("Gen 1:1", d)
+        raise SystemExit(f"{m}: expected {exc.__name__}")
+    except exc:
+        pass
+    assert not [n for n in os.listdir(d) if n.startswith("fr_")], (m, os.listdir(d))
+mode["m"] = "ok"
+assert F.find_refs("Gen 1:1", d) == [{"text": "Gen 1:1"}]
+n = len(seen)
+assert F.find_refs("Gen 1:1", d) == [{"text": "Gen 1:1"}] and len(seen) == n     # from the cache
+assert seen and all(ua and ua.startswith("citenorm/") for ua in seen), set(seen)
+import re
+for name in ("halachipedia_mine", "mine_sheets_freq", "mine_wide", "mine_wikisource", "trawl_big", "link_readiness",
+             "eng_gap"):
+    src = open(os.path.join(HERE, "pipeline", name + ".py"), encoding="utf-8").read()
+    assert "citation-research" not in src, name
+    assert not re.search(r"/api/find-refs\"(?!\?debug)", src) or name == "link_readiness", name
+    assert "findrefs" in src, name
+''',
     # audit 2026-12-24, finding 8
     "link_readiness.find_refs: no answer in time raises and saves nothing; a saved null is asked again": r'''
 import io, urllib.request
@@ -713,6 +753,8 @@ REQUIRES = {
     "known-good, a branch, moves only forward, here and on origin; a tag of its name is not read": "release_check.py",
     "link_readiness.find_refs: no answer in time raises and saves nothing; a saved null is asked again":
         "pipeline/link_readiness.py",
+    "findrefs.find_refs: one copy; a network error or no answer raises and saves nothing; our User-Agent":
+        "pipeline/findrefs.py",
 }
 assert set(REQUIRES) <= set(CASES), set(REQUIRES) - set(CASES)
 
