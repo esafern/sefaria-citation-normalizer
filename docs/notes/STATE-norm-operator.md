@@ -17,8 +17,9 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
   measured directly); code still 43a09ee71e. Suites there: rules 236/236, cache 31/31, api, demo
   and hp_review PASS. Then 24e0b50, the pin move (below).
 - Then b0ba61f (#94; the word 2026-12-24): README and norm-builder's notes; the same suites PASS.
-- Pushed 2026-12-23 through ddc1402. The push of 2026-12-24, on the reviewer's word, was to carry
-  this file's commit: check with `git ls-remote origin main`. Later commits ride with the next.
+- Then 5a7b95c (#97; the word 2026-12-24): RELEASING.md's release step; the same suites PASS.
+- Pushed 2026-12-24 through 05f1b41 (git ls-remote). Later commits: `git ls-remote origin main`
+  says whether they went; else they ride with the next push.
 - The weekly canary: `com.norm.canary` loaded 2026-12-22 (the brief); its first run, Sunday
   2026-12-27 09:00, has no earlier run in the main clone to compare with.
 
@@ -55,7 +56,7 @@ norm-builder closed and started again after the move (2026-12-23 23:20:51).
   page (Mishmeret's 88dcd251, push-key-steps, step 7). A release: I push the tag, check it with
   `git ls-remote --tags`, put the CHANGELOG entry on the clipboard and give the owner the link
   `.../releases/new?tag=v<version>&title=citenorm%20<version>` (untried); never `gh release create`.
-  RELEASING.md's step 3 so changed: asked of norm-builder 2026-12-24.
+  RELEASING.md's step 3 says so since 5a7b95c.
 
 ## Board
 
@@ -84,6 +85,5 @@ The reviewer, 2026-12-16: `guard.foreign` kept until Mishmeret reads a local con
 
 ## Resume
 
-Waiting: the canary's first run; the reviewer's word on norm-builder's next work; its
-RELEASING.md change (above). Origin's two `claude/*` branches hold nothing that main lacks: deleting them is the reviewer's.
+Waiting: the canary's first run; the reviewer's word on norm-builder's next work. Origin's two `claude/*` branches hold nothing that main lacks: deleting them is the reviewer's.
 Next start: `bash agents.sh`. Read the brief and the inbox; act on each open message.
