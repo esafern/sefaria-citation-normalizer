@@ -276,6 +276,45 @@ held-out web pairs (find-refs run 2026-12-22, batch mode; 523 linked answers, 98
 Keeping answers at 0.98 or above keeps 75% of them with 1 wrong of 394 (all answers: 8 of 523).
 Brier 0.0098 against 0.0151 for a constant. One held-out answer used context; it is wrong.
 
+### citenorm as a careful client of the linker (2026-12-24)
+
+`pipeline/linker_client.py` asks which find-refs answers citenorm's own checks would accept: one
+reading and one reference; no context; `_guess_reason` (nothing filled in the citation never said);
+the title-words guard (`_guard_reason`) on citenorm's own spellings of the citation; and
+`_structure_reason` (text there, read from the API memo only; a few works not in it are kept
+unchecked). Then "citenorm, else the linker": citenorm's answer, and where citenorm leaves the
+citation unlinked, an accepted linker answer, optionally only above a confidence. Offline, on the
+2026-12-22 find-refs answers; citenorm at code 0a07d7a112. Distinct citations; "good" = correct,
+coarser or finer; WRONG as a share of linked answers.
+
+| Mangled | development n=6,986: good | WRONG | held out n=382: good | WRONG |
+|---|---|---|---|---|
+| linker as it answers | 4,304 | 159 (3.38%) | 220 | 3 (1.28%) |
+| linker, all checks | 3,225 | 28 (0.82%) | 182 | 0 |
+| linker, all checks but words | 4,266 | 125 (2.70%) | 220 | 1 |
+| citenorm alone | 4,398 | 63 (1.34%) | 269 | 1 |
+| citenorm, else linker (all checks) | 4,428 | 64 | 277 | 1 |
+| citenorm, else linker (all but words) | 4,952 | 121 (2.25%) | 301 | 1 |
+| ... and confidence >= 0.99 | 4,513 | 68 | 275 | 1 |
+| ... and confidence >= 0.98 | 4,682 | 91 | 289 | 1 |
+
+- With all of citenorm's checks the linker adds little behind citenorm: +30 good links and 1
+  WRONG on development, +8 and none held out. The words guard does almost all the refusing; it
+  was made for Sefaria's title suggestions, and on linker answers it mostly refuses Sefaria's own
+  alternate titles and conventions ("BM 61b" as Bava Metzia, "Menachos 4:1" as the Mishnah),
+  which citenorm accepts too when `/api/name` matches a spelling directly.
+- Without the words guard the fallback adds 554 good links on development and 58 WRONG (about
+  9% of what it adds, against citenorm's 1.3%); held out, +32 good and no WRONG. The held-out
+  sample is too small to tell a 9% rate from a 1% one (its WRONG counts are 0-3).
+- A confidence cutoff keeps most of the WRONG out: at 0.99, +115 good and +5 WRONG on
+  development (in-sample: the model was fit there), +6 good and none held out; at 0.98, +284 and
+  +28, held out +20 and none.
+- Clean citations gain nothing (citenorm leaves 4 of 295 held-out, 74 of 10,449 development
+  unlinked); without the words guard the fallback adds 3 WRONG there held out, and the
+  confidence cutoff removes them.
+- What it would mean: a fallback gives up "unlinked, never mislinked" at some measured rate.
+  Whether to offer it (opt-in, as a setting), and at which cutoff, is the owner's decision.
+
 ## Running it
 
 ```bash

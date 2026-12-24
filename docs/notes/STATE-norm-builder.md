@@ -230,11 +230,14 @@ private/linker_client_dev_2026-12-24.txt), mangled n=6,986, good / WRONG (% of l
   citenorm's spellings 1,067, mostly Sefaria's alternate titles and conventions ("BM 61b",
   "Menachos 4:1" -> the Mishnah), which citenorm accepts too when /api/name matches directly.
 - Clean: no fallback gain (citenorm leaves 74 unlinked).
-Next: the held-out run, once: `python3 pipeline/linker_client.py citenorm 2026-12-22/holdout.json`
-(networked, 678 citations at polite 0.3, ~10-15 min; held at 14:50 on 2026-12-24: the CPU was
-0-6% idle with another project's jobs), then `python3 pipeline/linker_client.py
-2026-12-22/holdout.json`. Then EVALUATION.md and the owner's decision (a fallback breaks
-"never mislinked" at some rate: whether, and at which cutoff).
+Held out, done 2026-12-24 (output written 15:11; the CPU was 62% idle by then; citenorm's
+answers resolved in 2 min, mostly from the held-out memo: holdout.citenorm.0a07d7a112.json;
+output private/linker_client_holdout_2026-12-24.txt), mangled n=382: citenorm 269 / 1; else
+linker (all checks) 277 / 1; else linker (but words) 301 / 1; >= 0.98 289 / 1; >= 0.99 275 / 1.
+Clean: the fallback without words adds 3 WRONG, the cutoff removes them. Written up in
+EVALUATION.md, "citenorm as a careful client of the linker". **The owner's decision:** whether
+to offer a fallback to the linker (opt-in setting), with or without the words guard, at which
+cutoff. Nothing built into the resolver until then. Options 1 and 2 are measured; next: 3, 7.
 
 Done since 0.2.0, all merged: release 0.3.0 at a43c716 (tag v0.3.0, known-good; GitHub release),
 the demo 636f114b live at girsa.net/cite since 2026-12-19 (health 0.3.0, check 7/7, reasons view
