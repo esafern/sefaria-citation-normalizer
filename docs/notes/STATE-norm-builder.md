@@ -3,7 +3,9 @@
 ## Start of the next session (updated 2026-12-23)
 
 0. Direction steps 1, 3 and 4 are done (the owner's order of 2026-12-22); nothing running. Results
-   in EVALUATION.md, "Sefaria's linker (find-refs), measured directly". Next: the owner's word.
+   in EVALUATION.md, "Sefaria's linker (find-refs), measured directly". Next (owner, 2026-12-24):
+   the audit of 2026-12-24's findings, then options 9, 10, 1, 2, 3, 7: see "Audit 2026-12-24"
+   under Merge status.
    Step 1, the linker rerun on the dev set (pipeline/linker_eval/2026-12-22/, gitignored; answers
    cached in pipeline/link_cache/2026-12-22/): `dev --run 2026-12-22` done 2026-12-22 23:58, no
    batch skipped, 0 crashed; `context` (153 answers resent alone, 2026-12-23 07:55-08:35: linked
@@ -160,12 +162,23 @@ offline mode", STATE notes. main (05f1b41: the operator's state) taken by fast-f
 suites pass.
 
 Then through **5a7b95c** (#97, #98; checked 2026-12-24 12:38: main at 8d39c7e, which contains
-5a7b95c; **origin/main still at 05f1b41, not yet pushed**: check `git ls-remote origin main`
-next session): RELEASING.md's release step 3 without `gh release create` (the owner publishes
+5a7b95c; origin/main reached 8d39c7e by 13:50, checked): RELEASING.md's release step 3 without `gh release create` (the owner publishes
 the release from a link) and the ruleset line, asked in #96; main's 5637418 merged in (d5d67f9).
 main (8d39c7e: the operator's state) taken by fast-forward; offline suites pass.
 
-Waiting: nothing but this note (rides with the next milestone).
+Waiting, requested 2026-12-24 (#100): 0fb37fb..HEAD - a slow pattern in candidates() (audit
+#99, finding 1; details in private/, not here, until the demo runs it), DEPLOY's changes since
+81465ddd, the test identity build.py refused, these notes. Archive
+dist/citenorm-demo-67e07578.tar.gz, checked. Not to be pushed before the archive goes up
+(norm-operator takes the push and the deploy REQUEST to the reviewer).
+
+**Audit 2026-12-24 (#99, 12 findings, of main at 8d39c7e).** The owner, 2026-12-24: the audit
+findings first, then options 9 (find-refs helper copies, HEAD body), 10 (delete the 636f114b
+archive, from 2026-12-28), 1 (direction step 2: citenorm as a careful client of find-refs), 2
+(the confidence model as an opt-in linker fallback), 3 (alternate titles upstream), 7 (dataset
+v3 with the Hebrew templates). Done: 1 (2eefe1c). Next: 2 (demo page: say how many lines were
+not checked), 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, in the audit's order; the text is #99 on the
+Board.
 
 Done since 0.2.0, all merged: release 0.3.0 at a43c716 (tag v0.3.0, known-good; GitHub release),
 the demo 636f114b live at girsa.net/cite since 2026-12-19 (health 0.3.0, check 7/7, reasons view
