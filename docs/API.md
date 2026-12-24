@@ -29,8 +29,8 @@ curl -X POST 'https://<host>/v1/resolve' -H 'Content-Type: application/json' \
 |---|---|---|
 | `linked` | `url` and `ref` are set | yes |
 | `unlinked` | can't be linked without guessing (no work named, ambiguous, not on Sefaria) | yes |
-| `unavailable` | Sefaria couldn't be reached; try again later | **no** |
-| `deferred` | (batch only) this request's or this minute's budget of new lookups is used up; send those citations again | no |
+| `unavailable` | Sefaria couldn't be reached; try again later. In a batch, once one lookup finds Sefaria down, the rest of its new lookups are `unavailable` at once | **no** |
+| `deferred` | (batch only) this request's or this minute's budget of new lookups is used up (10 a request, none started after 20 seconds); send those citations again | no |
 
 `convention` names the Sefaria convention a reading relies on (`bare_section`, `mishnah`,
 `short_alias`; see the README). With `conventions=strict` such citations come back `unlinked`,
@@ -52,7 +52,7 @@ Per minute, per client (by IP address, or by API key):
 | with `X-API-Key` | 3,000 | 120 | 60 |
 
 Plus 120 new lookups a minute across all clients, which protects Sefaria. A request does at
-most 10 new lookups; the rest of a batch comes back `deferred`. Cached answers are cheap: send
+most 10 new lookups, and starts none after 20 seconds; the rest of a batch comes back `deferred`. Cached answers are cheap: send
 them as often as you like within the "all" limit. Clients are identified by `REMOTE_ADDR` only;
 `X-Forwarded-For` is ignored, since a client can set it to anything.
 

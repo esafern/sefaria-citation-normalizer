@@ -10,7 +10,8 @@ A result: {"citation", "status", "url", "ref", "convention"} where status is
   linked       url and ref are set
   unlinked     the citation can't be linked without guessing (cached)
   unavailable  Sefaria couldn't be reached; not cached, try again later
-  deferred     (batch only) the budget of new lookups is used up; send those again later.
+  deferred     (batch only) the budget of new lookups (10, or 20 seconds) is used up; send those
+               again later.
                A single GET over the limit gets HTTP 429 with Retry-After instead.
 
 Versioning: /v1/ never changes incompatibly. New endpoints and new fields may be added;
@@ -44,6 +45,7 @@ API_VERSION = "v1"
 MAX_LEN = 300                 # characters per citation
 MAX_BATCH = 50                # citations per POST
 NEW_PER_REQUEST = 10          # uncached lookups per request (each can take seconds)
+NEW_SECONDS = 20              # no new lookup starts after this many seconds of a request
 POLITE = 0.25                 # seconds between this server's requests to Sefaria
 
 # per minute: (all citations, new = uncached lookups, explains)
@@ -192,18 +194,25 @@ def _resolve_many(con, who, limits, citations, conventions):
     cache = _Cache(con)
     if not _take(con, f"all:{who}", limits[0], len(citations)):
         raise _ClientError("429 Too Many Requests", "rate_limited", "too many citations this minute", 60)
-    out, budget = [], NEW_PER_REQUEST
+    # In an outage each new lookup would wait up to 15 s for Sefaria, one after another: after the
+    # first ResolverUnavailable the rest are unavailable at once, and no new lookup starts after
+    # NEW_SECONDS (audit 2026-12-24, finding 6).
+    out, budget, down, start = [], NEW_PER_REQUEST, False, time.monotonic()
     for q in citations:
         if q in cache:
             out.append(_result(q, cache.get(q), conventions))
             continue
-        if budget <= 0 or not (_take(con, f"new:{who}", limits[1]) and _take(con, "new:*", GLOBAL_NEW)):
+        if down:
+            out.append({"citation": q, "status": "unavailable", "url": None, "ref": None, "convention": None})
+            continue
+        if budget <= 0 or time.monotonic() - start > NEW_SECONDS or not (_take(con, f"new:{who}", limits[1]) and _take(con, "new:*", GLOBAL_NEW)):
             out.append({"citation": q, "status": "deferred", "url": None, "ref": None, "convention": None})
             continue
         budget -= 1
         try:
             url = _resolve_common(q, cache=cache, polite=POLITE)
         except ResolverUnavailable:
+            down = True
             out.append({"citation": q, "status": "unavailable", "url": None, "ref": None, "convention": None})
             continue
         out.append(_result(q, url, conventions))

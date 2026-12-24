@@ -91,6 +91,21 @@ check("outage -> unavailable", b["status"] == "unavailable")
 state["down"] = False
 check("outage not cached", "Berachos 6a" not in api._Cache(api._db()))
 
+# audit 2026-12-24, finding 6: in an outage a batch asks once, not once per new citation
+state["down"] = True
+n0 = state["calls"]
+st, h, b = call("POST", "/v1/resolve", body={"citations": ["Berachos 5a"] + [f"Down Work {i} 3" for i in range(6)]},
+                remote="198.51.100.61")
+statuses = [r["status"] for r in b["results"]]
+check("outage in a batch: the cached answer stays, the rest are unavailable after one failure",
+      statuses == ["linked"] + ["unavailable"] * 6 and state["calls"] - n0 == 1)
+state["down"] = False
+# and no new lookup starts after NEW_SECONDS
+old_seconds, api.NEW_SECONDS = api.NEW_SECONDS, -1
+st, h, b = call("POST", "/v1/resolve", body={"citations": ["Berachos 5a", "Late Work 1 3"]}, remote="198.51.100.62")
+check("no new lookup starts after NEW_SECONDS", [r["status"] for r in b["results"]] == ["linked", "deferred"])
+api.NEW_SECONDS = old_seconds
+
 old_fp = api.FP
 api.FP = "other-code"
 check("cache is per code version", "Berachos 5a" not in api._Cache(api._db()))
