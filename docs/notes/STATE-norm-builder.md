@@ -177,7 +177,9 @@ push), findings 2-12, DEPLOY's changes, the test identity build.py refused. **De
 live** at girsa.net/cite since 2026-12-24 14:34 (check_demo 7/7; tag demo-2026-12-24 on
 67e0757); rollback: dist/citenorm-demo-81465ddd.tar.gz (keep). main (b5b4f26) merged in a8ef911.
 
-Requested 2026-12-24 17:50 (#106; offline suites pass at 5386636): b5b4f26..5386636 - trawl_big
+Then through **5386636** (#105, repeated by mistake as #106 - #105 had been sent the session
+before; #107; checked 2026-12-24 18:07: main and origin/main at ab5e98e, which contains 5386636).
+main (ab5e98e: the operator's state) merged in 3bc523b, offline suites pass. What it held: b5b4f26..5386636 - trawl_big
 logs and counts a text find-refs didn't answer for (#103's leftover, c864687); HEAD gets no body
 in the demo and the API (76e3d24, option 9's last part); pipeline/linker_client.py (47d3639,
 9879afb); build.py deletes a refused archive; DEPLOY's headings moved to 67e07578 and finding 1
