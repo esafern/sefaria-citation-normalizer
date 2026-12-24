@@ -611,6 +611,30 @@ except TypeError:
 assert json.load(open(path, encoding="utf-8")) == {"a": "\u05d0"}
 assert os.listdir(os.environ["CITENORM_CACHE"]) == ["c.json"], os.listdir(os.environ["CITENORM_CACHE"])
 ''',
+    "alt_titles: a citation's written name, the writer's work, a dropped book number": r'''
+sys.path[:0] = [os.path.join(HERE, "pipeline")]
+import alt_titles as A
+n = lambda raw: A.unprefixed(A.name_of(raw))
+assert n("Kitzur Shulchan Aruch, chapter 45, paragraph 23") == "Kitzur Shulchan Aruch"
+assert n("Yalkut Shimoni, Nach \u00a7889") == "Yalkut Shimoni, Nach"
+assert n("Gemoro Brochos 26a") == "Brochos" and n("Masechta Shabbos 87b") == "Shabbos"
+assert n("bBrachot 48b") == "Brachot"
+for raw in ("Bava Batra 91a", "Bereshis 32:23", "Be'er Mayim Chaim 24"):  # not the academic b
+    assert n(raw) == raw.rsplit(" ", 1)[0], n(raw)
+assert n("Sefer HaChinuch Mitzva 430") == "Sefer HaChinuch"
+assert A.name_of("1:5") is None
+assert A.key("Rema (OC") == A.key("Rema, OC") == A.key("rema OC")
+assert A.key("D\u2019varim") == A.key("D'varim")
+assert A.drops_number("Chronicles", "I Chronicles")
+assert not A.drops_number("Divrei haYamim A", "I Chronicles")
+assert A.drops_number("Moreh Nevochim", "Guide for the Perplexed, Part 3")
+assert not A.drops_number("Sifre to Deuteronomy", "Sifrei Devarim")
+assert A.writers_work({"sefaria_ref": "Shulchan Arukh, Orach Chayim 10:10",
+                       "tref": "Shulchan_Arukh,_Orach_Chayyim.10.10"}) == "Shulchan Arukh, Orach Chayim"
+assert A.writers_work({"sefaria_ref": "Sukkah 29a:10"}) == "Sukkah"
+assert A.book_of("https://www.sefaria.org/Guide_for_the_Perplexed,_Part_3.13") == "Guide for the Perplexed, Part 3"
+assert A.CONVENTION.search("Rema Orach Chaim") and not A.CONVENTION.search("Remez")
+''',
     "a broken per-item cache file reads as missing; threads writing one file leave it whole": r'''
 sys.path[:0] = [os.path.join(HERE, "pipeline")]
 import threading
@@ -749,6 +773,7 @@ REQUIRES = {
     "hp_labels import: Sefaria not answering is not 'isn't a reference'": "pipeline",
     "the absent trap fails on an unreviewed match, checks a reviewed one, ends with its summary": "test_absent_trap.py",
     "a pipeline cache write that fails leaves the old file whole": "pipeline",
+    "alt_titles: a citation's written name, the writer's work, a dropped book number": "pipeline",
     "the canary asks afresh in its own folder, fails on a WRONG or a trap link, lists what changed": "canary.py",
     "a broken per-item cache file reads as missing; threads writing one file leave it whole": "pipeline",
     "benchmark keeps its answers when Sefaria fails mid-run": "benchmark.py",

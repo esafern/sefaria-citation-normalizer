@@ -1,11 +1,13 @@
 # State: norm-builder
 
-## Start of the next session (updated 2026-12-23)
+## Start of the next session (updated 2026-12-24 evening)
 
-0. Direction steps 1, 3 and 4 are done (the owner's order of 2026-12-22); nothing running. Results
-   in EVALUATION.md, "Sefaria's linker (find-refs), measured directly". Next (owner, 2026-12-24):
-   the audit of 2026-12-24's findings (all done), then options 9 (done), 10 (2026-12-28), 1, 2,
-   3, 7: see "Audit 2026-12-24" under Merge status.
+0. Next: option 7 (dataset v3 with the Hebrew templates); option 10 on 2026-12-28. Options 1, 2
+   and 3 are measured (EVALUATION.md); 1/2 wait on the owner's fallback decision, 3's findings
+   on the owner's word whether and how to report them. Nothing running. See "Audit 2026-12-24"
+   under Merge status.
+   Earlier: direction steps 1, 3 and 4 are done (the owner's order of 2026-12-22). Results
+   in EVALUATION.md, "Sefaria's linker (find-refs), measured directly".
    Step 1, the linker rerun on the dev set (pipeline/linker_eval/2026-12-22/, gitignored; answers
    cached in pipeline/link_cache/2026-12-22/): `dev --run 2026-12-22` done 2026-12-22 23:58, no
    batch skipped, 0 crashed; `context` (153 answers resent alone, 2026-12-23 07:55-08:35: linked
@@ -175,11 +177,13 @@ push), findings 2-12, DEPLOY's changes, the test identity build.py refused. **De
 live** at girsa.net/cite since 2026-12-24 14:34 (check_demo 7/7; tag demo-2026-12-24 on
 67e0757); rollback: dist/citenorm-demo-81465ddd.tar.gz (keep). main (b5b4f26) merged in a8ef911.
 
-Waiting (not yet requested): 9ee7daf..HEAD - trawl_big logs and counts a text find-refs didn't
-answer for (#103's leftover, c864687); HEAD gets no body in the demo and the API (76e3d24,
-option 9's last part); pipeline/linker_client.py (47d3639, 9879afb); build.py deletes a refused
-archive; DEPLOY's headings moved to 67e07578 and finding 1 named there and in CHANGELOG; these
-notes.
+Requested 2026-12-24 17:50 (#106; offline suites pass at 5386636): b5b4f26..5386636 - trawl_big
+logs and counts a text find-refs didn't answer for (#103's leftover, c864687); HEAD gets no body
+in the demo and the API (76e3d24, option 9's last part); pipeline/linker_client.py (47d3639,
+9879afb); build.py deletes a refused archive; DEPLOY's headings moved to 67e07578 and finding 1
+named there and in CHANGELOG; EVALUATION's linker-client section; these notes.
+Waiting (not yet requested): 5386636..HEAD - pipeline/alt_titles.py and its offline case,
+EVALUATION's alternate-titles section (option 3), these notes.
 
 **Audit 2026-12-24 (#99, 12 findings, of main at 8d39c7e): all done.** The owner, 2026-12-24:
 the audit findings first, then options 9 (find-refs helper copies - done by finding 9 -, HEAD
@@ -238,6 +242,18 @@ Clean: the fallback without words adds 3 WRONG, the cutoff removes them. Written
 EVALUATION.md, "citenorm as a careful client of the linker". **The owner's decision:** whether
 to offer a fallback to the linker (opt-in setting), with or without the words guard, at which
 cutoff. Nothing built into the resolver until then. Options 1 and 2 are measured; next: 3, 7.
+
+**Option 3 (alternate titles upstream): measured 2026-12-24.** `pipeline/alt_titles.py` (offline;
+EVALUATION.md "Alternate titles for Sefaria"; list in pipeline/alt_titles/2026-12-22.csv,
+gitignored). Of 701 development citations citenorm links and the linker missed: 47 Rema
+(convention), 214 with a name Sefaria holds (locator words 53, prefixes 33, unclosed "(" 20,
+trailing text 19, odd separators 15, other 74), 440 with a name Sefaria lacks (303 names): 63
+proposed (155 citations), 22 refused, 218 single. Held out: 4 of 678 carry a proposed name (all
+right); the proposals cover 1 of the linker's 151 held-out misses. So a title list is precise and
+reaches little; the linker's parsing (locator words, prefixes, lowercase `avoda zara 43a`: no span,
+checked live 2026-12-24) is the wider lever. **For the owner:** whether to report any of this to
+Sefaria, and in what form (the owner's correspondence; nothing drafted). The title list was
+checked against the canary's title list of 2026-12-22, not today's.
 
 Done since 0.2.0, all merged: release 0.3.0 at a43c716 (tag v0.3.0, known-good; GitHub release),
 the demo 636f114b live at girsa.net/cite since 2026-12-19 (health 0.3.0, check 7/7, reasons view

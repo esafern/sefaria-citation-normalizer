@@ -315,6 +315,47 @@ coarser or finer; WRONG as a share of linked answers.
 - What it would mean: a fallback gives up "unlinked, never mislinked" at some measured rate.
   Whether to offer it (opt-in, as a setting), and at which cutoff, is the owner's decision.
 
+### Alternate titles for Sefaria, from what citenorm links and the linker doesn't (2026-12-24)
+
+`pipeline/alt_titles.py` (offline) takes the development citations in a form Sefaria doesn't read
+as written where citenorm has the writer's work (correct or coarser) and the linker (2026-12-22
+run, each citation alone) left it unlinked or linked it WRONG: 701. Each one's written name is
+the text before its first number, without trailing locator words, "the Talmud" prefixes
+(`Gemoro`, `Masechta`, `Babylonian Talmud`, the academic `b`) and punctuation. Names are
+compared with Sefaria's title list as the canary saved it on 2026-12-22 (71,659 titles; case,
+apostrophes, commas, periods and parentheses ignored).
+
+- 47 are a gloss Sefaria's convention reads as the Shulchan Arukh (`Rema OC 51:7`): not titles.
+- 214 have a name Sefaria already holds; the linker missed them for something else: a locator
+  word or sign it doesn't parse (`Kitzur Shulchan Aruch, chapter 45, paragraph 23`, `siman 28,
+  § 6`, `s.k.`) 53; a prefix (`Talmud Bavli, Ketubot 61b`, `Sefaria: Pesachim 108a`) 33; an
+  unclosed parenthesis 20; text after the locator (`– sefaria.org`, a translation's name) 19;
+  numbers joined by `;`, `/`, `,` or a dot, or three levels 15; other 74 (bare `Aruch
+  HaShulchan`, a work's parts, and some plain ones). Checked live on 2026-12-24: `avoda zara 43a`
+  gets no span at all while `Avodah Zarah 43a` links; `Sefer HaIkkarim 1:1`, `Pirkei d'Rabbi
+  Eliezer 30:6` and `Tanchuma Noach 18:3` are found and fail to link.
+- 440 have a name Sefaria lacks: 303 names. A name is proposed as an alternate title of the work
+  of citenorm's answer when citenorm's answers give it one work, the work's book or part number
+  (`I Chronicles`, `Guide for the Perplexed, Part 3`) is in the name, it holds 2+ development
+  citations, and the writers' links (Sefaria's normalized reference) name that work for 95%+ of
+  every development citation with the name. Proposed: 63 names, covering 155 of the 701
+  (`Sifre to Deuteronomy` 24, `Yalkut Shimoni on the Torah` 7, `Midrash Tehilim`,
+  `Pirkei de'Rabbi Eliezer`, `Minchas Chinuch`, `S"A O"C`, `Pesikta Rabbasi`, ...); 11 of them
+  are "X on Y" layouts (51 citations). Refused: 4 names whose citenorm answers name several
+  works (`Moreh Nevuchim`, `Shmuel`), 7 without the work's number (`Chronicles`, `Samuel`), 11
+  where writers disagree (`Shulchan Aruch` alone, `Biur`, `B"M`). One citation alone: 218
+  names.
+- Held out (counts only; nothing chosen by them): 4 of 678 citations carry a proposed name, and
+  each writer linked the proposed work; of the 151 held-out citations in mangled form that the
+  linker missed, a proposed name covers 1.
+
+So the proposed titles are precise but reach little beyond the citations they came from: the
+spellings are an open tail (LESSONS 7), and a list of titles fixes them one at a time. The
+locator forms, the prefixes, and lowercase or apostrophe spellings of titles Sefaria holds are
+patterns, not titles: reports on the linker's parsing would reach further than a title list.
+Not measured: whether the linker links a citation once its title is added (the locator must parse
+too). The list (pipeline/alt_titles/2026-12-22.csv, gitignored) is development data only.
+
 ## Running it
 
 ```bash
