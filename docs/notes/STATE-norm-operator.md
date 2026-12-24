@@ -18,7 +18,9 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
   and hp_review PASS. Then 24e0b50, the pin move (below).
 - Then b0ba61f (#94; the word 2026-12-24): README and norm-builder's notes; the same suites PASS.
 - Then 5a7b95c (#97; the word 2026-12-24): RELEASING.md's release step; the same suites PASS.
-- Pushed 2026-12-24 through 05f1b41 (git ls-remote). Later commits: `git ls-remote origin main`
+- Then ffb77bb (#100; the word 2026-12-24): a slow pattern in candidates(), code 0ebc33734d; rules
+  244/244, the other suites PASS. To be pushed after the demo's deploy (Resume).
+- Pushed 2026-12-24 through 8d39c7e (git ls-remote). Later commits: `git ls-remote origin main`
   says whether they went; else they ride with the next push.
 - The weekly canary: `com.norm.canary` loaded 2026-12-22 (the brief); its first run, Sunday
   2026-12-27 09:00, has no earlier run in the main clone to compare with.
@@ -85,5 +87,5 @@ The reviewer, 2026-12-16: `guard.foreign` kept until Mishmeret reads a local con
 
 ## Resume
 
-Waiting: the canary's first run; the reviewer's word on norm-builder's next work. Origin's two `claude/*` branches hold nothing that main lacks: deleting them is the reviewer's.
+Waiting: girsa-demo-operator's deploy of `dist/citenorm-demo-67e07578.tar.gz`, then the push and the demo tag on 67e0757; the canary's first run. Origin's two `claude/*` branches hold nothing that main lacks: deleting them is the reviewer's.
 Next start: `bash agents.sh`. Read the brief and the inbox; act on each open message.
