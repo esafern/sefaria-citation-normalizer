@@ -25,29 +25,14 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+from citenorm.linker import base_features  # noqa: E402  the one copy (the linker fallback's)
+
 GOOD = ("correct", "coarser", "finer", "label_noise")
 
 
 def features(r):
-    d = r.get("linker_debug") or []
-    o = d[0] if d else {}
-    n = len(d)
-    ctx = [x for x in d if x.get("context_type")]
-    if not ctx:
-        context = "none"
-    else:
-        cref = (ctx[0].get("context_ref") or "").split(" ")[0].lower()
-        context = "same line" if cref and cref in r["raw"].lower() else "other line"
-    title = (o.get("resolved_part_strs") or [""])[0]
-    book = (r.get("linker_ref") or [""])[0]
-    exact = bool(title) and book.lower().startswith(title.lower())
-    return {
-        "options": "1" if n <= 1 else ("2" if n == 2 else "3+"),
-        "context": context,
-        "rewritten": "yes" if o.get("orig_part_strs") != o.get("final_part_strs") else "no",
-        "parts": "+".join(sorted(set(o.get("resolved_part_classes") or []))) or "-",
-        "title": "exact" if exact else "other",
-    }
+    return base_features(r["raw"], r.get("linker_ref"), r.get("linker_debug"))
 
 
 def main(which="dev"):

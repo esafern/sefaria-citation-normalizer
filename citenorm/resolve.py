@@ -1358,7 +1358,7 @@ class NotCached(Exception):
     """online=False and the citation isn't in the cache: no answer, and none is saved."""
 
 
-def resolve(citation, cache=None, online=True, polite=0.2, conventions="common"):
+def resolve(citation, cache=None, online=True, polite=0.2, conventions="common", linker_fallback=None):
     """Return a Sefaria URL for `citation`, or None.
 
     conventions: "common" (default) follows Sefaria's own conventions for three
@@ -1366,33 +1366,87 @@ def resolve(citation, cache=None, online=True, polite=0.2, conventions="common")
     The cache holds the common answer (citation -> url, None for a known
     miss); strict mode is applied on top, so one cache serves both.
 
+    linker_fallback: off (None, the default). True, or a cutoff such as 0.99, asks Sefaria's
+    linker about a citation citenorm leaves unlinked, and takes its answer when citenorm's
+    checks pass and the calibrated confidence reaches the cutoff (True: 0.99). This gives up
+    "never mislinked" at a measured rate (docs/EVALUATION.md); see citenorm/linker.py. Not
+    with conventions="strict" (the linker follows Sefaria's conventions).
+
     Raises ResolverUnavailable if Sefaria or its title list couldn't be reached;
     nothing is cached then, so the citation is tried again next time.
 
     online=False answers from the cache only and never asks Sefaria; a citation not in the
     cache raises NotCached (it is not taken, or saved, as "no link")."""
+    return resolve_info(citation, cache=cache, online=online, polite=polite, conventions=conventions,
+                        linker_fallback=linker_fallback)["url"]
+
+
+def resolve_info(citation, cache=None, online=True, polite=0.2, conventions="common", linker_fallback=None):
+    """As resolve(), with where the answer came from: {"url", "via": "citenorm", "linker" or None,
+    "confidence": the linker's calibrated confidence when it answered, else None}."""
+    from . import linker
     if conventions not in CONVENTIONS:
         raise ValueError(f"conventions must be one of {CONVENTIONS}")
+    cutoff = linker.cutoff_of(linker_fallback)
+    if cutoff is not None and conventions == "strict":
+        raise ValueError("linker_fallback can't be used with conventions='strict': the linker follows "
+                         "Sefaria's conventions")
     url = _resolve_common(citation, cache=cache, online=online, polite=polite)
     conv = _convention_used(citation.strip(), url) if url else None
     if conv and conventions == "strict":
         _note("convention", f"{_short(url)} relies on a convention ({conv}); strict mode leaves it unlinked",
               convention=conv)
-        return None
+        return {"url": None, "via": None, "confidence": None}
     if conv:
         _note("convention", f"this reading follows Sefaria's convention ({conv}); "
               f"--conventions strict would leave it unlinked", convention=conv)
-    return url
+    if url or cutoff is None:
+        return {"url": url, "via": "citenorm" if url else None, "confidence": None}
+    ev = _linker_answer(citation, cache=cache, online=online, polite=polite)
+    lurl, why = linker.decide(ev, cutoff)
+    if lurl:
+        _note("linker", f"Sefaria's linker reads it as {_short(lurl)} (one reading, confidence "
+              f"{ev['confidence']:.3f}, at least {cutoff:g}): taken; the linker fallback can link "
+              f"wrongly at a measured rate", via="linker", confidence=ev["confidence"])
+        return {"url": lurl, "via": "linker", "confidence": ev["confidence"]}
+    _note("linker", (f"Sefaria's linker reads it as {_short(ev['url'])}: not taken, {why}" if ev.get("url")
+                     else f"linker fallback: {why}"), via="linker", reason=why,
+          confidence=ev.get("confidence"))
+    return {"url": None, "via": None, "confidence": None}
 
 
-def explain(citation, conventions="common", polite=0.2):
+def _linker_answer(citation, cache=None, online=True, polite=0.2):
+    """linker.evaluate() for the citation, through the cache (a key of its own)."""
+    from . import linker
+    citation = citation.strip()
+    key = linker.CACHE_PREFIX + citation
+    if cache is not None and key in cache:
+        return cache.get(key)
+    if not online:
+        raise NotCached(citation)
+    token, pace = _SPENT.set([0]), _POLITE.set(polite or 0)
+    try:
+        ev = linker.evaluate(citation, polite)
+    except _OverBudget:
+        ev = {"url": None, "ref": None, "confidence": None, "checks": {}, "found": True,
+              "refused": f"stopped after {REQUEST_BUDGET} requests to Sefaria"}
+    finally:
+        _SPENT.reset(token)
+        _POLITE.reset(pace)
+    if cache is not None:
+        cache.set(key, ev)
+    return ev
+
+
+def explain(citation, conventions="common", polite=0.2, linker_fallback=None):
     """Resolve `citation` without the cache and return what happened:
     {"citation", "url", "outcome", "steps": [{"step", "text", ...}, ...]}.
     outcome: "linked", "unlinked" or "unavailable" (Sefaria couldn't be reached)."""
     steps = []
     token = _TRACE.set(steps)
     try:
-        url = resolve(citation, cache=None, polite=polite, conventions=conventions)
+        url = resolve(citation, cache=None, polite=polite, conventions=conventions,
+                      linker_fallback=linker_fallback)
         outcome = "linked" if url else "unlinked"
     except ResolverUnavailable as e:
         url, outcome = None, "unavailable"
@@ -1405,7 +1459,8 @@ def explain(citation, conventions="common", polite=0.2):
             seen.add(st["text"])
             uniq.append(st)
     steps = uniq
-    if outcome == "unlinked" and not any(st["step"] in ("rejected", "ambiguous", "convention") for st in steps):
+    if outcome == "unlinked" and not any(st["step"] in ("rejected", "ambiguous", "convention", "linker")
+                                         for st in steps):
         steps.append({"step": "none", "text": "no spelling or suggestion is a Sefaria reference with the same meaning"})
     return {"citation": citation.strip(), "url": url, "outcome": outcome, "steps": steps}
 

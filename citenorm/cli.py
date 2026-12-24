@@ -10,6 +10,11 @@ out): a citation not in the cache prints "?" and the exit status is 1. --cache-i
 --cache-clear [PATTERN] show and empty the answer cache. The default cache is named after the
 resolver's code (resolve.<fingerprint>.json), so an upgrade starts a fresh one, as the demo's and
 the API's do; --cache-info lists older ones to delete.
+
+--linker-fallback (off by default) asks Sefaria's linker about a citation citenorm leaves
+unlinked and takes its answer when citenorm's checks pass and the calibrated confidence reaches
+--linker-cutoff (default 0.99). It can link wrongly, at a measured rate (docs/EVALUATION.md): each line it
+links gets a third column, "linker <confidence>" (in --json: "via" and "confidence").
 """
 import argparse
 import json
@@ -20,7 +25,8 @@ from . import __version__
 import re
 
 from . import code_fingerprint
-from .resolve import Cache, resolve, explain, CONVENTIONS, ResolverUnavailable, NotCached, _cache_dir
+from .resolve import Cache, resolve_info, explain, CONVENTIONS, ResolverUnavailable, NotCached, _cache_dir
+from .linker import CACHE_PREFIX as _LINKER_KEY, DEFAULT_CUTOFF
 
 
 def default_cache():
@@ -59,6 +65,13 @@ def main(argv=None):
                     help="seconds to wait between requests to Sefaria (default 0.3)")
     ap.add_argument("--offline", action="store_true",
                     help="answer from the cache only, never asking Sefaria; uncached citations print '?'")
+    ap.add_argument("--linker-fallback", action="store_true",
+                    help="opt-in: for a citation left unlinked, take Sefaria's linker's answer when "
+                         "citenorm's checks pass and its calibrated confidence is at least "
+                         "--linker-cutoff. It can link wrongly, at a measured rate; not with "
+                         "--conventions strict")
+    ap.add_argument("--linker-cutoff", type=float, default=DEFAULT_CUTOFF, metavar="P",
+                    help=f"the confidence --linker-fallback asks for (default {DEFAULT_CUTOFF})")
     ap.add_argument("--cache-info", action="store_true", help="show the answer cache's size and contents")
     ap.add_argument("--cache-clear", nargs="?", const="", metavar="PATTERN",
                     help="empty the answer cache, or only citations matching PATTERN (a regular "
@@ -70,6 +83,12 @@ def main(argv=None):
     if a.cache_info or a.cache_clear is not None:
         return _cache_command(a)
 
+    if not 0 < a.linker_cutoff <= 1:
+        ap.error("--linker-cutoff: a confidence between 0 and 1, e.g. 0.99")
+    a.linker_fallback = a.linker_cutoff if a.linker_fallback else None
+    if a.linker_fallback is not None and a.conventions == "strict":
+        ap.error("--linker-fallback can't be used with --conventions strict: the linker follows "
+                 "Sefaria's conventions")
     cits = a.citations or [line.strip() for line in sys.stdin if line.strip()]
     if a.explain:
         return _explain_all(cits, a)
@@ -77,21 +96,24 @@ def main(argv=None):
     try:
         failed = 0
         for c in cits:
+            info = {}
             try:
-                url = resolve(c, cache=cache, polite=a.polite, conventions=a.conventions,
-                              online=not a.offline)
-                err = None
+                info = resolve_info(c, cache=cache, polite=a.polite, conventions=a.conventions,
+                                    online=not a.offline, linker_fallback=a.linker_fallback)
+                url, err = info["url"], None
             except ResolverUnavailable as e:
                 url, err, failed = None, str(e), failed + 1
                 print(f"citenorm: {c!r}: Sefaria unreachable ({e})", file=sys.stderr)
             except NotCached:
                 url, err, failed = None, "not in the cache", failed + 1
                 print(f"citenorm: {c!r}: not in the cache (--offline)", file=sys.stderr)
+            via = info.get("via") == "linker"
             if a.json:
-                print(json.dumps({"citation": c, "url": url, **({"error": err} if err else {})},
+                print(json.dumps({"citation": c, "url": url, **({"error": err} if err else {}),
+                                  **({"via": "linker", "confidence": info["confidence"]} if via else {})},
                                  ensure_ascii=False))
             else:
-                print(f"{c}\t{url or ('?' if err else '-')}")
+                print(f"{c}\t{url or ('?' if err else '-')}" + (f"\tlinker {info['confidence']:.3f}" if via else ""))
             sys.stdout.flush()
     finally:
         if cache is not None:
@@ -104,7 +126,7 @@ def _explain_all(cits, a):
     is a summary; --json has every step."""
     failed = 0
     for c in cits:
-        r = explain(c, conventions=a.conventions, polite=a.polite)
+        r = explain(c, conventions=a.conventions, polite=a.polite, linker_fallback=a.linker_fallback)
         failed += r["outcome"] == "unavailable"
         if a.json:
             print(json.dumps(r, ensure_ascii=False))
@@ -163,10 +185,13 @@ def _cache_command(a):
         cache.save()
         print(f"removed {len(gone)} answer(s) from {a.cache}; {len(cache.data)} left")
         return 0
-    n = len(cache.data)
-    linked = sum(1 for v in cache.data.values() if v)
+    own = {k: v for k, v in cache.data.items() if not k.startswith(_LINKER_KEY)}
+    n = len(own)
+    linked = sum(1 for v in own.values() if v)
     size = os.path.getsize(a.cache) if os.path.exists(a.cache) else 0
     print(f"{a.cache}: {n} answers ({linked} linked, {n - linked} left unlinked), {size:,} bytes")
+    if len(cache.data) > n:
+        print(f"  and {len(cache.data) - n} answers of Sefaria's linker (--linker-fallback)")
     if a.cache == default_cache():
         print(f"citenorm {__version__}, code {code_fingerprint()}: the default cache holds this code's "
               f"answers only; an upgrade starts a fresh one")

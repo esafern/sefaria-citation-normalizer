@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Opt-in linker fallback, off by default: `resolve(..., linker_fallback=True)` (or a cutoff such
+  as 0.99), `citenorm --linker-fallback [--linker-cutoff P]`. For a citation citenorm leaves
+  unlinked, it asks Sefaria's linker (find-refs) about the citation alone and takes the answer
+  only with one reading, no context, nothing guessed, the structure checks passed, and a
+  calibrated confidence at the cutoff (default 0.99; the model in `citenorm/linker_model.json`).
+  It gives up "never mislinked" at a measured rate: on development +115 good links and +5 wrong
+  (in-sample), held out +6 and none (a small sample); docs/EVALUATION.md. `resolve_info()` says
+  which answered (`via`) and the confidence. Not with `conventions="strict"`.
 - `canary.py`: a live check of whether Sefaria's answers changed under citenorm. It asks the
   benchmark and the absent-works trap afresh (its own title list and answer cache per run, in
   `pipeline/canary/`), fails on a WRONG or a trap link, and lists every answer that differs from

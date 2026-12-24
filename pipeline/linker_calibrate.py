@@ -32,44 +32,22 @@ Standard library only. Features (all one-hot or small counts):
 import collections
 import hashlib
 import json
-import math
 import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from linker_confidence import features as base_features, GOOD  # noqa: E402
+sys.path.insert(0, os.path.dirname(HERE))
+from linker_confidence import GOOD  # noqa: E402
+from citenorm import linker as _L  # noqa: E402  the features' one copy: what is measured is what runs
 
 OUT = os.path.join(HERE, "linker_eval")
 BANDS = (0.0, 0.5, 0.8, 0.9, 0.95, 0.98, 0.99, 1.0001)
 
 
-def _bucket(n, top):
-    return str(n) if n < top else f"{top}+"
-
-
 def features(r):
-    f = base_features(r)
-    d = (r.get("linker_debug") or [{}])[0] or {}
-    ref = (r.get("linker_ref") or [""])[0]
-    orig = [s.lower() for s in d.get("orig_part_strs") or []]
-    resolved = {s.lower() for s in d.get("resolved_part_strs") or []}
-    types = d.get("resolved_part_types") or []
-    out = {"bias": 1.0,
-           "options=" + f["options"]: 1.0, "context=" + f["context"]: 1.0,
-           "rewritten=" + f["rewritten"]: 1.0, "title=" + f["title"]: 1.0,
-           "dropped=" + _bucket(sum(1 for s in orig if s not in resolved), 2): 1.0,
-           "named=" + _bucket(types.count("NAMED"), 2): 1.0,
-           "numbers=" + _bucket(types.count("NUMBERED"), 3): 1.0}
-    for c in set(d.get("resolved_part_classes") or []):
-        out["class:" + c] = 1.0
-    if " on " in ref:
-        out["commentary"] = 1.0
-    if "-" in ref:
-        out["range"] = 1.0
-    if len(r.get("linker_ref") or []) > 1:
-        out["multiple"] = 1.0
-    return out
+    """citenorm.linker.features for a linker_eval row (the fallback computes the same)."""
+    return _L.features(r["raw"], r.get("linker_ref"), r.get("linker_debug"))
 
 
 def load(name):
@@ -109,9 +87,7 @@ def fit(data, l2=1.0, iters=5000, rate=4.0):
     return w
 
 
-def predict(w, x):
-    z = sum(w.get(k, 0.0) * v for k, v in x.items())
-    return 1 / (1 + math.exp(-max(-30.0, min(30.0, z))))
+predict = _L.predict
 
 
 def table(scored):
@@ -169,6 +145,8 @@ def main(argv):
             r = sum(y for _, y, _ in sub)
             print(f"  {part}: {len(sub)} answers, {100 * r / len(sub):.1f}% right, mean confidence "
                   f"{sum(p for p, _, _ in sub) / len(sub):.3f}")
+    # a refit is written here; the fallback reads citenorm/linker_model.json, replaced only by a
+    # reviewed commit (a new model changes the fallback's answers and the code fingerprint)
     path = os.path.join(OUT, "calibration_model.json")
     with open(path, "w", encoding="utf-8") as f:
         json.dump({"fit_on": argv[0], "weights": dict(sorted(w.items(), key=lambda kv: -abs(kv[1])))}, f, indent=1)

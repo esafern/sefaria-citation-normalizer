@@ -314,6 +314,16 @@ coarser or finer; WRONG as a share of linked answers.
   confidence cutoff removes them.
 - What it would mean: a fallback gives up "unlinked, never mislinked" at some measured rate.
   Whether to offer it (opt-in, as a setting), and at which cutoff, is the owner's decision.
+- Decided (owner, 2026-12-24): opt-in, at 0.99, without the words guard. Built as
+  `citenorm/linker.py` (`resolve(..., linker_fallback=True)`, `citenorm --linker-fallback`). Its
+  features and confidence are the measurement's, one copy (the pipeline imports them): equal on
+  all 17,382 linked answers of the two runs, and a refit on the development run reproduces
+  `citenorm/linker_model.json` byte for byte. Two differences from the measurement: the structure
+  check asks Sefaria where the measurement read only the memo (a work it lacked was kept, "not
+  checked"), so it can only refuse more; and the linker is asked live, so its answers can change
+  with Sefaria's releases (the model was fit on the 2026-12-22 answers; the canary doesn't watch
+  the linker). The held-out sample behind "+6, none wrong" is small: its wrong count could not
+  tell a 1% rate from a 9% one.
 
 ### Alternate titles for Sefaria, from what citenorm links and the linker doesn't (2026-12-24)
 

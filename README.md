@@ -61,7 +61,18 @@ citenorm --json --conventions strict "YD 289"
 citenorm --explain "Kaf Hachaim Palagi 11:23"    # why it was linked or left unlinked
 citenorm --offline < citations.txt    # cache only, no requests (e.g. in a build); "?" if not cached
 citenorm --cache-info                 # what the answer cache holds (one per code version), older ones to delete
+citenorm --linker-fallback < citations.txt   # opt-in: Sefaria's linker for what citenorm leaves unlinked (see below)
 ```
+
+**Linker fallback (opt-in, off by default).** `--linker-fallback` (Python:
+`resolve(..., linker_fallback=True)`) asks Sefaria's linker about each citation citenorm leaves
+unlinked, and takes its answer only when it read the citation one way, used no context, filled in
+nothing the citation didn't say, passes citenorm's structure checks, and has a calibrated
+confidence of at least 0.99 (`--linker-cutoff`). Such lines get a third column, `linker
+<confidence>`. This trades the "unlinked rather than guessing" promise for coverage, at a
+measured rate: on the development set it added 115 right links and 5 wrong ones; on a small
+held-out set, 6 right and none wrong ([EVALUATION.md](docs/EVALUATION.md)). Not with
+`--conventions strict`.
 
 `--explain` shows the spellings tried and every suggestion accepted or rejected, with the
 reason:

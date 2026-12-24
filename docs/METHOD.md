@@ -110,3 +110,9 @@ of them.
 English and transliterated citations only (Hebrew script is planned). It resolves one citation at
 a time; finding citations in running text is Sefaria's linker's job (or a later addition). It
 needs Sefaria's API at run time, politely paced and cached.
+
+An opt-in setting, off by default, asks Sefaria's linker about what this method leaves unlinked
+and takes a reading it gave one way, without context, past the checks above, at a calibrated
+confidence of 0.99 or more. That is not "propose, then verify": the linker chooses, so it can
+link wrongly, at a measured rate ([EVALUATION.md](EVALUATION.md), "citenorm as a careful client
+of the linker").

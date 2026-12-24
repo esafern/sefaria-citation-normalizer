@@ -384,7 +384,8 @@ assert os.path.exists(p + ".corrupt") and not os.path.exists(p)
     "the code fingerprint covers every file the resolver reads": r'''
 import inspect, citenorm
 src = inspect.getsource(citenorm.code_fingerprint)
-for f in ("rules.py", "resolve.py", "shared_dialect.py", "hebrew.py", "he_titles.json"):
+for f in ("rules.py", "resolve.py", "shared_dialect.py", "hebrew.py", "he_titles.json",
+          "linker.py", "linker_model.json"):
     assert f in src, f + " is not in the fingerprint: a change to it would reuse answers cached by older code"
 ''',
     "the demo reports an outage and caches nothing": r'''
@@ -610,6 +611,105 @@ except TypeError:
     pass
 assert json.load(open(path, encoding="utf-8")) == {"a": "\u05d0"}
 assert os.listdir(os.environ["CITENORM_CACHE"]) == ["c.json"], os.listdir(os.environ["CITENORM_CACHE"])
+''',
+    "linker fallback: off by default; taken only with one reading, no context, no guess, at the cutoff; cached; an outage caches nothing": r'''
+from citenorm import linker as L
+L.time.sleep = lambda s: None
+R._structure_reason = lambda citation, url, polite=0.2: None
+ours = {"Berachos 5a": R.BASE + "/Berakhot.5a"}
+R._search = lambda citation, polite: ours.get(citation)
+asked = []
+def reading(named=("Rabbeinu Bahya", "Devarim"), nums=("11", "17"), ctx=None):
+    return {"orig_part_strs": [*named, *nums], "final_part_strs": [*named, *nums],
+            "resolved_part_strs": [*named, *nums], "resolved_part_types": ["NAMED"] * len(named) + ["NUMBERED"] * len(nums),
+            "resolved_part_classes": ["RawRefPart"], "context_ref": ctx, "context_type": "CURRENT_BOOK" if ctx else None}
+ANSWERS = {
+    "Rabbeinu Bahya Devarim 11:17": [({"refs": ["Rabbeinu Bahya, Devarim 11:17"]}, [reading()])],
+    "two readings 1:1": [({"refs": ["Rabbeinu Bahya, Devarim 11:17"]}, [reading(), reading()])],
+    "context 1:1": [({"refs": ["Rabbeinu Bahya, Devarim 11:17"]}, [reading(ctx="Rabbeinu Bahya, Devarim")])],
+    "Shabbos 21": [({"refs": ["Shabbat 21a"]}, [reading(("Shabbat",), ("21a",))])],
+    "found only 3:4": [({"refs": None, "linkFailed": True}, None)],
+}
+def fake_find_refs(text):
+    asked.append(text)
+    if text == "down 1:1":
+        raise R.ResolverUnavailable("find-refs: network down")
+    return ANSWERS.get(text, [])
+L.find_refs = fake_find_refs
+
+c = R.Cache(os.path.join(os.environ["CITENORM_CACHE"], "c.json"))
+# off by default: no question to the linker
+assert R.resolve("Rabbeinu Bahya Devarim 11:17", cache=c) is None and asked == []
+# on: taken, at the default cutoff 0.99
+p = L.confidence("Rabbeinu Bahya Devarim 11:17", ["Rabbeinu Bahya, Devarim 11:17"], [reading()])
+assert p >= 0.99, p
+info = R.resolve_info("Rabbeinu Bahya Devarim 11:17", cache=c, linker_fallback=True)
+assert info == {"url": R.BASE + "/Rabbeinu_Bahya,_Devarim.11.17", "via": "linker", "confidence": round(p, 6)}, info
+# a higher cutoff refuses it, from the cache: no second question
+assert R.resolve("Rabbeinu Bahya Devarim 11:17", cache=c, linker_fallback=0.999) is None
+assert asked == ["Rabbeinu Bahya Devarim 11:17"], asked
+# offline: the cached answer serves; an uncached citation raises NotCached, and nothing is asked
+assert R.resolve("Rabbeinu Bahya Devarim 11:17", cache=c, online=False, linker_fallback=0.99)
+try:
+    R.resolve("two readings 1:1", cache=c, online=False, linker_fallback=0.99)
+    raise AssertionError("no NotCached")
+except R.NotCached:
+    pass
+# refusals: two readings, context, a Talmud side the citation never named, found but not linked
+for cit in ("two readings 1:1", "context 1:1", "Shabbos 21", "found only 3:4", "nothing here"):
+    assert R.resolve(cit, cache=c, linker_fallback=0.5) is None, cit
+ev = c.get(L.CACHE_PREFIX + "Shabbos 21")
+assert ev["checks"]["guess"] and ev["checks"]["structure"] == "not asked", ev
+# citenorm's own answer wins: the linker is not asked
+n = len(asked)
+assert R.resolve_info("Berachos 5a", cache=c, linker_fallback=True)["via"] == "citenorm" and len(asked) == n
+# an outage raises and caches nothing
+try:
+    R.resolve("down 1:1", cache=c, linker_fallback=True)
+    raise AssertionError("no ResolverUnavailable")
+except R.ResolverUnavailable:
+    pass
+assert L.CACHE_PREFIX + "down 1:1" not in c
+# not with strict, and not a cutoff outside (0, 1]
+for bad in ({"conventions": "strict", "linker_fallback": True}, {"linker_fallback": 1.5}, {"linker_fallback": 0}):
+    try:
+        R.resolve("Rabbeinu Bahya Devarim 11:17", cache=c, **bad)
+        raise AssertionError(bad)
+    except ValueError:
+        pass
+# explain says what the linker did
+steps = R.explain("context 1:1", linker_fallback=True)["steps"]
+assert any(s["step"] == "linker" and "context" in s["text"] for s in steps), steps
+''',
+    "linker fallback: find-refs' async answer is read, its spans paired with their readings; a failure raises": r'''
+from citenorm import linker as L
+L.time.sleep = lambda s: None
+sent = []
+body = {"results": [{"refs": ["Genesis 1:1"], "type": "citation"}, {"refs": None, "type": "named entity"}],
+        "debugData": [[{"context_type": None}], [{}]]}
+replies = [{"task_id": "t1"}, {"ready": False}, {"ready": True, "result": json.dumps({"body": body})}]
+def fake_urlopen(req, timeout):
+    sent.append((req.full_url, req.get_header("User-agent")))
+    return json.dumps(replies.pop(0)).encode()
+R._urlopen = fake_urlopen
+spans = L.find_refs("Genesis 1:1")
+assert spans == [({"refs": ["Genesis 1:1"], "type": "citation"}, [{"context_type": None}])], spans
+assert sent[0][0].endswith("/api/find-refs?debug=1") and sent[1][0].endswith("/api/async/t1"), sent
+assert all(ua == R.USER_AGENT for _, ua in sent), sent
+def down(req, timeout):
+    raise OSError("network down")
+R._urlopen = down
+try:
+    L.find_refs("Genesis 1:1")
+    raise AssertionError("no ResolverUnavailable")
+except R.ResolverUnavailable:
+    pass
+R._urlopen = lambda req, timeout: json.dumps({"task_id": "t"} if "find-refs" in req.full_url else {"ready": False}).encode()
+try:
+    L.find_refs("Genesis 1:1")
+    raise AssertionError("no ResolverUnavailable")
+except R.ResolverUnavailable as e:
+    assert "no answer" in str(e), e
 ''',
     "alt_titles: a citation's written name, the writer's work, a dropped book number": r'''
 sys.path[:0] = [os.path.join(HERE, "pipeline")]
