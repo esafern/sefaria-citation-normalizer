@@ -108,7 +108,6 @@ def _cache_dir():
 # Sefaria's data changes over time: delete the file to start fresh.
 _API_MEMO = None
 _API_MEMO_DIRTY = False
-_LAST_FETCH_WAS_NETWORK = True
 
 
 def _api_memo():
@@ -134,24 +133,36 @@ def save_api_memo():
         _API_MEMO_DIRTY = False
 
 
-def _pause(polite):
-    """Wait between requests to Sefaria; no wait after an answer that came from the memo."""
-    if polite and _LAST_FETCH_WAS_NETWORK:
-        time.sleep(polite)
+# Pacing, in one place: every request to Sefaria goes through _urlopen, which waits until `polite`
+# seconds have passed since the previous request ended. resolve() and explain() set `polite` for
+# the call (a context variable, so the API server's threads don't share it); answers from the memo
+# send nothing and wait for nothing. Before, each caller paused after its own requests, and some
+# didn't: on one citation 47 of 95 gaps were unpaced (audit 2026-12-24, finding 5).
+_POLITE = contextvars.ContextVar("citenorm_polite", default=0.2)
+_LAST_REQUEST_END = [0.0]       # time.monotonic() when the last request to Sefaria ended
+
+
+def _urlopen(req, timeout):
+    """urllib.request.urlopen(...).read(), paced: the only place a request to Sefaria is sent."""
+    wait = _LAST_REQUEST_END[0] + _POLITE.get() - time.monotonic()
+    if wait > 0:
+        time.sleep(wait)
+    try:
+        return urllib.request.urlopen(req, timeout=timeout).read()
+    finally:
+        _LAST_REQUEST_END[0] = time.monotonic()
 
 
 def _get_json(path, timeout=15):
     """GET a Sefaria API path (e.g. "/api/name/Berakhot 2a") as JSON, with our User-Agent."""
-    global _API_MEMO_DIRTY, _LAST_FETCH_WAS_NETWORK
+    global _API_MEMO_DIRTY
     if path != "/api/index/titles":       # the title list is one download for every citation
         _spend()
     memo = _api_memo() if not path.startswith("/api/index/") else None
     if memo is not None and path in memo:
-        _LAST_FETCH_WAS_NETWORK = False
         return json.loads(json.dumps(memo[path]))          # a copy: callers may change it
-    _LAST_FETCH_WAS_NETWORK = True
     req = urllib.request.Request(BASE + path, headers={"User-Agent": USER_AGENT})
-    data = json.loads(urllib.request.urlopen(req, timeout=timeout).read())
+    data = json.loads(_urlopen(req, timeout=timeout))
     if memo is not None:
         memo[path] = data
         _API_MEMO_DIRTY = True
@@ -215,7 +226,7 @@ def _sefaria_up():
     if _UP_CHECKED[1] or now - _UP_CHECKED[0] > 60:
         try:
             req = urllib.request.Request(BASE + "/api/name/Genesis", headers={"User-Agent": USER_AGENT})
-            ok = bool(json.loads(urllib.request.urlopen(req, timeout=15).read()).get("is_ref"))
+            ok = bool(json.loads(_urlopen(req, timeout=15)).get("is_ref"))
         except Exception:
             ok = False
         _UP_CHECKED[:] = [now, ok]
@@ -680,7 +691,6 @@ def _canonicalize_and_resolve(prefix, head, nums, polite):
             url = _name(f"{prefix}{canon} {nums}")
         except Exception as e:
             raise ResolverUnavailable(str(e)) from e
-        _pause(polite)
         if url and _adds_part_numeral(head, url):
             _note("rejected", f"{_short(url)}: rejected, it picks a part (I/II) the citation doesn't name",
                   reason="part numeral")
@@ -754,7 +764,6 @@ def _resolve_bare_via_canonicalization(cands, orig_citation, polite):
                 url = _name(key)
             except Exception as e:
                 raise ResolverUnavailable(str(e)) from e
-            _pause(polite)
             if url:
                 _note("matched", f"{cand!r} -> {key!r} -> {_short(url)}", via="suggestion", suggestion=key)
                 return url
@@ -1000,7 +1009,6 @@ def _resolve_via_vocabulary(cands, polite):
                 url = _name(f"{t} {tnums}")
             except Exception as e:
                 raise ResolverUnavailable(str(e)) from e
-            _pause(polite)
             if url and _alias_picks_a_part(head, t, url):
                 _note("rejected", f"{t!r} -> {_short(url)}: rejected, the title {t!r} stands for a "
                       f"part the citation doesn't name", reason="alias picks a part")
@@ -1234,9 +1242,7 @@ def _fetch_or_none(path, polite=0.2):
     None: the structure check then has nothing to say. An outage raises ResolverUnavailable."""
     try:
         d = _get_json(path)
-        _pause(polite)
     except urllib.error.HTTPError as e:
-        _pause(polite)
         if 400 <= e.code < 500 or (e.code == 500 and _sefaria_up()):
             return None
         raise ResolverUnavailable(str(e)) from e
@@ -1280,19 +1286,17 @@ def _structure_reason(citation, url, polite=0.2):
 def _has_text(url, polite=0.2):
     """Does Sefaria's text API return text for the answer's reference? Remembered in the memo
     as a yes/no only (the full answer is large). An outage raises ResolverUnavailable."""
-    global _API_MEMO_DIRTY, _LAST_FETCH_WAS_NETWORK
+    global _API_MEMO_DIRTY
     ref = urllib.parse.unquote(url.split("sefaria.org/", 1)[-1]).split("?", 1)[0]
     path = "/api/v3/texts/" + urllib.parse.quote(ref, safe=",_'.:-") + "?return_format=text_only"
     key = path + "#has_text"
     _spend()
     memo = _api_memo()
     if memo is not None and key in memo:
-        _LAST_FETCH_WAS_NETWORK = False
         return memo[key]
-    _LAST_FETCH_WAS_NETWORK = True
     req = urllib.request.Request(BASE + path, headers={"User-Agent": USER_AGENT})
     try:
-        d = json.loads(urllib.request.urlopen(req, timeout=30).read())
+        d = json.loads(_urlopen(req, timeout=30))
     except urllib.error.HTTPError as e:
         if 400 <= e.code < 500:
             try:
@@ -1305,8 +1309,6 @@ def _has_text(url, polite=0.2):
             raise ResolverUnavailable(str(e)) from e
     except Exception as e:
         raise ResolverUnavailable(str(e)) from e
-    finally:
-        _pause(polite)
     # only Sefaria's own "We have no text for ..." counts; any other error leaves the answer be
     ok = not (isinstance(d, dict) and "no text" in str(d.get("error", "")).lower())
     if memo is not None:
@@ -1415,7 +1417,7 @@ def _resolve_common(citation, cache=None, online=True, polite=0.2):
         return cache.get(citation)
     if not online:
         raise NotCached(citation)
-    token = _SPENT.set([0])
+    token, pace = _SPENT.set([0]), _POLITE.set(polite or 0)
     try:
         url = _search(citation, polite)
     except _OverBudget:
@@ -1424,6 +1426,7 @@ def _resolve_common(citation, cache=None, online=True, polite=0.2):
         url = None
     finally:
         _SPENT.reset(token)
+        _POLITE.reset(pace)
     if cache is not None:
         cache.set(citation, url)
     return url
@@ -1439,7 +1442,6 @@ def _search(citation, polite):
             url = _name(cand)
         except Exception as e:
             raise ResolverUnavailable(str(e)) from e
-        _pause(polite)
         if url:
             _note("matched", f"{cand!r} is a Sefaria reference -> {_short(url)}", via="spelling",
                   candidate=cand)

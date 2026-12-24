@@ -6,6 +6,11 @@
   benchmark and the absent-works trap afresh (its own title list and answer cache per run, in
   `pipeline/canary/`), fails on a WRONG or a trap link, and lists every answer that differs from
   the previous run. Answer caches and the cached title list otherwise freeze Sefaria's behavior.
+- Resolver: every request to Sefaria is paced in one place, `polite` seconds after the previous
+  one ended; three routes (suggested titles, ref completions, the Hilchot check) sent some
+  requests back to back. Answers unchanged (benchmark, web sample).
+- `release_check.py`: a clean citation turned WRONG fails the check too; `docs/known_wrong.json`
+  lists the 15 reviewed. `canary.py`: a title-list change alone is printed, not exit 4.
 - Demo page: lines it doesn't look up are counted, not dropped silently: past the first 20 ("5
   more lines were not checked: the page checks the first 20 lines at a time"), or after the
   server's "please wait" ("... the server asked to wait. Try them again in a minute.").

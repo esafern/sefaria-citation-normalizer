@@ -195,6 +195,30 @@ for _ in range(3):
         pass
 assert len(n) == 3, f"{len(n)} requests for 3 lookups while down"
 ''',
+    # audit 2026-12-24, finding 5: before, 47 of 95 gaps were unpaced on the last citation here
+    "every request to Sefaria is paced, whichever route asks": r'''
+import importlib, io, time, urllib.request
+R = importlib.reload(R)
+log = []
+def urlopen(req, timeout=15):
+    log.append(time.monotonic())
+    return io.BytesIO(json.dumps({"is_ref": False, "completions": ["Zzz"],
+                                  "completion_objects": [{"type": "ref", "title": "Zzz", "key": "Zzz"}]}).encode())
+urllib.request.urlopen = urlopen
+R._load_titles = lambda: FAKE["books"]
+for c in ("Kesubos", "Kaf Hachaim Palagi 11:23", "Tosfos to Rashi to Shemos 3:4"):
+    del log[:]
+    R._resolve_common(c, polite=0.05)
+    gaps = [b - a for a, b in zip(log, log[1:])]
+    short = [round(g, 3) for g in gaps if g < 0.045]
+    assert len(log) > 1 and not short, (c, len(log), short)
+# polite=0 sends at once; outside a call the library's default pace holds
+del log[:]
+t = time.monotonic()
+R._resolve_common("Tosfos to Rashi to Shemos 3:4", polite=0)
+assert time.monotonic() - t < 1, time.monotonic() - t
+assert R._POLITE.get() == 0.2
+''',
     # audit 2026-12-20, N3
     "a citation stops at REQUEST_BUDGET requests, unlinked and cached; a check cannot swallow the stop": r'''
 n = [0]
