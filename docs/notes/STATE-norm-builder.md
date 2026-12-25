@@ -7,8 +7,8 @@
      at b944fa2646: 0 WRONG, all 139 answers equal 0a07d7a112's; web sample: all 1,588 equal
      (only the meta's fingerprint changed). Tried live on 6 citations citenorm leaves unlinked:
      4 linked at 0.990-0.994 (each the writer's work), `Shmuel 23:8` stays unlinked. Not in the
-     REST API or the demo (not asked). Not checked: a built wheel carries linker_model.json
-     (package-data declared; no setuptools here to build one).
+     REST API or the demo (not asked). A built wheel carries linker_model.json and gives
+     fingerprint b944fa2646 in a fresh venv (checked by norm-operator, #109).
    - Option 3, form (ii), the linker patterns: draft for the owner to send,
      private/email-sefaria-linker-patterns-v1.txt, attachments private/sefaria-linker-misses-
      2026-12-24.csv (214 rows) and private/sefaria-alt-titles-2026-12-24.csv (63). Every example
@@ -195,9 +195,13 @@ logs and counts a text find-refs didn't answer for (#103's leftover, c864687); H
 in the demo and the API (76e3d24, option 9's last part); pipeline/linker_client.py (47d3639,
 9879afb); build.py deletes a refused archive; DEPLOY's headings moved to 67e07578 and finding 1
 named there and in CHANGELOG; EVALUATION's linker-client section; these notes.
-Waiting: 5386636..HEAD - pipeline/alt_titles.py and its offline case, EVALUATION's
-alternate-titles section (option 3); main's ab5e98e merged in; DATASET v3 (9e31f6b); the opt-in
-linker fallback (3fef930) and the web sample's meta at its fingerprint; these notes.
+Then through **ca6bb65** (#108, #109; checked 2026-12-25 11:27: main and origin/main at
+2b384cf, which contains ca6bb65): alt_titles.py (option 3), DATASET v3 (9e31f6b), the opt-in
+linker fallback (3fef930), the web sample's meta. main (2b384cf: the operator's state) taken by
+fast-forward; offline suites pass. dataset-v3: norm-operator tags 9e31f6b after the owner's
+upload, on the owner's word; send it the revision hash on the Board if it comes here first; keep
+dist/ as it is until then.
+Waiting (not yet requested): these notes.
 
 **Audit 2026-12-24 (#99, 12 findings, of main at 8d39c7e): all done.** The owner, 2026-12-24:
 the audit findings first, then options 9 (find-refs helper copies - done by finding 9 -, HEAD
