@@ -51,8 +51,8 @@ norm-builder closed and started again after the move (2026-12-23 23:20:51).
 - Newly refused, every role: a file written by a heredoc through cat or tee (use the write tool);
   `git push --no-verify`; a refused command after `(cd X && ...);`; a command not judged in 12 s.
 - A known gap: write `cd X && git ...`, never `cd X; git ...`. Tracked files: the edit tool.
-- The notice: `~/work/mishmeret/.night/operator-keep/norm-env-fix-landed.txt`. Newer pins exist
-  (2f4759b, 2026-12-23); none sent to us. `start_reads` (shared briefs) not taken.
+- The notice: `~/work/mishmeret/.night/operator-keep/norm-env-fix-landed.txt`. Offered
+  2026-12-25: c61cc90d (dry run: no file to write); the move waits on the word. `start_reads` not taken.
 - The reviewer's USB push key, when set up: each push waits for a touch, so tell them just before.
   The saved GitHub login becomes read-only then, so every `gh` write is the owner's, on GitHub's
   page (Mishmeret's 88dcd251, push-key-steps, step 7). A release: I push the tag, check it with
@@ -83,11 +83,11 @@ The reviewer, 2026-12-16: `guard.foreign` kept until Mishmeret reads a local con
   Rollback: 81465ddd. The page's "not checked" message and the pacing wait for the reviewer's go.
 - The REST API at api.girsa.net: asked 2026-12-16; no DNS record yet; no deploy steps yet
   (API.md "Deploying (open)"). Who deploys, the owner's. Tags `api-v1`, `prod-YYYY-MM-DD`.
-- Dataset v3: the owner's Hugging Face upload (DATASET.md); then, on the word, `dataset-v3` on
-  9e31f6b, its message naming the revision hash.
+- Dataset v3: uploaded 2026-12-25, revision b62e5a76, equal to the build; on the word, tag
+  `dataset-v3` on 9e31f6b, naming the revision.
 - Closing Girsa's #490 on its Board (settled by 60bfaf5; Girsa's operator told 2026-12-21).
 
 ## Resume
 
-Waiting: the canary's first run. Origin's two `claude/*` branches hold nothing that main lacks: deleting them is the reviewer's.
+Waiting: the canary's first run. Origin's two `claude/*` branches: deleted by the reviewer 2026-12-25.
 Next start: `bash agents.sh`. Read the brief and the inbox; act on each open message.
