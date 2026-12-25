@@ -4,8 +4,7 @@ About 19,000 real citations of Jewish texts, as people wrote them, each paired w
 Sefaria reference they linked it to. Built for evaluating citation normalizers and linkers.
 
 **Published:** https://huggingface.co/datasets/esafern/torah-citations-to-sefaria
-- v3, 2026-12-25, revision `b62e5a76`, built at commit 9e31f6b (git tag `dataset-v3` to come,
-  on the reviewer's word).
+- v3, 2026-12-25, revision `b62e5a76`, built at commit 9e31f6b (git tag `dataset-v3`).
 - v2, 2026-12-02, revision `67d6031e`, built at commit a513266 (git tag `dataset-v2`).
 - v1, 2026-11-25, revision `12906d3e` (git tag `dataset-v1`).
 Rebuilt by `pipeline/export_dataset.py`. The section between the markers below is the dataset card.
