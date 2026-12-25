@@ -4,6 +4,7 @@ About 19,000 real citations of Jewish texts, as people wrote them, each paired w
 Sefaria reference they linked it to. Built for evaluating citation normalizers and linkers.
 
 **Published:** https://huggingface.co/datasets/esafern/torah-citations-to-sefaria
+- v3, 2026-12-25, revision `b62e5a76`, built at commit 9e31f6b (git tag `dataset-v3`).
 - v2, 2026-12-02, revision `67d6031e`, built at commit a513266 (git tag `dataset-v2`).
 - v1, 2026-11-25, revision `12906d3e` (git tag `dataset-v1`).
 Rebuilt by `pipeline/export_dataset.py`. The section between the markers below is the dataset card.
@@ -25,7 +26,8 @@ python3 pipeline/sefaria_pairs.py index                     # categories, from S
 python3 pipeline/export_dataset.py --src pipeline/web_pairs_raw/web_pairs_v2.json
 ```
 
-**v3 (built 2026-12-24, to publish; the owner, 2026-12-24: build and publish now):** v2's two
+**v3 (published 2026-12-25, revision b62e5a76293c853431fd7363326f76f8b2fcff11; the four files
+checked against the build by their git blob hashes):** v2's two
 parts unchanged (`test.jsonl` and `test_he.jsonl` byte for byte equal to v2's build) plus a
 `hebrew_templates` config, 2,097 pairs from Hebrew Wikipedia's citation templates (Talmud 793:
 Bavli 507, Yerushalmi 286; Tanakh 480; Shulchan Arukh 465; Mishnah 359; 613 resolve as written),
@@ -37,10 +39,9 @@ python3 pipeline/hewiki_templates.py verify                 # networked: each la
 python3 pipeline/export_dataset.py --src pipeline/web_pairs_raw/web_pairs_v2.json
 ```
 
-Publish (the owner's Hugging Face login), from the builder worktree, where `dist/hf-dataset/` is:
-`hf auth login`, then `hf upload esafern/torah-citations-to-sefaria dist/hf-dataset . --repo-type
-dataset`; then the revision hash goes here, and norm-operator tags `dataset-v3` on the build commit
-(docs/RELEASING.md).
+Published with the owner's Hugging Face login, from the builder worktree, where `dist/hf-dataset/`
+is: `hf auth login`, then `hf upload esafern/torah-citations-to-sefaria dist/hf-dataset .
+--repo-type dataset`; norm-operator tags `dataset-v3` on the build commit (docs/RELEASING.md).
 
 <!-- HF-CARD-START -->
 ---

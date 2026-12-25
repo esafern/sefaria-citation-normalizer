@@ -13,9 +13,10 @@
      private/email-sefaria-linker-patterns-v1.txt, attachments private/sefaria-linker-misses-
      2026-12-24.csv (214 rows) and private/sefaria-alt-titles-2026-12-24.csv (63). Every example
      quoted was rechecked live 2026-12-24 evening (all still found and not linked).
-   - Dataset v3, build and publish: built in dist/hf-dataset/ (9e31f6b; v2's build kept in
-     dist/hf-dataset-v2/). Publishing is the owner's upload (DATASET.md); then the revision hash
-     goes in DATASET.md and norm-operator tags dataset-v3 on 9e31f6b.
+   - Dataset v3: built in dist/hf-dataset/ (9e31f6b; v2's build kept in dist/hf-dataset-v2/);
+     **published** 2026-12-25 by the owner, revision b62e5a76293c853431fd7363326f76f8b2fcff11
+     (all four files equal to the build, by git blob hash, read from Hugging Face's API). The tag
+     dataset-v3 on 9e31f6b: norm-operator's, on the owner's word (asked on the Board).
    Next: option 10 on 2026-12-28. Nothing running.
    Earlier: direction steps 1, 3 and 4 are done (the owner's order of 2026-12-22). Results
    in EVALUATION.md, "Sefaria's linker (find-refs), measured directly".
