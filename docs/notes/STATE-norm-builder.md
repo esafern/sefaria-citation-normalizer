@@ -206,6 +206,9 @@ linker fallback (3fef930), the web sample's meta. main (2b384cf: the operator's 
 fast-forward; offline suites pass. dataset-v3: norm-operator tags 9e31f6b after the owner's
 upload, on the owner's word; send it the revision hash on the Board if it comes here first; keep
 dist/ as it is until then.
+Then through **d7037db** (#115, #116; checked 2026-12-25 11:53: main and origin/main at 759d9ff,
+which contains d7037db): DATASET v3 published and tagged, the brief on pin c61cc90d. main
+(759d9ff: the operator's state) taken by fast-forward; offline suites pass.
 Waiting (not yet requested): these notes.
 
 **Audit 2026-12-24 (#99, 12 findings, of main at 8d39c7e): all done.** The owner, 2026-12-24:
