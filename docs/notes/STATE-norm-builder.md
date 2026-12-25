@@ -18,6 +18,10 @@
      (all four files equal to the build, by git blob hash, read from Hugging Face's API). Tag
      dataset-v3 on 9e31f6b, on origin (checked 2026-12-25 11:50; its message names the revision).
    Next: option 10 on 2026-12-28. Nothing running.
+   Mishmeret pin b9f9389 -> c61cc90d on main (59dac80, the reviewer's word, 2026-12-25; #113):
+   merged in; the brief's start line moved (checked against the new pin's pi_start.py: equal)
+   and adds the mishmeret-mutations skill; its new refusals noted in the brief. This session
+   runs the old pin's guard until the reviewer restarts both roles (not to restart myself).
    Earlier: direction steps 1, 3 and 4 are done (the owner's order of 2026-12-22). Results
    in EVALUATION.md, "Sefaria's linker (find-refs), measured directly".
    Step 1, the linker rerun on the dev set (pipeline/linker_eval/2026-12-22/, gitignored; answers
