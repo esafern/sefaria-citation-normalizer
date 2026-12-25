@@ -20,7 +20,8 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
   2-12, code 0a07d7a112; 5386636 (#105, #106), HEAD without a body (demo, API) and the linker
   measurement, code unchanged.
 - Then ca6bb65 (#108; the word 2026-12-25): the opt-in linker fallback (0.99, off by default),
-  code b944fa2646; suites PASS, a wheel built from it carries linker_model.json. Whether later commits went: `git ls-remote origin main`; else they
+  code b944fa2646; suites PASS, a wheel built from it carries linker_model.json.
+- Then 59dac80 (the pin move) and d7037db (#115), docs; the word 2026-12-25, suites PASS. Whether later commits went: `git ls-remote origin main`; else they
   ride with the next push.
 - The weekly canary: `com.norm.canary` loaded 2026-12-22 (the brief); its first run, Sunday
   2026-12-27 09:00, has no earlier run in the main clone to compare with.
