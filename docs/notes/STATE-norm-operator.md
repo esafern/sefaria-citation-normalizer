@@ -18,7 +18,9 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 - Then, each on the word of 2026-12-24, suites PASS: b0ba61f (#94) and 5a7b95c (#97), docs;
   ffb77bb (#100), a slow pattern in candidates(), code 0ebc33734d; ecb0fb7 (#102), audit findings
   2-12, code 0a07d7a112; 5386636 (#105, #106), HEAD without a body (demo, API) and the linker
-  measurement, code unchanged. Whether later commits went: `git ls-remote origin main`; else they
+  measurement, code unchanged.
+- Then ca6bb65 (#108; the word 2026-12-25): the opt-in linker fallback (0.99, off by default),
+  code b944fa2646; suites PASS, a wheel built from it carries linker_model.json. Whether later commits went: `git ls-remote origin main`; else they
   ride with the next push.
 - The weekly canary: `com.norm.canary` loaded 2026-12-22 (the brief); its first run, Sunday
   2026-12-27 09:00, has no earlier run in the main clone to compare with.
@@ -81,8 +83,8 @@ The reviewer, 2026-12-16: `guard.foreign` kept until Mishmeret reads a local con
   Rollback: 81465ddd. The page's "not checked" message and the pacing wait for the reviewer's go.
 - The REST API at api.girsa.net: asked 2026-12-16; no DNS record yet; no deploy steps yet
   (API.md "Deploying (open)"). Who deploys, the owner's. Tags `api-v1`, `prod-YYYY-MM-DD`.
-- Whether citenorm offers the linker as a fallback (EVALUATION.md, "citenorm as a careful client
-  of the linker"); nothing is built.
+- Dataset v3: the owner's Hugging Face upload (DATASET.md); then, on the word, `dataset-v3` on
+  9e31f6b, its message naming the revision hash.
 - Closing Girsa's #490 on its Board (settled by 60bfaf5; Girsa's operator told 2026-12-21).
 
 ## Resume
