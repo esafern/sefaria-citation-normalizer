@@ -21,7 +21,8 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
   measurement, code unchanged.
 - Then ca6bb65 (#108; the word 2026-12-25): the opt-in linker fallback (0.99, off by default),
   code b944fa2646; suites PASS, a wheel built from it carries linker_model.json.
-- Then 59dac80 (the pin move) and d7037db (#115), docs; the word 2026-12-25, suites PASS. Whether later commits went: `git ls-remote origin main`; else they
+- Then 59dac80 (the pin move) and d7037db (#115), docs; the word 2026-12-25, suites PASS.
+  Then f624725 (no request; the word 2026-12-27), norm-builder's state file; suites PASS. Whether later commits went: `git ls-remote origin main`; else they
   ride with the next push.
 - The weekly canary: `com.norm.canary` loaded 2026-12-22 (the brief); its first run, Sunday
   2026-12-27 09:00, has no earlier run in the main clone to compare with.
@@ -84,7 +85,8 @@ The reviewer, 2026-12-16: `guard.foreign` kept until Mishmeret reads a local con
   Rollback: 81465ddd. The page's "not checked" message and the pacing wait for the reviewer's go.
 - The REST API at api.girsa.net: asked 2026-12-16; no DNS record yet; no deploy steps yet
   (API.md "Deploying (open)"). Who deploys, the owner's. Tags `api-v1`, `prod-YYYY-MM-DD`.
-- Claude Code's memory tools (`mcp__memory__*`): off for Norm or not, the reviewer's.
+- Claude Code's memory: off (`autoMemoryEnabled` in `.claude/settings.json`; the reviewer,
+  2026-12-27), from the next start; what the account's memory held for Norm was not read.
 - Closing Girsa's #490 on its Board (settled by 60bfaf5; Girsa's operator told 2026-12-21).
 
 ## Resume
