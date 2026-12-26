@@ -1,6 +1,6 @@
 # State: norm-builder
 
-## Start of the next session (updated 2026-12-24 evening)
+## Start of the next session (updated 2026-12-27 01:40)
 
 0. The owner's decisions of 2026-12-24 ("fb o-i at 0.99 2 ii 3 ii"), all three done:
    - Fallback opt-in at 0.99: built (3fef930; citenorm/linker.py, `--linker-fallback`). Benchmark
@@ -209,6 +209,10 @@ dist/ as it is until then.
 Then through **d7037db** (#115, #116; checked 2026-12-25 11:53: main and origin/main at 759d9ff,
 which contains d7037db): DATASET v3 published and tagged, the brief on pin c61cc90d. main
 (759d9ff: the operator's state) taken by fast-forward; offline suites pass.
+Then **f624725** (STATE only; #117, checked 2026-12-27 01:40: main and origin/main - the local
+remote-tracking ref - at 7bdc87f, which contains f624725). main (445bb2b: Claude Code's memory
+off, .claude/settings.json, no effect under pi; 7bdc87f: the operator's state) taken by
+fast-forward; offline suites pass (rules 244, cache 37, API, demo).
 Waiting (not yet requested): these notes.
 
 **Audit 2026-12-24 (#99, 12 findings, of main at 8d39c7e): all done.** The owner, 2026-12-24:
