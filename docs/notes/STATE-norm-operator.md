@@ -91,5 +91,5 @@ The reviewer, 2026-12-16: `guard.foreign` kept until Mishmeret reads a local con
 
 ## Resume
 
-Waiting: the canary's first run. Origin's two `claude/*` branches: deleted by the reviewer 2026-12-25.
+Waiting: the canary's first run.
 Next start: `bash agents.sh`. Read the brief and the inbox; act on each open message.
