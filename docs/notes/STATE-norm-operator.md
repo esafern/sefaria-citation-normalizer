@@ -38,9 +38,9 @@ ruleset 30230859 on the branch: no deletion, no force push, no bypass (#83).
 
 ## Mishmeret pin
 
-At f645bd89 (bc96873; 2026-12-27, the reviewer's word), from c61cc90d. Done: `ref_hook.py
---install`, `link_skills.py`, `role_guard.py --tools`. norm-builder's start line moved
-(0eeb619); both roles restarted 2026-12-27 09:53. Next: ace5f728, dry-checked; waits on the word.
+At 1a3fa371 (9fa8581; 2026-12-27, the reviewer's word), from f645bd89. Done: `ref_hook.py
+--install`, `link_skills.py`, `role_guard.py --tools`; then the shim as shipped at b4b663fa.
+To do: norm-builder's start line and restart. `.claude/slots.py` not taken.
 
 - New: `board.py send --self` at a long job's end rings its own role; `uv run X` is judged as X; a
   message word for word an earlier one is refused.
@@ -89,5 +89,5 @@ hook: use `bash agents.sh norm-builder` (the reviewer).
 
 ## Resume
 
-Waiting: norm-builder on the resolver fixes, then the demo archive (#147).
+Waiting: norm-builder on the resolver fixes, then the demo archive (#147, #150).
 Next start: `bash agents.sh`. Read the brief and the inbox; act on each open message.
