@@ -69,10 +69,12 @@ _SPENT = contextvars.ContextVar("citenorm_requests", default=None)
 
 # Word matches for one citation in the title-list pass, which compares each spelling with the titles
 # that share its first word (counted as the spelling's distinctive words per title), with no request
-# to Sefaria. Counted, not timed, so the same code gives the same answer on any machine. The most a
-# citation of the benchmark, the web sample or the development set needs when nothing matches:
-# 279,000.
-COMPARE_BUDGET = 300_000
+# to Sefaria. Counted, not timed, so the same code with the same title list gives the same answer on
+# any machine; the count grows with Sefaria's title list (fetched fresh), hence the room. The most a
+# citation of the benchmark, the web sample, the development set or the absent-works trap needs when
+# nothing matches (an upper bound): 279,000, with Sefaria's lists of 2026-11-24 and 2026-12-27
+# alike (67,472 and 71,659 titles); two citations need over 200,000, the next 141,120.
+COMPARE_BUDGET = 450_000
 
 
 class _OverBudget(BaseException):
