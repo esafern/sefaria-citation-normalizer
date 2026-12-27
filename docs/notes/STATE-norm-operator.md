@@ -40,7 +40,7 @@ ruleset 30230859 on the branch: no deletion, no force push, no bypass (#83).
 
 At 1a3fa371 (9fa8581; 2026-12-27, the reviewer's word), from f645bd89. Done: `ref_hook.py
 --install`, `link_skills.py`, `role_guard.py --tools`; then the shim as shipped at b4b663fa.
-To do: norm-builder's start line and restart. `.claude/slots.py` not taken.
+norm-builder restarted under it. `.claude/slots.py` not taken.
 
 - New: `board.py send --self` at a long job's end rings its own role; `uv run X` is judged as X; a
   message word for word an earlier one is refused.
@@ -79,7 +79,7 @@ hook: use `bash agents.sh norm-builder` (the reviewer).
 `guard.handover` stays out (the reviewer, 2026-12-16).
 
 - The demo: 67e0757 (0.4.0, cache demo.0ebc33734d) live at girsa.net/cite/ since 2026-12-24.
-  Rollback: 81465ddd. Next archive ("not checked" message, pacing): the go 2026-12-27; to build.
+  Rollback: 81465ddd. Next archive: 8cdf70e0, checked, in `dist/`; the deploy waits.
 - The REST API at api.girsa.net: asked 2026-12-16; no DNS record yet; no deploy steps yet
   (API.md "Deploying (open)"). Who deploys, the owner's. Tags `api-v1`, `prod-YYYY-MM-DD`.
 - Claude Code's memory: off (`.claude/settings.json`; the reviewer, 2026-12-27).
@@ -89,5 +89,5 @@ hook: use `bash agents.sh norm-builder` (the reviewer).
 
 ## Resume
 
-Waiting: norm-builder on the resolver fixes, then the demo archive (#147, #150).
+Waiting: the reviewer on the demo's deploy (#157), then the merge and push of norm-builder's branch.
 Next start: `bash agents.sh`. Read the brief and the inbox; act on each open message.
