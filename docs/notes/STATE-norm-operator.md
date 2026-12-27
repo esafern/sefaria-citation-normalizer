@@ -80,7 +80,7 @@ hook: use `bash agents.sh norm-builder` (the reviewer).
 `guard.handover` stays out (the reviewer, 2026-12-16).
 
 - The demo: 67e0757 (0.4.0, cache demo.0ebc33734d) live at girsa.net/cite/ since 2026-12-24.
-  Rollback: 81465ddd. The page's "not checked" message and the pacing wait for the reviewer's go.
+  Rollback: 81465ddd. Next archive ("not checked" message, pacing): the go 2026-12-27; to build.
 - The REST API at api.girsa.net: asked 2026-12-16; no DNS record yet; no deploy steps yet
   (API.md "Deploying (open)"). Who deploys, the owner's. Tags `api-v1`, `prod-YYYY-MM-DD`.
 - Claude Code's memory: off (`.claude/settings.json`; the reviewer, 2026-12-27).
@@ -90,5 +90,5 @@ hook: use `bash agents.sh norm-builder` (the reviewer).
 
 ## Resume
 
-Waiting: norm-builder on the re-mining.
+Waiting: norm-builder on the re-mining (#130) and the demo archive.
 Next start: `bash agents.sh`. Read the brief and the inbox; act on each open message.
