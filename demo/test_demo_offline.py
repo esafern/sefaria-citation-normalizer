@@ -32,9 +32,28 @@ def call(path, query="", remote="198.51.100.7", xff=None, method="GET"):
     return out["status"], out["headers"], body
 
 
-# 1. a spoofed X-Forwarded-For per request must not reset the visitor's count
+# 1. a spoofed X-Forwarded-For per request must not reset the visitor's count. The limit counts by
+#    the minute: the clock is held still while the calls are counted, or a run across a minute's
+#    end splits them between two counts (GitHub's run for bea4941 did, 2026-12-27)
+import time as _time  # noqa: E402
+import citenorm.api as _api  # noqa: E402
+
+
+class _StillClock:
+    def __init__(self, t):
+        self.t = t
+
+    def time(self):
+        return self.t
+
+    def __getattr__(self, name):
+        return getattr(_time, name)
+
+
+_real_time, _api.time = _api.time, _StillClock(_time.time() // 60 * 60 + 1)
 codes = [call("/api/resolve", "q=Berachos%205a", xff=f"203.0.113.{i % 250}")[0][:3]
          for i in range(app.PER_IP_ALL + 5)]
+_api.time = _real_time
 if "429" not in codes:
     fails.append("per-visitor limit dodged with X-Forwarded-For")
 # 2. another real address is counted separately

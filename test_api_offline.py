@@ -111,11 +111,29 @@ api.FP = "other-code"
 check("cache is per code version", "Berachos 5a" not in api._Cache(api._db()))
 api.FP = old_fp
 
+# the limit counts by the minute: the clock is held still while the calls are counted, or a run
+# across a minute's end splits them between two counts (2026-12-27)
+import time as _time  # noqa: E402
+
+
+class _StillClock:
+    def __init__(self, t):
+        self.t = t
+
+    def time(self):
+        return self.t
+
+    def __getattr__(self, name):
+        return getattr(_time, name)
+
+
+_real_time, api.time = api.time, _StillClock(_time.time() // 60 * 60 + 1)
 spoof = [call("GET", "/v1/resolve", f"q=Fresh%20{i}", remote="198.51.100.50",
               headers={"X-Forwarded-For": f"203.0.113.{i}"})[0] for i in range(api.LIMITS_ANON[1] + 3)]
 check("per-client limit by REMOTE_ADDR, X-Forwarded-For ignored", 429 in spoof)
 st, h, b = call("GET", "/v1/resolve", "q=Fresh%201", remote="198.51.100.50")
 check("429 says when to retry", st in (200, 429) and (st == 200 or h.get("Retry-After") == "60"))
+api.time = _real_time
 
 st, h, b = call("GET", "/v1/resolve", "q=Berachos%205a", headers={"X-API-Key": "wrong"})
 check("unknown API key -> 401", st == 401 and b["error"]["code"] == "bad_key")
