@@ -91,7 +91,7 @@ As needed: `docs/notes/BRIEF-norm-builder.md` (how its work lands), "Merge statu
 - Mishmeret's code and checkout (`~/work/mishmeret`): Mishmeret's roles'. A guard decision that
   looks wrong goes to Mishmeret's operator, through the reviewer.
 - Deploys: the demo is girsa-demo-operator's (RELEASING.md); the REST API's is the owner's.
-- The private blog repo (foreign in the config): not touched, and not named in this repo.
+- The private blog repo (foreign in `.mishmeret/config.local.json`, this machine's): not touched, and not named in this repo.
 
 ## Rules
 

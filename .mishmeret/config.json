@@ -57,9 +57,6 @@
   "operator": "norm-operator",
   "guard": {
     "main": "main",
-    "foreign": [
-      "~/work/rav-shvat-blog"
-    ],
     "refs": {
       "refs/tags/beta-rc*": "norm-operator",
       "refs/tags/stage": "norm-operator",

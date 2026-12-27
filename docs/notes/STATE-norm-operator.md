@@ -4,17 +4,13 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 
 ## Main and pushes
 
-- Merged through a43c716 (#51, release 0.3.0), 5334c97 (#60, #61: check_demo.py's retry),
-  ee6d5d0 (#65: Rokeach out of the absent trap; 70 works, 462 citations).
+- Merged through ee6d5d0 (#65: Rokeach out of the absent trap; 70 works, 462 citations).
 - Then d3dddc9 (#68; the word 2026-12-21): the fixes for Girsa's audit N1 of 2026-12-20
   (report on origin branch audit/round-2026-12-20-N1, 66db5c2, not merged). Resolver change: a
   request budget, 150 per citation (cf15ab9), code 43a09ee71e.
 - Then 8245416 (#71, 2026-12-21): release 0.4.0; 2d19ff4 (#75): 81465dd, the demo archive's commit.
-- Then 67e5edd (#81, 2026-12-22): known-good is a branch (`release_check.py --move`); 36a84df
-  (#85), docs only.
+- Then 67e5edd (#81, 2026-12-22): known-good is a branch (`release_check.py --move`).
 - Then f63e613 (#90): canary.py, linker_eval.py --run and diff, linker_calibrate.py.
-- Then 258e9e5 (#92; the reviewer's word 2026-12-23): docs only; suites PASS. Then 24e0b50, the
-  pin move (below).
 - Then, each on the word of 2026-12-24, suites PASS: b0ba61f (#94) and 5a7b95c (#97), docs;
   ffb77bb (#100), a slow pattern in candidates(), code 0ebc33734d; ecb0fb7 (#102), audit findings
   2-12, code 0a07d7a112; 5386636 (#105, #106), HEAD without a body (demo, API) and the linker
@@ -22,8 +18,8 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 - Then ca6bb65 (#108; the word 2026-12-25): the opt-in linker fallback (0.99, off by default),
   code b944fa2646; suites PASS, a wheel built from it carries linker_model.json.
 - Then 59dac80 (the pin move) and d7037db (#115), docs; the word 2026-12-25, suites PASS.
-  Then f624725 (no request; the word 2026-12-27), norm-builder's state file; suites PASS. Whether later commits went: `git ls-remote origin main`; else they
-  ride with the next push.
+  Then f624725 (no request; the word 2026-12-27), norm-builder's state file; suites PASS.
+  Later commits: `git ls-remote origin main`.
 - The weekly canary: `com.norm.canary` loaded 2026-12-22 (the brief); its first run, Sunday
   2026-12-27 09:00, has no earlier run in the main clone to compare with.
 
@@ -43,12 +39,15 @@ ruleset 30230859 on the branch: no deletion, no force push, no bypass (#83).
 
 ## Mishmeret pin
 
-At c61cc90d (2026-12-25, the reviewer's word), from b9f9389: watch and `--restart` fixes, the skill
-mishmeret-mutations. setup_project.py had no file to write. Done: `ref_hook.py --install`,
-`link_skills.py`, `role_guard.py --tools`. Not tested live: the new refusals. To do: both roles
-closed and started again.
+At f645bd89 (bc96873; 2026-12-27, the reviewer's word), from c61cc90d. Done: `ref_hook.py
+--install`, `link_skills.py`, `role_guard.py --tools`. Not tested live: its new rules. To do:
+norm-builder merges main and updates its start line; then both roles closed and started again.
 
-- Newly refused, every role: starting a session under another role's name; stopping, attaching to
+- New: `board.py send --self` at a long job's end rings its own role; `uv run X` is judged as X; a
+  message word for word an earlier one is refused.
+- The closed repository is named only in `.mishmeret/config.local.json` (ignored, this machine's;
+  a new clone needs it made again). `board.py facts` counts it. A broken one stops all writes: `rm` it.
+- Since c61cc90d, refused: starting a session under another role's name; stopping, attaching to
   or resuming another role's session, or one whose id the guard can't read (`claude stop $ID`).
 - Since b9f9389: a file written by a heredoc through cat or tee (use the write tool);
   `git push --no-verify`; a refused command after `(cd X && ...);`; a command not judged in 12 s.
@@ -78,8 +77,7 @@ hook: use `bash agents.sh norm-builder` (the reviewer).
 
 ## Open, the reviewer's
 
-The reviewer, 2026-12-16: `guard.foreign` kept until Mishmeret reads a local config;
-`guard.handover` stays out.
+`guard.handover` stays out (the reviewer, 2026-12-16).
 
 - The demo: 67e0757 (0.4.0, cache demo.0ebc33734d) live at girsa.net/cite/ since 2026-12-24.
   Rollback: 81465ddd. The page's "not checked" message and the pacing wait for the reviewer's go.
