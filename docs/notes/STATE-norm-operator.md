@@ -28,7 +28,7 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 v0.1.0 (dce6ee7), v0.2.0 (aa7f552), v0.3.0 (a43c716; GitHub release "citenorm 0.3.0"),
 v0.4.0 (8245416, 2026-12-21; GitHub release "citenorm 0.4.0", notes the CHANGELOG entry),
 demo-2026-12-19 (636f114), demo-2026-12-21 (81465dd), demo-2026-12-24 (67e0757), dataset-v1 (9b9bde6), dataset-v2 (a513266),
-dataset-v3 (9e31f6b; Hugging Face revision b62e5a76, equal to the build); all pushed. No
+dataset-v3 (9e31f6b; Hugging Face revision b62e5a76, equal to the build); pushed. No
 `beta-rc*`, `stage` or `prod` tag: each waits on the reviewer's word and what it marks (a tag
 that must move can't be pushed since the pin move: make it a branch).
 
