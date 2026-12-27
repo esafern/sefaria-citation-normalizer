@@ -6,7 +6,7 @@ footer link on the home page (section 6), already live.
 
 ## Changes since the last deployed archive (67e07578, 0.4.0, live since 2026-12-24)
 
-In the repository, not in an archive yet. The first item is visible, so it needs the reviewer's go.
+In the next archive, on the reviewer's go of 2026-12-27 (#134); the first item is visible.
 
 - The page counts the lines it doesn't look up. Past the first 20 it says "5 more lines were not
   checked: the page checks the first 20 lines at a time. Paste the rest to check them."; after
@@ -17,6 +17,25 @@ In the repository, not in an archive yet. The first item is visible, so it needs
   the demo's setting); some routes sent requests back to back. Answers unchanged; the code
   fingerprint changes, so the next archive starts a fresh answer cache again.
 - A HEAD request gets GET's headers and no body (it got the whole body). Not visible.
+- The resolver has an opt-in fallback to Sefaria's linker (`linker_fallback`, off by default):
+  `citenorm/linker.py` and `citenorm/linker_model.json` are new files in the archive (the code
+  fingerprint reads them). **Off in the demo:** `app.py` calls `_resolve_common`, which never
+  asks the linker; only `resolve_info` with `linker_fallback` set does. Not visible.
+
+For the deploy:
+
+1. **A fresh answer cache.** The resolver's code changed (fingerprint b944fa2646), so the cache
+   is now `demo.b944fa2646.sqlite3` (section 3); the live `demo.0ebc33734d.sqlite3` is no longer
+   read. The new file starts empty: the first lookups after the deploy go to Sefaria (about 1-20 s
+   each). Once `check_demo.py` passes live, delete the older `demo.*.sqlite3` files. Keep
+   `titles.json` and `salt`.
+2. **The reasons view stays on:** `CITENORM_DEMO_REASONS=1`, as now (section 7).
+3. **The live check:** `python3 check_demo.py https://girsa.net/cite/ --version 0.4.0`
+   (section 5); the version stays 0.4.0.
+4. **Unchanged:** the URL, the startup file and entry point (the host's own `passenger_wsgi.py`
+   stays), `CITENORM_DEMO_DATA`, the limits, the home-page link. No new dependency.
+
+What visitors see: the count of lines not checked, under the answers.
 
 ## Earlier changes
 
@@ -171,7 +190,8 @@ passenger_wsgi.py   app.py   check_demo.py   test_demo_offline.py   test_cache_o
 DEPLOY.md   VERSION   LICENSE (MIT)
 static/   index.html, powered-by-sefaria-white.png, powered-by-sefaria-blue.png
 citenorm/ every .py and .json of the package: __init__.py, __main__.py, api.py, cli.py,
-          hebrew.py, he_titles.json, resolve.py, rules.py, shared_dialect.py
+          hebrew.py, he_titles.json, linker.py, linker_model.json, resolve.py, rules.py,
+          shared_dialect.py
 ```
 
 It contains binary files (the two badges), so per your README it goes up as one archive
