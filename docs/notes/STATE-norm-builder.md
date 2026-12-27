@@ -1,14 +1,19 @@
 # State: norm-builder
 
-## Start of the next session (updated 2026-12-27 12:49)
+## Start of the next session (updated 2026-12-27 22:50)
 
 First: see private/OPEN.md.
 
-Next session (after the restart under pin 1a3fa371): the demo archive (#134, #147) from the
-branch head, at code af901bd8d9 with its fresh cache; checked on a copy, the page included (more
-than 20 lines and a 429; form (a) of #138 for the copy's server); reported on the Board.
-The archive a9ba2390 is deleted once replaced. The branch is held: no merge request until the
-reviewer is about to deploy (#150). The resolver round is measured and reported (#155).
+The demo archive (#134, #147) is built and checked: dist/citenorm-demo-8cdf70e0.tar.gz, from
+8cdf70e (code af901bd8d9; DEPLOY's next-archive section and CHANGELOG brought up to date for
+the resolver fixes). Full check PASS at 8cdf70e (rules 255, cache 40, demo, hp_review, API;
+benchmark 0 WRONG; trap 0 linked of 462; web sample 0 unreviewed WRONG, 0 errors); canary exit 0
+(no answer changed against 2026-12-27T1105Z). On a copy, fresh data folder, reasons on: offline
+checks pass, check_demo --version 0.4.0 7/7 cold; the page in headless Chrome against the real
+server: past 20 lines counted, a real 429 counted (light and dark). Reported on the Board. a9ba2390
+and its copy deleted. The branch is held: no merge request until the reviewer is about to deploy
+(#150); then the whole branch goes together. Next: option 10 (delete 636f114b's archive) on
+2026-12-28; then wait on the reviewer. The resolver round is measured and reported (#155).
 Mishmeret pin f645bd89 -> 1a3fa371 (main's 9fa8581, 95c2a55, 8c480e6 merged in; offline suites
 pass); the brief's start line moved, equal to the new pin's pi_start.py.
 
@@ -284,10 +289,14 @@ cache 38, API, demo).
 Then through **0e977a4** (#129; checked 2026-12-27 10:07 by #130: main and origin/main at
 9e9f6b5, which contains 0e977a4): the docs/upstream/ status lines (#127). main (9e9f6b5: the
 operator's state) taken by fast-forward; offline suites pass.
-Waiting: 901a13c..head (main's 901a13c, the operator's state, merged in; offline suites pass):
-the re-mine (#130): web_pairs.py's two small fixes (71e486c), pipeline/remine.py,
-docs/notes/REMINE-2026-12-27.md, this STATE note.
-Next after it: #134, the next demo archive (the reviewer's go; DEPLOY.md, release_check without
+Then through **bea4941** (#147; checked 2026-12-27 22:50: main at 8c480e6 and origin/main at
+bea4941, both containing it): the re-mine (#130), the labels run (#139), #35's rule over.
+Waiting, HELD (#150: no merge request until the reviewer is about to deploy; then all together):
+bea4941..head: 8612608 (resolver and linker fixes), 905be88, 2b80ff1 (rate-limit tests hold
+the clock), 04e6050 (COMPARE_BUDGET 450,000), 9eef69b (web sample meta at af901bd8d9), 042b89e
+(main's pin 1a3fa371 merged in), efa0903 (the brief on the new pin), 8cdf70e (DEPLOY and
+CHANGELOG for the archive), this STATE note. The archive: citenorm-demo-8cdf70e0.tar.gz.
+Earlier: #134, the next demo archive (the reviewer's go; DEPLOY.md, release_check without
 --move, the canary, build, a try on a copy, a merge request with the deploy REQUEST).
 
 **Audit 2026-12-24 (#99, 12 findings, of main at 8d39c7e): all done.** The owner, 2026-12-24:
