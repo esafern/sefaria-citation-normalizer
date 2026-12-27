@@ -9,7 +9,6 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
   (origin branch audit/round-2026-12-20-N1, not merged); code 43a09ee71e.
 - Then 8245416 (#71, 2026-12-21): release 0.4.0; 2d19ff4 (#75): 81465dd, the demo archive's commit.
 - Then 67e5edd (#81, 2026-12-22): known-good is a branch (`release_check.py --move`).
-- Then f63e613 (#90): canary.py, linker tools.
 - Then, each on the word of 2026-12-24, suites PASS: b0ba61f (#94) and 5a7b95c (#97), docs;
   ffb77bb (#100), a slow pattern in candidates(), code 0ebc33734d; ecb0fb7 (#102), audit findings
   2-12, code 0a07d7a112; 5386636 (#105, #106), HEAD without a body (demo, API) and the linker
@@ -18,7 +17,7 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
   code b944fa2646; suites PASS, a wheel built from it carries linker_model.json.
 - Then 59dac80 (the pin move) and d7037db (#115), docs; the word 2026-12-25, suites PASS.
   Then f624725 and 0eeb619 (#120, #121), docs, and 8731e5d (#126: clean_anchor keeps a paired
-  bracket), 0e977a4 (#129), docs; the word 2026-12-27, suites PASS.
+  bracket), 0e977a4 (#129), docs, and bea4941 (#136: re-mining tool and report, label fix); the word 2026-12-27, suites PASS.
   Later commits: `git ls-remote origin main`.
 - The weekly canary (`com.norm.canary`): first run 2026-12-27 09:00, exit 0 (0 WRONG, 0 trap
   links; nothing to compare with yet).
@@ -41,9 +40,9 @@ ruleset 30230859 on the branch: no deletion, no force push, no bypass (#83).
 
 At f645bd89 (bc96873; 2026-12-27, the reviewer's word), from c61cc90d. Done: `ref_hook.py
 --install`, `link_skills.py`, `role_guard.py --tools`. norm-builder's start line moved
-(0eeb619); both roles restarted 2026-12-27 09:53. Not tested live: its new refusals.
+(0eeb619); both roles restarted 2026-12-27 09:53. Next: ace5f728, dry-checked; waits on the word.
 
-- New: `board.py send --self` at a long job's end rings its own role (tried, #119); `uv run X` is judged as X; a
+- New: `board.py send --self` at a long job's end rings its own role; `uv run X` is judged as X; a
   message word for word an earlier one is refused.
 - The closed repository is named only in `.mishmeret/config.local.json` (ignored, this machine's;
   a new clone needs it made again). `board.py facts` counts it. A broken one stops all writes: `rm` it.
@@ -84,11 +83,11 @@ hook: use `bash agents.sh norm-builder` (the reviewer).
 - The REST API at api.girsa.net: asked 2026-12-16; no DNS record yet; no deploy steps yet
   (API.md "Deploying (open)"). Who deploys, the owner's. Tags `api-v1`, `prod-YYYY-MM-DD`.
 - Claude Code's memory: off (`.claude/settings.json`; the reviewer, 2026-12-27).
-- Re-mining (765 rows of v3 hold a cut bracket): the word 2026-12-27; publishing a v4 not decided.
+- Data sets: rebuilt once, after the resolver fixes; publishing a v4 not decided.
 - More, kept private: the main clone's `private/OPEN-owner.md`; read it at each start.
 - Closing Girsa's #490 on its Board (settled by 60bfaf5; Girsa's operator told 2026-12-21).
 
 ## Resume
 
-Waiting: norm-builder on the re-mining (#130) and the demo archive.
+Waiting: norm-builder on the resolver fixes, then the demo archive (#147).
 Next start: `bash agents.sh`. Read the brief and the inbox; act on each open message.
