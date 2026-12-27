@@ -4,6 +4,14 @@
 
 First: see private/OPEN.md.
 
+Next session (after the restart under pin 1a3fa371): the demo archive (#134, #147) from the
+branch head, at code af901bd8d9 with its fresh cache; checked on a copy, the page included (more
+than 20 lines and a 429; form (a) of #138 for the copy's server); reported on the Board.
+The archive a9ba2390 is deleted once replaced. The branch is held: no merge request until the
+reviewer is about to deploy (#150). The resolver round is measured and reported (#155).
+Mishmeret pin f645bd89 -> 1a3fa371 (main's 9fa8581, 95c2a55, 8c480e6 merged in; offline suites
+pass); the brief's start line moved, equal to the new pin's pi_start.py.
+
 Audit round 2026-12-27 (#139): labels that lost the commentary the writer's link opens. Built
 (web_pairs.named_layer, offline case; on v3 it finds 516 of the 586 rows listed plus 2 right
 ones, and keeps the 4 wrong-book rows). Run on the bracket-fixed sets (REMINE-2026-12-27.md's
