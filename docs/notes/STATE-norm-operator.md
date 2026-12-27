@@ -20,8 +20,8 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 - Then 59dac80 (the pin move) and d7037db (#115), docs; the word 2026-12-25, suites PASS.
   Then f624725 and 0eeb619 (#120, #121), docs; the word 2026-12-27, suites PASS.
   Later commits: `git ls-remote origin main`.
-- The weekly canary: `com.norm.canary` loaded 2026-12-22 (the brief); its first run, Sunday
-  2026-12-27 09:00, has no earlier run in the main clone to compare with.
+- The weekly canary (`com.norm.canary`): first run 2026-12-27 09:00, exit 0 (0 WRONG, 0 trap
+  links; nothing to compare with yet).
 
 ## Tags
 
@@ -89,5 +89,5 @@ hook: use `bash agents.sh norm-builder` (the reviewer).
 
 ## Resume
 
-Waiting: the canary's first run.
+Waiting: both roles' restart; norm-builder on #123.
 Next start: `bash agents.sh`. Read the brief and the inbox; act on each open message.
