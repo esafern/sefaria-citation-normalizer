@@ -72,4 +72,5 @@ pipeline/hp_labels/
 pipeline/canary/
 .claude/skills/mishmeret-*
 .claude/briefs/
+.mishmeret/config.local.json
 .night/
