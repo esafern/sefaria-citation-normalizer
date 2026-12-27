@@ -25,6 +25,7 @@ verify() reads every *_pairs.jsonl there); all goes to web_pairs_raw/remine_<dat
   python3 pipeline/remine.py build      # networked (/api/name, new strings only): sets/
   python3 pipeline/remine.py sample     # offline: the web sample's rows in the new set
   python3 pipeline/remine.py bracket_only  # offline: the old sets with the bracket fix alone
+  python3 pipeline/remine.py relabel    # networked (/api/name): labels from p2= and with= (audit item 2)
   python3 pipeline/remine.py setdiff    # offline: old and new sets, before scoring
   python3 pipeline/remine.py diffsets   # offline: old and new sets, scored, side by side
 
@@ -447,6 +448,62 @@ def bracket_only():
             print(f"{name}{kind}: {len(out)} rows, {changed} texts given their bracket back")
 
 
+def relabel():
+    """Audit 2026-12-27: a label from the commentary the link opens beside
+    its text, when the citation names it (web_pairs.named_layer), confirmed by /api/name; on the
+    bracket-fixed sets. Scored rows are rescored offline from their stored answer (the resolver's
+    answer depends on the text alone). -> sets/<name>_relabeled[_scored].json, relabel.txt."""
+    from benchmark import classify
+    S = os.path.join(W, "sets")
+    nc = os.path.join(W, "name_cache.json")
+    web_pairs.NAME_CACHE = nc
+    cache = json.load(open(nc, encoding="utf-8"))
+    out_lines = []
+    for name in ("dev", "sample", "v2", "he"):
+        for kind in ("", "_scored"):
+            p = os.path.join(S, f"{name}_bracket{kind}.json")
+            if not os.path.exists(p):
+                continue
+            d = json.load(open(p, encoding="utf-8"))
+            rs = d["pairs"] if isinstance(d, dict) else d
+            tally, moves, listed = collections.Counter(), collections.Counter(), []
+            for i, r in enumerate(rs):
+                t, how = web_pairs.named_layer(r["raw"], r["href"])
+                if not t:
+                    tally[how] += 1
+                    continue
+                gold = web_pairs._name(t, cache)
+                if not gold:
+                    tally[how + ": Sefaria has no such ref"] += 1
+                    listed.append(f"   no ref: {r['raw']!r} {t}")
+                    continue
+                if gold == r["sefaria_ref"]:
+                    tally[how + ": same label"] += 1
+                    continue
+                tally[how + ": relabeled"] += 1
+                new = dict(r, sefaria_ref=gold, label_from=how, old_sefaria_ref=r["sefaria_ref"])
+                if "outcome" in r and r.get("outcome") != "unavailable":
+                    k = classify(r.get("ours"), gold)
+                    if k == "WRONG" and web_pairs._layer_noise(r["raw"], r.get("ours"), gold):
+                        k = "label_noise"
+                    new["outcome"] = k
+                    moves[("clean" if r["clean"] else "mangled"), r.get("outcome"), k] += 1
+                listed.append(f"   {r['raw']!r}: {r['sefaria_ref']} -> {gold} ({how})"
+                              + (f", {r.get('outcome')} -> {new.get('outcome')} (ours {r.get('ours')})"
+                                 if "outcome" in r else ""))
+                rs[i] = new
+            dump_atomic(d, os.path.join(S, f"{name}_relabeled{kind}.json"), indent=1)
+            out_lines.append(f"{name}{kind}: {len(rs)} rows; " + ", ".join(f"{k} {v}" for k, v in sorted(tally.items())))
+            for (c, a, b), v in sorted(moves.items(), key=lambda kv: -kv[1]):
+                out_lines.append(f"  {c}: {a} -> {b}: {v}")
+            if kind == "_scored" or name in ("v2", "he"):
+                out_lines += listed
+    dump_atomic(cache, nc)
+    text = "\n".join(out_lines) + "\n"
+    open(os.path.join(W, "relabel.txt"), "w", encoding="utf-8").write(text)
+    print("\n".join(l for l in out_lines if not l.startswith("   ")))
+
+
 # ------------------------------------------------------------------ old vs new, scored
 
 def diffsets(old_scored, new_scored):
@@ -517,6 +574,8 @@ if __name__ == "__main__":
         sample()
     elif cmd == "bracket_only":
         bracket_only()
+    elif cmd == "relabel":
+        relabel()
     elif cmd == "setdiff":
         setdiff()
     elif cmd == "diffsets":

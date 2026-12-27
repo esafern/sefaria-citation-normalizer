@@ -83,6 +83,157 @@ def href_to_tref(url):
     return tref
 
 
+# Sefaria's side panel: `with=` names a panel, not always a work
+_WITH_PANELS = {"all", "commentary", "translations", "translation open", "lexicon", "navigation",
+                "about", "commentary connectionslist", "talmud", "halakhah", "sheets", "notes",
+                "topics", "web pages", "manuscripts", "quoting commentary", "related", "midrash",
+                "mishnah", "tanakh", "targum", "kabbalah", "chasidut", "musar", "responsa",
+                "connectionslist", "version open", "versions", "search", "tools"}
+
+
+# Hebrew names of commentators, read as their Latin titles' words
+_HE_NAMES = {'רש"י': "Rashi", 'רמב"ן': "Ramban", 'רמב"ם': "Rambam", 'רד"ק': "Radak",
+             "תוספות": "Tosafot", 'תוס\'': "Tosafot", "ספורנו": "Sforno", 'מלבי"ם': "Malbim",
+             "אבן עזרא": "Ibn Ezra", "מצודת דוד": "Metzudat David", "מצודות דוד": "Metzudat David",
+             "מצודת ציון": "Metzudat Zion", 'רלב"ג': "Ralbag", "אור החיים": "Or HaChaim",
+             "בעל הטורים": "Baal HaTurim", "אונקלוס": "Onkelos", 'ר"ן': "Ran", 'רשב"א': "Rashba",
+             'ריטב"א': "Ritva", 'מהרש"א': "Maharsha", "משנה ברורה": "Mishnah Berurah"}
+
+
+# names writers use for a commentary whose Sefaria title is another
+_ALIASES = {"shach": "Siftei Kohen", "taz": "Turei Zahav", "maharsha": "Chidushei Agadot",
+            "netziv": "Haamek Davar", "natziv": "Haamek Davar", "tos": "Tosafot",
+            "rabbeinu shimshon": "Rash MiShantz", "bartenura": "Bartenura", "unqelus": "Onkelos"}
+
+
+def _title_and_place(tref):
+    """'Rashi on Genesis.42.24.1' -> ('Rashi on Genesis', '42.24.1'); 'Yoma.82a' -> ('Yoma', '82a')."""
+    m = re.match(r"^(.+?)(?:[ .](\d[\w.:\-]*))?$", tref.strip())
+    return (m.group(1).strip(), m.group(2) or "") if m else (tref.strip(), "")
+
+
+def named_layer(raw, href):
+    """The commentary a link opens beside its text, when the citation names it: (tref, how) with
+    how "p2" (Sefaria's second panel: its own reference) or "with" (a panel by name: "<name> on
+    <the link's ref>", which Sefaria must confirm); else (None, why). href_to_tref reads the path
+    alone, so "Rashi on Bereshis 42:24" linked to Genesis.42.24?p2=Rashi_on_Genesis.42.24.1 was
+    labeled Genesis 42:24 (audit 2026-12-27). The commentary's book must be the link's own:
+    "Rashi on Bereshis 20:1" linked to Exodus.20.1 with Rashi beside it stays as it is (the
+    writer's link is wrong)."""
+    from citenorm.resolve import _distinctive, _split_words, _matches_any, _translit, _book_group
+    tref = href_to_tref(href)
+    if not tref:
+        return None, "no ref"
+    try:
+        q = urllib.parse.parse_qs(urllib.parse.urlparse(html.unescape(href.strip())).query)
+    except ValueError:
+        return None, "bad link"
+    title, place = _title_and_place(tref)
+    text = raw.replace("\u05f4", '"').replace("\u05f3", "'")
+    text = re.sub(r"(?<=[A-Za-z])['\u2019]s\b", "", text)          # Rashi's -> Rashi
+    text0 = text
+    text += " " + " ".join(v for k, v in _HE_NAMES.items() if k in text)
+    text += " " + " ".join(v for k, v in _ALIASES.items()
+                           if re.search(r"\b" + k + r"\b", text, re.I))
+    words = _distinctive(_split_words(text.replace('"', "").replace("\u201d", "")))
+    base_words = _distinctive(_split_words(title))
+
+    def said(name):
+        # every word of the name but the book's ("Rashi on Genesis" is named by "Rashi"; "Shir
+        # HaShirim" doesn't name Shir HaShirim Rabbah), each matched strictly, or by its
+        # consonants when both words are long (Tosfos = Tosafot; Rosh is not Rashi)
+        own = [c for c in _distinctive(_split_words(name)) if not _matches_any(c, base_words)]
+        return bool(own) and all(_matches_any(c, words) or any(
+            len(c) >= 5 and len(w) >= 5 and c[:1] == w[:1] and _translit(c) == _translit(w)
+            for w in words) for c in own)
+
+    def after_place(name):
+        # "Bamidbar 13:23 and Rashi there", "Megillah 12a with Rashi": the text cites the place and
+        # then the commentary on it, two citations in one; its label stays the place's (the
+        # writer's link opened the commentary beside it). "Rashi on Bamidbar 13:23" names the
+        # commentary first. Only where the place is in digits.
+        d = re.search(r"\d", text0)
+        if not d:
+            return False
+        own = [c for c in _distinctive(_split_words(name)) if not _matches_any(c, base_words)]
+        first = None
+        for m in re.finditer(r"[A-Za-z'\u2019\"]+", text0):
+            ks = _distinctive(_split_words(m.group(0).replace('"', "")))
+            ks += _distinctive(_split_words(_ALIASES.get(m.group(0).lower().strip("'"), "")))
+            if any(_matches_any(c, ks) or any(len(c) >= 5 and len(k) >= 5 and c[:1] == k[:1]
+                                              and _translit(c) == _translit(k) for k in ks) for c in own):
+                first = m.start()
+                break
+        for k, v in _HE_NAMES.items():
+            if k in text0 and any(_matches_any(c, _distinctive(_split_words(v))) for c in own):
+                first = min(first, text0.index(k)) if first is not None else text0.index(k)
+        return first is not None and first > d.start()
+
+    def same_place(p2_place):
+        # the commentary's place begins with the link's ("Rashi on Genesis.4.23.1" beside
+        # Genesis.4.24 is the writer's slip, not the citation)
+        a, b = [x for x in place.split(".") if x], [x for x in p2_place.split(".") if x]
+        n = 1 if a and re.fullmatch(r"\d+[ab]", a[0]) else 2
+        n = min(n, len(a), len(b))
+        return a[:n] == b[:n]
+
+    def same_book(base):
+        # "Genesis", "Torah, Exodus", "Bamidbar" for Numbers, "Berakhot" on "Rif Berakhot",
+        # "Murderer and the Preservation of Life" on "Mishneh Torah, Murderer ..."
+        bw = _distinctive(_split_words(base))
+        return bool(bw) and (all(_matches_any(c, base_words) for c in bw)
+                             or all(_matches_any(c, bw) for c in base_words))
+    # the book first: a text that names a book of Tanakh other than the link's ("Rashi on
+    # Bereshis 20:1" linked to Exodus 20:1) keeps its label; its link is the writer's slip
+    from citenorm.rules import BOOKS
+    english = {e.lower() for _, e in BOOKS if " " not in e}
+
+    def book(w):
+        return _book_group(w) or (w if w in english else None)
+    link_books = {book(c) for c in base_words} - {None}
+    named_books = {book(w) for w in words} - {None}
+    if link_books and named_books and not named_books & link_books:
+        return None, "the text names another book"
+    p2 = (q.get("p2") or [None])[0]
+    if p2:
+        p2 = urllib.parse.unquote(p2).replace("_", " ").strip()
+        p2_title, p2_place = _title_and_place(p2)
+        # "Rashi on Genesis", "Riva on Torah, Exodus", "Bekhor Shor, Genesis"; else a work of its
+        # own beside the text ("Mishnah Berurah" beside Shulchan Arukh OC): its first number must
+        # be the text's
+        m = re.match(r"^(.+?)(?: on |, )(.+)$", p2_title)
+        who, base = (m.group(1), m.group(2)) if m else (p2_title, None)
+        if not said(who):
+            return None, "p2 not named"
+        if after_place(who):
+            return None, "the place cited, then the commentary"
+        if place and not same_place(p2_place):
+            return None, "p2 at another place"
+        if base is None:
+            if not place or p2_place.split(".")[0] != place.split(".")[0]:
+                return None, "p2 on another book"
+        elif not same_book(base) and not same_book(base.split(", ")[-1]):
+            return None, "p2 on another book"
+        return p2, "p2"
+    if " on " in title:            # the link already opens a commentary
+        return None, "nothing named"
+    for w in q.get("with", []):
+        name = urllib.parse.unquote(w).replace("_", " ").strip()
+        if name.lower() in _WITH_PANELS or not said(name):
+            continue
+        if after_place(name):
+            return None, "the place cited, then the commentary"
+        # the place at a level the commentary shares: a commentary numbers its own comments, so
+        # Tosafot on Shabbat 116a:11 is not Tosafot on the Gemara's 11th segment, nor Siftei
+        # Kohen on Yoreh De'ah 242:13 the Shach on se'if 13: the daf, the siman, else
+        # chapter and verse (Rashi on Genesis 23:4)
+        parts = [x for x in place.split(".") if x]
+        if parts and re.fullmatch(r"\d+[ab]", parts[0]) or title.startswith(("Shulchan Arukh", "Tur")):
+            parts = parts[:1]
+        return f"{name} on {title}" + ("." + ".".join(parts[:2]) if parts else ""), "with"
+    return None, "nothing named"
+
+
 # ---------------------------------------------------------------- anchors
 
 _STOP = {"here", "link", "see", "source", "sources", "sefaria", "ibid", "there", "also",

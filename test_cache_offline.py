@@ -724,6 +724,24 @@ assert c("Moed Katan 21b)") == "Moed Katan 21b" and c("(Moed Katan 21b") == "Moe
 assert c(" Yoma 87a, ") == "Yoma 87a" and c("\u200fYoma 87a;") == "Yoma 87a"
 assert c("Shabbat 31a &amp; b") == "Shabbat 31a & b" and c("()") == ""
 ''',
+    "web_pairs.named_layer: the commentary a link opens beside its text, when the citation names it": r'''
+sys.path[:0] = [os.path.join(HERE, "pipeline")]
+from web_pairs import named_layer as n
+S = "https://www.sefaria.org/"
+assert n("rashi on pasuk 24", S + "Genesis.42.24?lang=bi&p2=Rashi_on_Genesis.42.24.1") == ("Rashi on Genesis.42.24.1", "p2")
+assert n("Rashi's comment on Bereishis 22:2", S + "Genesis.22.2?lang=bi&with=Rashi") == ("Rashi on Genesis.22.2", "with")
+assert n('\u05e8\u05e9"\u05d9 \u05e2\u05dc \u05d1\u05e8\u05d0\u05e9\u05d9\u05ea \u05d0:\u05d0', S + "Genesis.1.1?with=Rashi")[1] == "with"   # Hebrew name
+assert n("Tosfos Makkos 6b", S + "Makkot.6b.4?with=Tosafot") == ("Tosafot on Makkot.6b", "with")  # the daf, not segment 4
+assert n("Shach, YD 179:1", S + "Shulchan_Arukh%2C_Yoreh_De%27ah.179.1?with=Siftei%20Kohen") == (
+    "Siftei Kohen on Shulchan Arukh, Yoreh De'ah.179", "with")
+assert n("Riva on Torah, Shemos 8:26", S + "Exodus.8.26?p2=Riva_on_Torah,_Exodus.8.26.1")[1] == "p2"
+assert n("Rosh Hashana 22b", S + "Rosh_Hashanah.22b.7?with=Rashi")[0] is None            # Rosh is not Rashi
+assert n("Shir HaShirim 2:9", S + "Song_of_Songs.2.9?p2=Shir_HaShirim_Rabbah.2.9.2")[0] is None  # Rabbah unnamed
+assert n("Rashi on Bereshis 20:1", S + "Exodus.20.1?p2=Rashi_on_Exodus.20.1.1") == (None, "the text names another book")
+assert n("Bamidbar 13:23 and Rashi there", S + "Numbers.13.23?with=Rashi") == (None, "the place cited, then the commentary")
+assert n("Rashi on Beresheet 4:24", S + "Genesis.4.24?p2=Rashi_on_Genesis.4.23.1") == (None, "p2 at another place")
+assert n("Berakhot 5a", S + "Berakhot.5a?with=all")[0] is None and n("Genesis 1:1", S + "Genesis.1.1")[0] is None
+''',
     "alt_titles: a citation's written name, the writer's work, a dropped book number": r'''
 sys.path[:0] = [os.path.join(HERE, "pipeline")]
 import alt_titles as A
@@ -888,6 +906,8 @@ REQUIRES = {
     "a pipeline cache write that fails leaves the old file whole": "pipeline",
     "alt_titles: a citation's written name, the writer's work, a dropped book number": "pipeline",
     "web_pairs.clean_anchor keeps a bracket whose partner is in the text (#123)": "pipeline/web_pairs.py",
+    "web_pairs.named_layer: the commentary a link opens beside its text, when the citation names it":
+        "pipeline/web_pairs.py",
     "the canary asks afresh in its own folder, fails on a WRONG or a trap link, lists what changed": "canary.py",
     "a broken per-item cache file reads as missing; threads writing one file leave it whole": "pipeline",
     "benchmark keeps its answers when Sefaria fails mid-run": "benchmark.py",
