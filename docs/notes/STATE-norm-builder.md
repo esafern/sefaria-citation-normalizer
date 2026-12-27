@@ -236,7 +236,11 @@ Then through **0eeb619** (#120, #121; checked 2026-12-27 08:22, #122: main and o
 local remote-tracking ref after a fetch - at 0328b71, which contains 0eeb619): main's pin
 f645bd89 merged in (fcf7159), the brief on the new pin (#118), the end-of-job message tried
 (#119). main (0328b71: the operator's state) taken by fast-forward; offline suites pass.
-Waiting (not yet requested): these notes.
+Waiting: request #124 (head 1eab171) sent back (#125: a private folder's name, an outside
+org's dealings, the 20 unclosed parentheses' misses are real); 1eab171 amended to 5fa8b1b, main's
+b3d14f7 merged in (7880987), offline suites pass (rules 244, cache 38, API, demo); new request
+sent. Range 0328b71..head: a095da4 (STATE), 5fa8b1b (clean_anchor fix, its test, EVALUATION,
+alt_titles' comment, LESSONS 22, STATE), 7880987 (merge of main), this STATE note.
 
 **Audit 2026-12-24 (#99, 12 findings, of main at 8d39c7e): all done.** The owner, 2026-12-24:
 the audit findings first, then options 9 (find-refs helper copies - done by finding 9 -, HEAD
