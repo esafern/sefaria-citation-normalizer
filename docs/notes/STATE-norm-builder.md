@@ -1,6 +1,19 @@
 # State: norm-builder
 
-## Start of the next session (updated 2026-12-27 12:38)
+## Start of the next session (updated 2026-12-27 12:49)
+
+First: see private/OPEN.md.
+
+Audit round 2026-12-27 (#139): labels that lost the commentary the writer's link opens. Built
+(web_pairs.named_layer, offline case; on v3 it finds 516 of the 586 rows listed plus 2 right
+ones, and keeps the 4 wrong-book rows). Run on the bracket-fixed sets (REMINE-2026-12-27.md's
+labels section): development 400 labels, mangled WRONG 68 -> 63; 2 new WRONG are ours
+(`Kesef Mishneh on Hilchos Teshuva 2:5`, `Hasagot HaRa'avad; Hilchos Teshuvah 6:5`: the
+Hilchot rewrite drops the commentator), for the next resolver change. Reported (#144).
+#134 (the next demo archive, the reviewer's go): DEPLOY.md updated. The full check passed
+(benchmark 0 WRONG, trap 0 linked); the canary found one lost link, on Sefaria's side
+(`Sefer Chofetz Chaim - English Translation , page 18`, exit 4, not a stop). The archive is
+to be rebuilt from later code. Waiting on the reviewer for the merge and the order of work.
 
 #130 (norm-operator, the reviewer's word): re-mine the web pairs with the fixed clean_anchor.
 Done and reported (docs/notes/REMINE-2026-12-27.md; pipeline/remine.py; output in
@@ -393,6 +406,9 @@ behind an assignment, which the interim rule below forbids. Proposed: a `--out P
 web_pairs.py verify/eval and the docs changed to it (done, 00ea57c). DEPLOY 6 and 7: on, and
 DEPLOY.md says so (636f114).
 
+**Over** (#138, 2026-12-27: both guard fixes landed; norm-operator tried the guard at f645bd89:
+a push behind `X=1`, `nohup`, `env`, `timeout` or check.py's `--` is refused; variables set
+plainly before a script pass). A refusal is still a stop, whatever form would get past it.
 Interim guard rule (Board #35, 2026-12-16, until Mishmeret's two guard fixes land): no command
 after check.py's `--` that the guard refuses bare; no script behind env, nohup, timeout or an
 assignment. Read at 11:16 on 12-16; before that this session ran `nohup python3 pipeline/web_pairs.py
