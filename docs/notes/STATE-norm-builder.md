@@ -296,6 +296,8 @@ bea4941..head: 8612608 (resolver and linker fixes), 905be88, 2b80ff1 (rate-limit
 the clock), 04e6050 (COMPARE_BUDGET 450,000), 9eef69b (web sample meta at af901bd8d9), 042b89e
 (main's pin 1a3fa371 merged in), efa0903 (the brief on the new pin), 8cdf70e (DEPLOY and
 CHANGELOG for the archive), this STATE note. The archive: citenorm-demo-8cdf70e0.tar.gz.
+main (285d88f: the operator's state) merged in after the restart under pin 1a3fa371; offline
+suites pass (rules 255, cache 40, API, demo).
 Earlier: #134, the next demo archive (the reviewer's go; DEPLOY.md, release_check without
 --move, the canary, build, a try on a copy, a merge request with the deploy REQUEST).
 
