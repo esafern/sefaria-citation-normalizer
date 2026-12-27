@@ -28,6 +28,17 @@
 - `release_check.py`: a clean citation turned WRONG fails the check too; `docs/known_wrong.json`
   lists the 15 reviewed. `canary.py`: a title-list change alone is printed, not exit 4.
 - Demo and API: a HEAD request gets GET's headers and no body.
+- Resolver (2026-12-27): a closed "(M)" after a final number is read as N:M, as an unclosed one
+  was (`Menachos 10 (5)` -> Mishnah Menachot 10:5, was a Talmud daf); a daf in parentheses is
+  unwrapped; a Sefaria title that repeats one word of the citation is refused (`Ibn Ezra to 5(1)`
+  was Ibn Ezra on Ezra); the Hilchot rewrite keeps a named commentator (`Kesef Mishneh on Hilchos
+  Teshuva 2:5` was the Rambam's own text). A "/" in a name is encoded; pacing holds across
+  threads. On the development set with its brackets and labels fixed, 61 answers
+  changed, none to wrong (mangled WRONG 63 -> 54).
+- Linker fallback: refuses a commentator named outside the linker's span, and an answer with a
+  second linked citation. Command line: refuses control characters and over-long lines, prints
+  safely on any terminal. API and demo: an IPv6 client is counted by its /64; a cached answer that
+  is not a Sefaria link is not served.
 - Demo page: lines it doesn't look up are counted, not dropped silently: past the first 20 ("5
   more lines were not checked: the page checks the first 20 lines at a time"), or after the
   server's "please wait" ("... the server asked to wait. Try them again in a minute.").

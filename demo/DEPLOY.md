@@ -6,13 +6,26 @@ footer link on the home page (section 6), already live.
 
 ## Changes since the last deployed archive (67e07578, 0.4.0, live since 2026-12-24)
 
-In the next archive, on the reviewer's go of 2026-12-27 (#134); the first item is visible.
+In the next archive, on the reviewer's go of 2026-12-27 (#134, #147); the first two items are
+visible.
 
 - The page counts the lines it doesn't look up. Past the first 20 it says "5 more lines were not
   checked: the page checks the first 20 lines at a time. Paste the rest to check them."; after
   the server's "please wait" (a 429) it says "... the server asked to wait. Try them again in a
   minute." Before, those lines vanished with no message. Muted text under the answers; nothing
   else on the page moves.
+- Some answers change (resolver fixes of 2026-12-27). A closed "(M)" after a final number is read
+  as N:M, as an unclosed one was: `Beraishis 33 (14)` -> Genesis 33:14 (was the chapter),
+  `Menachos 10 (5)` -> Mishnah Menachot 10:5 (was a Talmud daf); a daf in parentheses is
+  unwrapped (`Talmud Brachot (3a)`). A Sefaria title that repeats one word of the citation is
+  refused (`Ibn Ezra to 5(1)` was Ibn Ezra on Ezra). The Hilchot rewrite keeps a named
+  commentator (`Kesef Mishneh on Hilchos Teshuva 2:5` was linked to the Rambam's own text; now
+  unlinked). Measured: benchmark 0 WRONG; web sample unchanged; on the development set
+  with its brackets and labels fixed, 61 answers changed and none became wrong (mangled WRONG
+  63 -> 54).
+- Rate limits: an IPv6 visitor is counted by its /64 (an IPv4 address as before). A cached
+  answer that is not a Sefaria link is not served. A "/" in a name is encoded in the request to
+  Sefaria. Pacing holds across a worker's threads (section 1: per worker). Not visible.
 - The resolver paces every request to Sefaria in one place (0.25 s after the previous one ended,
   the demo's setting); some routes sent requests back to back. Answers unchanged; the code
   fingerprint changes, so the next archive starts a fresh answer cache again.
@@ -24,8 +37,8 @@ In the next archive, on the reviewer's go of 2026-12-27 (#134); the first item i
 
 For the deploy:
 
-1. **A fresh answer cache.** The resolver's code changed (fingerprint b944fa2646), so the cache
-   is now `demo.b944fa2646.sqlite3` (section 3); the live `demo.0ebc33734d.sqlite3` is no longer
+1. **A fresh answer cache.** The resolver's code changed (fingerprint af901bd8d9), so the cache
+   is now `demo.af901bd8d9.sqlite3` (section 3); the live `demo.0ebc33734d.sqlite3` is no longer
    read. The new file starts empty: the first lookups after the deploy go to Sefaria (about 1-20 s
    each). Once `check_demo.py` passes live, delete the older `demo.*.sqlite3` files. Keep
    `titles.json` and `salt`.
@@ -35,7 +48,8 @@ For the deploy:
 4. **Unchanged:** the URL, the startup file and entry point (the host's own `passenger_wsgi.py`
    stays), `CITENORM_DEMO_DATA`, the limits, the home-page link. No new dependency.
 
-What visitors see: the count of lines not checked, under the answers.
+What visitors see: the count of lines not checked, under the answers; the changed answers
+above.
 
 ## Earlier changes
 
