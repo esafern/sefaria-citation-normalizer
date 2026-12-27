@@ -51,7 +51,8 @@ As needed: `docs/notes/BRIEF-norm-builder.md` (how its work lands), "Merge statu
 - **Before each push, each commit's added lines** (`git log -p origin/main..<sha>`, not the range's
   diff: a line added and later removed still goes out) are searched for a mail address, the home
   folder's full path and the closed repository's name; a find stops the push.
-- **Pushes, on the reviewer's word only:** `git push origin main`, a tag by name, and the
+- **Pushes, on the reviewer's word only:** `main` by the full sha that was scanned
+  (`git push origin <sha>:refs/heads/main`, then `git ls-remote origin`), a tag by name, and the
   branch `known-good` by its full name. Never a force, never a delete, never another branch
   (`next-work` stays frozen at 53d166a).
 - **Tags.** `beta-rc*`, `stage` and `prod`: the guard reserves them to this role. RELEASING.md
