@@ -18,7 +18,7 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 - Then ca6bb65 (#108; the word 2026-12-25): the opt-in linker fallback (0.99, off by default),
   code b944fa2646; suites PASS, a wheel built from it carries linker_model.json.
 - Then 59dac80 (the pin move) and d7037db (#115), docs; the word 2026-12-25, suites PASS.
-  Then f624725 (no request; the word 2026-12-27), norm-builder's state file; suites PASS.
+  Then f624725 and 0eeb619 (#120, #121), docs; the word 2026-12-27, suites PASS.
   Later commits: `git ls-remote origin main`.
 - The weekly canary: `com.norm.canary` loaded 2026-12-22 (the brief); its first run, Sunday
   2026-12-27 09:00, has no earlier run in the main clone to compare with.
@@ -40,10 +40,10 @@ ruleset 30230859 on the branch: no deletion, no force push, no bypass (#83).
 ## Mishmeret pin
 
 At f645bd89 (bc96873; 2026-12-27, the reviewer's word), from c61cc90d. Done: `ref_hook.py
---install`, `link_skills.py`, `role_guard.py --tools`. Not tested live: its new rules. To do:
-norm-builder merges main and updates its start line; then both roles closed and started again.
+--install`, `link_skills.py`, `role_guard.py --tools`. norm-builder's start line moved
+(0eeb619). Not tested live: its new refusals. To do: both roles closed and started again.
 
-- New: `board.py send --self` at a long job's end rings its own role; `uv run X` is judged as X; a
+- New: `board.py send --self` at a long job's end rings its own role (tried, #119); `uv run X` is judged as X; a
   message word for word an earlier one is refused.
 - The closed repository is named only in `.mishmeret/config.local.json` (ignored, this machine's;
   a new clone needs it made again). `board.py facts` counts it. A broken one stops all writes: `rm` it.
