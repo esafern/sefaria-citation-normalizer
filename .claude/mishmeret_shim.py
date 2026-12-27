@@ -96,6 +96,8 @@ def _reads_pass(event):
     with open(CONFIG, encoding="utf-8") as fh:
         listed = json.load(fh).get("guard", {}).get("sensitive_paths", [])
     files = [q for p in listed for q in glob.glob(os.path.expanduser(p))] + [os.path.expanduser(p) for p in listed]
+    files += [os.path.join(d, x) for q in files if q.endswith(os.sep) for d, dirs, names in os.walk(q)
+              for x in dirs + names]            # a folder's entry, read as the guard reads it
     if any(_inside(f, ROOT) for f in files):    # a secret inside the clone: nothing passes
         return False
     path = os.path.expanduser(args.get("file_path" if tool == "Read" else "path") or ("" if tool == "Read" else "."))
@@ -108,9 +110,9 @@ def _reads_pass(event):
             return False
     if not _inside(path, ROOT):
         return False
-    # a hard link inside the clone to a secret outside it (a Glob gives names alone)
-    return tool == "Glob" or not any(os.path.exists(f) and os.path.exists(path) and os.path.samefile(f, path)
-                                     for f in files)
+    # a file with a second name may be a secret from outside the clone, and one that no list here holds: the guard
+    # closes some that no config names (a Glob gives names alone; git checks a file out with one name)
+    return tool == "Glob" or not (os.path.isfile(path) and os.stat(path).st_nlink > 1)
 
 
 def _without_guard(old, module, missing):
