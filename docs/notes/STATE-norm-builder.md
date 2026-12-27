@@ -263,8 +263,11 @@ cache 38, API, demo).
 Then through **0e977a4** (#129; checked 2026-12-27 10:07 by #130: main and origin/main at
 9e9f6b5, which contains 0e977a4): the docs/upstream/ status lines (#127). main (9e9f6b5: the
 operator's state) taken by fast-forward; offline suites pass.
-Waiting: 9e9f6b5..head: the re-mine (#130): web_pairs.py's two small fixes (71e486c),
-pipeline/remine.py, docs/notes/REMINE-2026-12-27.md, this STATE note.
+Waiting: 901a13c..head (main's 901a13c, the operator's state, merged in; offline suites pass):
+the re-mine (#130): web_pairs.py's two small fixes (71e486c), pipeline/remine.py,
+docs/notes/REMINE-2026-12-27.md, this STATE note.
+Next after it: #134, the next demo archive (the reviewer's go; DEPLOY.md, release_check without
+--move, the canary, build, a try on a copy, a merge request with the deploy REQUEST).
 
 **Audit 2026-12-24 (#99, 12 findings, of main at 8d39c7e): all done.** The owner, 2026-12-24:
 the audit findings first, then options 9 (find-refs helper copies - done by finding 9 -, HEAD
