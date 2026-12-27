@@ -15,6 +15,7 @@ Ported from the private blog repo's pipeline/sefaria_linker/resolver.py, which h
 the same idea but a bug that silently excluded every Tosefta/Mishnah
 candidate from ever reaching it (fixed here and there — see docs/notes/INTEGRATION-PLAN.md).
 """
+import functools
 import json
 import os
 import re
@@ -66,9 +67,23 @@ REQUEST_BUDGET = 150
 _SPENT = contextvars.ContextVar("citenorm_requests", default=None)
 
 
+# Word matches for one citation in the title-list pass, which compares each spelling with the titles
+# that share its first word (counted as the spelling's distinctive words per title), with no request
+# to Sefaria. Counted, not timed, so the same code gives the same answer on any machine. The most a
+# citation of the benchmark, the web sample or the development set needs when nothing matches:
+# 279,000.
+COMPARE_BUDGET = 300_000
+
+
 class _OverBudget(BaseException):
-    """One citation reached REQUEST_BUDGET. A BaseException, so that no `except Exception` in a
-    check can take it for a failed lookup and let an answer through unchecked."""
+    """One citation reached REQUEST_BUDGET or COMPARE_BUDGET (the first argument says which). A
+    BaseException, so that no `except Exception` in a check can take it for a failed lookup and
+    let an answer through unchecked."""
+
+
+def _budget_text(e):
+    return (f"{COMPARE_BUDGET:,} title comparisons" if e.args and e.args[0] == "compare"
+            else f"{REQUEST_BUDGET} requests to Sefaria")
 
 
 def _spend():
@@ -76,7 +91,17 @@ def _spend():
     if spent is not None:
         spent[0] += 1
         if spent[0] > REQUEST_BUDGET:
-            raise _OverBudget()
+            raise _OverBudget("request")
+
+
+def _compare(words):
+    """Count one title comparison of a spelling of `words` distinctive words (a comparison costs
+    about that many word matches)."""
+    spent = _SPENT.get()
+    if spent is not None and len(spent) > 1:
+        spent[1] += words
+        if spent[1] > COMPARE_BUDGET:
+            raise _OverBudget("compare")
 
 
 def _write_json_atomic(path, obj, ascii_only=False):
@@ -327,6 +352,7 @@ def _split_words(s):
     return re.findall(r"[A-Za-z'’]+", s)
 
 
+@functools.lru_cache(maxsize=20000)
 def _word_key(w):
     """Lowercase, drop apostrophes/punctuation and a leading 'ha'/'de' article
     so HaChaim/Hachaim/Chaim and D'Rabbi/DeRabbi compare equal."""
@@ -410,6 +436,7 @@ def _same_shape(a, b):
     return opens(a) == opens(b) and closes(a) == closes(b)
 
 
+@functools.lru_cache(maxsize=20000)
 def _words_match(a, b):
     """Same word up to Hebrew transliteration (see _translit). Short words must
     match exactly. The ratio fallback is strict (0.9, same first letter): a
@@ -477,6 +504,7 @@ def _book_skel(k):
 _BOOK_SKELS = None
 
 
+@functools.lru_cache(maxsize=20000)
 def _book_group(k):
     """The English book title for a Hebrew book-name word key, else None."""
     global _BOOK_SKELS
@@ -516,6 +544,7 @@ def _tractate_skel(w):
     return re.sub(r"[tSzs]", "s", c)
 
 
+@functools.lru_cache(maxsize=20000)
 def _tractate_word(k):
     """The tractate-name word k stands for, if exactly one fits; else None."""
     global _TRACTATE_SKELS
@@ -945,6 +974,7 @@ def _vocab_matches(head):
     out = []
     for k in keys:
         for t in _title_index().get(k, []):
+            _compare(len(words))
             if _keeps_all_words(head, t):
                 out.append(t)
     if not out:          # the loose match is a fallback: "Keilim" strictly = Kelim, not also Kilayim
@@ -1442,12 +1472,12 @@ def _linker_answer(citation, cache=None, online=True, polite=0.2):
         return cache.get(key)
     if not online:
         raise NotCached(citation)
-    token, pace = _SPENT.set([0]), _POLITE.set(polite or 0)
+    token, pace = _SPENT.set([0, 0]), _POLITE.set(polite or 0)
     try:
         ev = linker.evaluate(citation, polite)
-    except _OverBudget:
+    except _OverBudget as e:
         ev = {"url": None, "ref": None, "confidence": None, "checks": {}, "found": True,
-              "refused": f"stopped after {REQUEST_BUDGET} requests to Sefaria"}
+              "refused": f"stopped after {_budget_text(e)}"}
     finally:
         _SPENT.reset(token)
         _POLITE.reset(pace)
@@ -1490,12 +1520,12 @@ def _resolve_common(citation, cache=None, online=True, polite=0.2):
         return cache.get(citation)
     if not online:
         raise NotCached(citation)
-    token, pace = _SPENT.set([0]), _POLITE.set(polite or 0)
+    token, pace = _SPENT.set([0, 0]), _POLITE.set(polite or 0)
     try:
         url = _search(citation, polite)
-    except _OverBudget:
-        _note("budget", f"stopped after {REQUEST_BUDGET} requests to Sefaria for this citation; "
-              f"left unlinked", reason="request budget")
+    except _OverBudget as e:
+        _note("budget", f"stopped after {_budget_text(e)} for this citation; "
+              f"left unlinked", reason="request budget" if "requests" in _budget_text(e) else "comparison budget")
         url = None
     finally:
         _SPENT.reset(token)
