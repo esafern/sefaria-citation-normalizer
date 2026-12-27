@@ -6,8 +6,8 @@ Pin c61cc90d -> f645bd89 (#118): main's bc96873, 2385c2e merged in (fcf7159), of
 pass (rules 244, cache 37, API, demo); the brief's start line moved (equal to the new pin's
 pi_start.py), the blog repo's line (now in the main clone's gitignored config.local.json) and a
 new rule for long jobs (a `--self` Board message at the job's end). Trial: #119, sent after a
-`sleep 5` at 07:50 (the send worked); whether the watch rang it: check, then mark #119 done and
-note it here. This session runs the old pin's guard until the reviewer restarts it.
+`sleep 5` at 07:50: the watch rang it into this pane at 07:51 (idle after the reply); done. The
+rule works here. This session runs the old pin's guard until the reviewer restarts it.
 
 0. The owner's decisions of 2026-12-24 ("fb o-i at 0.99 2 ii 3 ii"), all three done:
    - Fallback opt-in at 0.99: built (3fef930; citenorm/linker.py, `--linker-fallback`). Benchmark

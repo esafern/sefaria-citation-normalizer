@@ -152,7 +152,7 @@ this role, which the watch rings at the next idle moment (#118):
 
 Write `end.txt` (with `write`) before the job starts; it names the log to read. Full paths for
 both. It tells of an end, not a stall, nor a job killed with its shell, and needs the watch
-running. Not tried here yet: try it on a short job first.
+running. Tried 2026-12-27 on a `sleep 5` (#119): the watch rang it into the idle pane a minute later.
 
 ## Before committing
 
