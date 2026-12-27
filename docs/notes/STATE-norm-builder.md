@@ -1,6 +1,13 @@
 # State: norm-builder
 
-## Start of the next session (updated 2026-12-27 01:40)
+## Start of the next session (updated 2026-12-27 07:50)
+
+Pin c61cc90d -> f645bd89 (#118): main's bc96873, 2385c2e merged in (fcf7159), offline suites
+pass (rules 244, cache 37, API, demo); the brief's start line moved (equal to the new pin's
+pi_start.py), the blog repo's line (now in the main clone's gitignored config.local.json) and a
+new rule for long jobs (a `--self` Board message at the job's end). Trial: #119, sent after a
+`sleep 5` at 07:50 (the send worked); whether the watch rang it: check, then mark #119 done and
+note it here. This session runs the old pin's guard until the reviewer restarts it.
 
 0. The owner's decisions of 2026-12-24 ("fb o-i at 0.99 2 ii 3 ii"), all three done:
    - Fallback opt-in at 0.99: built (3fef930; citenorm/linker.py, `--linker-fallback`). Benchmark
@@ -213,7 +220,8 @@ Then **f624725** (STATE only; #117, checked 2026-12-27 01:40: main and origin/ma
 remote-tracking ref - at 7bdc87f, which contains f624725). main (445bb2b: Claude Code's memory
 off, .claude/settings.json, no effect under pi; 7bdc87f: the operator's state) taken by
 fast-forward; offline suites pass (rules 244, cache 37, API, demo).
-Waiting (not yet requested): these notes.
+Then requested: 96040a0 and the pin's commits - main's pin f645bd89 merged in (fcf7159), the
+brief on the new pin (#118), these notes.
 
 **Audit 2026-12-24 (#99, 12 findings, of main at 8d39c7e): all done.** The owner, 2026-12-24:
 the audit findings first, then options 9 (find-refs helper copies - done by finding 9 -, HEAD

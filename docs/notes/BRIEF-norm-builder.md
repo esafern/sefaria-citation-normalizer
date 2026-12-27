@@ -21,7 +21,7 @@ norm-builder session has ended); stopped with `tmux kill-session -t norm`. For t
 types `cd '<main clone>' && ` plus the pin's `pi_start.py norm-builder` line, run from the main
 clone (paths shortened to `~`):
 
-    pi --no-extensions --name norm-builder --role norm-builder -e ~/work/mishmeret/.pins/c61cc90d4a5c8c4f86028c0cce3cf874a2f7281f/mishmeret/pi_guard.ts --append-system-prompt ~/work/sefaria-citation-normalizer/.claude/agents/norm-builder.md --skill ~/work/mishmeret/.pins/c61cc90d4a5c8c4f86028c0cce3cf874a2f7281f/mishmeret/skills/mishmeret-sessions --skill ~/work/mishmeret/.pins/c61cc90d4a5c8c4f86028c0cce3cf874a2f7281f/mishmeret/skills/mishmeret-push-and-pin --skill ~/work/mishmeret/.pins/c61cc90d4a5c8c4f86028c0cce3cf874a2f7281f/mishmeret/skills/mishmeret-review --skill ~/work/mishmeret/.pins/c61cc90d4a5c8c4f86028c0cce3cf874a2f7281f/mishmeret/skills/mishmeret-mutations --presence ~/work/sefaria-citation-normalizer/.night/pi-sessions 'Read `~/work/sefaria-citation-normalizer-builder/docs/notes/BRIEF-norm-builder.md` in full and follow it: it is the brief for this role.'
+    pi --no-extensions --name norm-builder --role norm-builder -e ~/work/mishmeret/.pins/f645bd89e5763eac995e337f33073dff78d4cd49/mishmeret/pi_guard.ts --append-system-prompt ~/work/sefaria-citation-normalizer/.claude/agents/norm-builder.md --skill ~/work/mishmeret/.pins/f645bd89e5763eac995e337f33073dff78d4cd49/mishmeret/skills/mishmeret-sessions --skill ~/work/mishmeret/.pins/f645bd89e5763eac995e337f33073dff78d4cd49/mishmeret/skills/mishmeret-push-and-pin --skill ~/work/mishmeret/.pins/f645bd89e5763eac995e337f33073dff78d4cd49/mishmeret/skills/mishmeret-review --skill ~/work/mishmeret/.pins/f645bd89e5763eac995e337f33073dff78d4cd49/mishmeret/skills/mishmeret-mutations --presence ~/work/sefaria-citation-normalizer/.night/pi-sessions 'Read `~/work/sefaria-citation-normalizer-builder/docs/notes/BRIEF-norm-builder.md` in full and follow it: it is the brief for this role.'
 
 The last argument is pi's first message, from the agent file's `initialPrompt` (5816a8a): `agents.sh`
 types no opening prompt, so without it the session sits idle until the owner types.
@@ -35,7 +35,7 @@ and `--skill` paths hold the Mishmeret commit the config pins; when the pin move
 and in `.claude/agents/norm-builder.md` (check against `pi_start.py`).
 
 The other role is **norm-operator** (main clone, `~/work/sefaria-citation-normalizer`). Roles
-and the guard are set in `.mishmeret/config.json` (Mishmeret's role guard, pinned at c61cc90d);
+and the guard are set in `.mishmeret/config.json` (Mishmeret's role guard, pinned at f645bd89);
 the guard refuses what isn't this role's, and says why. Since b330abc it also refuses an
 interpreter's in-place edit of a tracked file (a `python3` heredoc or `-c` that rewrites it),
 `awk -i inplace`, and reads `find -delete`, `dd of=`, `xargs` and `bash -c`: edit tracked files
@@ -51,7 +51,9 @@ far as the hook running). Since c61cc90d (by Mishmeret's notice; not tried here)
 refuses starting a session under another role's name (`claude --agent` or `--name ROLE`, `pi
 --role ROLE`; `bash agents.sh ROLE` still works), stopping, removing, attaching to or resuming
 another role's session (`claude stop`, `kill`, `rm`, `attach`, `respawn`, `--resume`), and the
-same with a target the guard can't read (`claude stop $ID`, `claude -c`).
+same with a target the guard can't read (`claude stop $ID`, `claude -c`). Since f645bd89 (#118;
+not tried here) it judges a command behind `uv run` as if bare, and `board.py send` refuses a
+text word for word equal to an earlier one (not with `--self`).
 
 ## Start reads, in order
 
@@ -81,7 +83,8 @@ As needed: `docs/EVALUATION.md`, `docs/API.md`, `docs/RELEASING.md` (tags and wh
 - This repository is public. Nothing about the owner's dealings with outside orgs goes into
   it, in files or commit messages: record only the bare fact ("on hold (owner)"); drafts,
   reasons and plans go in `private/` (gitignored).
-- The private blog repo (listed as foreign in `.mishmeret/config.json`) is not this role's:
+- The private blog repo (listed as foreign in `.mishmeret/config.local.json`, a gitignored file in
+  the main clone, since f645bd89; a guard of an older pin doesn't read that file) is not this role's:
   don't touch it, and don't name it in this public repo.
 
 ## What this project is
@@ -139,6 +142,17 @@ repos are read-only references; check which one is current before copying from i
 - When the owner asks for a message to another role, write it; don't hedge ("if you want").
 - Anything the owner must do (paste a message, decide, send) goes in the closing summary of the
   reply, under its own heading, so it doesn't scroll away mid-text.
+
+## Long jobs: a message at the end
+
+pi says nothing when a job left running ends. End a long job's command line with a message to
+this role, which the watch rings at the next idle moment (#118):
+
+    <the job> > /full/path/run.log 2>&1; python3 .claude/board/board.py send --role norm-builder --to norm-builder --self --text-file /full/path/end.txt
+
+Write `end.txt` (with `write`) before the job starts; it names the log to read. Full paths for
+both. It tells of an end, not a stall, nor a job killed with its shell, and needs the watch
+running. Not tried here yet: try it on a short job first.
 
 ## Before committing
 
