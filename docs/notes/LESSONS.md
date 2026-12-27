@@ -126,3 +126,12 @@ alongside `HANDOFF.md` ("Current status"). Each lesson names the incident that t
     *Now:* any claim about what another system does gets reproduced against that system, live,
     before it's reported; derived data carries its date and source, and checks test the claim
     itself, not what would follow from it.
+
+22. **Before blaming the writers or the other system, read the source and our own cleanup.** We
+    said 81 citations crashed find-refs because writers left a parenthesis unclosed, and a
+    our notes called the 2026-12-22 linker run "one citation per request" and gave
+    pattern counts as causes. Our own `clean_anchor` had cut the ")" (the pages have it), the
+    run sent 25 per request, and the patterns were the first regular expression to match, not
+    tested causes (#123). *Now:* a claim about where data came from is checked against the page;
+    a run's method is read from its code or log; a cause is a label until removing it changes
+    the answer.

@@ -1,6 +1,21 @@
 # State: norm-builder
 
-## Start of the next session (updated 2026-12-27 07:50)
+## Start of the next session (updated 2026-12-27 09:44)
+
+#123 (norm-operator, 2026-12-27): `pipeline/web_pairs.py` clean_anchor stripped a closing
+bracket whose partner stayed (`Magen Avraham (4:20)` -> `Magen Avraham (4:20`); 642 of 19,227
+development rows end with an unclosed "(", and the dataset carries them. Fixed: a bracket at an
+edge goes only without a partner in the text, or when the pair wraps the whole text; new case in
+test_cache_offline (fails on the old code, checked on a copy). Nothing rebuilt: data/web_pairs.json,
+the scores and the dataset still hold the cut texts; rebuilding, rescoring and any dataset v4 are
+the reviewer's to decide (the raw jsonl files hold cleaned texts too, so a rebuild means
+re-mining). Effect on scores not measured. The cut is ours, but the 20 alt-titles misses filed
+under an unclosed "(" are real (norm-operator, #125): with the ")" restored, 19 of the 20 still
+don't link; with the brackets taken out, 11 of the 20 link (`Magen Avraham (4:20)` fails,
+`Magen Avraham 4:20` links). EVALUATION.md (the rule's 269, the 81 crashes, the
+alt-titles patterns and the run's batch size), alt_titles.py's WHY comment and LESSONS 22.
+The resolver's unclosed-"(" rule stays (a span from running text can end that way); its
+comment is unchanged, since a change to rules.py moves the code fingerprint.
 
 Pin c61cc90d -> f645bd89 (#118): main's bc96873, 2385c2e merged in (fcf7159), offline suites
 pass (rules 244, cache 37, API, demo); the brief's start line moved (equal to the new pin's
@@ -16,10 +31,7 @@ rule works here. This session runs the old pin's guard until the reviewer restar
      4 linked at 0.990-0.994 (each the writer's work), `Shmuel 23:8` stays unlinked. Not in the
      REST API or the demo (not asked). A built wheel carries linker_model.json and gives
      fingerprint b944fa2646 in a fresh venv (checked by norm-operator, #109).
-   - Option 3, form (ii), the linker patterns: draft for the owner to send,
-     private/email-sefaria-linker-patterns-v1.txt, attachments private/sefaria-linker-misses-
-     2026-12-24.csv (214 rows) and private/sefaria-alt-titles-2026-12-24.csv (63). Every example
-     quoted was rechecked live 2026-12-24 evening (all still found and not linked).
+   - Option 3, form (ii), the linker patterns: superseded, see #123.
    - Dataset v3: built in dist/hf-dataset/ (9e31f6b; v2's build kept in dist/hf-dataset-v2/);
      **published** 2026-12-25 by the owner, revision b62e5a76293c853431fd7363326f76f8b2fcff11
      (all four files equal to the build, by git blob hash, read from Hugging Face's API). Tag
@@ -288,7 +300,9 @@ cutoff. Nothing built into the resolver until then. Options 1 and 2 are measured
 EVALUATION.md "Alternate titles for Sefaria"; list in pipeline/alt_titles/2026-12-22.csv,
 gitignored). Of 701 development citations citenorm links and the linker missed: 47 Rema
 (convention), 214 with a name Sefaria holds (locator words 53, prefixes 33, unclosed "(" 20,
-trailing text 19, odd separators 15, other 74), 440 with a name Sefaria lacks (303 names): 63
+trailing text 19, odd separators 15, other 74 - first-match regex labels, not tested causes;
+the unclosed "(" 20 still miss with the ")" restored, 19 of 20, #125;
+the 2026-12-22 run was 25 per request, not alone; see #123 at the top), 440 with a name Sefaria lacks (303 names): 63
 proposed (155 citations), 22 refused, 218 single. Held out: 4 of 678 carry a proposed name (all
 right); the proposals cover 1 of the linker's 151 held-out misses. So a title list is precise and
 reaches little; the linker's parsing (locator words, prefixes, lowercase `avoda zara 43a`: no span,
@@ -689,7 +703,8 @@ only 4 have one, each with words after the "(" that aren't a number (`Rif (12b i
 `Shulchan Aruch O.C. 143:4 (Mechaber`). Checked live: 5 crashing citations with ")" added all answer
 (Moed Katan 21b, Ezekiel 7:13, Mishnah Oholot 7:6 link; `Rashi (21:11)` and `Moreh Nevuchim (3:49)`
 don't). Our own dev pairs carry these cut-off parentheses from
-mining (the writer's ")" fell outside the link text).
+mining (the writer's ")" fell outside the link text). Wrong (#123, 2026-12-27): our
+`clean_anchor` cut the ")"; the pages have it. Fixed after a095da4.
 **Confidence table recomputed** (2026-12-07; `linker_eval.py merge` -> dev_alone.json, the 747
 citations answered alone in place of their batch answers; `linker_confidence.py dev_alone` ->
 dev_alone_confidence.csv). Now all 19,227 dev citations, none skipped:

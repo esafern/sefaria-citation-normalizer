@@ -178,7 +178,9 @@ Sefaria suggestion (15%), trimming to the first reference (13%).
 **Most links, development mangled (n=4,636 good links; WRONG rate):** a Sefaria suggestion 1,263
 (2.0%); the prefix/tail strip ("ArtScroll", "Masechet", trailing junk; listed by the comment above
 it, "a trailing Hebrew year") 1,171 (0%); the title list 395 (2.0%); an unclosed parenthesis 269
-(1.1%); Ashkenazi final -s for tav 243 (0.4%) and -os/-us endings 222 (0%); spelling swaps 133;
+(1.1%; mostly our mining's doing, not the writers': until 2026-12-27 `web_pairs.clean_anchor`
+cut a closing bracket whose opening one stayed, `Magen Avraham (4:20)` -> `Magen Avraham (4:20`;
+642 development rows end that way; of 100 whose pages were read, every one is closed there, #123); Ashkenazi final -s for tav 243 (0.4%) and -os/-us endings 222 (0%); spelling swaps 133;
 Hebrew book names 120; Rambam sections 109. On Jastrow (held-out), Roman numerals: 538 of 781.
 
 **Riskiest rules (development WRONG rate):** trim to the first reference 81 good / 7 WRONG (8%);
@@ -261,7 +263,7 @@ Development, all 19,227 citations (17,435 distinct), final answers:
 | 2026-12-22 | 2,869 | 1,655 | 162 | 2,308 | 0 | 263 |
 
 Between the runs (distinct citations): the 81 crashes (HTTP 500 on a line ending inside an unclosed
-"(") are gone - 43 now right, 37 unresolved, 1 WRONG (`Shulchan Aruch OC (100:1`, read as the
+"("; the ")" was cut by our mining, above, not by the writers) are gone - 43 now right, 37 unresolved, 1 WRONG (`Shulchan Aruch OC (100:1`, read as the
 Shulchan Arukh; the writer linked Mishnah Berurah 100:1) - and 5 unresolved became right. No other
 citation changed its outcome or its reference, though Sefaria's title list grew by 4,187 titles
 between 2026-11-24 and 2026-12-22. One option considered: 98.1% right (16,391/16,710); two: 27.9% (41/147).
@@ -329,14 +331,25 @@ coarser or finer; WRONG as a share of linked answers.
 
 `pipeline/alt_titles.py` (offline) takes the development citations in a form Sefaria doesn't read
 as written where citenorm has the writer's work (correct or coarser) and the linker (2026-12-22
-run, each citation alone) left it unlinked or linked it WRONG: 701. Each one's written name is
+run: 25 citations per request; only answers that used context were resent alone) left it
+unlinked or linked it WRONG: 701. Sent alone (norm-operator, 2026-12-27, #123), 8 of the 214
+below link correctly. Each one's written name is
 the text before its first number, without trailing locator words, "the Talmud" prefixes
 (`Gemoro`, `Masechta`, `Babylonian Talmud`, the academic `b`) and punctuation. Names are
 compared with Sefaria's title list as the canary saved it on 2026-12-22 (71,659 titles; case,
 apostrophes, commas, periods and parentheses ignored).
 
 - 47 are a gloss Sefaria's convention reads as the Shulchan Arukh (`Rema OC 51:7`): not titles.
-- 214 have a name Sefaria already holds; the linker missed them for something else: a locator
+- 214 have a name Sefaria already holds; the linker missed them for something else. The
+  groups below are the first regular expression that matches the text, not a tested cause:
+  with the suspected cause taken out and each citation resent alone (norm-operator, 2026-12-27,
+  #123), 133 of 203 link, and some labels are wrong (`Tanchuma Beshalach 1.4`, labeled a dot,
+  fails with a colon too and links with a comma after `Tanchuma`; `Mishna Berurah 444/8` is
+  labeled a locator word for `Mishna`). The unclosed parentheses are our mining's (above), but
+  the misses are real: with the ")" restored, 19 of the 20 still don't link, and 11 of the 20
+  link once the brackets are taken out (`Magen Avraham (4:20)` fails, `Magen Avraham 4:20`
+  links; norm-operator, 2026-12-27, #125). As
+  labeled: a locator
   word or sign it doesn't parse (`Kitzur Shulchan Aruch, chapter 45, paragraph 23`, `siman 28,
   § 6`, `s.k.`) 53; a prefix (`Talmud Bavli, Ketubot 61b`, `Sefaria: Pesachim 108a`) 33; an
   unclosed parenthesis 20; text after the locator (`– sefaria.org`, a translation's name) 19;

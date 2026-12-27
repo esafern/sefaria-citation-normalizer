@@ -711,6 +711,19 @@ try:
 except R.ResolverUnavailable as e:
     assert "no answer" in str(e), e
 ''',
+    "web_pairs.clean_anchor keeps a bracket whose partner is in the text (#123)": r'''
+sys.path[:0] = [os.path.join(HERE, "pipeline")]
+from web_pairs import clean_anchor as c
+assert c("Magen Avraham (4:20)") == "Magen Avraham (4:20)", c("Magen Avraham (4:20)")
+assert c("<i>Ezekiel</i> (7:13).") == "Ezekiel (7:13)"
+assert c("Rashi [Genesis 1:1]") == "Rashi [Genesis 1:1]"
+assert c("(Berakhot 5a)") == "Berakhot 5a" and c("((Berakhot 5a)).") == "Berakhot 5a"
+assert c("(Rashi) Genesis 1:1") == "(Rashi) Genesis 1:1"
+assert c("Rashi (to 25:19") == "Rashi (to 25:19"          # unclosed in the text itself: kept as written
+assert c("Moed Katan 21b)") == "Moed Katan 21b" and c("(Moed Katan 21b") == "Moed Katan 21b"
+assert c(" Yoma 87a, ") == "Yoma 87a" and c("\u200fYoma 87a;") == "Yoma 87a"
+assert c("Shabbat 31a &amp; b") == "Shabbat 31a & b" and c("()") == ""
+''',
     "alt_titles: a citation's written name, the writer's work, a dropped book number": r'''
 sys.path[:0] = [os.path.join(HERE, "pipeline")]
 import alt_titles as A
@@ -874,6 +887,7 @@ REQUIRES = {
     "the absent trap fails on an unreviewed match, checks a reviewed one, ends with its summary": "test_absent_trap.py",
     "a pipeline cache write that fails leaves the old file whole": "pipeline",
     "alt_titles: a citation's written name, the writer's work, a dropped book number": "pipeline",
+    "web_pairs.clean_anchor keeps a bracket whose partner is in the text (#123)": "pipeline/web_pairs.py",
     "the canary asks afresh in its own folder, fails on a WRONG or a trap link, lists what changed": "canary.py",
     "a broken per-item cache file reads as missing; threads writing one file leave it whole": "pipeline",
     "benchmark keeps its answers when Sefaria fails mid-run": "benchmark.py",

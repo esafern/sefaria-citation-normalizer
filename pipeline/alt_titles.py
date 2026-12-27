@@ -129,7 +129,13 @@ def writers_work(row):
     return (m.group(1) if m else ref).strip() or book_of(row.get("tref"))
 
 
-WHY = (  # first match wins: why the linker missed a citation whose name it knows
+# First match wins: a guess at why the linker missed a citation whose name it knows, not a tested
+# cause. Checked by norm-operator (#123, 2026-12-27): with the suspected cause out and each sent
+# alone, 133 of 203 link, and some labels are wrong ('Tanchuma Beshalach 1.4' lacks a comma, not
+# a colon; 'Mishna Berurah 444/8' is caught by 'Mishna'). The unclosed parentheses were cut by
+# web_pairs.clean_anchor until 2026-12-27, not by the writers; with the ')' restored, 19 of the 20
+# still don't link, and 11 link with the brackets taken out (#125).
+WHY = (
     ("a locator word or sign (chapter, siman, paragraph, s.k., \u00a7, \u00b6)",
      re.compile(r"(?i)\b(?:chapter|chap|ch|siman|perek|paragraph|para|daf|s\.?\s?k|se'?if|letter|"
                 r"verse|mitzvah?|halach?k?hah?|mishnah?|ot|os)\b|[\u00a7\u00b6]")),

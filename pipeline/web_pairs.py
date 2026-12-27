@@ -103,9 +103,38 @@ def anchor_ok(a):
                for w in words)
 
 
+_PAIRS = {"(": ")", "[": "]"}
+
+
+def _closer_of_first(s):
+    """The index of the bracket that closes s[0], or None."""
+    depth = 0
+    for i, ch in enumerate(s):
+        if ch == s[0]:
+            depth += 1
+        elif ch == _PAIRS[s[0]]:
+            depth -= 1
+            if depth == 0:
+                return i
+    return None
+
+
 def clean_anchor(a):
-    a = html.unescape(re.sub(r"<[^>]+>", "", a))
-    return re.sub(r"\s+", " ", a).strip(" .,;:()[]\u200f\u200e")
+    """The link text, tags and edge punctuation off. A bracket at an edge goes only when its
+    partner isn't in the text, or when the pair wraps the whole text: "Magen Avraham (4:20)"
+    keeps its ")" (until 2026-12-27 it lost it, #123), "(Berakhot 5a)" loses both."""
+    a = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", a)))
+    while True:
+        s = a.strip(" .,;:\u200f\u200e")
+        if s and s[0] in _PAIRS and _closer_of_first(s) == len(s) - 1:
+            s = s[1:-1]
+        elif s and s[-1] in ")]" and s.count(s[-1]) > s.count({")": "(", "]": "["}[s[-1]]):
+            s = s[:-1]
+        elif s and s[0] in _PAIRS and s.count(s[0]) > s.count(_PAIRS[s[0]]):
+            s = s[1:]
+        if s == a:
+            return s
+        a = s
 
 
 _GENERIC = {"mishna", "mishnah", "mishnayot", "gemara", "gemora", "talmud", "bavli", "verse",
