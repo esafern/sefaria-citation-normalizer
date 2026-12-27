@@ -3,7 +3,10 @@
      Scope from Sefaria's developer database dump of 2026-11-29 (index collection): 1,107 indexes
      have alternate-structure nodes of depth 0.
      Found by citenorm's full evaluation: 10 of 19,227 real citations can't be resolved because of it.
-     Post everything below this comment. -->
+     Post everything below this comment.
+     Checked 2026-12-27: #4186 open, no comments. Live, /api/name/Psalms, Book 1 3 and
+     /api/name/Chizkuni, Noach 6:9 still answer 500; Genesis, Noach 6:9 still gives
+     Genesis 9:18-10:32. -->
 
 **Title:** Numbers after an alternate-structure title (a parasha, a Shulchan Arukh topic, a book of Psalms) give a 500 on the reader page and the API, or silently drop the extra numbers: `ArrayMapNode.get_ref_from_sections` doesn't check them against the node's depth
 

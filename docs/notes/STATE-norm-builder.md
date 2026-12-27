@@ -1,6 +1,15 @@
 # State: norm-builder
 
-## Start of the next session (updated 2026-12-27 09:44)
+## Start of the next session (updated 2026-12-27 10:04)
+
+#127 (norm-operator): docs/upstream/ status lines brought up to date, each claim checked here
+2026-12-27 (GitHub's API, live /api/name and find-refs): #1016 and #4150 closed by Sefaria
+2026-11-30 (the linker, not Ref(), is to be the front door), both behaviors unchanged; the two
+case-sensitivity drafts marked not to be posted unless the reviewer says otherwise; the find-refs
+unclosed-"(" fix (f0fd17dd6) is in production tag v7.26.2-prod.1 and `Ezekiel (7:13` links;
+#4186 open, no comments, its 500s unchanged. README, METHOD and HANDOFF say so too. Nothing
+re-mined or rebuilt after #123 (the reviewer has not decided; #128). Next: option 10 on
+2026-12-28.
 
 #123 (norm-operator, 2026-12-27): `pipeline/web_pairs.py` clean_anchor stripped a closing
 bracket whose partner stayed (`Magen Avraham (4:20)` -> `Magen Avraham (4:20`); 642 of 19,227
@@ -236,11 +245,12 @@ Then through **0eeb619** (#120, #121; checked 2026-12-27 08:22, #122: main and o
 local remote-tracking ref after a fetch - at 0328b71, which contains 0eeb619): main's pin
 f645bd89 merged in (fcf7159), the brief on the new pin (#118), the end-of-job message tried
 (#119). main (0328b71: the operator's state) taken by fast-forward; offline suites pass.
-Waiting: request #124 (head 1eab171) sent back (#125: a private folder's name, an outside
-org's dealings, the 20 unclosed parentheses' misses are real); 1eab171 amended to 5fa8b1b, main's
-b3d14f7 merged in (7880987), offline suites pass (rules 244, cache 38, API, demo); new request
-sent. Range 0328b71..head: a095da4 (STATE), 5fa8b1b (clean_anchor fix, its test, EVALUATION,
-alt_titles' comment, LESSONS 22, STATE), 7880987 (merge of main), this STATE note.
+Then through **8731e5d** (#126, #128; checked 2026-12-27 10:02: main and origin/main - after a
+fetch - at 05ad2e2, which contains 8731e5d): the clean_anchor fix (#123, #125), LESSONS 22.
+main (05ad2e2: the operator's state) taken by fast-forward; offline suites pass (rules 244,
+cache 38, API, demo).
+Waiting: 05ad2e2..head: the docs/upstream/ status lines (#127), README/METHOD/HANDOFF lines,
+this STATE note.
 
 **Audit 2026-12-24 (#99, 12 findings, of main at 8d39c7e): all done.** The owner, 2026-12-24:
 the audit findings first, then options 9 (find-refs helper copies - done by finding 9 -, HEAD
@@ -757,7 +767,8 @@ Sefaria's code: `ResolvedRef._get_pretty_end_paren_span` scans `range(curr_end, 
 the span for the ")" without bounding it by the text's length -> IndexError. Fixed on master in
 f0fd17dd6 (#4048, 2026-11-26); not in the newest production tag v7.19.0-prod.1 (2026-11-30). So no
 issue to file (the draft, docs/upstream/issue-find-refs-unclosed-paren-500.md, says so); recheck
-`Ezekiel (7:13` after Sefaria's next release.
+`Ezekiel (7:13` after Sefaria's next release. Rechecked 2026-12-27: released in v7.26.2-prod.1,
+`Ezekiel (7:13` links.
 
 **Structure checks: measured and committed (2026-12-08; the mislink review's resolver bugs).**
 `resolve._structure_reason`, run on every answer after `_guess_reason`; it asks Sefaria's

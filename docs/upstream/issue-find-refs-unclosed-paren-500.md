@@ -1,4 +1,7 @@
-<!-- DO NOT FILE: already fixed upstream, not yet released (checked 2026-12-07).
+<!-- DO NOT FILE: fixed upstream and now released. Checked 2026-12-27: the newest production tag,
+     v7.26.2-prod.1 (commit 404b2c321, 2026-12-13), contains f0fd17dd6 (GitHub's compare: 180
+     ahead, 0 behind); live, find-refs links "Ezekiel (7:13" (Ezekiel 7:13) and "Moed katan (21b"
+     (Moed Katan 21b). The checks below are as of 2026-12-07, when it was not yet released.
      Cause: ResolvedRef._get_pretty_end_paren_span (sefaria/model/linker/ref_resolver.py) looks up to
      5 characters past a span with an unclosed "(" or "[" for the closing one, with
      range(curr_end, curr_end + 5) and no bound on the text's length: a span ending less than 5

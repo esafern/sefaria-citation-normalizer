@@ -1,5 +1,9 @@
 # Draft PR: case-insensitive title fallback in `Ref()`
 
+> **Not to be posted** unless the reviewer says otherwise (2026-12-27). It was written as a
+> follow-up to #1016 while that issue was open; Sefaria closed #1016 on 2026-11-30 (the linker,
+> not `Ref()`, is to be the front door for normalizing citations). Kept as the record of the work.
+
 _Draft for `Sefaria/Sefaria-Project`, base `master`. Written against `master` @
 `c18cf5a217` (2026-11-23). **Not posted, and the code is untested against a real
 Sefaria install** (it needs their MongoDB). The evidence below comes from an offline

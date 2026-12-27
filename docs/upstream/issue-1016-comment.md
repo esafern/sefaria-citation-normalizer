@@ -1,5 +1,8 @@
 <!-- Comment on https://github.com/Sefaria/Sefaria-Project/issues/1016
-     POSTED 2026-11-24 (esafern). Permalinks pinned to master @ c18cf5a (2026-11-23). -->
+     POSTED 2026-11-24 (esafern). Permalinks pinned to master @ c18cf5a (2026-11-23).
+     CLOSED by Sefaria 2026-11-30: the linker, not Ref(), is to be the front door for normalizing
+     citations (Ref() takes canonical references). Checked 2026-12-27: still closed; live,
+     /api/name/Bava metzia 58b still answers is_ref false. -->
 
 This is still happening, and it isn't specific to `/api/links` or to the search index. It's in `Ref()`'s title lookup, so every endpoint that builds a `Ref` is affected, **including the linker**.
 

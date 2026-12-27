@@ -1,6 +1,9 @@
 <!-- FILED as https://github.com/Sefaria/Sefaria-Project/issues/4150 on 2026-11-24 (esafern).
      Permalinks pinned to master @ c18cf5a (2026-11-23). Repro re-checked live 2026-11-25.
-     Evidence: docs/upstream/evidence/hyphen_titles_results.json. Post everything below this comment. -->
+     Evidence: docs/upstream/evidence/hyphen_titles_results.json. Post everything below this comment.
+     CLOSED by Sefaria 2026-11-30, "not a bug": the linker, not Ref(), is to be the front door for
+     normalizing citations. Checked 2026-12-27: still closed; live, /api/name/Pirke de-Rabbi
+     Eliezer 24 still answers is_ref false. -->
 
 **Title:** Titles containing a hyphen can never be resolved: `Ref()` splits on `-` before looking up the title (110 of 110 hyphenated titles unreachable)
 

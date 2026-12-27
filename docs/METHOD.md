@@ -99,7 +99,9 @@ of them.
 - **Sefaria bugs, with data:** `Ref()` title matching is case-sensitive beyond the first letter
   (Sefaria-Project #1016; all 1,097 case-variant title groups checked, a fix is safe); titles
   containing a hyphen can never resolve (#4150); some title-data errors (an alias attached to the
-  wrong book).
+  wrong book). Sefaria closed #1016 and #4150 on 2026-11-30 (the linker, not `Ref()`, is to be the
+  front door for citations as written); numbers after an alternate-structure title answer 500
+  (#4186, open).
 - **What Sefaria is missing:** the 71 works Halachipedia cites that Sefaria lacks, ranked by 6,771
   citations and split into public domain (digitize) and modern (license):
   [SEFARIA-MOST-WANTED.md](../data/SEFARIA-MOST-WANTED.md).

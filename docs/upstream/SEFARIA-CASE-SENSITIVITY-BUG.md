@@ -1,5 +1,10 @@
 # Bug report: `/api/name` ref-resolution is case-sensitive beyond the first letter, even when the suggestion engine already has the correct casing
 
+> **Not to be posted** unless the reviewer says otherwise (2026-12-27). It was written as a
+> follow-up to #1016 while that issue was open; Sefaria closed #1016 on 2026-11-30 (the linker,
+> not `Ref()`, is to be the front door for normalizing citations). Kept as the record of the
+> research. The "still open" below is as of 2026-11-23.
+
 > ## Research notes (2026-11-23) — read before filing
 >
 > **Re-verified live on 2026-11-23** against production and Sefaria-Project `master`

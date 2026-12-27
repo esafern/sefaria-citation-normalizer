@@ -150,7 +150,8 @@ correctness test**; the benchmark has 32 circular rule-labeled rows (loose end 8
 - Sefaria case-sensitivity research: full 1,097-group check (0 divergent; 1,093/1,093
   miscasings fail; 18 lowercase + 24 hyphenated alt titles unreachable). Comment for issue
   #1016: `docs/upstream/issue-1016-comment.md`; draft PR: `docs/upstream/SEFARIA-CASE-SENSITIVITY-PR.md`.
-  **Comment posted on #1016, 2026-11-24; the PR not offered yet.**
+  **Comment posted on #1016, 2026-11-24; the PR not offered yet.** #1016 closed by Sefaria
+  2026-11-30; the PR and the bug draft are not to be posted unless the reviewer says otherwise.
 - Branches: `0ctxcz` merged, `pd-index-submissions` updated and merged, `lw5947` deleted.
 
 ### Update, 2026-11-24 evening
@@ -793,7 +794,8 @@ those would recover several.
      self-described as AI first-pass, but a materially cheaper option than commissioning from
      scratch.
 3. **Contributions to outside orgs:** the owner's; plans in private notes. The case-sensitivity
-   report went out as the #1016 comment (2026-11-24); the hyphen report is #4150.
+   report went out as the #1016 comment (2026-11-24); the hyphen report is #4150. Both closed by
+   Sefaria 2026-11-30; #4186 (alternate-structure 500) open (checked 2026-12-27).
 
 ## Provenance & privacy
 

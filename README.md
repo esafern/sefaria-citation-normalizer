@@ -154,7 +154,10 @@ needs knowledge the rules don't have (English translations of titles, rare works
   title matching is case-sensitive (Sefaria-Project
   [#1016](https://github.com/Sefaria/Sefaria-Project/issues/1016)); titles containing a hyphen
   can never resolve ([#4150](https://github.com/Sefaria/Sefaria-Project/issues/4150)); and some
-  title-data errors.
+  title-data errors. Sefaria closed #1016 and #4150 (2026-11-30): its linker, not `Ref()`, is to
+  be the front door for citations as written; both behaviors were unchanged on 2026-12-27.
+  Numbers after an alternate-structure title answer HTTP 500
+  ([#4186](https://github.com/Sefaria/Sefaria-Project/issues/4186), open).
 - **The method in one page:** [docs/METHOD.md](docs/METHOD.md).
 - **Research notes:** [docs/FINDINGS.md](docs/FINDINGS.md) (cross-corpus findings),
   [docs/notes/LESSONS.md](docs/notes/LESSONS.md) (what building this taught), and the working
