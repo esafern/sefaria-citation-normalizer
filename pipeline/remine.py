@@ -24,6 +24,7 @@ verify() reads every *_pairs.jsonl there); all goes to web_pairs_raw/remine_<dat
   python3 pipeline/remine.py compare    # offline: A, B, C row by row -> compare.txt
   python3 pipeline/remine.py build      # networked (/api/name, new strings only): sets/
   python3 pipeline/remine.py sample     # offline: the web sample's rows in the new set
+  python3 pipeline/remine.py setdiff    # offline: old and new sets, before scoring
   python3 pipeline/remine.py diffsets   # offline: old and new sets, scored, side by side
 
 The held-out web pairs stay out of the development set: a row whose text is a held-out text
@@ -318,16 +319,22 @@ def build():
     if not os.path.exists(nc):
         shutil.copy2(os.path.join(W, "old", "name_cache.json"), nc)
     cache = json.load(open(nc, encoding="utf-8"))
-    if not cache.get("__seeded__"):
-        n = 0
-        for f in ("web_pairs_full.json", "web_pairs_v2.json", "web_pairs_he.json"):
-            for r in json.load(open(os.path.join(W, "old", f), encoding="utf-8"))["pairs"]:
-                cache[r["tref"]] = r["sefaria_ref"]
+    if cache.get("__seeded__") != 2:
+        olds = [r for f in ("web_pairs_full.json", "web_pairs_v2.json", "web_pairs_he.json")
+                for r in json.load(open(os.path.join(W, "old", f), encoding="utf-8"))["pairs"]]
+        # a text that is also some link's tref ("Nehemiah.8.10" was written as a citation)
+        # would hand its stand-in to that link as its gold: such texts are asked, not seeded
+        trefs = {r["tref"] for r in olds}
+        for f in glob.glob(os.path.join(W, "new", "*_pairs.jsonl")):
+            trefs |= {web_pairs.href_to_tref(r["href"]) for r in rows(f)}
+        for r in olds:
+            cache[r["tref"]] = r["sefaria_ref"]
+        for r in olds:
+            if r["raw"] not in trefs:
                 cache[r["raw"]] = r["sefaria_ref"] if r["clean"] else None
-                n += 1
-        cache["__seeded__"] = n
+        cache["__seeded__"] = 2
         dump_atomic(cache, nc)
-        print(f"name cache seeded from {n} old rows: {len(cache)} entries")
+        print(f"name cache seeded from {len(olds)} old rows: {len(cache)} entries")
     web_pairs.NAME_CACHE = nc
     held = json.load(open(os.path.join(W, "old", "holdout_web_raw.json"), encoding="utf-8"))
     held_raw = {r["raw"] for r in held}
@@ -359,7 +366,11 @@ def sample():
     each old row to its new row by page, link and text with brackets ignored."""
     old = json.load(open(os.path.join(W, "old", "data_web_pairs.json"), encoding="utf-8"))
     new = json.load(open(os.path.join(W, "sets", "dev_full.json"), encoding="utf-8"))["pairs"]
-    pairs, lost, _ = match(old["pairs"], new, lambda r: (r["where"], r["href"], _nobr(r["raw"])))
+    pairs, lost, rest = match(old["pairs"], new, lambda r: (r["where"], r["href"], _nobr(r["raw"])))
+    more, lost, _ = match(lost, rest, lambda r: (r["sefaria_ref"], _nobr(r["raw"])))
+    pairs += more
+    order = {id(o): i for i, o in enumerate(old["pairs"])}
+    pairs.sort(key=lambda p: order[id(p[0])])
     out = [n for _, n in pairs]
     changed = sum(o["raw"] != n["raw"] for o, n in pairs)
     dump_atomic(dict(old, pairs=out), os.path.join(W, "sets", "sample.json"), indent=1)
@@ -367,6 +378,35 @@ def sample():
           f"{len(lost)} not found")
     for r in lost:
         print("   not found:", r["raw"], r["href"], r["where"])
+
+
+def setdiff():
+    """Old and new sets row by row, before scoring: development, v3's English part, Hebrew."""
+    for name, old_f, new_f in (("development", "web_pairs_full.json", "dev_full.json"),
+                               ("v3 English (web_pairs_v2.json)", "web_pairs_v2.json", "v2.json"),
+                               ("v3 Hebrew (web_pairs_he.json)", "web_pairs_he.json", "he.json")):
+        o = json.load(open(os.path.join(W, "old", old_f), encoding="utf-8"))["pairs"]
+        n = json.load(open(os.path.join(W, "sets", new_f), encoding="utf-8"))["pairs"]
+        pairs, lost, gained = match(o, n, lambda r: (r["where"], r["href"], _nobr(r["raw"])))
+        # a row kept under another page or link (verify keeps the first of each text and tref) is
+        # the same row
+        more, lost, gained = match(lost, gained, lambda r: (r["sefaria_ref"], _nobr(r["raw"])))
+        pairs += more
+        br = [(a, b) for a, b in pairs if a["raw"] != b["raw"]]
+        cut = sum(1 for r in o if r["raw"].count("(") > r["raw"].count(")")
+                  or r["raw"].count("[") > r["raw"].count("]"))
+        print(f"{name}: old {len(o)} (unclosed bracket {cut}), new {len(n)}; matched {len(pairs)} "
+              f"(text changed by a bracket {len(br)}, of them now resolving as written "
+              f"{sum(b['clean'] and not a['clean'] for a, b in br)}, no longer {sum(a['clean'] and not b['clean'] for a, b in br)}; "
+              f"label moved {sum(a['sefaria_ref'] != b['sefaria_ref'] for a, b in pairs)}; "
+              f"clean flag moved without a text change {sum(a['clean'] != b['clean'] for a, b in pairs if a['raw'] == b['raw'])}), "
+              f"only old {len(lost)}, only new {len(gained)}")
+        for a, b in pairs:
+            if a["sefaria_ref"] != b["sefaria_ref"] or (a["clean"] != b["clean"] and a["raw"] == b["raw"]):
+                print(f"   moved: {a['raw']!r} {a['sefaria_ref']} {a['clean']} -> {b['raw']!r} {b['sefaria_ref']} {b['clean']}")
+        for tag, rs in (("only old", lost), ("only new", gained)):
+            for r in rs[:60]:
+                print(f"   {tag}: {r['raw']!r} {r['sefaria_ref']} {r['where']}")
 
 
 # ------------------------------------------------------------------ old vs new, scored
@@ -430,6 +470,8 @@ if __name__ == "__main__":
         build()
     elif cmd == "sample":
         sample()
+    elif cmd == "setdiff":
+        setdiff()
     elif cmd == "diffsets":
         diffsets(sys.argv[2], sys.argv[3])
     else:
