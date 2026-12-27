@@ -6,11 +6,10 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 
 - Merged through ee6d5d0 (#65: Rokeach out of the absent trap; 70 works, 462 citations).
 - Then d3dddc9 (#68; the word 2026-12-21): the fixes for Girsa's audit N1 of 2026-12-20
-  (report on origin branch audit/round-2026-12-20-N1, 66db5c2, not merged). Resolver change: a
-  request budget, 150 per citation (cf15ab9), code 43a09ee71e.
+  (origin branch audit/round-2026-12-20-N1, not merged); code 43a09ee71e.
 - Then 8245416 (#71, 2026-12-21): release 0.4.0; 2d19ff4 (#75): 81465dd, the demo archive's commit.
 - Then 67e5edd (#81, 2026-12-22): known-good is a branch (`release_check.py --move`).
-- Then f63e613 (#90): canary.py, linker_eval.py --run and diff, linker_calibrate.py.
+- Then f63e613 (#90): canary.py, linker tools.
 - Then, each on the word of 2026-12-24, suites PASS: b0ba61f (#94) and 5a7b95c (#97), docs;
   ffb77bb (#100), a slow pattern in candidates(), code 0ebc33734d; ecb0fb7 (#102), audit findings
   2-12, code 0a07d7a112; 5386636 (#105, #106), HEAD without a body (demo, API) and the linker
@@ -18,7 +17,8 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 - Then ca6bb65 (#108; the word 2026-12-25): the opt-in linker fallback (0.99, off by default),
   code b944fa2646; suites PASS, a wheel built from it carries linker_model.json.
 - Then 59dac80 (the pin move) and d7037db (#115), docs; the word 2026-12-25, suites PASS.
-  Then f624725 and 0eeb619 (#120, #121), docs; the word 2026-12-27, suites PASS.
+  Then f624725 and 0eeb619 (#120, #121), docs, and 8731e5d (#126: clean_anchor keeps a paired
+  bracket; resolver unchanged, nothing rebuilt); the word 2026-12-27, suites PASS.
   Later commits: `git ls-remote origin main`.
 - The weekly canary (`com.norm.canary`): first run 2026-12-27 09:00, exit 0 (0 WRONG, 0 trap
   links; nothing to compare with yet).
@@ -41,7 +41,7 @@ ruleset 30230859 on the branch: no deletion, no force push, no bypass (#83).
 
 At f645bd89 (bc96873; 2026-12-27, the reviewer's word), from c61cc90d. Done: `ref_hook.py
 --install`, `link_skills.py`, `role_guard.py --tools`. norm-builder's start line moved
-(0eeb619). Not tested live: its new refusals. To do: both roles closed and started again.
+(0eeb619); both roles restarted 2026-12-27 09:53. Not tested live: its new refusals.
 
 - New: `board.py send --self` at a long job's end rings its own role (tried, #119); `uv run X` is judged as X; a
   message word for word an earlier one is refused.
@@ -83,11 +83,12 @@ hook: use `bash agents.sh norm-builder` (the reviewer).
   Rollback: 81465ddd. The page's "not checked" message and the pacing wait for the reviewer's go.
 - The REST API at api.girsa.net: asked 2026-12-16; no DNS record yet; no deploy steps yet
   (API.md "Deploying (open)"). Who deploys, the owner's. Tags `api-v1`, `prod-YYYY-MM-DD`.
-- Claude Code's memory: off (`autoMemoryEnabled` in `.claude/settings.json`; the reviewer,
-  2026-12-27), from the next start; what the account's memory held for Norm was not read.
+- Claude Code's memory: off (`.claude/settings.json`; the reviewer, 2026-12-27).
+- Dataset v4: whether to re-mine (765 rows of v3 hold a cut bracket; effect not measured).
+- More, kept private: the main clone's `private/OPEN-owner.md`; read it at each start.
 - Closing Girsa's #490 on its Board (settled by 60bfaf5; Girsa's operator told 2026-12-21).
 
 ## Resume
 
-Waiting: both roles' restart; norm-builder on #123.
+Waiting: norm-builder on #127 (status lines in docs/upstream/).
 Next start: `bash agents.sh`. Read the brief and the inbox; act on each open message.
