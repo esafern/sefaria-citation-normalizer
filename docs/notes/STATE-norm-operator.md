@@ -18,7 +18,7 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
   code b944fa2646; suites PASS, a wheel built from it carries linker_model.json.
 - Then 59dac80 (the pin move) and d7037db (#115), docs; the word 2026-12-25, suites PASS.
   Then f624725 and 0eeb619 (#120, #121), docs, and 8731e5d (#126: clean_anchor keeps a paired
-  bracket; resolver unchanged, nothing rebuilt); the word 2026-12-27, suites PASS.
+  bracket), 0e977a4 (#129), docs; the word 2026-12-27, suites PASS.
   Later commits: `git ls-remote origin main`.
 - The weekly canary (`com.norm.canary`): first run 2026-12-27 09:00, exit 0 (0 WRONG, 0 trap
   links; nothing to compare with yet).
@@ -84,11 +84,11 @@ hook: use `bash agents.sh norm-builder` (the reviewer).
 - The REST API at api.girsa.net: asked 2026-12-16; no DNS record yet; no deploy steps yet
   (API.md "Deploying (open)"). Who deploys, the owner's. Tags `api-v1`, `prod-YYYY-MM-DD`.
 - Claude Code's memory: off (`.claude/settings.json`; the reviewer, 2026-12-27).
-- Dataset v4: whether to re-mine (765 rows of v3 hold a cut bracket; effect not measured).
+- Re-mining (765 rows of v3 hold a cut bracket): the word 2026-12-27; publishing a v4 not decided.
 - More, kept private: the main clone's `private/OPEN-owner.md`; read it at each start.
 - Closing Girsa's #490 on its Board (settled by 60bfaf5; Girsa's operator told 2026-12-21).
 
 ## Resume
 
-Waiting: norm-builder on #127 (status lines in docs/upstream/).
+Waiting: norm-builder on the re-mining.
 Next start: `bash agents.sh`. Read the brief and the inbox; act on each open message.
