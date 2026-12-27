@@ -24,6 +24,7 @@ verify() reads every *_pairs.jsonl there); all goes to web_pairs_raw/remine_<dat
   python3 pipeline/remine.py compare    # offline: A, B, C row by row -> compare.txt
   python3 pipeline/remine.py build      # networked (/api/name, new strings only): sets/
   python3 pipeline/remine.py sample     # offline: the web sample's rows in the new set
+  python3 pipeline/remine.py bracket_only  # offline: the old sets with the bracket fix alone
   python3 pipeline/remine.py setdiff    # offline: old and new sets, before scoring
   python3 pipeline/remine.py diffsets   # offline: old and new sets, scored, side by side
 
@@ -409,6 +410,43 @@ def setdiff():
                 print(f"   {tag}: {r['raw']!r} {r['sefaria_ref']} {r['where']}")
 
 
+def bracket_only():
+    """The old sets with the bracket fix alone: each old row, its text (and clean flag, and score)
+    taken from its new row when the two differ by a bracket; rows the page changes gained or lost
+    left out of it. -> sets/<name>_bracket.json (and _bracket_scored.json where both are scored)."""
+    S = os.path.join(W, "sets")
+    jobs = (("dev", os.path.join(W, "old", "web_pairs_full.json"), os.path.join(S, "dev_full.json"),
+             os.path.join(S, "old_full_scored.json"), os.path.join(S, "dev_full_scored.json")),
+            ("sample", os.path.join(W, "old", "data_web_pairs.json"), os.path.join(S, "sample.json"),
+             os.path.join(W, "old", "data_web_pairs_scored.json"), os.path.join(S, "sample_scored.json")),
+            ("v2", os.path.join(W, "old", "web_pairs_v2.json"), os.path.join(S, "v2.json"), None, None),
+            ("he", os.path.join(W, "old", "web_pairs_he.json"), os.path.join(S, "he.json"), None, None))
+
+    def load(p):
+        d = json.load(open(p, encoding="utf-8"))
+        return d, (d["pairs"] if isinstance(d, dict) else d)
+    for name, old_p, new_p, old_s, new_s in jobs:
+        for kind, op, np_ in (("", old_p, new_p), ("_scored", old_s, new_s)):
+            if not op:
+                continue
+            d, o = load(op)
+            _, n = load(np_)
+            pairs, lost, rest = match(o, n, lambda r: (r["where"], r["href"], _nobr(r["raw"])))
+            more, _, _ = match(lost, rest, lambda r: (r["sefaria_ref"], _nobr(r["raw"])))
+            new_of = {id(a): b for a, b in pairs + more}
+            out, changed = [], 0
+            for r in o:
+                b = new_of.get(id(r))
+                if b is not None and b["raw"] != r["raw"]:
+                    changed += 1
+                    r = dict(r, raw=b["raw"], clean=b["clean"],
+                             **{k: b[k] for k in ("ours", "outcome") if k in b})
+                out.append(r)
+            dump_atomic(dict(d, pairs=out) if isinstance(d, dict) else out,
+                        os.path.join(S, f"{name}_bracket{kind}.json"), indent=1)
+            print(f"{name}{kind}: {len(out)} rows, {changed} texts given their bracket back")
+
+
 # ------------------------------------------------------------------ old vs new, scored
 
 def diffsets(old_scored, new_scored):
@@ -427,10 +465,17 @@ def diffsets(old_scored, new_scored):
             print(f"{name} {kind:8} n={sum(c.values())}: " + ", ".join(
                 f"{k} {c[k]}" for k in ("correct", "coarser", "finer", "label_noise", "WRONG", "unresolved")))
     pairs, lost, gained = match(o, n, lambda r: (r["where"], r["href"], _nobr(r["raw"])))
+    more, lost, gained = match(lost, gained, lambda r: (r["sefaria_ref"], _nobr(r["raw"])))
+    pairs += more
     moves = collections.Counter()
+    shown = collections.Counter()
     for a, b in pairs:
         cause = "bracket" if a["raw"] != b["raw"] else "same text"
         moves[cause, a.get("outcome"), b.get("outcome"), a["clean"], b["clean"]] += 1
+        if a.get("outcome") != b.get("outcome") and shown[a.get("outcome"), b.get("outcome")] < 8:
+            shown[a.get("outcome"), b.get("outcome")] += 1
+            print(f"    {a.get('outcome')} -> {b.get('outcome')}: {a['raw']!r} -> {b['raw']!r}: "
+                  f"{a.get('ours')} -> {b.get('ours')} (gold {b['sefaria_ref']})")
     print(f"matched {len(pairs)}, only old {len(lost)}, only new {len(gained)}")
     for (cause, x, y, ca, cb), k in sorted(moves.items(), key=lambda kv: -kv[1]):
         if x != y or ca != cb:
@@ -470,6 +515,8 @@ if __name__ == "__main__":
         build()
     elif cmd == "sample":
         sample()
+    elif cmd == "bracket_only":
+        bracket_only()
     elif cmd == "setdiff":
         setdiff()
     elif cmd == "diffsets":

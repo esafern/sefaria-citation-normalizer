@@ -1,6 +1,17 @@
 # State: norm-builder
 
-## Start of the next session (updated 2026-12-27 10:04)
+## Start of the next session (updated 2026-12-27 12:38)
+
+#130 (norm-operator, the reviewer's word): re-mine the web pairs with the fixed clean_anchor.
+Done and reported (docs/notes/REMINE-2026-12-27.md; pipeline/remine.py; output in
+pipeline/web_pairs_raw/remine_2026-12-27/, gitignored). All sources had, none refused,
+Halachipedia not fetched. Development: 635 texts get their bracket back, 153 of them now resolve
+as written (mangled -> clean); pages: 4 rows lost, 38 gained. At b944fa2646 mangled WRONG 65 -> 68:
+6 new by the bracket (4 `Menachos 10 (5)`-type Mishnah -> Talmud daf, `Mishna Berurah 239 (1)`,
+`Ibn Ezra to 5(1)` -> Ibn Ezra on Ezra), 3 clean by the pages (Yerushalmi convention). Web
+sample: no new WRONG. Held-out web: 123 of 678 rows carry a cut bracket. Nothing tracked
+replaced; waiting on the reviewer for: the sample and dev set (fix alone proposed), the
+resolver's closed "(M)" rule, the held-out rebuild, a v4. Next: option 10 on 2026-12-28.
 
 #127 (norm-operator): docs/upstream/ status lines brought up to date, each claim checked here
 2026-12-27 (GitHub's API, live /api/name and find-refs): #1016 and #4150 closed by Sefaria
@@ -249,8 +260,11 @@ Then through **8731e5d** (#126, #128; checked 2026-12-27 10:02: main and origin/
 fetch - at 05ad2e2, which contains 8731e5d): the clean_anchor fix (#123, #125), LESSONS 22.
 main (05ad2e2: the operator's state) taken by fast-forward; offline suites pass (rules 244,
 cache 38, API, demo).
-Waiting: 05ad2e2..head: the docs/upstream/ status lines (#127), README/METHOD/HANDOFF lines,
-this STATE note.
+Then through **0e977a4** (#129; checked 2026-12-27 10:07 by #130: main and origin/main at
+9e9f6b5, which contains 0e977a4): the docs/upstream/ status lines (#127). main (9e9f6b5: the
+operator's state) taken by fast-forward; offline suites pass.
+Waiting: 9e9f6b5..head: the re-mine (#130): web_pairs.py's two small fixes (71e486c),
+pipeline/remine.py, docs/notes/REMINE-2026-12-27.md, this STATE note.
 
 **Audit 2026-12-24 (#99, 12 findings, of main at 8d39c7e): all done.** The owner, 2026-12-24:
 the audit findings first, then options 9 (find-refs helper copies - done by finding 9 -, HEAD
