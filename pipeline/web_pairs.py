@@ -171,10 +171,10 @@ _MD = re.compile(r"\[([^\]\n]{1,200})\]\((https?://[^)\s]*sefaria\.org[^)\s]*)(?
 def mine_comments(site="judaism", source="miyodeya_comments"):
     """Comments in a Stack Exchange dump (Comments.xml). Their text is Markdown, so links are
     [text](url), not HTML. CC BY-SA like the posts; `where` points at the comment."""
-    import py7zr  # noqa: F401  (venv only)
     sitedir = os.path.join(RAW, site)
     path = os.path.join(sitedir, "Comments.xml")
     if not os.path.exists(path):
+        import py7zr  # venv only; not needed once the file is extracted
         os.makedirs(sitedir, exist_ok=True)
         with py7zr.SevenZipFile(os.path.join(RAW, f"{site}.stackexchange.com.7z")) as z:
             z.extract(path=sitedir, targets=["Comments.xml"])
@@ -202,13 +202,13 @@ def mine_comments(site="judaism", source="miyodeya_comments"):
 
 def mine_stackexchange(site="judaism", source="miyodeya"):
     """Any Stack Exchange site dump: <site>.stackexchange.com.7z from archive.org."""
-    import py7zr  # noqa: F401  (venv only)
     dump = os.path.join(RAW, f"{site}.stackexchange.com.7z")
     sitedir = os.path.join(RAW, site)
     posts = os.path.join(sitedir, "Posts.xml")
     if site == "judaism" and os.path.exists(os.path.join(RAW, "Posts.xml")):
         posts = os.path.join(RAW, "Posts.xml")   # extracted before per-site dirs existed
     if not os.path.exists(posts):
+        import py7zr  # venv only; not needed once the file is extracted
         os.makedirs(sitedir, exist_ok=True)
         with py7zr.SevenZipFile(dump) as z:
             z.extract(path=sitedir, targets=["Posts.xml"])
@@ -375,10 +375,12 @@ class SefariaUnavailable(RuntimeError):
     (audit 2026-12-15, finding 4)."""
 
 
-def _name(q, cache, path=NAME_CACHE):
+def _name(q, cache, path=None):
     """Sefaria's reference for q (/api/name), or None when q is not a reference. Answers are kept
     in `cache`, saved to `path` (each caller's own file) every 50 new answers and before an outage
-    stops the run."""
+    stops the run. No `path`: NAME_CACHE as it is when called (pipeline/remine.py points it at its
+    own copy; a default bound at import saved there into this folder's file)."""
+    path = path or NAME_CACHE
     if q not in cache:
         from citenorm.resolve import USER_AGENT
         # the project's User-Agent, as every citenorm request has (audit 2026-12-20, N1)
