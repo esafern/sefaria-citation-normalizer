@@ -220,8 +220,11 @@ Then **f624725** (STATE only; #117, checked 2026-12-27 01:40: main and origin/ma
 remote-tracking ref - at 7bdc87f, which contains f624725). main (445bb2b: Claude Code's memory
 off, .claude/settings.json, no effect under pi; 7bdc87f: the operator's state) taken by
 fast-forward; offline suites pass (rules 244, cache 37, API, demo).
-Then requested: 96040a0 and the pin's commits - main's pin f645bd89 merged in (fcf7159), the
-brief on the new pin (#118), these notes.
+Then through **0eeb619** (#120, #121; checked 2026-12-27 08:22, #122: main and origin/main - the
+local remote-tracking ref after a fetch - at 0328b71, which contains 0eeb619): main's pin
+f645bd89 merged in (fcf7159), the brief on the new pin (#118), the end-of-job message tried
+(#119). main (0328b71: the operator's state) taken by fast-forward; offline suites pass.
+Waiting (not yet requested): these notes.
 
 **Audit 2026-12-24 (#99, 12 findings, of main at 8d39c7e): all done.** The owner, 2026-12-24:
 the audit findings first, then options 9 (find-refs helper copies - done by finding 9 -, HEAD
