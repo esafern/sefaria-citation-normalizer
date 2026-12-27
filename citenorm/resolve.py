@@ -18,6 +18,7 @@ candidate from ever reaching it (fixed here and there — see docs/notes/INTEGRA
 import json
 import os
 import re
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -140,17 +141,22 @@ def save_api_memo():
 # didn't: on one citation 47 of 95 gaps were unpaced (audit 2026-12-24, finding 5).
 _POLITE = contextvars.ContextVar("citenorm_polite", default=0.2)
 _LAST_REQUEST_END = [0.0]       # time.monotonic() when the last request to Sefaria ended
+# one request at a time per process: threads read and wrote the clock unlocked, so 8 threads sent
+# 32 requests in under a second (audit 2026-12-27). Separate processes (the demo's workers) keep
+# their own clocks: the pacing is per process (demo/DEPLOY.md).
+_PACE_LOCK = threading.Lock()
 
 
 def _urlopen(req, timeout):
     """urllib.request.urlopen(...).read(), paced: the only place a request to Sefaria is sent."""
-    wait = _LAST_REQUEST_END[0] + _POLITE.get() - time.monotonic()
-    if wait > 0:
-        time.sleep(wait)
-    try:
-        return urllib.request.urlopen(req, timeout=timeout).read()
-    finally:
-        _LAST_REQUEST_END[0] = time.monotonic()
+    with _PACE_LOCK:
+        wait = _LAST_REQUEST_END[0] + _POLITE.get() - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
+        try:
+            return urllib.request.urlopen(req, timeout=timeout).read()
+        finally:
+            _LAST_REQUEST_END[0] = time.monotonic()
 
 
 def _get_json(path, timeout=15):
@@ -224,6 +230,7 @@ def _sefaria_up():
     a good check had each 500 read as "not a reference" and cached for good (audit 2026-12-15)."""
     now = time.time()
     if _UP_CHECKED[1] or now - _UP_CHECKED[0] > 60:
+        _spend()        # counted like any request: 96 "up" checks took one citation to 192 (audit 2026-12-27)
         try:
             req = urllib.request.Request(BASE + "/api/name/Genesis", headers={"User-Agent": USER_AGENT})
             ok = bool(json.loads(_urlopen(req, timeout=15)).get("is_ref"))
@@ -238,7 +245,10 @@ def _name_json(q, timeout=15):
     issue #4186: "Chizkuni, Bereshis 38:9"), so it means "not a reference" (None); a 500
     while Sefaria doesn't answer is an outage and raises, as any other failure does."""
     try:
-        return _get_json("/api/name/" + urllib.parse.quote(q), timeout=timeout)
+        # safe="": a "/" in the citation is part of the name, not a path ("x/../../index/titles"
+        # reached another path on Sefaria; audit 2026-12-27). Sefaria answers "%2F" as text (tried
+        # 2026-12-27: "Genesis 1%2F2" -> 200, not a reference).
+        return _get_json("/api/name/" + urllib.parse.quote(q, safe=""), timeout=timeout)
     except urllib.error.HTTPError as e:
         if e.code == 500 and _sefaria_up():
             _note("server error", f"Sefaria answers {q!r} with a server error (its issue #4186); "
@@ -600,6 +610,14 @@ def _guard_reason(source, canon):
                  or (w.lower() in ("talmud", "bavli") and i > 0))
              and not _matches_any(_word_key(w) if w not in ("I", "II", "III", "IV") else w.lower(),
                                   src_all + src, keys_are_title=False)]
+    if not added and not sa_implied:
+        # a word the source has once, twice in the suggestion: "Ibn Ezra to" -> "Ibn Ezra on
+        # Ezra" adds the book of Ezra, though each word matches (2026-12-27)
+        for k in dict.fromkeys(can):
+            n = sum(1 for c in can if c == k)
+            have = sum(1 for s in src if _matches_any(s, [k]))
+            if n > have >= 1:
+                added.append(next((w for w in canon_words if _word_key(w) == k), k))
     return f"adds {', '.join(repr(w) for w in added)}" if added else None
 
 
@@ -708,7 +726,7 @@ def _name_ref_completions(work, limit=10, timeout=15):
     (not just its display `title`) — needed to resolve a target whose
     canonical form isn't textually close to the query."""
     try:
-        d = _get_json("/api/name/" + urllib.parse.quote(work) + f"?limit={limit}", timeout=timeout)
+        d = _get_json("/api/name/" + urllib.parse.quote(work, safe="") + f"?limit={limit}", timeout=timeout)
     except urllib.error.HTTPError as e:
         if e.code == 500 and _sefaria_up():        # about this input (see _name_json)
             return []

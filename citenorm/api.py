@@ -119,11 +119,19 @@ class _Cache:
     def __init__(self, con):
         self.con = con
 
+    def _row(self, k):
+        r = self.con.execute("SELECT url FROM answers WHERE fp=? AND citation=?", (FP, k)).fetchone()
+        # an answer is a Sefaria link or nothing: a row with another URL (written into the file by
+        # someone else) is treated as not cached (audit 2026-12-27)
+        if r and r[0] and not str(r[0]).startswith("https://www.sefaria.org/"):
+            return None
+        return r
+
     def __contains__(self, k):
-        return self.con.execute("SELECT 1 FROM answers WHERE fp=? AND citation=?", (FP, k)).fetchone() is not None
+        return self._row(k) is not None
 
     def get(self, k):
-        r = self.con.execute("SELECT url FROM answers WHERE fp=? AND citation=?", (FP, k)).fetchone()
+        r = self._row(k)
         return r[0] if r else None
 
     def set(self, k, v):
@@ -228,10 +236,26 @@ def _client(environ):
         if key not in _keys():
             raise _ClientError("401 Unauthorized", "bad_key", "unknown API key")
         return "key:" + hashlib.sha256(key.encode()).hexdigest()[:16], LIMITS_KEY
-    ip = environ.get("REMOTE_ADDR") or ""
+    ip = client_address(environ.get("REMOTE_ADDR") or "")
     if not _SALT:
         _SALT.append(salt(DATA, "CITENORM_API_SALT"))
     return "ip:" + hashlib.sha256((_SALT[0] + ip).encode()).hexdigest()[:16], LIMITS_ANON
+
+
+def client_address(ip):
+    """The address a visitor is counted by: an IPv6 address by its /64, the block one user or
+    household is given, so 61 addresses of one /64 can't take every visitor's share (audit
+    2026-12-27); an IPv4 address as it is."""
+    import ipaddress
+    try:
+        a = ipaddress.ip_address(ip)
+    except ValueError:
+        return ip
+    if a.version == 6:
+        if a.ipv4_mapped:
+            return str(a.ipv4_mapped)
+        return str(ipaddress.ip_network(f"{a}/64", strict=False))
+    return str(a)
 
 
 def _conventions(value):

@@ -17,6 +17,7 @@ unlinked and takes its answer when citenorm's checks pass and the calibrated con
 links gets a third column, "linker <confidence>" (in --json: "via" and "confidence").
 """
 import argparse
+import io
 import json
 import os
 import sys
@@ -89,7 +90,13 @@ def main(argv=None):
     if a.linker_fallback is not None and a.conventions == "strict":
         ap.error("--linker-fallback can't be used with --conventions strict: the linker follows "
                  "Sefaria's conventions")
-    cits = a.citations or [line.strip() for line in sys.stdin if line.strip()]
+    if a.citations:
+        cits = a.citations
+    else:
+        # a byte that isn't UTF-8 must not stop the run (it stopped Python 3.14 before any answer)
+        buf = getattr(sys.stdin, "buffer", None)
+        stdin = io.TextIOWrapper(buf, encoding="utf-8", errors="replace") if buf else sys.stdin
+        cits = [line.strip() for line in stdin if line.strip()]
     if a.explain:
         return _explain_all(cits, a)
     cache = Cache(a.cache) if a.cache else None
@@ -97,6 +104,13 @@ def main(argv=None):
         failed = 0
         for c in cits:
             info = {}
+            bad = _bad_line(c)
+            if bad:
+                failed += 1
+                print(f"citenorm: {_shown(c)[:80]!r}: {bad}; not asked", file=sys.stderr)
+                print(json.dumps({"citation": c, "url": None, "error": bad}, ensure_ascii=False) if a.json
+                      else f"{_shown(c)}\t?")
+                continue
             try:
                 info = resolve_info(c, cache=cache, polite=a.polite, conventions=a.conventions,
                                     online=not a.offline, linker_fallback=a.linker_fallback)
@@ -113,7 +127,8 @@ def main(argv=None):
                                   **({"via": "linker", "confidence": info["confidence"]} if via else {})},
                                  ensure_ascii=False))
             else:
-                print(f"{c}\t{url or ('?' if err else '-')}" + (f"\tlinker {info['confidence']:.3f}" if via else ""))
+                print(f"{_shown(c)}\t{_shown(url) if url else ('?' if err else '-')}"
+                      + (f"\tlinker {info['confidence']:.3f}" if via else ""))
             sys.stdout.flush()
     finally:
         if cache is not None:
@@ -121,11 +136,36 @@ def main(argv=None):
     return 1 if failed else 0
 
 
+MAX_LINE = 300       # the REST API's limit; the demo's is 200
+
+
+def _bad_line(c):
+    """Why a line isn't asked, or None: too long (the rewrites slow down with the square of the
+    length), or a control character (a tab forged the URL column; a NUL reached the linker's
+    own cache key) (audit 2026-12-27)."""
+    if len(c) > MAX_LINE:
+        return f"longer than {MAX_LINE} characters"
+    if re.search(r"[\x00-\x1f\x7f-\x9f]", c):
+        return "a control character"
+    return None
+
+
+def _shown(s):
+    """Text for the tab-separated output: control characters as spaces, so a citation can't add a
+    column or drive the terminal."""
+    return re.sub(r"[\x00-\x1f\x7f-\x9f]", " ", s)
+
+
 def _explain_all(cits, a):
     """--explain: resolve each citation fresh (no cache) and print the trace. The text view
     is a summary; --json has every step."""
     failed = 0
     for c in cits:
+        bad = _bad_line(c)
+        if bad:
+            failed += 1
+            print(f"citenorm: {_shown(c)[:80]!r}: {bad}; not asked", file=sys.stderr)
+            continue
         r = explain(c, conventions=a.conventions, polite=a.polite, linker_fallback=a.linker_fallback)
         failed += r["outcome"] == "unavailable"
         if a.json:
@@ -139,7 +179,7 @@ def _explain_all(cits, a):
 def _explain_text(c, r, max_rejected=5):
     head = {"linked": f"linked: {r['url']}", "unlinked": "left unlinked",
             "unavailable": "Sefaria unreachable (not cached; try again)"}[r["outcome"]]
-    out = [c, f"  {head}"]
+    out = [_shown(c), f"  {head}"]
     steps = r["steps"]
     tried = [st for st in steps if st["step"] == "tried"]
     # suggestions rejected because they drop or add words: the closest first

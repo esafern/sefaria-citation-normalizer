@@ -123,10 +123,17 @@ GUARD = [
     ("Rabbeinu Bachya", "Rabbeinu Bahya", True, "academic h for chet"),
     ("Ohr HaChaim on Exodus", "Or HaChaim on Exodus", True, "silent h: Ohr = Or"),
     ("Yad", "Yah", False, "short words still need to match"),
+    ("Ibn Ezra to", "Ibn Ezra on Ezra", False, "a word once in the source, twice in the title: the book of Ezra added"),
+    ("Ibn Ezra on Ezra", "Ibn Ezra on Ezra", True, "twice in both"),
 ]
 
 # (raw, string that MUST be among candidates, or None) and (raw, string that must NOT be)
 MUST = [
+    # a number or a daf in closing parentheses (2026-12-27)
+    ("Hilchos Teshuvah, 3(8)", "Hilchot Teshuvah, 3:8"),
+    ("Talmud, (Sukka 52b)", "Sukka 52b"),
+    ("Menachos 10 (5)", "Menachot 10:5"),
+    ("Beraishis 33 (14)", "Genesis 33:14"),
     # the casing fix keeps the locator whole (audit 2026-12-15, finding 12: it gave "4: 2")
     ("Chovot Halevavot 4:2", "Chovot HaLevavot 4:2"),
     # works with their own numbering (2026-12-02)
@@ -207,11 +214,17 @@ MUST_NOT = [
     ("Exodus 15:1b-18", "Exodut 15:1-18", "(cosmetic) only Ashkenazi endings, never English words"),
     ("Melachim 1:5", "I Kings 5", "'1:5' is chapter:verse, not a book marker"),
     ("Mishneh Torah Hilchos Melachim uMilchamot 11:1][1", "Mishneh Torah Hilchos Melachim uMilchamot 11:11", "footnote marker spliced into the locator"),
+    ("Kesef Mishneh on Hilchos Teshuva 2:5", "Mishneh Torah, Repentance 2:5", "the Hilchot rewrite dropped the commentator"),
+    ("Hasagot HaRa'avad; Hilchos Teshuvah 6:5", "Mishneh Torah, Repentance 6:5", "the Hilchot rewrite dropped the commentator"),
+    ("Psalm 9 (10)", "Psalm 9:10", "in Psalms a chapter in parentheses is the other numbering"),
 ]
 # (raw, a candidate that must come BEFORE another)
 ORDER = [
     ("Esther 9:20f", "Esther 9:20", "Esther 9"),
     ("Pirkei Avot 4:5:7", "Pirkei Avot 4:5", "Pirkei Avot 4"),
+    # a number in closing parentheses is read as the unclosed one: before the trimmed form
+    ("Menachos 10 (5)", "Menachot 10:5", "Menachot 10"),
+    ("Beraishis 33 (14)", "Genesis 33:14", "Genesis 33"),
 ]
 # Rewrites that stack must not blow up (audit 2026-12-15, finding 1): each of these took from seconds
 # to minutes and gave hundreds of candidates (one request to Sefaria each) before the memo and caps.

@@ -176,7 +176,8 @@ https://github.com/esafern/sefaria-citation-normalizer (`demo/`, plus the `citen
 
 - Python 3.10+, **standard library only** (the host's 3.13 is fine). No pip installs.
 - A WSGI app: `passenger_wsgi.py` exposes `application`.
-- It calls **www.sefaria.org over HTTPS** (outbound), paced at 0.25 s between requests.
+- It calls **www.sefaria.org over HTTPS** (outbound), paced at 0.25 s between requests, one at a
+  time, in each worker process: N workers may together send up to N requests in 0.25 s.
 - State: one SQLite file plus Sefaria's title list (about 3 MB) in a data folder, safe with
   forked workers that share no memory.
 
@@ -240,7 +241,8 @@ On a copy first, then live:
 python3 test_demo_offline.py                                      # no network: limits, headers, traversal
 python3 test_cache_offline.py                                     # no network: locale, stub files, outages
 cd ~/citenorm_app
-CITENORM_DEMO_DATA=/tmp/citenorm_check python3 app.py 8765 &     # local copy
+CHECK_DATA=$(mktemp -d)                                          # a folder of your own, not a shared /tmp name
+CITENORM_DEMO_DATA=$CHECK_DATA python3 app.py 8765 &             # local copy
 python3 check_demo.py http://127.0.0.1:8765/
 python3 check_demo.py https://girsa.net/cite/                    # live
 python3 check_demo.py https://girsa.net/cite/ --version 0.3.0    # live, and the deployed version

@@ -187,6 +187,21 @@ def candidates(citation, _memo=None):
         citation = c2.strip()
         add(citation)
     add(_numbers_to_colon(citation))
+    # A number in closing parentheses after a number: "Menachos 10 (5)", "Bamidbar 6(3)",
+    # "Hilchos Teshuvah, 3(8)" are chapter and mishnah, verse or halacha, as the unclosed
+    # "Menachos 10 (5" is read; dropped as an aside, "Menachos 10" was Talmud page 10 (2026-12-27,
+    # the re-mine). Tried before the trimmed forms. Not in Psalms, where "Psalm 9 (10)" is the
+    # other numbering of the chapter.
+    mc = re.match(r"^(?P<pre>.*[A-Za-z'].*?\s(?P<n>\d+))\s*\(\s*(?P<m>\d+)\s*\)\s*$", citation)
+    if mc and not (re.search(r"\b(?:Psalms?|Tehillim|Tehilim|Ps)\b", mc.group("pre"), re.I)
+                   and abs(int(mc.group("n")) - int(mc.group("m"))) == 1):
+        for c in sub(f"{mc.group('pre')}:{mc.group('m')}"):
+            add(c)
+    # A daf in parentheses after the tractate: "Talmud Brachot (3a)", "Talmud, (Sukka 52b)"
+    mc = re.match(r"^(?P<pre>[A-Za-z][A-Za-z'.,\s]*?)\s*\(\s*(?P<inner>[A-Za-z'.\s]*\d+[ab])\s*\)\s*$", citation)
+    if mc:
+        for c in sub(f"{mc.group('pre').strip(' ,.')} {mc.group('inner')}".strip()):
+            add(c)
 
     base = citation
     # split a concatenated edition prefix: "ArtScrollBava Metzia" -> "ArtScroll Bava Metzia"
@@ -302,8 +317,14 @@ def candidates(citation, _memo=None):
             add(_numbers_to_colon("Shabbat" + rest))
 
     # Rambam sections
-    mr = re.match(r"^.*\b(?:Rambam|Maimonides|Mishneh Torah|Hil(?:chot|chos|khot)?|Laws of|Yad)\b[ ,.]*"
+    mr = re.match(r"^(?P<pre>.*)\b(?:Rambam|Maimonides|Mishneh Torah|Hil(?:chot|chos|khot)?|Laws of|Yad)\b[ ,.]*"
                   r"(?P<sec>[A-Za-z'’ ]+?)\s*(?P<nums>\d[\d:,\- ]*)$", citation, re.I)
+    # only the Rambam's own words before the section: "Kesef Mishneh on Hilchos Teshuva 2:5" and
+    # "Hasagot HaRa'avad; Hilchos Teshuvah 6:5" name a commentary on it, not the Mishneh Torah
+    # (2026-12-27, the relabeled web pairs)
+    if mr and re.sub(r"\b(?:Rambam|Maimonides|Mishneh|Torah|Yad|HaChazakah|Hilchot|Hilchos|Hilkhot|"
+                     r"Hil|Laws?|of|the|see|cf|in|and)\b|[^A-Za-z]", "", mr.group("pre"), flags=re.I):
+        mr = None
     if mr:
         key = re.sub(r"[^a-z]", "", mr.group("sec").lower())
         book = shared_dialect.RAMBAM_SECTIONS.get(key)

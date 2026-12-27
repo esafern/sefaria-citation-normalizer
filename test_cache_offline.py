@@ -629,6 +629,13 @@ ANSWERS = {
     "context 1:1": [({"refs": ["Rabbeinu Bahya, Devarim 11:17"]}, [reading(ctx="Rabbeinu Bahya, Devarim")])],
     "Shabbos 21": [({"refs": ["Shabbat 21a"]}, [reading(("Shabbat",), ("21a",))])],
     "found only 3:4": [({"refs": None, "linkFailed": True}, None)],
+    # a commentator named outside the span; two citations linked (audit 2026-12-27)
+    "Rashi explains in Berakhot 5a": [({"refs": ["Berakhot 5a"], "startChar": 18, "endChar": 29,
+                                        "text": "Berakhot 5a"}, [reading(("Berakhot",), ("5a",))])],
+    "Berakhot 54a , Berakhot 61b": [({"refs": ["Berakhot 54a"], "startChar": 0, "endChar": 12},
+                                      [reading(("Berakhot",), ("54a",))]),
+                                     ({"refs": ["Berakhot 61b"], "startChar": 15, "endChar": 27},
+                                      [reading(("Berakhot",), ("61b",))])],
 }
 def fake_find_refs(text):
     asked.append(text)
@@ -656,8 +663,15 @@ try:
 except R.NotCached:
     pass
 # refusals: two readings, context, a Talmud side the citation never named, found but not linked
-for cit in ("two readings 1:1", "context 1:1", "Shabbos 21", "found only 3:4", "nothing here"):
+for cit in ("two readings 1:1", "context 1:1", "Shabbos 21", "found only 3:4", "nothing here",
+            "Rashi explains in Berakhot 5a", "Berakhot 54a , Berakhot 61b"):
     assert R.resolve(cit, cache=c, linker_fallback=0.5) is None, cit
+assert "Rashi" in c.get(L.CACHE_PREFIX + "Rashi explains in Berakhot 5a")["checks"]["nothing left out"]
+assert c.get(L.CACHE_PREFIX + "Berakhot 54a , Berakhot 61b")["checks"]["one citation"]
+# the Rambam names his own Mishneh Torah; a span that holds the commentator leaves nothing out
+assert L.left_out("Rambam, Mishneh Torah, Kings 1:1", {"startChar": 8, "endChar": 32}, "Mishneh Torah, Kings and Wars 1:1") is None
+assert L.left_out("Rashi on Genesis 1:1", {"startChar": 0, "endChar": 20}, "Rashi on Genesis 1:1") is None
+assert L.left_out("Maharsha's comments on Sanhedrin 97a", {"startChar": 23, "endChar": 36}, "Sanhedrin 97a") == "Maharsha"
 ev = c.get(L.CACHE_PREFIX + "Shabbos 21")
 assert ev["checks"]["guess"] and ev["checks"]["structure"] == "not asked", ev
 # citenorm's own answer wins: the linker is not asked
@@ -723,6 +737,52 @@ assert c("Rashi (to 25:19") == "Rashi (to 25:19"          # unclosed in the text
 assert c("Moed Katan 21b)") == "Moed Katan 21b" and c("(Moed Katan 21b") == "Moed Katan 21b"
 assert c(" Yoma 87a, ") == "Yoma 87a" and c("\u200fYoma 87a;") == "Yoma 87a"
 assert c("Shabbat 31a &amp; b") == "Shabbat 31a & b" and c("()") == ""
+''',
+    "CLI lines, the request budget, pacing, a slash in a name, IPv6 counting, a foreign cached URL (audit 2026-12-27)": r'''
+import subprocess, threading, sqlite3
+# the CLI: a tab, a control character or an over-long line is refused, printed safely, and the run goes on
+lines = "Berachos 5a\thttps://evil.example/x\n" + "x" * 400 + "\nesc \x1b]0;t\x07 1:1\n\xffnot utf-8 1:1\n"
+r = subprocess.run([sys.executable, "-m", "citenorm", "--offline", "--cache", os.path.join(os.environ["CITENORM_CACHE"], "cli.json")],
+                   input=lines.encode("latin-1"), capture_output=True, cwd=HERE)
+out = r.stdout.decode("utf-8").splitlines()
+assert len(out) == 4, out
+assert all(len(l.split("\t")) == 2 for l in out), out           # no forged column
+assert out[0].endswith("\t?") and "evil" not in out[0].split("\t")[1], out
+assert "\x1b" not in r.stdout.decode("utf-8") and r.returncode == 1, r
+# the "is Sefaria up?" check is counted against the budget
+R._UP_CHECKED[:] = [0.0, False]
+R._urlopen = lambda req, timeout: b'{"is_ref": true}'
+spent = [0]
+tok = R._SPENT.set(spent)
+assert R._sefaria_up() and spent == [1], spent
+R._SPENT.reset(tok)
+# a slash in a name stays in the name
+seen = []
+R._get_json = lambda path, timeout=15: seen.append(path) or {"is_ref": False}
+R._name_json("x/../../index/titles")
+assert seen == ["/api/name/x%2F..%2F..%2Findex%2Ftitles"], seen
+# pacing holds across threads: 6 requests from 3 threads at 0.05 s take at least 0.25 s
+import importlib, time as T
+R2 = importlib.reload(R)
+R2._POLITE.set(0.05)
+R2.urllib.request.urlopen = lambda req, timeout: type("A", (), {"read": lambda s: b"{}"})()
+def two():
+    R2._POLITE.set(0.05)
+    R2._urlopen("https://www.sefaria.org/x", 1); R2._urlopen("https://www.sefaria.org/x", 1)
+t0 = T.monotonic(); ts = [threading.Thread(target=two) for _ in range(3)]
+[t.start() for t in ts]; [t.join() for t in ts]
+assert T.monotonic() - t0 >= 0.25, T.monotonic() - t0
+# IPv6 counted by its /64; IPv4 as it is
+from citenorm.api import client_address, _Cache, _tables
+assert client_address("2001:db8:1:2::5") == client_address("2001:db8:1:2:ffff::9") == "2001:db8:1:2::/64"
+assert client_address("2001:db8:1:3::5") != client_address("2001:db8:1:2::5")
+assert client_address("203.0.113.7") == "203.0.113.7" and client_address("::ffff:203.0.113.7") == "203.0.113.7"
+# a cached URL that isn't Sefaria's is not served, and reads as not cached
+con = sqlite3.connect(":memory:"); _tables(con)
+c = _Cache(con)
+c.set("Berachos 5a", "javascript:alert(1)"); c.set("Genesis 1:1", "https://www.sefaria.org/Genesis.1.1"); c.set("nothing", None)
+assert "Berachos 5a" not in c and c.get("Berachos 5a") is None
+assert c.get("Genesis 1:1") == "https://www.sefaria.org/Genesis.1.1" and "nothing" in c and c.get("nothing") is None
 ''',
     "web_pairs.named_layer: the commentary a link opens beside its text, when the citation names it": r'''
 sys.path[:0] = [os.path.join(HERE, "pipeline")]
