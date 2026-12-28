@@ -31,11 +31,10 @@ dataset-v3 (9e31f6b; Hugging Face revision b62e5a76, equal to the build); pushed
 `beta-rc*`, `stage` or `prod` tag: each waits on the reviewer's word and what it marks (a tag
 that must move can't be pushed since the pin move: make it a branch).
 
-The branch known-good: to a9c10f1 if its check passes (the word 2026-12-29; where it is:
-`git ls-remote origin known-good`). Before: 1ffcb7c (2026-12-22, `release_check.py --move`: PASS,
-code 43a09ee71e, benchmark 0 WRONG, trap 462 citations of 70 works 0 linked, web sample 6 WRONG
-all reviewed); created at b6841a0. The old tag is gone, here, on origin and from guard.refs. GitHub
-ruleset 30230859 on the branch: no deletion, no force push, no bypass (#83).
+The branch known-good: a9c10f1 here and on origin (2026-12-29, `release_check.py --move`: PASS,
+code af901bd8d9, benchmark 0 WRONG, trap 462 citations of 70 works 0 linked, web sample 21 WRONG
+all reviewed), from 1ffcb7c. The script moves it to HEAD: for an older commit, run it in a
+detached worktree there. GitHub ruleset 30230859 on the branch: no deletion, no force push, no bypass (#83).
 
 ## Mishmeret pin
 
@@ -84,11 +83,11 @@ hook: use `bash agents.sh norm-builder` (the reviewer).
 - The REST API at api.girsa.net: asked 2026-12-16; no DNS record yet; no deploy steps yet
   (API.md "Deploying (open)"). Who deploys, the owner's. Tags `api-v1`, `prod-YYYY-MM-DD`.
 - Claude Code's memory: off (`.claude/settings.json`; the reviewer, 2026-12-27).
-- Dataset v4: not decided (`docs/notes/DATASET-V4.md`).
+- Dataset v4: the fixes only (the word 2026-12-29); the upload is the owner's, then my tag.
 - More, kept private: the main clone's `private/OPEN-owner.md`; read it at each start.
 - Closing Girsa's #490 on its Board (settled by 60bfaf5; Girsa's operator told 2026-12-21).
 
 ## Resume
 
-With norm-builder: "Shabbat (23a)" read as the side it names (the word 2026-12-29).
+With norm-builder: "Shabbat (23a)" read as the side it names (#164), then dataset v4 (#165).
 Next start: `bash agents.sh`. Read the brief and the inbox; act on each open message.
