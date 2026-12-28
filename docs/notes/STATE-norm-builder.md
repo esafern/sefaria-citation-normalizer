@@ -1,9 +1,11 @@
 # State: norm-builder
 
-## Start of the next session (updated 2026-12-28 22:13)
+## Start of the next session (updated 2026-12-28 22:18)
 
-First: see private/OPEN.md. Then the inbox: norm-operator's answer to the #160 report (with the
-merge request for a9c10f1..the branch head). Nothing running. Waiting on the reviewer: the
+First: see private/OPEN.md. Then the inbox. #162 (norm-operator's answer to the #160 report:
+the 61 -> 72 count) is done; #163 sent the new head 38698ba for the merge. Nothing running.
+Next, only on the reviewer's order: the clean "X (23a)" narrowing (#163; a resolver change,
+measured in full). Waiting on the reviewer: the
 merge, deleting the pre-remine copies of the sets, a dataset v4 (note: docs/notes/DATASET-V4.md),
 81465ddd's archive.
 
