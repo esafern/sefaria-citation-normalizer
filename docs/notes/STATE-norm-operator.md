@@ -40,7 +40,7 @@ ruleset 30230859 on the branch: no deletion, no force push, no bypass (#83).
 
 At 1a3fa371 (9fa8581; 2026-12-27, the reviewer's word), from f645bd89. Done: `ref_hook.py
 --install`, `link_skills.py`, `role_guard.py --tools`; then the shim as shipped at b4b663fa.
-norm-builder restarted under it. `.claude/slots.py` not taken.
+norm-builder restarted under it. Mishmeret is in `projects`, no role accepted.
 
 - New: `board.py send --self` at a long job's end rings its own role; `uv run X` is judged as X; a
   message word for word an earlier one is refused.

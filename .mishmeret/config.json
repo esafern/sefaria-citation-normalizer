@@ -55,6 +55,12 @@
     }
   ],
   "operator": "norm-operator",
+  "projects": {
+    "Mishmeret": {
+      "config": "~/work/mishmeret/.claude/mishmeret.json",
+      "accept": []
+    }
+  },
   "guard": {
     "main": "main",
     "refs": {
