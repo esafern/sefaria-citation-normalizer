@@ -4,6 +4,7 @@ About 19,000 real citations of Jewish texts, as people wrote them, each paired w
 Sefaria reference they linked it to. Built for evaluating citation normalizers and linkers.
 
 **Published:** https://huggingface.co/datasets/esafern/torah-citations-to-sefaria
+- v4: built 2026-12-29 in `dist/hf-dataset-v4/`, not yet published (the reviewer's upload).
 - v3, 2026-12-25, revision `b62e5a76`, built at commit 9e31f6b (git tag `dataset-v3`).
 - v2, 2026-12-02, revision `67d6031e`, built at commit a513266 (git tag `dataset-v2`).
 - v1, 2026-11-25, revision `12906d3e` (git tag `dataset-v1`).
@@ -42,6 +43,24 @@ python3 pipeline/export_dataset.py --src pipeline/web_pairs_raw/web_pairs_v2.jso
 Published with the owner's Hugging Face login, from the builder worktree, where `dist/hf-dataset/`
 is: `hf auth login`, then `hf upload esafern/torah-citations-to-sefaria dist/hf-dataset .
 --repo-type dataset`; norm-operator tags `dataset-v3` on the build commit (docs/RELEASING.md).
+
+**v4 (built 2026-12-29; the reviewer's choice 1 of docs/notes/DATASET-V4.md, #165):** v3's rows
+and fields, the two faults of v3 fixed in its texts and labels; no new mining, no page drift.
+The sets are v3's English and Hebrew rows after `pipeline/remine.py`'s bracket fix and relabel
+(docs/notes/REMINE-2026-12-27.md; in `pipeline/web_pairs_raw/remine_2026-12-27/sets/`,
+gitignored). Checked row by row against v3's build: English (19,925) 758 texts, 416 labels and
+their 416 `categories`, 153 `resolves_as_written` false -> true (all 153 among the changed
+texts); Hebrew (504) 12 texts, 30 labels and their 30 `categories`; `hebrew_templates` (2,097)
+byte for byte equal; no other field, row or order differs.
+
+```bash
+S=pipeline/web_pairs_raw/remine_2026-12-27/sets
+python3 pipeline/export_dataset.py --src $S/v2_relabeled.json --src-he $S/he_relabeled.json --out dist/hf-dataset-v4
+```
+
+To publish (the reviewer's login), from the builder worktree: `hf auth login`, then
+`hf upload esafern/torah-citations-to-sefaria dist/hf-dataset-v4 . --repo-type dataset`;
+norm-operator tags `dataset-v4` on the build commit.
 
 <!-- HF-CARD-START -->
 ---
@@ -113,9 +132,31 @@ writer, not by an annotator or a model.
 | `sefaria_ref` | The canonical Sefaria reference of the link target. |
 | `sefaria_url` | The link as the writer made it. |
 | `categories` | Sefaria's category path for the cited book, e.g. `["Talmud", "Bavli", "Seder Moed"]` (from Sefaria's index). For breaking results down by kind of text. |
-| `resolves_as_written` | `true` if Sefaria's `/api/name` already resolves `citation` as written (about 62%); `false` if it needs normalizing (about 38%, the interesting part). |
+| `resolves_as_written` | `true` if Sefaria's `/api/name` already resolves `citation` as written (12,453 of the 19,925 English rows in v4, 62.5%); `false` if it needs normalizing (7,472, 37.5%, the interesting part). |
 | `source` | Where it came from (see above). |
 | `source_url` | The post or article, for attribution. |
+
+## Versions
+
+- **v4 (2026-12-29):** the same rows and fields as v3; two faults of v3 fixed (below). English:
+  758 citations get their closing bracket back, 153 of them now resolve as written; 416 labels
+  (and their categories) now name the commentary the citation names. Hebrew: 12 citations, 30
+  labels. `hebrew_templates` unchanged.
+- **v3 (2026-12-25):** v2 plus the `hebrew_templates` config (2,097 pairs).
+- **v2 (2026-12-02):** 19,925 English pairs, a `categories` column, the `hebrew` config (504
+  pairs), Stack Exchange comments, English Wikiquote and Wiktionary.
+- **v1 (2026-11-25):** the first release.
+
+Two faults of v3 (v2's rows), fixed in v4:
+
+- **Cut brackets.** The link text was cleaned of stray brackets at its edges, and a closing
+  bracket whose partner stayed in the text was cut too: the writer's `Magen Avraham (4:20)`
+  appears as `Magen Avraham (4:20`. 758 English and 12 Hebrew citations in v3.
+- **The commentary's label lost.** A link that opens a text with a commentary beside it (Sefaria's
+  `p2=` or `with=`) was labeled with the text, though the citation names the commentary: `Rashi
+  on Bereshis 42:24`, linked to Genesis 42:24 with Rashi beside it, was labeled Genesis 42:24. v4
+  labels it with Rashi's reference, each new label checked on Sefaria. 416 English and 30 Hebrew
+  labels in v3.
 
 ## Known noise and caveats
 
@@ -124,6 +165,10 @@ writer, not by an annotator or a model.
   reading rather than the cited verse (text "Kiddushin 81a", link Ritva on Kiddushin 81a). A
   fair scorer treats "less specific but containing" and "same place, different commentary layer"
   separately from wrong answers.
+- **A commentary named but not in the label** remains in some rows after v4's fix: a commentary
+  named in a way the fix doesn't read ("D\"H ...", "his commentary to ...", "Targum Yonasan"),
+  named outside the link text, or cited after the place ("Bamidbar 13:23 and Rashi there"), and
+  panels Sefaria has no reference for keep the text's label.
 - **Some links don't match their text** despite the filter (a typo'd verse, the wrong book).
   In a manual review of disagreements, roughly half were writer-side noise.
 - **Some citations are genuinely ambiguous** without their surrounding sentence ("YD 289" could

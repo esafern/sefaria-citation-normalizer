@@ -2,7 +2,9 @@
 """Export the verified web-mined citation pairs as a Hugging Face dataset folder.
 
 Reads pipeline/web_pairs_raw/web_pairs_full.json, or the file named by `--src PATH` (made by
-`web_pairs.py verify 1000000 --out <that file>`), and writes:
+`web_pairs.py verify 1000000 --out <that file>`); the Hebrew part from
+pipeline/web_pairs_raw/web_pairs_he.json, or `--src-he PATH`; and writes, into `--out DIR` if
+given (a fresh folder, so an earlier build stays):
 
   dist/hf-dataset/README.md          the dataset card (from docs/DATASET.md)
   dist/hf-dataset/data/test.jsonl    one pair per line
@@ -117,9 +119,19 @@ def main():
 
 
 if __name__ == "__main__":
-    if "--src" in sys.argv:            # instead of DATASET_SRC=... before the command
-        i = sys.argv.index("--src")
+    def _arg(name):
+        i = sys.argv.index(name)
         if i + 1 >= len(sys.argv):
-            sys.exit("--src needs a path")
-        SRC = os.path.abspath(sys.argv[i + 1])
+            sys.exit(f"{name} needs a path")
+        return os.path.abspath(sys.argv[i + 1])
+    if "--src" in sys.argv:            # instead of DATASET_SRC=... before the command
+        SRC = _arg("--src")
+    if "--src-he" in sys.argv:         # dataset v4: the Hebrew part with its fixes (2026-12-29)
+        SRC_HE = _arg("--src-he")
+        if not os.path.exists(SRC_HE):
+            sys.exit(f"no {SRC_HE}")
+    if "--out" in sys.argv:            # a fresh folder: v3's build in dist/hf-dataset stays
+        OUT = _arg("--out")
+        if os.path.exists(os.path.join(OUT, "data")):
+            sys.exit(f"{OUT} already holds a build; name a fresh folder")
     main()
