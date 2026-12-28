@@ -39,6 +39,12 @@
   second linked citation. Command line: refuses control characters and over-long lines, prints
   safely on any terminal. API and demo: an IPv6 client is counted by its /64; a cached answer that
   is not a Sefaria link is not served.
+- Resolver: the title-list pass, which compares a citation's spellings with Sefaria's titles
+  before any request, had no bound of its own, so a crafted citation could take minutes of CPU.
+  Now at most 450,000 word matches per citation (`COMPARE_BUDGET`); past it the citation is left
+  unlinked and `--explain` names the budget. The most any held citation needs is 279,000, so no
+  answer changes. `test_rules_offline.py` checks it (audit 2026-12-27; kept private until the
+  demo archive 8cdf70e0 was live, 2026-12-28).
 - Demo page: lines it doesn't look up are counted, not dropped silently: past the first 20 ("5
   more lines were not checked: the page checks the first 20 lines at a time"), or after the
   server's "please wait" ("... the server asked to wait. Try them again in a minute.").

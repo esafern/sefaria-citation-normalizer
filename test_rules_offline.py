@@ -392,6 +392,28 @@ SCORE = [
 ]
 
 
+def _compare_budget_case():
+    """The title-list pass's word matches per citation are bounded by COMPARE_BUDGET (audit
+    2026-12-27, item 1; kept private until the demo archive 8cdf70e0 was live): a citation whose
+    first word 200,000 titles share would need over 450,000 matches, so it is left unlinked, the
+    budget named as the reason, in a few seconds. Sefaria stood in: never a reference."""
+    import resource
+    saved = _R._TITLE_INDEX, _R._get_json
+    _R._TITLE_INDEX = {_R._skeleton("alpha"): [f"Alpha Standin Title Number{i}" for i in range(200_000)]}
+    _R._get_json = lambda path, timeout=15: (_R._spend(), {"is_ref": False, "completions": [],
+                                                         "completion_objects": []})[1]
+    try:
+        t = resource.getrusage(resource.RUSAGE_SELF).ru_utime
+        r = _R.explain("Alpha Beta Gamma 3:5", polite=0)
+        cpu = resource.getrusage(resource.RUSAGE_SELF).ru_utime - t
+    finally:
+        _R._TITLE_INDEX, _R._get_json = saved
+    reasons = [st.get("reason") for st in r["steps"]]
+    if r["outcome"] != "unlinked" or "comparison budget" not in reasons or cpu > 5:
+        return [f"COMPARE_BUDGET: {r['outcome']}, reasons {reasons}, {cpu:.1f}s CPU"]
+    return []
+
+
 def main():
     fails = []
     for src, canon, want, why in GUARD:
@@ -456,9 +478,10 @@ def main():
         if n is None or n > 48 or time.time() - t > 2:
             fails.append(f"BOUNDS {raw[:40]!r}: {n} candidates in {time.time() - t:.1f}s")
     signal.signal(signal.SIGALRM, old_handler)
+    fails += _compare_budget_case()
     if _book_group("bereishis") != "genesis" or _book_group("shoftim") is not None:
         fails.append("BOOKS: bereishis->genesis, shoftim excluded")
-    total = len(GUARD) + len(MUST) + len(MUST_NOT) + len(ORDER) + len(BOUNDS) + len(GUESSED) + len(CONVENTION) + len(REASONS) + len(SCORE) + len(LAYER) + len(ALIAS_PART) + 1 + len(NO_TEXT) + len(PART) + len(CHAPTER_DAF)
+    total = len(GUARD) + len(MUST) + len(MUST_NOT) + len(ORDER) + len(BOUNDS) + len(GUESSED) + len(CONVENTION) + len(REASONS) + len(SCORE) + len(LAYER) + len(ALIAS_PART) + 1 + len(NO_TEXT) + len(PART) + len(CHAPTER_DAF) + 1
     for f in fails:
         print("FAIL", f)
     print(f"{total - len(fails)}/{total} passed")

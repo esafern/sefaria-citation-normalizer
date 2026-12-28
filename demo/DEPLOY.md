@@ -4,10 +4,15 @@ For girsa-demo-operator. This is a separate, self-contained web app; it doesn't 
 Girsa demo at app.girsa.net or its wrapper. The one change to existing Girsa files is a
 footer link on the home page (section 6), already live.
 
-## Changes since the last deployed archive (67e07578, 0.4.0, live since 2026-12-24)
+## Changes since the last deployed archive (8cdf70e0, 0.4.0, live since 2026-12-28)
 
-In the next archive, on the reviewer's go of 2026-12-27 (#134, #147); the first two items are
-visible.
+None yet.
+
+## Earlier changes
+
+### 67e07578 -> 8cdf70e0 (0.4.0), live 2026-12-28 (tag demo-2026-12-28)
+
+On the reviewer's go of 2026-12-27 (#134, #147); the first two items are visible.
 
 - The page counts the lines it doesn't look up. Past the first 20 it says "5 more lines were not
   checked: the page checks the first 20 lines at a time. Paste the rest to check them."; after
@@ -34,6 +39,12 @@ visible.
   `citenorm/linker.py` and `citenorm/linker_model.json` are new files in the archive (the code
   fingerprint reads them). **Off in the demo:** `app.py` calls `_resolve_common`, which never
   asks the linker; only `resolve_info` with `linker_fallback` set does. Not visible.
+- The title-list pass, which compares a citation's spellings with Sefaria's titles before any
+  request, had no bound of its own: neither the request budget nor the rate limits bounded a
+  crafted citation that took minutes of CPU. Now at most 450,000 word matches per citation
+  (`COMPARE_BUDGET`); past it the citation is left unlinked. No held citation comes near it (the
+  most: 279,000), so no answer changes (audit 2026-12-27, item 1; kept private until this archive
+  was live). Not visible.
 
 For the deploy:
 
@@ -50,8 +61,6 @@ For the deploy:
 
 What visitors see: the count of lines not checked, under the answers; the changed answers
 above.
-
-## Earlier changes
 
 ### 81465ddd -> 67e07578 (0.4.0), live 2026-12-24 (tag demo-2026-12-24)
 
