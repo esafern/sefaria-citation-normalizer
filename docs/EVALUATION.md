@@ -135,7 +135,9 @@ were a commentary's label (now 4 coarser, 2 finer, 1 correct); clean WRONG 142 -
 out by labels). 45 answers changed with their texts, none to WRONG: 39 coarser before and after,
 6 correct -> coarser (Sefaria's own reading of `X (23a)` as the whole daf). No WRONG is new. The
 resolver changes of 2026-12-27 were measured on this rebuilt set: against the code before them
-(b944fa2646), 61 answers changed, none to wrong (mangled WRONG 63 -> 54). Before the rebuild the
+(b944fa2646), 72 answers changed, none to wrong (mangled WRONG 63 -> 54): 57 to another outcome,
+and 15 coarser before and after, a daf in parentheses now read as its own side (`Moed katan
+(23a)`: Moed Katan 23 -> 23a). Before the rebuild the
 development set read `Menachos 10 (5` for the writer's `Menachos 10 (5)`.
 
 ## Development and held-out numbers

@@ -26,7 +26,7 @@ On the reviewer's go of 2026-12-27 (#134, #147); the first two items are visible
   refused (`Ibn Ezra to 5(1)` was Ibn Ezra on Ezra). The Hilchot rewrite keeps a named
   commentator (`Kesef Mishneh on Hilchos Teshuva 2:5` was linked to the Rambam's own text; now
   unlinked). Measured: benchmark 0 WRONG; web sample unchanged; on the development set
-  with its brackets and labels fixed, 61 answers changed and none became wrong (mangled WRONG
+  with its brackets and labels fixed, 72 answers changed (57 to another outcome) and none became wrong (mangled WRONG
   63 -> 54).
 - Rate limits: an IPv6 visitor is counted by its /64 (an IPv4 address as before). A cached
   answer that is not a Sefaria link is not served. A "/" in a name is encoded in the request to

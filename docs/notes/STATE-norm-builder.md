@@ -229,6 +229,10 @@ only on the reviewer's word, pushed after Mishmeret's push): 1a794d5 (main, the 
 3a127965), f2674ca (the brief's start line), b614a76 and the last STATE note, 712e501
 (COMPARE_BUDGET test, CHANGELOG, DEPLOY), 9b63025 (remine.py holdout), b85db27 (the sets
 rebuilt; numbers). Offline suites pass at b85db27 (rules 256, cache 40, API, demo, hp_review).
+#162 (norm-operator): "61 answers changed" was a miscount; 72 (57 to another outcome, 15
+coarser both times: a daf in parentheses read as its own side), corrected in EVALUATION,
+CHANGELOG, DEPLOY; new head sent. Its idea, for later and its own measurement: prefer the side
+a clean "X (23a)" names over Sefaria's whole daf (narrowing only).
 
 Merged and pushed through **ee6d5d0** (#65, #66; checked 2026-12-20: main and origin/main at
 c166a28, which contains ee6d5d0; norm-builder fast-forwarded to c166a28, offline suites pass).

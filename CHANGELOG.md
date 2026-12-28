@@ -33,8 +33,8 @@
   unwrapped; a Sefaria title that repeats one word of the citation is refused (`Ibn Ezra to 5(1)`
   was Ibn Ezra on Ezra); the Hilchot rewrite keeps a named commentator (`Kesef Mishneh on Hilchos
   Teshuva 2:5` was the Rambam's own text). A "/" in a name is encoded; pacing holds across
-  threads. On the development set with its brackets and labels fixed, 61 answers
-  changed, none to wrong (mangled WRONG 63 -> 54).
+  threads. On the development set with its brackets and labels fixed, 72 answers
+  changed (57 to another outcome), none to wrong (mangled WRONG 63 -> 54).
 - Linker fallback: refuses a commentator named outside the linker's span, and an answer with a
   second linked citation. Command line: refuses control characters and over-long lines, prints
   safely on any terminal. API and demo: an IPv6 client is counted by its /64; a cached answer that
