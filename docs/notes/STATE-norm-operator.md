@@ -6,8 +6,7 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 
 - Merged through ee6d5d0 (#65: Rokeach out of the absent trap; 70 works, 462 citations).
 - Then d3dddc9 (#68; 2026-12-21): Girsa's audit N1 (its origin branch not merged); code 43a09ee71e.
-- Then 8245416 (#71, 2026-12-21): release 0.4.0; 2d19ff4 (#75): 81465dd, the demo archive's commit.
-- Then 67e5edd (#81, 2026-12-22): known-good is a branch (`release_check.py --move`).
+- Then 8245416 (#71, 2026-12-21): release 0.4.0.
 - Then, each on the word of 2026-12-24, suites PASS: b0ba61f (#94) and 5a7b95c (#97), docs;
   ffb77bb (#100), a slow pattern in candidates(), code 0ebc33734d; ecb0fb7 (#102), audit findings
   2-12, code 0a07d7a112; 5386636 (#105, #106), HEAD without a body (demo, API) and the linker
@@ -18,6 +17,7 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
   Then f624725 and 0eeb619 (#120, #121), docs, and 8731e5d (#126: clean_anchor keeps a paired
   bracket), 0e977a4 (#129), docs, and bea4941 (#136: re-mining tool and report, label fix); the word 2026-12-27, suites PASS.
 - Then a9c10f1 (#159; the word 2026-12-28): the resolver fixes, code af901bd8d9; suites PASS.
+  Then 38698ba (#163; the word 2026-12-29): three data sets rebuilt, code unchanged; suites PASS.
   Later commits: `git ls-remote origin main`.
 - The weekly canary (`com.norm.canary`): first run 2026-12-27 09:00, exit 0 (0 WRONG, 0 trap
   links; nothing to compare with yet).
@@ -31,7 +31,8 @@ dataset-v3 (9e31f6b; Hugging Face revision b62e5a76, equal to the build); pushed
 `beta-rc*`, `stage` or `prod` tag: each waits on the reviewer's word and what it marks (a tag
 that must move can't be pushed since the pin move: make it a branch).
 
-The branch known-good: 1ffcb7c here and on origin (2026-12-22, `release_check.py --move`: PASS,
+The branch known-good: to a9c10f1 if its check passes (the word 2026-12-29; where it is:
+`git ls-remote origin known-good`). Before: 1ffcb7c (2026-12-22, `release_check.py --move`: PASS,
 code 43a09ee71e, benchmark 0 WRONG, trap 462 citations of 70 works 0 linked, web sample 6 WRONG
 all reviewed); created at b6841a0. The old tag is gone, here, on origin and from guard.refs. GitHub
 ruleset 30230859 on the branch: no deletion, no force push, no bypass (#83).
@@ -39,9 +40,8 @@ ruleset 30230859 on the branch: no deletion, no force push, no bypass (#83).
 ## Mishmeret pin
 
 At 3a127965 (ec5e369; 2026-12-28, the reviewer's word), from 1a3fa371. Done: `ref_hook.py
---install`, `link_skills.py`, `role_guard.py --tools`; the shim is b4b663fa's. To do:
-norm-builder's start line and restart (#160). Mishmeret is in `projects`, no role accepted.
-Main's next push waits for Mishmeret's own.
+--install`, `link_skills.py`, `role_guard.py --tools`; norm-builder's start line; the shim is b4b663fa's.
+`projects.Mishmeret.accept`: mishmeret-operator may send to our Board (the word 2026-12-29).
 
 - New: `board.py send --self` at a long job's end rings its own role; `uv run X` is judged as X; a
   message word for word an earlier one is refused.
@@ -84,11 +84,11 @@ hook: use `bash agents.sh norm-builder` (the reviewer).
 - The REST API at api.girsa.net: asked 2026-12-16; no DNS record yet; no deploy steps yet
   (API.md "Deploying (open)"). Who deploys, the owner's. Tags `api-v1`, `prod-YYYY-MM-DD`.
 - Claude Code's memory: off (`.claude/settings.json`; the reviewer, 2026-12-27).
-- Data sets: rebuilt once, after the resolver fixes; publishing a v4 not decided.
+- Dataset v4: not decided (`docs/notes/DATASET-V4.md`).
 - More, kept private: the main clone's `private/OPEN-owner.md`; read it at each start.
 - Closing Girsa's #490 on its Board (settled by 60bfaf5; Girsa's operator told 2026-12-21).
 
 ## Resume
 
-Waiting: norm-builder on the data sets (#160).
+With norm-builder: "Shabbat (23a)" read as the side it names (the word 2026-12-29).
 Next start: `bash agents.sh`. Read the brief and the inbox; act on each open message.

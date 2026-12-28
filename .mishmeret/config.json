@@ -58,7 +58,7 @@
   "projects": {
     "Mishmeret": {
       "config": "~/work/mishmeret/.claude/mishmeret.json",
-      "accept": []
+      "accept": ["mishmeret-operator"]
     }
   },
   "guard": {
