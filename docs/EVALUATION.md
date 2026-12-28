@@ -40,7 +40,8 @@ opens a commentary beside its text (`?p2=`, `with=`) was labeled with the text, 
 commentary the citation names (`Rashi on Bereshis 42:24` labeled Genesis 42:24). A text with its
 bracket back that Sefaria's `/api/name` takes as written moves from mangled to clean.
 
-Sample (`data/web_pairs.json`, 1,588 pairs), code af901bd8d9 (`data/web_pairs_scored.json`):
+Sample (`data/web_pairs.json`, 1,588 pairs), code af901bd8d9; the same counts at 4c55d9376e
+(`data/web_pairs_scored.json`, 2026-12-29):
 
 | | n | correct | coarser | finer | label noise | WRONG | unresolved |
 |---|---|---|---|---|---|---|---|
@@ -52,6 +53,19 @@ Before the rebuild, at the same code: mangled 616: 267 / 161 / 1 / 17 / 6 / 164;
 clean (5 correct, 5 coarser); 39 labels changed (label noise -> correct or coarser 25, one clean
 WRONG -> correct). 4 answers changed with their texts, all coarser before and after: Sefaria
 reads `Shabbat (23a)` as the whole daf, Shabbat 23 (`Shabbat (23a` gave 23a). No WRONG is new.
+At 4c55d9376e (2026-12-29) those 4 are narrowed to the side named (below); still coarser, as
+their labels name a segment.
+
+**2026-12-29, the side a daf in parentheses names (code 4c55d9376e):** a clean `<work>
+(<daf><side>)` that Sefaria reads, as written, as the whole daf (`Shabbat (23a)` -> Shabbat 23)
+or a range (`Sanhedrin (59b)` -> Sanhedrin 59b-60a) is narrowed to the side named, only when
+that answer contains it and Sefaria gives that side of the same work; never to the range's other
+end. Against af901bd8d9: the sample's 4 answers above changed, all coarser before and after;
+on the whole development set 45 answers changed, all clean rows: 6 coarser -> correct (the
+label is the side: `Zevachim (5a)`, `Yoma (20b)`), 39 coarser before and after (the label is a
+segment of the side now given). Clean correct 8,209 -> 8,215, coarser 3,511 -> 3,505; no other
+count moved, mangled unchanged; no WRONG is new. Benchmark: all 139 answers equal; the absent
+trap: 0 linked of 462.
 
 The 6 mangled WRONG: 2 bare Shulchan Arukh sections and 1 Mishnah-by-default (the
 "conventions"; `strict` mode leaves them unlinked), and 3 where the writer's link disagrees with
@@ -62,7 +76,9 @@ reviewed too (`docs/known_wrong.json`, "clean": 5 conventions, 8 label noise, 1 
 (2026-11-25 on the code of then: mangled 257 / 156 / 1 / 18 / 7 / 177, clean 675 / 250 / 0 /
 31 / 15 / 1.)
 
-Benchmark (139): 100 correct, 1 coarser, 1 finer, **0 WRONG**, 37 unresolved.
+Benchmark (139): 99 correct, 1 coarser, 1 finer, **0 WRONG**, 38 unresolved (2026-12-29; since
+2026-12-27 Sefaria no longer answers `Sefer Chofetz Chaim - English Translation , page 18`,
+which linked to the work; found by the canary, a change on Sefaria's side).
 
 Full set: a full run (19,227 pairs) on the code of 2026-11-24 found 156 mangled WRONG; every
 one was reviewed, the resolver causes were fixed (the transliteration matcher, inferred Talmud

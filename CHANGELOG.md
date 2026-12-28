@@ -35,6 +35,10 @@
   Teshuva 2:5` was the Rambam's own text). A "/" in a name is encoded; pacing holds across
   threads. On the development set with its brackets and labels fixed, 72 answers
   changed (57 to another outcome), none to wrong (mangled WRONG 63 -> 54).
+- Resolver (2026-12-29): a daf in parentheses that Sefaria reads as the whole daf or a range
+  (`Shabbat (23a)` -> Shabbat 23, `Sanhedrin (59b)` -> Sanhedrin 59b-60a) is narrowed to the
+  side it names, only when Sefaria's answer contains that side. On the development set 45
+  answers narrowed (6 now correct, 39 closer), none to wrong.
 - Linker fallback: refuses a commentator named outside the linker's span, and an answer with a
   second linked citation. Command line: refuses control characters and over-long lines, prints
   safely on any terminal. API and demo: an IPv6 client is counted by its /64; a cached answer that

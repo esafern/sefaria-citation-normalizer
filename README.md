@@ -139,7 +139,7 @@ On a 1,588-pair sample, for the 606 citations Sefaria does **not** resolve as wr
 
 (+1 finer, +2 where the writer's link disagrees with their own text; scored 2026-12-28.) Of the
 6 wrong: 3 follow one of the conventions above, 3 are writer-side typos or link mismatches. The
-original 139-citation benchmark (`benchmark.py`): 100 correct, 2 coarser or finer, **0 wrong**.
+original 139-citation benchmark (`benchmark.py`): 99 correct, 2 coarser or finer, **0 wrong**.
 
 What stays unlinked is mostly genuinely ambiguous (no work named, `Shmuel` without I/II), or
 needs knowledge the rules don't have (English translations of titles, rare works).

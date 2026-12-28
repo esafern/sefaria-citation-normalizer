@@ -6,7 +6,12 @@ footer link on the home page (section 6), already live.
 
 ## Changes since the last deployed archive (8cdf70e0, 0.4.0, live since 2026-12-28)
 
-None yet.
+- Some answers are narrower (visible): a daf in parentheses that Sefaria reads as the whole daf
+  or a range is linked to the side it names, when Sefaria's answer contains it: `Shabbat (23a)`
+  -> Shabbat 23a (was Shabbat 23), `Sanhedrin (59b)` -> Sanhedrin 59b (was 59b-60a). Measured:
+  benchmark 0 WRONG, all 139 answers equal; trap 0 linked; web sample 4 answers narrowed; the
+  development set 45, none to wrong. The code fingerprint is 4c55d9376e: the next archive starts
+  a fresh answer cache (`demo.4c55d9376e.sqlite3`).
 
 ## Earlier changes
 
