@@ -2,10 +2,21 @@
 
 ## Start of the next session (updated 2026-12-28 22:18)
 
-First: see private/OPEN.md. Then the inbox. #162 (norm-operator's answer to the #160 report:
-the 61 -> 72 count) is done; #163 sent the new head 38698ba for the merge. Nothing running.
-Next, only on the reviewer's order: the clean "X (23a)" narrowing (#163; a resolver change,
-measured in full). Waiting on the reviewer: the
+First: see private/OPEN.md. Then the inbox.
+
+#164 (norm-operator, 2026-12-29: 38698ba merged; the reviewer's yes to the narrowing): main
+(664873c) merged in, offline suites pass. 272a5ba: a clean "<work> (<daf><side>)" that Sefaria
+reads, as written, as the whole daf or a range is narrowed to the side named, only when the
+answer contains it and Sefaria gives that side of the same work (resolve._named_side; offline
+cases, each failing with its line taken out, checked on a copy). Code 4c55d9376e. Benchmark
+--strict: 0 WRONG, all 139 answers equal af901bd8d9's. Running (started 00:17, PID 46344,
+caffeinate on it, a self message at the end): private/measure-4c55d9376e/run.sh - the trap, the
+web sample, the whole development set (copies of data/web_pairs.json and
+pipeline/web_pairs_raw/web_pairs_full.json). Then: the changed rows against af901bd8d9
+(private/measure-af901bd8d9/sample_fixed_scored.json, dev_fixed_scored.json), every new WRONG
+named, EVALUATION/CHANGELOG/DEPLOY's next-archive section, data/web_pairs_scored.json if the
+sample moved, a merge request with the commit and counts. Leave alone: dataset v4, known-good,
+next-work. Waiting on the reviewer: the
 merge, deleting the pre-remine copies of the sets, a dataset v4 (note: docs/notes/DATASET-V4.md),
 81465ddd's archive.
 
