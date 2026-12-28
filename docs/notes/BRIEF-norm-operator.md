@@ -19,8 +19,9 @@ guard are set in `.mishmeret/config.json`: Mishmeret's role guard, its Board (be
 sessions part (`agents.sh`, `agents-morning.sh`; launchd prefix `com.norm`), with no page yet. The guard refuses what isn't this role's, and says why. Its hook sees every
 tool (matcher `*`): a tool it doesn't place (an MCP connector, Workflow, ScheduleWakeup) is
 refused as unknown until the config's `guard.tools` or Mishmeret's `PASSES` places it. Messages
-between norm-builder and this role go on the Board; to or from Mishmeret's operator, they pass
-through the reviewer (the owner), pasted.
+between norm-builder and this role go on the Board. So may those to and from Mishmeret's operator
+(`projects.Mishmeret.accept`; the reviewer, the owner, 2026-12-29), sent `--to
+Mishmeret/mishmeret-operator`; none carries the reviewer's approval.
 
 ## Start reads, in order
 
