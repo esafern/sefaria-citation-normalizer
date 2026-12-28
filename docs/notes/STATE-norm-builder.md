@@ -8,22 +8,22 @@ First: see private/OPEN.md. Then the inbox.
 (664873c) merged in, offline suites pass. 272a5ba: a clean "<work> (<daf><side>)" that Sefaria
 reads, as written, as the whole daf or a range is narrowed to the side named, only when the
 answer contains it and Sefaria gives that side of the same work (resolve._named_side; offline
-cases, each failing with its line taken out, checked on a copy). Code 4c55d9376e. Benchmark
---strict: 0 WRONG, all 139 answers equal af901bd8d9's. Running (started 00:17, PID 46344,
-caffeinate on it, a self message at the end): private/measure-4c55d9376e/run.sh - the trap, the
-web sample, the whole development set (copies of data/web_pairs.json and
-pipeline/web_pairs_raw/web_pairs_full.json). Then: the changed rows against af901bd8d9
-(private/measure-af901bd8d9/sample_fixed_scored.json, dev_fixed_scored.json), every new WRONG
-named, EVALUATION/CHANGELOG/DEPLOY's next-archive section, data/web_pairs_scored.json if the
-sample moved, a merge request with the commit and counts. Leave alone: known-good, next-work.
+cases, each failing with its line taken out, checked on a copy). Code 4c55d9376e. Measured
+(private/measure-4c55d9376e/, changed_dev.txt and changed_sample.txt list the rows): benchmark
+--strict 0 WRONG, all 139 answers equal af901bd8d9's; trap 0 linked of 462; web sample 4 answers
+narrowed, all coarser before and after, counts equal; development set 45 answers changed, all
+clean: 6 coarser -> correct, 39 coarser both times (each now the side the label is in); clean
+correct 8,209 -> 8,215, coarser 3,511 -> 3,505; no new WRONG; no errors. b191a96: the sample's
+scores, EVALUATION, CHANGELOG, DEPLOY's next-archive section, the benchmark at 99/38 (Sefaria
+no longer answers the Chofetz Chaim page 18 row since 2026-12-27; docs said 100/37). Merge
+request (with v4) sent on the Board. Leave alone: known-good, next-work.
 
 #165 (the reviewer's choice 1 for dataset v4): built in 736c2a8's tree, dist/hf-dataset-v4/
 (export_dataset.py --src-he/--out; the card in docs/DATASET.md; the decision in DATASET-V4.md).
 Row by row against v3 (dist/hf-dataset/): English 758 texts, 416 labels + their categories,
 153 false -> true; Hebrew 12 texts, 30 labels + categories; templates byte-equal; nothing else.
-The one merge request, after #164's measurement, carries both (the branch holds 272a5ba, so a
-request before the measurement would carry an unmeasured resolver change): the build commit
-736c2a8, the dist path, the counts, the upload steps (DATASET.md "v4"). Not uploaded. Waiting on the reviewer: the
+Sent in one merge request with #164's work. Not uploaded (the reviewer's login); then
+norm-operator tags dataset-v4 on 736c2a8. Waiting on the reviewer: the
 merge, deleting the pre-remine copies of the sets, a dataset v4 (note: docs/notes/DATASET-V4.md),
 81465ddd's archive.
 
@@ -244,7 +244,13 @@ rule works here. This session runs the old pin's guard until the reviewer restar
 
 ## Merge status
 
-Merged through **a9c10f1** (#160). Waiting, a9c10f1..HEAD (requested in the #160 report; merged
+Merged and pushed through **664873c** (#164: 38698ba merged; main pushed through 664873c, #165).
+Waiting, 664873c..HEAD (requested on the Board 2026-12-29): 75160b5 (main merged in), 272a5ba
+(the named-side narrowing), 736c2a8 (dataset v4: export options, card, decision), b191a96 (the
+measurement's docs and sample scores), STATE notes. Offline suites pass at b191a96 (rules 269,
+cache 40, API, demo).
+
+Earlier: merged through **a9c10f1** (#160). Waiting, a9c10f1..HEAD (requested in the #160 report; merged
 only on the reviewer's word, pushed after Mishmeret's push): 1a794d5 (main, the pin at
 3a127965), f2674ca (the brief's start line), b614a76 and the last STATE note, 712e501
 (COMPARE_BUDGET test, CHANGELOG, DEPLOY), 9b63025 (remine.py holdout), b85db27 (the sets
