@@ -1,8 +1,15 @@
 # State: norm-builder
 
-## Start of the next session (updated 2026-12-27 22:50)
+## Start of the next session (updated 2026-12-28 21:42)
 
 First: see private/OPEN.md.
+
+#158 (norm-operator): the demo at girsa.net/cite is 8cdf70e0 (its check; girsa-demo-operator's
+word not yet in). main (ea160f8: Mishmeret named in the config's projects) merged in, offline
+suites pass (rules 255, cache 40, API, demo); merge request for the whole branch sent; the
+next request carries what private/OPEN.md holds back. A Mishmeret pin move waits behind this merge:
+don't edit the pin's lines until it lands on main. Option 10 done: 636f114b's archive deleted.
+Keep 8cdf70e0 (live) and 67e07578 (its rollback); 81465ddd's deletion not yet decided.
 
 The demo archive (#134, #147) is built and checked: dist/citenorm-demo-8cdf70e0.tar.gz, from
 8cdf70e (code af901bd8d9; DEPLOY's next-archive section and CHANGELOG brought up to date for
@@ -140,6 +147,7 @@ rule works here. This session runs the old pin's guard until the reviewer restar
    2026-12-26; then delete it. Changed by #73 and #78: 0.4.0's demo went live 2026-12-21, and
    636f114b is its rollback: keep it until 2026-12-28, then delete it. Since 2026-12-24 (#104)
    the live one is dist/citenorm-demo-67e07578.tar.gz and 81465ddd is its rollback: keep both.
+   636f114b deleted 2026-12-28 (#158: 8cdf70e0 live, 67e07578 its rollback).
    The refused build citenorm-demo-c5812a5b deleted 2026-12-24 (build.py now deletes a refused
    archive itself). Two older builds, citenorm-demo-3d601dfb and
    -d06f3da7, deleted 2026-12-22 on the owner's word.
@@ -291,13 +299,14 @@ Then through **0e977a4** (#129; checked 2026-12-27 10:07 by #130: main and origi
 operator's state) taken by fast-forward; offline suites pass.
 Then through **bea4941** (#147; checked 2026-12-27 22:50: main at 8c480e6 and origin/main at
 bea4941, both containing it): the re-mine (#130), the labels run (#139), #35's rule over.
-Waiting, HELD (#150: no merge request until the reviewer is about to deploy; then all together):
-bea4941..head: 8612608 (resolver and linker fixes), 905be88, 2b80ff1 (rate-limit tests hold
+Waiting, merge request sent (#158 asked for it; the archive is live): bea4941..head, after
+main ea160f8 merged in (e503f42): 8612608 (resolver and linker fixes), 905be88, 2b80ff1 (rate-limit tests hold
 the clock), 04e6050 (COMPARE_BUDGET 450,000), 9eef69b (web sample meta at af901bd8d9), 042b89e
 (main's pin 1a3fa371 merged in), efa0903 (the brief on the new pin), 8cdf70e (DEPLOY and
 CHANGELOG for the archive), this STATE note. The archive: citenorm-demo-8cdf70e0.tar.gz.
 main (285d88f: the operator's state) merged in after the restart under pin 1a3fa371; offline
-suites pass (rules 255, cache 40, API, demo).
+suites pass (rules 255, cache 40, API, demo). Then main (ea160f8) merged in (e503f42) and
+this STATE note.
 Earlier: #134, the next demo archive (the reviewer's go; DEPLOY.md, release_check without
 --move, the canary, build, a try on a copy, a merge request with the deploy REQUEST).
 
