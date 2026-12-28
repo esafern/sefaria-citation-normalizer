@@ -21,7 +21,7 @@ norm-builder session has ended); stopped with `tmux kill-session -t norm`. For t
 types `cd '<main clone>' && ` plus the pin's `pi_start.py norm-builder` line, run from the main
 clone (paths shortened to `~`):
 
-    pi --no-extensions --name norm-builder --role norm-builder -e ~/work/mishmeret/.pins/1a3fa3718bc1d50b96040a05ddc4aff493e28360/mishmeret/pi_guard.ts --append-system-prompt ~/work/sefaria-citation-normalizer/.claude/agents/norm-builder.md --skill ~/work/mishmeret/.pins/1a3fa3718bc1d50b96040a05ddc4aff493e28360/mishmeret/skills/mishmeret-sessions --skill ~/work/mishmeret/.pins/1a3fa3718bc1d50b96040a05ddc4aff493e28360/mishmeret/skills/mishmeret-push-and-pin --skill ~/work/mishmeret/.pins/1a3fa3718bc1d50b96040a05ddc4aff493e28360/mishmeret/skills/mishmeret-review --skill ~/work/mishmeret/.pins/1a3fa3718bc1d50b96040a05ddc4aff493e28360/mishmeret/skills/mishmeret-mutations --presence ~/work/sefaria-citation-normalizer/.night/pi-sessions 'Read `~/work/sefaria-citation-normalizer-builder/docs/notes/BRIEF-norm-builder.md` in full and follow it: it is the brief for this role.'
+    pi --no-extensions --name norm-builder --role norm-builder -e ~/work/mishmeret/.pins/3a127965f95bdeebcc8dc8234f77696b0f1ed362/mishmeret/pi_guard.ts --append-system-prompt ~/work/sefaria-citation-normalizer/.claude/agents/norm-builder.md --skill ~/work/mishmeret/.pins/3a127965f95bdeebcc8dc8234f77696b0f1ed362/mishmeret/skills/mishmeret-sessions --skill ~/work/mishmeret/.pins/3a127965f95bdeebcc8dc8234f77696b0f1ed362/mishmeret/skills/mishmeret-push-and-pin --skill ~/work/mishmeret/.pins/3a127965f95bdeebcc8dc8234f77696b0f1ed362/mishmeret/skills/mishmeret-review --skill ~/work/mishmeret/.pins/3a127965f95bdeebcc8dc8234f77696b0f1ed362/mishmeret/skills/mishmeret-mutations --presence ~/work/sefaria-citation-normalizer/.night/pi-sessions 'Read `~/work/sefaria-citation-normalizer-builder/docs/notes/BRIEF-norm-builder.md` in full and follow it: it is the brief for this role.'
 
 The last argument is pi's first message, from the agent file's `initialPrompt` (5816a8a): `agents.sh`
 types no opening prompt, so without it the session sits idle until the owner types.
@@ -35,7 +35,7 @@ and `--skill` paths hold the Mishmeret commit the config pins; when the pin move
 and in `.claude/agents/norm-builder.md` (check against `pi_start.py`).
 
 The other role is **norm-operator** (main clone, `~/work/sefaria-citation-normalizer`). Roles
-and the guard are set in `.mishmeret/config.json` (Mishmeret's role guard, pinned at 1a3fa371);
+and the guard are set in `.mishmeret/config.json` (Mishmeret's role guard, pinned at 3a127965);
 the guard refuses what isn't this role's, and says why. Since b330abc it also refuses an
 interpreter's in-place edit of a tracked file (a `python3` heredoc or `-c` that rewrites it),
 `awk -i inplace`, and reads `find -delete`, `dd of=`, `xargs` and `bash -c`: edit tracked files
