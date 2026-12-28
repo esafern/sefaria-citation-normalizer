@@ -616,7 +616,7 @@
   "outcome": "coarser"
  },
  {
-  "raw": "Yerushalmi Talmud (Berachos 2:3",
+  "raw": "Yerushalmi Talmud (Berachos 2:3)",
   "href": "https://www.sefaria.org/Jerusalem_Talmud_Berakhot.2.3.15?lang=bi&with=all&lang2=en",
   "tref": "Jerusalem Talmud Berakhot.2.3.15",
   "source": "miyodeya",
@@ -759,7 +759,7 @@
   "outcome": "coarser"
  },
  {
-  "raw": "MAGEN AVRAHAM (end of OC 156",
+  "raw": "MAGEN AVRAHAM (end of OC 156)",
   "href": "https://www.sefaria.org/Magen_Avraham.156.2?lang=en&with=all&lang2=en",
   "tref": "Magen Avraham.156.2",
   "source": "miyodeya",
@@ -935,14 +935,14 @@
   "outcome": "coarser"
  },
  {
-  "raw": "Shabbat (23a",
+  "raw": "Shabbat (23a)",
   "href": "https://www.sefaria.org.il/Shabbat.23a.1?lang=bi&with=all&lang2=en",
   "tref": "Shabbat.23a.1",
   "source": "miyodeya",
   "where": "https://judaism.stackexchange.com/a/96284",
   "sefaria_ref": "Shabbat 23a:1",
-  "clean": false,
-  "ours": "https://www.sefaria.org/Shabbat.23a",
+  "clean": true,
+  "ours": "https://www.sefaria.org/Shabbat.23",
   "outcome": "coarser"
  },
  {
@@ -1039,10 +1039,12 @@
   "tref": "Yoma.82a.4",
   "source": "miyodeya",
   "where": "https://judaism.stackexchange.com/a/128661",
-  "sefaria_ref": "Yoma 82a:4",
+  "sefaria_ref": "Tosafot Yeshanim on Yoma 82a:1",
   "clean": false,
+  "label_from": "p2",
+  "old_sefaria_ref": "Yoma 82a:4",
   "ours": "https://www.sefaria.org/Tosafot_Yeshanim_on_Yoma.82a",
-  "outcome": "label_noise"
+  "outcome": "coarser"
  },
  {
   "raw": "Yoma 2a",
@@ -1413,10 +1415,12 @@
   "tref": "Deuteronomy.2.9",
   "source": "miyodeya",
   "where": "https://judaism.stackexchange.com/a/124164",
-  "sefaria_ref": "Deuteronomy 2:9",
+  "sefaria_ref": "Rashi on Deuteronomy 2:9:1",
   "clean": true,
+  "label_from": "p2",
+  "old_sefaria_ref": "Deuteronomy 2:9",
   "ours": "https://www.sefaria.org/Rashi_on_Deuteronomy.2.9",
-  "outcome": "label_noise"
+  "outcome": "coarser"
  },
  {
   "raw": "Eiruvin 54b",
@@ -1518,7 +1522,7 @@
   "outcome": "coarser"
  },
  {
-  "raw": "Mishna (Kelim 17:8",
+  "raw": "Mishna (Kelim 17:8)",
   "href": "https://www.sefaria.org.il/Mishnah_Kelim.17.8",
   "tref": "Mishnah Kelim.17.8",
   "source": "miyodeya",
@@ -1903,14 +1907,14 @@
   "outcome": "coarser"
  },
  {
-  "raw": "Berachos (44a",
+  "raw": "Berachos (44a)",
   "href": "https://www.sefaria.org/Berakhot.44a.2?lang=bi&p2=Rashi_on_Berakhot.44a.2.1&lang2=bi",
   "tref": "Berakhot.44a.2",
   "source": "miyodeya",
   "where": "https://judaism.stackexchange.com/a/92147",
   "sefaria_ref": "Berakhot 44a:2",
-  "clean": false,
-  "ours": "https://www.sefaria.org/Berakhot.44a",
+  "clean": true,
+  "ours": "https://www.sefaria.org/Berakhot.44",
   "outcome": "coarser"
  },
  {
@@ -2288,7 +2292,7 @@
   "outcome": "correct"
  },
  {
-  "raw": "Aruch Hashulchan YD (240:11",
+  "raw": "Aruch Hashulchan YD (240:11)",
   "href": "https://www.sefaria.org/Arukh_HaShulchan%2C_Yoreh_De%27ah.240.11?lang=bi",
   "tref": "Arukh HaShulchan, Yoreh De'ah.240.11",
   "source": "miyodeya",
@@ -2321,13 +2325,13 @@
   "outcome": "coarser"
  },
  {
-  "raw": "Bereishis Rabbah (78,5",
+  "raw": "Bereishis Rabbah (78,5)",
   "href": "https://www.sefaria.org/Bereishit_Rabbah.78.5?lang=bi",
   "tref": "Bereishit Rabbah.78.5",
   "source": "miyodeya",
   "where": "https://judaism.stackexchange.com/a/127603",
   "sefaria_ref": "Bereshit Rabbah 78:5",
-  "clean": false,
+  "clean": true,
   "ours": "https://www.sefaria.org/Bereshit_Rabbah.78.5",
   "outcome": "correct"
  },
@@ -2354,7 +2358,7 @@
   "outcome": "correct"
  },
  {
-  "raw": "Beraishis 33 (14",
+  "raw": "Beraishis 33 (14)",
   "href": "https://www.sefaria.org/Genesis.33.14?lang=bi&with=Haamek%20Davar&lang2=en",
   "tref": "Genesis.33.14",
   "source": "miyodeya",
@@ -2387,18 +2391,18 @@
   "outcome": "correct"
  },
  {
-  "raw": "Pirkei Avot (3:2",
+  "raw": "Pirkei Avot (3:2)",
   "href": "https://www.sefaria.org/Pirkei_Avot.3.2?lang=bi&with=all&lang2=en",
   "tref": "Pirkei Avot.3.2",
   "source": "miyodeya",
   "where": "https://judaism.stackexchange.com/a/118897",
   "sefaria_ref": "Pirkei Avot 3:2",
-  "clean": false,
+  "clean": true,
   "ours": "https://www.sefaria.org/Pirkei_Avot.3.2",
   "outcome": "correct"
  },
  {
-  "raw": "Midrash Tanchuma (Naso 16",
+  "raw": "Midrash Tanchuma (Naso 16)",
   "href": "https://www.sefaria.org/Midrash_Tanchuma%2C_Nasso.16.1?ven=Townsend_1989_translation_of_Midrash_Tanhuma,_S._Buber_Recension,_edited_and_supplemented_by_R._Francis_Nataf&vhe=Midrash_Tanchuma_--_Torat_Emet&lang=bi&with=all&lang2=en",
   "tref": "Midrash Tanchuma, Nasso.16.1",
   "source": "miyodeya",
@@ -2524,10 +2528,12 @@
   "tref": "Genesis.29.25",
   "source": "miyodeya",
   "where": "https://judaism.stackexchange.com/a/109979",
-  "sefaria_ref": "Genesis 29:25",
+  "sefaria_ref": "Rashi on Genesis 29:25:1",
   "clean": false,
+  "label_from": "p2",
+  "old_sefaria_ref": "Genesis 29:25",
   "ours": "https://www.sefaria.org/Rashi_on_Genesis.29.25",
-  "outcome": "label_noise"
+  "outcome": "coarser"
  },
  {
   "raw": "Bereshit 3:19",
@@ -2662,13 +2668,13 @@
   "outcome": "correct"
  },
  {
-  "raw": "Shemos (21:6",
+  "raw": "Shemos (21:6)",
   "href": "https://www.sefaria.org/Exodus.21.6?ven=The_Koren_Jerusalem_Bible&vhe=Miqra_according_to_the_Masorah&lang=bi&with=all&lang2=en",
   "tref": "Exodus.21.6",
   "source": "miyodeya",
   "where": "https://judaism.stackexchange.com/a/128817",
   "sefaria_ref": "Exodus 21:6",
-  "clean": false,
+  "clean": true,
   "ours": "https://www.sefaria.org/Exodus.21.6",
   "outcome": "correct"
  },
@@ -2893,7 +2899,7 @@
   "outcome": "correct"
  },
  {
-  "raw": "Ibn 'Ezra (T'hillim 3:3",
+  "raw": "Ibn 'Ezra (T'hillim 3:3)",
   "href": "https://www.sefaria.org/Ibn_Ezra_on_Psalms.3.3.4?lang=bi",
   "tref": "Ibn Ezra on Psalms.3.3.4",
   "source": "miyodeya",
@@ -3091,7 +3097,7 @@
   "outcome": "correct"
  },
  {
-  "raw": "Hilchos Yesodei HaTorah (Foundations of the Torah, chapter 1",
+  "raw": "Hilchos Yesodei HaTorah (Foundations of the Torah, chapter 1)",
   "href": "https://www.sefaria.org/Mishneh_Torah%2C_Foundations_of_the_Torah.1.1?ven=Mishnah_Torah,_Yod_ha-hazakah,_trans._by_Simon_Glazer,_1927&vhe=Torat_Emet_363&lang=bi&with=all&lang2=en",
   "tref": "Mishneh Torah, Foundations of the Torah.1.1",
   "source": "miyodeya",
@@ -3162,8 +3168,10 @@
   "tref": "Proverbs.26.24",
   "source": "miyodeya",
   "where": "https://judaism.stackexchange.com/a/119771",
-  "sefaria_ref": "Proverbs 26:24",
+  "sefaria_ref": "Midrash Mishlei 26",
   "clean": true,
+  "label_from": "p2",
+  "old_sefaria_ref": "Proverbs 26:24",
   "ours": null,
   "outcome": "unresolved"
  },
@@ -3201,7 +3209,7 @@
   "outcome": "coarser"
  },
  {
-  "raw": "Jeremiah 13 - verse [17",
+  "raw": "Jeremiah 13 - verse [17]",
   "href": "https://www.sefaria.org/Jeremiah.13.17?with=Rashi&lang=bi",
   "tref": "Jeremiah.13.17",
   "source": "miyodeya",
@@ -3300,7 +3308,7 @@
   "outcome": "correct"
  },
  {
-  "raw": "The Chizkuni on 9 (29",
+  "raw": "The Chizkuni on 9 (29)",
   "href": "https://www.sefaria.org/Exodus.9.29?lang=bi&with=Chizkuni&lang2=en",
   "tref": "Exodus.9.29",
   "source": "miyodeya",
@@ -3333,13 +3341,13 @@
   "outcome": "correct"
  },
  {
-  "raw": "Netzach Yisrael (26:12",
+  "raw": "Netzach Yisrael (26:12)",
   "href": "https://www.sefaria.org/Netzach_Yisrael.26.12?lang=bi&with=all&lang2=en",
   "tref": "Netzach Yisrael.26.12",
   "source": "miyodeya",
   "where": "https://judaism.stackexchange.com/a/139793",
   "sefaria_ref": "Netzach Yisrael 26:12",
-  "clean": false,
+  "clean": true,
   "ours": "https://www.sefaria.org/Netzach_Yisrael.26.12",
   "outcome": "correct"
  },
@@ -3377,7 +3385,7 @@
   "outcome": "correct"
  },
  {
-  "raw": "Pirkei DeRebbi Eliezer (38",
+  "raw": "Pirkei DeRebbi Eliezer (38)",
   "href": "https://www.sefaria.org/Pirkei_DeRabbi_Eliezer.38.10?lang=bi&with=all&lang2=en",
   "tref": "Pirkei DeRabbi Eliezer.38.10",
   "source": "miyodeya",
@@ -3448,10 +3456,12 @@
   "tref": "Numbers.32.33",
   "source": "miyodeya",
   "where": "https://judaism.stackexchange.com/a/124118",
-  "sefaria_ref": "Numbers 32:33",
+  "sefaria_ref": "Ramban on Numbers 32:33:1",
   "clean": false,
+  "label_from": "p2",
+  "old_sefaria_ref": "Numbers 32:33",
   "ours": "https://www.sefaria.org/Ramban_on_Numbers.32.33",
-  "outcome": "label_noise"
+  "outcome": "coarser"
  },
  {
   "raw": "Sanhedrin 58b",
@@ -3888,10 +3898,12 @@
   "tref": "Zevachim.101b.13",
   "source": "miyodeya",
   "where": "https://judaism.stackexchange.com/a/132282",
-  "sefaria_ref": "Zevachim 101b:13",
+  "sefaria_ref": "Chidushei Agadot on Zevachim 101b:4",
   "clean": false,
+  "label_from": "p2",
+  "old_sefaria_ref": "Zevachim 101b:13",
   "ours": "https://www.sefaria.org/Chidushei_Agadot_on_Zevachim.101b",
-  "outcome": "label_noise"
+  "outcome": "coarser"
  },
  {
   "raw": "Gemarah Bava Metziah 5b",
@@ -4009,8 +4021,10 @@
   "tref": "Genesis.1.26",
   "source": "miyodeya",
   "where": "https://judaism.stackexchange.com/a/92490",
-  "sefaria_ref": "Genesis 1:26",
+  "sefaria_ref": "Midrash Aggadah, Genesis 1:26:1",
   "clean": false,
+  "label_from": "p2",
+  "old_sefaria_ref": "Genesis 1:26",
   "ours": null,
   "outcome": "unresolved"
  },
@@ -4119,10 +4133,12 @@
   "tref": "Taanit.9a.1",
   "source": "miyodeya",
   "where": "https://judaism.stackexchange.com/a/59474",
-  "sefaria_ref": "Taanit 9a:1",
+  "sefaria_ref": "Tosafot on Taanit 9a:1:1",
   "clean": false,
+  "label_from": "p2",
+  "old_sefaria_ref": "Taanit 9a:1",
   "ours": "https://www.sefaria.org/Tosafot_on_Taanit.9a",
-  "outcome": "label_noise"
+  "outcome": "coarser"
  },
  {
   "raw": "Kiddushin 82a",
@@ -4163,10 +4179,12 @@
   "tref": "Exodus.32.18",
   "source": "miyodeya",
   "where": "https://judaism.stackexchange.com/a/112037",
-  "sefaria_ref": "Exodus 32:18",
+  "sefaria_ref": "Rashi on Exodus 32:18",
   "clean": true,
+  "label_from": "with",
+  "old_sefaria_ref": "Exodus 32:18",
   "ours": "https://www.sefaria.org/Rashi_on_Exodus.32.18",
-  "outcome": "label_noise"
+  "outcome": "correct"
  },
  {
   "raw": "Pesachim 51a",
@@ -4224,7 +4242,7 @@
   "outcome": "correct"
  },
  {
-  "raw": "87b (and Rashi",
+  "raw": "87b (and Rashi)",
   "href": "https://www.sefaria.org/Yoma.87b.3?lang=bi&with=Rashi",
   "tref": "Yoma.87b.3",
   "source": "miyodeya",
@@ -4279,7 +4297,7 @@
   "outcome": "correct"
  },
  {
-  "raw": "Talmud (Sanhedrin 91b",
+  "raw": "Talmud (Sanhedrin 91b)",
   "href": "http://www.sefaria.org/Sanhedrin.91b?lang=en&layout=block&sidebarLang=all",
   "tref": "Sanhedrin.91b",
   "source": "miyodeya",
@@ -4592,8 +4610,10 @@
   "tref": "Taanit.22a.7",
   "source": "miyodeya",
   "where": "https://judaism.stackexchange.com/a/113437",
-  "sefaria_ref": "Taanit 22a:7",
+  "sefaria_ref": "Chidushei Agadot on Taanit 22a",
   "clean": false,
+  "label_from": "with",
+  "old_sefaria_ref": "Taanit 22a:7",
   "ours": null,
   "outcome": "unresolved"
  },
@@ -4735,8 +4755,10 @@
   "tref": "Mishneh Torah, Shofar, Sukkah and Lulav.8.1",
   "source": "miyodeya",
   "where": "https://judaism.stackexchange.com/a/126702",
-  "sefaria_ref": "Mishneh Torah, Shofar, Sukkah and Lulav 8:1",
+  "sefaria_ref": "Sha'ar HaMelekh on Mishneh Torah, Shofar, Sukkah and Lulav 8:1:1",
   "clean": false,
+  "label_from": "p2",
+  "old_sefaria_ref": "Mishneh Torah, Shofar, Sukkah and Lulav 8:1",
   "ours": null,
   "outcome": "unresolved"
  },
@@ -4757,8 +4779,10 @@
   "tref": "Shabbat.88a.5",
   "source": "miyodeya",
   "where": "https://judaism.stackexchange.com/a/129385",
-  "sefaria_ref": "Shabbat 88a:5",
+  "sefaria_ref": "Rashba on Shabbat 88a",
   "clean": false,
+  "label_from": "with",
+  "old_sefaria_ref": "Shabbat 88a:5",
   "ours": null,
   "outcome": "unresolved"
  },
@@ -4994,7 +5018,7 @@
   "outcome": "correct"
  },
  {
-  "raw": "Ralbag (Ruth 4:6",
+  "raw": "Ralbag (Ruth 4:6)",
   "href": "https://www.sefaria.org/Ralbag_Ruth.4.6",
   "tref": "Ralbag Ruth.4.6",
   "source": "miyodeya",
@@ -5038,7 +5062,7 @@
   "outcome": "unresolved"
  },
  {
-  "raw": "Peninei Halachah (Simchas HaBayis U'Virkhato, chapter 2:4",
+  "raw": "Peninei Halachah (Simchas HaBayis U'Virkhato, chapter 2:4)",
   "href": "https://www.sefaria.org/Peninei_Halakhah%2C_Simchat_Habayit_U%27Virkhato.2.4.8?ven=Peninei_Halakhah,_English_ed._Yeshivat_Har_Bracha&lang=bi",
   "tref": "Peninei Halakhah, Simchat Habayit U'Virkhato.2.4.8",
   "source": "miyodeya",
@@ -5104,7 +5128,7 @@
   "outcome": "correct"
  },
  {
-  "raw": "Tzeitel Katan (5",
+  "raw": "Tzeitel Katan (5)",
   "href": "https://www.sefaria.org/Noam_Elimelech%2C_Introduction%2C_The_Tzetel_Katan.5?lang=bi&with=all&lang2=en",
   "tref": "Noam Elimelech, Introduction, The Tzetel Katan.5",
   "source": "miyodeya",
@@ -5467,7 +5491,7 @@
   "outcome": "correct"
  },
  {
-  "raw": "Midrash Shocher Tov (Midrash Tehillim 37:1",
+  "raw": "Midrash Shocher Tov (Midrash Tehillim 37:1)",
   "href": "https://www.sefaria.org/Midrash_Tehillim.37.1?lang=bi&with=all&lang2=en#:%7E:text=%D7%94%D6%B8%D7%A2%D6%B5%D7%A6%D6%B8%D7%94%20%D7%94%D6%B4%D7%99%D7%90%20%D7%9E%D6%B0%D7%A1%D6%BB%D7%92%D6%BC%D6%B6%D7%9C%D6%B6%D7%AA%20%D7%99%D7%95%D6%B9%D7%AA%D6%B5%D7%A8%20%D7%91%D6%BC%D6%B7%D7%A9%D6%BC%D7%82%D6%B8%D7%93%D6%B6%D7%94",
   "tref": "Midrash Tehillim.37.1",
   "source": "miyodeya",
@@ -10444,8 +10468,10 @@
   "tref": "Pirkei Avot.1.3",
   "source": "wikipedia_en",
   "where": "https://en.wikipedia.org/wiki/Antigonus_of_Sokho",
-  "sefaria_ref": "Pirkei Avot 1:3",
+  "sefaria_ref": "Rambam on Pirkei Avot 1:3",
   "clean": false,
+  "label_from": "with",
+  "old_sefaria_ref": "Pirkei Avot 1:3",
   "ours": null,
   "outcome": "unresolved"
  },
@@ -11242,7 +11268,7 @@
   "outcome": "correct"
  },
  {
-  "raw": "Magen Avraham (Orach Chaim 125:1",
+  "raw": "Magen Avraham (Orach Chaim 125:1)",
   "href": "https://www.sefaria.org/Magen_Avraham.125.1?lang=he",
   "tref": "Magen Avraham.125.1",
   "source": "miyodeya_2024on",
@@ -11324,10 +11350,12 @@
   "tref": "Numbers.22.13",
   "source": "miyodeya_2024on",
   "where": "https://judaism.stackexchange.com/a/150494",
-  "sefaria_ref": "Numbers 22:13",
+  "sefaria_ref": "Rashi on Numbers 22:13:1",
   "clean": true,
+  "label_from": "p2",
+  "old_sefaria_ref": "Numbers 22:13",
   "ours": "https://www.sefaria.org/Rashi_on_Numbers.22.13",
-  "outcome": "label_noise"
+  "outcome": "coarser"
  },
  {
   "raw": "Sotah 11b",
@@ -11577,8 +11605,10 @@
   "tref": "I Kings.2.42",
   "source": "miyodeya_2024on",
   "where": "https://judaism.stackexchange.com/a/157123",
-  "sefaria_ref": "I Kings 2:42",
+  "sefaria_ref": "Rashi on I Kings 2:42:1",
   "clean": false,
+  "label_from": "p2",
+  "old_sefaria_ref": "I Kings 2:42",
   "ours": null,
   "outcome": "unresolved"
  },
@@ -11929,10 +11959,12 @@
   "tref": "Genesis.46.30",
   "source": "miyodeya_2024on",
   "where": "https://judaism.stackexchange.com/a/146973",
-  "sefaria_ref": "Genesis 46:30",
+  "sefaria_ref": "Rashi on Genesis 46:30",
   "clean": false,
+  "label_from": "with",
+  "old_sefaria_ref": "Genesis 46:30",
   "ours": "https://www.sefaria.org/Rashi_on_Genesis.46.30",
-  "outcome": "label_noise"
+  "outcome": "correct"
  },
  {
   "raw": "Beresheet 41:54-55",
@@ -12210,7 +12242,7 @@
   "outcome": "correct"
  },
  {
-  "raw": "Rashi in Korach (Bamidbar 15:16",
+  "raw": "Rashi in Korach (Bamidbar 15:16)",
   "href": "https://www.sefaria.org/Rashi_on_Numbers.16.15.2?lang=he",
   "tref": "Rashi on Numbers.16.15.2",
   "source": "miyodeya_2024on",
@@ -12270,10 +12302,12 @@
   "tref": "Shulchan Arukh, Orach Chayim.2",
   "source": "miyodeya_2024on",
   "where": "https://judaism.stackexchange.com/a/154807",
-  "sefaria_ref": "Shulchan Arukh, Orach Chayim 2",
+  "sefaria_ref": "Mishnah Berurah 2:2",
   "clean": true,
+  "label_from": "p2",
+  "old_sefaria_ref": "Shulchan Arukh, Orach Chayim 2",
   "ours": "https://www.sefaria.org/Mishnah_Berurah.2.2",
-  "outcome": "WRONG"
+  "outcome": "correct"
  },
  {
   "raw": "Bavli Gittin 56a",
@@ -12859,7 +12893,7 @@
   "outcome": "correct"
  },
  {
-  "raw": "Maharshal (Teshuvot 64",
+  "raw": "Maharshal (Teshuvot 64)",
   "href": "https://www.sefaria.org/Teshuvot_Maharshal.64.23?lang=bi",
   "tref": "Teshuvot Maharshal.64.23",
   "source": "miyodeya_2024on",
@@ -12897,10 +12931,12 @@
   "tref": "Exodus.13.16",
   "source": "miyodeya_2024on",
   "where": "https://judaism.stackexchange.com/a/148666",
-  "sefaria_ref": "Exodus 13:16",
+  "sefaria_ref": "Ramban on Exodus 13:16",
   "clean": true,
+  "label_from": "with",
+  "old_sefaria_ref": "Exodus 13:16",
   "ours": "https://www.sefaria.org/Ramban_on_Exodus.13.16",
-  "outcome": "label_noise"
+  "outcome": "correct"
  },
  {
   "raw": "Shemos 2:2",
@@ -13068,7 +13104,7 @@
   "outcome": "correct"
  },
  {
-  "raw": "Yalkut Shemoni (172",
+  "raw": "Yalkut Shemoni (172)",
   "href": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah.172.6?lang=he",
   "tref": "Yalkut Shimoni on Torah.172.6",
   "source": "miyodeya_2024on",
@@ -13095,8 +13131,10 @@
   "tref": "Deuteronomy.29.10",
   "source": "miyodeya_2024on",
   "where": "https://judaism.stackexchange.com/a/157150",
-  "sefaria_ref": "Deuteronomy 29:10",
+  "sefaria_ref": "Rashi on Deuteronomy 29:10",
   "clean": false,
+  "label_from": "with",
+  "old_sefaria_ref": "Deuteronomy 29:10",
   "ours": null,
   "outcome": "unresolved"
  },
@@ -13392,8 +13430,10 @@
   "tref": "Yoma.75b.5",
   "source": "miyodeya_2024on",
   "where": "https://judaism.stackexchange.com/a/146684",
-  "sefaria_ref": "Yoma 75b:5",
+  "sefaria_ref": "Rashi on Yoma 75b:5:1",
   "clean": true,
+  "label_from": "p2",
+  "old_sefaria_ref": "Yoma 75b:5",
   "ours": "https://www.sefaria.org/Rashi_on_Yevamot.75b",
   "outcome": "WRONG"
  },
@@ -13623,10 +13663,12 @@
   "tref": "Exodus.19.6",
   "source": "miyodeya_2024on",
   "where": "https://judaism.stackexchange.com/a/148873",
-  "sefaria_ref": "Exodus 19:6",
+  "sefaria_ref": "Rashi on Exodus 19:6",
   "clean": false,
+  "label_from": "with",
+  "old_sefaria_ref": "Exodus 19:6",
   "ours": "https://www.sefaria.org/Rashi_on_Exodus.19.6",
-  "outcome": "label_noise"
+  "outcome": "correct"
  },
  {
   "raw": "Sh\"A O\"Ch 223:4",
@@ -13788,10 +13830,12 @@
   "tref": "Deuteronomy.13.3",
   "source": "miyodeya_2024on",
   "where": "https://judaism.stackexchange.com/a/157016",
-  "sefaria_ref": "Deuteronomy 13:3",
+  "sefaria_ref": "Rashbam on Deuteronomy 13:3",
   "clean": true,
+  "label_from": "with",
+  "old_sefaria_ref": "Deuteronomy 13:3",
   "ours": "https://www.sefaria.org/Rashbam_on_Deuteronomy.13.3",
-  "outcome": "label_noise"
+  "outcome": "correct"
  },
  {
   "raw": "Isaiah 56",
@@ -13843,8 +13887,10 @@
   "tref": "Exodus.2.13",
   "source": "miyodeya_2024on",
   "where": "https://judaism.stackexchange.com/a/144140",
-  "sefaria_ref": "Exodus 2:13",
+  "sefaria_ref": "Rashi on Exodus 2:13",
   "clean": false,
+  "label_from": "with",
+  "old_sefaria_ref": "Exodus 2:13",
   "ours": null,
   "outcome": "unresolved"
  },
@@ -13865,8 +13911,10 @@
   "tref": "Genesis.18.7",
   "source": "miyodeya_2024on",
   "where": "https://judaism.stackexchange.com/a/144735",
-  "sefaria_ref": "Genesis 18:7",
+  "sefaria_ref": "Haamek Davar on Genesis 18:7",
   "clean": false,
+  "label_from": "with",
+  "old_sefaria_ref": "Genesis 18:7",
   "ours": null,
   "outcome": "unresolved"
  },
@@ -14003,13 +14051,13 @@
   "outcome": "correct"
  },
  {
-  "raw": "Moreh BeEtzba (153",
+  "raw": "Moreh BeEtzba (153)",
   "href": "https://www.sefaria.org/Moreh_BeEtzba.153.1?lang=bi&with=all&lang2=en",
   "tref": "Moreh BeEtzba.153.1",
   "source": "miyodeya_2024on",
   "where": "https://judaism.stackexchange.com/a/141938",
   "sefaria_ref": "Moreh BeEtzba 153:1",
-  "clean": false,
+  "clean": true,
   "ours": "https://www.sefaria.org/Moreh_BeEtzba.153",
   "outcome": "coarser"
  },
@@ -14063,10 +14111,12 @@
   "tref": "Genesis.19.1",
   "source": "miyodeya_2024on",
   "where": "https://judaism.stackexchange.com/a/145885",
-  "sefaria_ref": "Genesis 19:1",
+  "sefaria_ref": "Rashi on Genesis 19:1:1",
   "clean": false,
+  "label_from": "p2",
+  "old_sefaria_ref": "Genesis 19:1",
   "ours": "https://www.sefaria.org/Rashi_on_Genesis.19.1",
-  "outcome": "label_noise"
+  "outcome": "coarser"
  },
  {
   "raw": "Tehilim 77:4",
@@ -14261,13 +14311,15 @@
   "tref": "Genesis.49.7",
   "source": "miyodeya_2024on",
   "where": "https://judaism.stackexchange.com/a/156485",
-  "sefaria_ref": "Genesis 49:7",
+  "sefaria_ref": "Radak on Genesis 49:7",
   "clean": true,
+  "label_from": "with",
+  "old_sefaria_ref": "Genesis 49:7",
   "ours": "https://www.sefaria.org/Radak_on_Genesis.49.7",
-  "outcome": "label_noise"
+  "outcome": "correct"
  },
  {
-  "raw": "Bavli Ketubot 17a (with Rashi",
+  "raw": "Bavli Ketubot 17a (with Rashi)",
   "href": "https://www.sefaria.org.il/Rashi_on_Ketubot.17a.12.1?vhe=hebrew%7CVilna_Edition&lang=he&p2=Ketubot.17a.12&lang2=bi",
   "tref": "Rashi on Ketubot.17a.12.1",
   "source": "miyodeya_2024on",
@@ -14278,7 +14330,7 @@
   "outcome": "WRONG"
  },
  {
-  "raw": "Rabbenu Bachya Shemos 15:27 (midrash, and kabbala",
+  "raw": "Rabbenu Bachya Shemos 15:27 (midrash, and kabbala)",
   "href": "https://www.sefaria.org/Rabbeinu_Bahya%2C_Shemot.15.27.2?lang=bi",
   "tref": "Rabbeinu Bahya, Shemot.15.27.2",
   "source": "miyodeya_2024on",
@@ -14294,8 +14346,10 @@
   "tref": "Genesis.18.27",
   "source": "miyodeya_2024on",
   "where": "https://judaism.stackexchange.com/a/145381",
-  "sefaria_ref": "Genesis 18:27",
+  "sefaria_ref": "Haamek Davar on Genesis 18:27",
   "clean": false,
+  "label_from": "with",
+  "old_sefaria_ref": "Genesis 18:27",
   "ours": null,
   "outcome": "unresolved"
  },
@@ -14569,10 +14623,12 @@
   "tref": "Numbers.31.17",
   "source": "miyodeya_2024on",
   "where": "https://judaism.stackexchange.com/a/144398",
-  "sefaria_ref": "Numbers 31:17",
+  "sefaria_ref": "Rashi on Numbers 31:17",
   "clean": true,
+  "label_from": "with",
+  "old_sefaria_ref": "Numbers 31:17",
   "ours": "https://www.sefaria.org/Rashi_on_Numbers.31.17",
-  "outcome": "label_noise"
+  "outcome": "correct"
  },
  {
   "raw": "Shemos 21:19",
@@ -14756,10 +14812,12 @@
   "tref": "Deuteronomy.13.2",
   "source": "miyodeya_2024on",
   "where": "https://judaism.stackexchange.com/a/157016",
-  "sefaria_ref": "Deuteronomy 13:2",
+  "sefaria_ref": "Ibn Ezra on Deuteronomy 13:2",
   "clean": true,
+  "label_from": "with",
+  "old_sefaria_ref": "Deuteronomy 13:2",
   "ours": "https://www.sefaria.org/Ibn_Ezra_on_Deuteronomy.13.2",
-  "outcome": "label_noise"
+  "outcome": "correct"
  },
  {
   "raw": "Yerushalmi Sotah 5:6",
@@ -15009,10 +15067,12 @@
   "tref": "Kiddushin.30a.1",
   "source": "miyodeya_2024on",
   "where": "https://judaism.stackexchange.com/a/146800",
-  "sefaria_ref": "Kiddushin 30a:1",
+  "sefaria_ref": "Rashi on Kiddushin 30a",
   "clean": false,
+  "label_from": "with",
+  "old_sefaria_ref": "Kiddushin 30a:1",
   "ours": "https://www.sefaria.org/Rashi_on_Kiddushin.30a",
-  "outcome": "label_noise"
+  "outcome": "correct"
  },
  {
   "raw": "Ketuboth 9:9",
@@ -15048,7 +15108,7 @@
   "outcome": "coarser"
  },
  {
-  "raw": "Or HaChaim HaKadosh (Bamidbar 14:11",
+  "raw": "Or HaChaim HaKadosh (Bamidbar 14:11)",
   "href": "https://www.sefaria.org/Or_HaChaim_on_Numbers.14.11.4?lang=bi&with=all&lang2=en",
   "tref": "Or HaChaim on Numbers.14.11.4",
   "source": "miyodeya_2024on",
@@ -15130,10 +15190,12 @@
   "tref": "Genesis.1.24",
   "source": "miyodeya_2024on",
   "where": "https://judaism.stackexchange.com/a/147804",
-  "sefaria_ref": "Genesis 1:24",
+  "sefaria_ref": "Ramban on Genesis 1:24",
   "clean": false,
+  "label_from": "with",
+  "old_sefaria_ref": "Genesis 1:24",
   "ours": "https://www.sefaria.org/Ramban_on_Genesis.1.24",
-  "outcome": "label_noise"
+  "outcome": "correct"
  },
  {
   "raw": "Rashi on Bereshis 22:12",
@@ -15141,10 +15203,12 @@
   "tref": "Genesis.22.12",
   "source": "miyodeya_2024on",
   "where": "https://judaism.stackexchange.com/a/145994",
-  "sefaria_ref": "Genesis 22:12",
+  "sefaria_ref": "Rashi on Genesis 22:12",
   "clean": false,
+  "label_from": "with",
+  "old_sefaria_ref": "Genesis 22:12",
   "ours": "https://www.sefaria.org/Rashi_on_Genesis.22.12",
-  "outcome": "label_noise"
+  "outcome": "correct"
  },
  {
   "raw": "midrash Tanchuma Beshalach 1",
@@ -15246,14 +15310,14 @@
   "outcome": "correct"
  },
  {
-  "raw": "Sanhedrin (59b",
+  "raw": "Sanhedrin (59b)",
   "href": "https://www.sefaria.org/Sanhedrin.59b.13?vhe=Wikisource_Talmud_Bavli&lang=bi&with=all&lang2=en",
   "tref": "Sanhedrin.59b.13",
   "source": "miyodeya_2024on",
   "where": "https://judaism.stackexchange.com/a/146578",
   "sefaria_ref": "Sanhedrin 59b:13",
-  "clean": false,
-  "ours": "https://www.sefaria.org/Sanhedrin.59b",
+  "clean": true,
+  "ours": "https://www.sefaria.org/Sanhedrin.59b-60a",
   "outcome": "coarser"
  },
  {
@@ -15411,7 +15475,7 @@
   "outcome": "unresolved"
  },
  {
-  "raw": "Mishna Berurah 124 (point 6",
+  "raw": "Mishna Berurah 124 (point 6)",
   "href": "https://www.sefaria.org/Mishnah_Berurah.124.6?lang=en&with=all&lang2=en",
   "tref": "Mishnah Berurah.124.6",
   "source": "miyodeya_2024on",
@@ -15460,10 +15524,12 @@
   "tref": "Makkot.24b.4",
   "source": "miyodeya_2024on",
   "where": "https://judaism.stackexchange.com/a/144291",
-  "sefaria_ref": "Makkot 24b:4",
+  "sefaria_ref": "Tosafot on Makkot 24b",
   "clean": false,
+  "label_from": "with",
+  "old_sefaria_ref": "Makkot 24b:4",
   "ours": "https://www.sefaria.org/Tosafot_on_Makkot.24b",
-  "outcome": "label_noise"
+  "outcome": "correct"
  },
  {
   "raw": "Yerushalmi Shevi'it 3:7",
@@ -15532,13 +15598,13 @@
   "outcome": "correct"
  },
  {
-  "raw": "Shmuel I (13:10",
+  "raw": "Shmuel I (13:10)",
   "href": "https://www.sefaria.org/I_Samuel.13.10?lang=he&with=all&lang2=he",
   "tref": "I Samuel.13.10",
   "source": "miyodeya_2024on",
   "where": "https://judaism.stackexchange.com/a/156863",
   "sefaria_ref": "I Samuel 13:10",
-  "clean": false,
+  "clean": true,
   "ours": "https://www.sefaria.org/I_Samuel.13.10",
   "outcome": "correct"
  },
@@ -15873,14 +15939,14 @@
   "outcome": "coarser"
  },
  {
-  "raw": "Pesachim (50b",
+  "raw": "Pesachim (50b)",
   "href": "https://www.sefaria.org/Pesachim.50b.5?lang=he#:%7E:text=%D7%9C%D6%B0%D7%A2%D7%95%D6%B9%D7%9C%D6%B8%D7%9D%20%D7%99%D6%B7%D7%A2%D6%B2%D7%A1%D7%95%D6%B9%D7%A7%20%D7%90%D6%B8%D7%93%D6%B8%D7%9D%20%D7%91%D6%BC%D6%B0%D7%AA%D7%95%D6%B9%D7%A8%D6%B8%D7%94%20%D7%95%D6%BC%D7%9E%D6%B4%D7%A6%D6%B0%D7%95%D6%B9%D7%AA%20%D7%90%D6%B7%D7%A3%20%D7%A2%D6%B7%D7%9C%20%D7%A4%D6%BC%D6%B4%D7%99%20%D7%A9%D7%81%D6%B6%D7%9C%D6%BC%D6%B9%D7%90%20%D7%9C%D6%B4%D7%A9%D7%81%D6%B0%D7%9E%D6%B8%D7%94%D6%BC%2C%20%D7%A9%D7%81%D6%B6%D7%9E%D6%BC%D6%B4%D7%AA%D6%BC%D7%95%D6%B9%D7%9A%D6%B0%20%D7%A9%D7%81%D6%B6%D7%9C%D6%BC%D6%B9%D7%90%20%D7%9C%D6%B4%D7%A9%D7%81%D6%B0%D7%9E%D6%B8%D7%94%D6%BC%20%D7%91%D6%BC%D6%B8%D7%90%20%D7%9C%D6%B4%D7%A9%D7%81%D6%B0%D7%9E%D6%B8%D7%94%D6%BC",
   "tref": "Pesachim.50b.5",
   "source": "miyodeya_2024on",
   "where": "https://judaism.stackexchange.com/a/149684",
   "sefaria_ref": "Pesachim 50b:5",
-  "clean": false,
-  "ours": "https://www.sefaria.org/Pesachim.50b",
+  "clean": true,
+  "ours": "https://www.sefaria.org/Pesachim.50b-51a",
   "outcome": "coarser"
  },
  {
@@ -16005,15 +16071,17 @@
   "outcome": "correct"
  },
  {
-  "raw": "Tosafos Shantz (Sota 13a",
+  "raw": "Tosafos Shantz (Sota 13a)",
   "href": "https://www.sefaria.org.il/Sotah.13a.10?lang=he&with=Tosafot%20Shantz&lang2=he",
   "tref": "Sotah.13a.10",
   "source": "miyodeya_2024on",
   "where": "https://judaism.stackexchange.com/a/154876",
-  "sefaria_ref": "Sotah 13a:10",
+  "sefaria_ref": "Tosafot Shantz on Sotah 13a",
   "clean": false,
+  "label_from": "with",
+  "old_sefaria_ref": "Sotah 13a:10",
   "ours": "https://www.sefaria.org/Tosafot_Shantz_on_Sotah.13a",
-  "outcome": "label_noise"
+  "outcome": "correct"
  },
  {
   "raw": "Laws of Mourning 5:19",
@@ -16373,10 +16441,12 @@
   "tref": "Exodus.12.12",
   "source": "miyodeya_2024on",
   "where": "https://judaism.stackexchange.com/a/148879",
-  "sefaria_ref": "Exodus 12:12",
+  "sefaria_ref": "Ramban on Exodus 12:12:2",
   "clean": true,
+  "label_from": "p2",
+  "old_sefaria_ref": "Exodus 12:12",
   "ours": "https://www.sefaria.org/Ramban_on_Exodus.12.12",
-  "outcome": "label_noise"
+  "outcome": "coarser"
  },
  {
   "raw": "Isaiah 46:3-4",
@@ -16637,10 +16707,12 @@
   "tref": "Genesis.26.34",
   "source": "se_hermeneutics",
   "where": "https://hermeneutics.stackexchange.com/a/79063",
-  "sefaria_ref": "Genesis 26:34",
+  "sefaria_ref": "Midrash Sekhel Tov, Bereshit 26:34:2",
   "clean": false,
+  "label_from": "p2",
+  "old_sefaria_ref": "Genesis 26:34",
   "ours": "https://www.sefaria.org/Midrash_Sekhel_Tov,_Bereshit.26.34",
-  "outcome": "label_noise"
+  "outcome": "coarser"
  },
  {
   "raw": "B. Yevamot 46a",
@@ -16835,8 +16907,10 @@
   "tref": "Job.42.13",
   "source": "se_hermeneutics",
   "where": "https://hermeneutics.stackexchange.com/a/9245",
-  "sefaria_ref": "Job 42:13",
+  "sefaria_ref": "Malbim on Job 42:13",
   "clean": false,
+  "label_from": "with",
+  "old_sefaria_ref": "Job 42:13",
   "ours": null,
   "outcome": "unresolved"
  },
@@ -16912,10 +16986,12 @@
   "tref": "Genesis.18.8",
   "source": "se_hermeneutics",
   "where": "https://hermeneutics.stackexchange.com/a/87026",
-  "sefaria_ref": "Genesis 18:8",
+  "sefaria_ref": "Rashi on Genesis 18:8:1",
   "clean": false,
+  "label_from": "p2",
+  "old_sefaria_ref": "Genesis 18:8",
   "ours": "https://www.sefaria.org/Rashi_on_Genesis.18.8",
-  "outcome": "label_noise"
+  "outcome": "coarser"
  },
  {
   "raw": "Mishnah Sanhedrin 10:1",
@@ -16934,10 +17010,12 @@
   "tref": "Genesis.31.10",
   "source": "se_hermeneutics",
   "where": "https://hermeneutics.stackexchange.com/a/48682",
-  "sefaria_ref": "Genesis 31:10",
+  "sefaria_ref": "Rashi on Genesis 31:10",
   "clean": true,
+  "label_from": "with",
+  "old_sefaria_ref": "Genesis 31:10",
   "ours": "https://www.sefaria.org/Rashi_on_Genesis.31.10",
-  "outcome": "label_noise"
+  "outcome": "correct"
  },
  {
   "raw": "Ketubot 3:4",
@@ -16973,7 +17051,7 @@
   "outcome": "correct"
  },
  {
-  "raw": "Midrash Bereshit Rabba (80:11",
+  "raw": "Midrash Bereshit Rabba (80:11)",
   "href": "http://www.sefaria.org/Bereishit_Rabbah.80.11?lang=he&layout=lines&sidebarLang=all",
   "tref": "Bereishit Rabbah.80.11",
   "source": "se_hermeneutics",
@@ -17072,7 +17150,7 @@
   "outcome": "coarser"
  },
  {
-  "raw": "Leviticus 5:7-10 (JPS",
+  "raw": "Leviticus 5:7-10 (JPS)",
   "href": "https://www.sefaria.org/Leviticus.5.7-10?ven=The_Contemporary_Torah,_Jewish_Publication_Society,_2006&vhe=Miqra_according_to_the_Masorah&lang=bi&aliyot=0",
   "tref": "Leviticus.5.7-10",
   "source": "se_hermeneutics",
@@ -17149,7 +17227,7 @@
   "outcome": "correct"
  },
  {
-  "raw": "Talmud, (Sukka 52b",
+  "raw": "Talmud, (Sukka 52b)",
   "href": "https://www.sefaria.org/Sukkah.52b?lang=bi",
   "tref": "Sukkah.52b",
   "source": "se_hermeneutics",

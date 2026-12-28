@@ -1,6 +1,6 @@
 {
  "about": "WRONG results on data/web_pairs.json that were reviewed and accepted: conventions (see conventions='strict') or writer-side label noise. mangled: not in Sefaria's own form; clean: in it. release_check.py fails on any WRONG, mangled or clean, not listed here.",
- "reviewed": "2026-11-25; clean 2026-12-24 (audit 2026-12-24, finding 3)",
+ "reviewed": "2026-11-25; clean 2026-12-24 (audit 2026-12-24, finding 3); 2026-12-28, the sample's brackets and labels fixed: two rows now scored right are out, one text has its ')' back",
  "mangled": [
   {
    "raw": "Ma'aser 3:7",
@@ -9,19 +9,13 @@
    "why": "convention (Mishnah by Sefaria's alias); the writer meant the Mishneh Torah"
   },
   {
-   "raw": "Tosefos to Taanis 9a",
-   "ours": "https://www.sefaria.org/Tosafot_on_Taanit.9a",
-   "gold": "Taanit 9a:1",
-   "why": "label noise: the writer named Tosafot, linked the Gemara"
-  },
-  {
    "raw": "Y\"D 289",
    "ours": "https://www.sefaria.org/Shulchan_Arukh,_Yoreh_De'ah.289",
    "gold": "Tur, Yoreh De'ah 289:1",
    "why": "convention (bare section -> Shulchan Arukh); the writer meant the Tur"
   },
   {
-   "raw": "Bavli Ketubot 17a (with Rashi",
+   "raw": "Bavli Ketubot 17a (with Rashi)",
    "ours": "https://www.sefaria.org/Ketubot.17a",
    "gold": "Rashi on Ketubot 17a:12:1",
    "why": "label noise: the writer cited the Gemara 'with Rashi', linked Rashi"
@@ -95,15 +89,9 @@
    "why": "label noise: the writer cited the verses, linked Onkelos on them"
   },
   {
-   "raw": "Mishna Berura 2:2",
-   "ours": "https://www.sefaria.org/Mishnah_Berurah.2.2",
-   "gold": "Shulchan Arukh, Orach Chayim 2",
-   "why": "label noise: the writer named the Mishnah Berurah, linked the Shulchan Arukh with it alongside"
-  },
-  {
    "raw": "Rashi on Yevamot 75b",
    "ours": "https://www.sefaria.org/Rashi_on_Yevamot.75b",
-   "gold": "Yoma 75b:5",
+   "gold": "Rashi on Yoma 75b:5:1",
    "why": "label noise: the text says Yevamot, the link is Yoma (with Rashi)"
   },
   {

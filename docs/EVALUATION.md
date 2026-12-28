@@ -31,19 +31,32 @@ Each answer is compared with the label as a reference, and gets one outcome:
 normalizing and are the real test. Clean-row WRONGs are Sefaria's own reading of text that
 already resolves, where the writer linked something else (e.g. `OC 426` linked to the Tur).
 
-## Current results (2026-12-24)
+## Current results (2026-12-28)
 
-Sample (`data/web_pairs.json`, 1,588 pairs), code 0a07d7a112 (`data/web_pairs_scored.json`):
+The sets were rebuilt on 2026-12-28 with two fixes to their texts and labels, the same rows
+(docs/notes/REMINE-2026-12-27.md): until 2026-12-27 the miners cut a closing bracket whose
+partner stayed in the text (`Magen Avraham (4:20)` -> `Magen Avraham (4:20`), and a link that
+opens a commentary beside its text (`?p2=`, `with=`) was labeled with the text, not the
+commentary the citation names (`Rashi on Bereshis 42:24` labeled Genesis 42:24). A text with its
+bracket back that Sefaria's `/api/name` takes as written moves from mangled to clean.
+
+Sample (`data/web_pairs.json`, 1,588 pairs), code af901bd8d9 (`data/web_pairs_scored.json`):
 
 | | n | correct | coarser | finer | label noise | WRONG | unresolved |
 |---|---|---|---|---|---|---|---|
-| mangled | 616 | 267 | 161 | 1 | 17 | 6 | 164 |
-| clean | 972 | 674 | 250 | 0 | 29 | 15 | 4 |
+| mangled | 606 | 269 | 164 | 1 | 2 | 6 | 164 |
+| clean | 982 | 687 | 258 | 0 | 19 | 14 | 4 |
+
+Before the rebuild, at the same code: mangled 616: 267 / 161 / 1 / 17 / 6 / 164; clean 972:
+674 / 250 / 0 / 29 / 15 / 4. 39 texts got their bracket back, 10 of them moved from mangled to
+clean (5 correct, 5 coarser); 39 labels changed (label noise -> correct or coarser 25, one clean
+WRONG -> correct). 4 answers changed with their texts, all coarser before and after: Sefaria
+reads `Shabbat (23a)` as the whole daf, Shabbat 23 (`Shabbat (23a` gave 23a). No WRONG is new.
 
 The 6 mangled WRONG: 2 bare Shulchan Arukh sections and 1 Mishnah-by-default (the
 "conventions"; `strict` mode leaves them unlinked), and 3 where the writer's link disagrees with
-their own text (a typo'd verse, Christian verse numbering, "with Rashi"). The 15 clean WRONG are
-reviewed too (`docs/known_wrong.json`, "clean": 5 conventions, 9 label noise, 1 writer-side), and
+their own text (a typo'd verse, Christian verse numbering, "with Rashi"). The 14 clean WRONG are
+reviewed too (`docs/known_wrong.json`, "clean": 5 conventions, 8 label noise, 1 writer-side), and
 `release_check.py` fails on any WRONG not listed there, mangled or clean.
 
 (2026-11-25 on the code of then: mangled 257 / 156 / 1 / 18 / 7 / 177, clean 675 / 250 / 0 /
@@ -105,6 +118,26 @@ like-numbered-parts check (Chayei Adam, Nishmat Adam, Shivchei HaRan, whose seco
 large as the first; it prevented 2 WRONG here and 2 in the Halachipedia review). The benchmark:
 WRONG 0; `Avot D'Rabbi Natan 7:17a` (finer before) is unlinked, as 7:17 has no text.
 
+**2026-12-28, the development set rebuilt (code af901bd8d9, whole set, the same 19,227 rows):**
+
+| | n | correct | coarser | finer | label noise | WRONG | unresolved |
+|---|---|---|---|---|---|---|---|
+| mangled, before | 7,250 | 2,870 | 1,755 | 11 | 251 | 64 | 2,299 |
+| mangled, rebuilt | 7,097 | 2,892 | 1,788 | 11 | 54 | **54** | 2,298 |
+| clean, before | 11,977 | 8,077 | 3,424 | 18 | 241 | 142 | 75 |
+| clean, rebuilt | 12,130 | 8,209 | 3,511 | 21 | 170 | 143 | 76 |
+
+The same rows, the same code: only texts and labels changed. 635 texts got their bracket back;
+153 of them moved from mangled to clean (scored before as 92 correct, 51 coarser, 4 label noise,
+3 WRONG, 2 finer, 1 unresolved). 400 labels changed, nearly all label noise turned correct or
+coarser. Mangled WRONG 64 -> 54 (0.88% -> 0.76% of rows): 3 moved to clean with their texts, 7
+were a commentary's label (now 4 coarser, 2 finer, 1 correct); clean WRONG 142 -> 143 (3 in, 2
+out by labels). 45 answers changed with their texts, none to WRONG: 39 coarser before and after,
+6 correct -> coarser (Sefaria's own reading of `X (23a)` as the whole daf). No WRONG is new. The
+resolver changes of 2026-12-27 were measured on this rebuilt set: against the code before them
+(b944fa2646), 61 answers changed, none to wrong (mangled WRONG 63 -> 54). Before the rebuild the
+development set read `Menachos 10 (5` for the writer's `Menachos 10 (5)`.
+
 ## Development and held-out numbers
 
 The resolver is improved by reading its failures on the sets above, so their numbers are
@@ -150,6 +183,11 @@ Exchange comments and Wikiquote, so it isn't directly comparable with the first 
 | web, clean | 296 | 225 | 61 | 1 | 4 |
 | Jastrow | 1,000 | 627 | 154 | 0 | 219 |
 | Sefaria linker | 1,000 | 777 | 24 | 1 | 198 |
+
+On 2026-12-28 the held-out web set was rebuilt the same way (the same 678 rows; texts and labels
+only, not scored and its failures not read): 123 texts got their bracket back, none of them
+resolves as written, so the mangled and clean counts stay 382 and 296; 20 labels changed (the
+commentary the link opens). The tables above are of the cut texts and the old labels.
 
 The 15 Jastrow and 8 linker links lost are the no-text check (counted by `rule_value.py`, below;
 the rows weren't read). On the development sample of the same sources, every such loss (25 of

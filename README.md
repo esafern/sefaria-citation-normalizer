@@ -131,13 +131,13 @@ Measured against citations whose correct answer was chosen by their writers: abo
 links to Sefaria collected from Mi Yodeya, English Wikipedia and other Stack Exchange sites
 ([the dataset on Hugging Face](https://huggingface.co/datasets/esafern/torah-citations-to-sefaria),
 [its card](docs/DATASET.md); method and numbers in [docs/EVALUATION.md](docs/EVALUATION.md)).
-On a 1,588-pair sample, for the 616 citations Sefaria does **not** resolve as written:
+On a 1,588-pair sample, for the 606 citations Sefaria does **not** resolve as written:
 
 | correct | coarser (e.g. the chapter, not the verse) | wrong | unlinked |
 |---|---|---|---|
-| 267 (43%) | 161 (26%) | 6 (1.0%) | 164 (27%) |
+| 269 (44%) | 164 (27%) | 6 (1.0%) | 164 (27%) |
 
-(+1 finer, +17 where the writer's link disagrees with their own text; scored 2026-12-24.) Of the
+(+1 finer, +2 where the writer's link disagrees with their own text; scored 2026-12-28.) Of the
 6 wrong: 3 follow one of the conventions above, 3 are writer-side typos or link mismatches. The
 original 139-citation benchmark (`benchmark.py`): 100 correct, 2 coarser or finer, **0 wrong**.
 

@@ -76,13 +76,13 @@ unlinked. Wrong is the number that matters. Two refinements kept the wrong list 
 
 ## Results
 
-On the 7,250 citations Sefaria does **not** resolve as written (full set, 2026-11-30;
-development numbers; on a held-out set never developed on, wrong links stay near 1% but more is
+On the 7,097 citations Sefaria does **not** resolve as written (full set, code af901bd8d9,
+2026-12-28, its texts' brackets and commentary labels fixed; development numbers; on a held-out set never developed on, wrong links stay near 1% but more is
 left unlinked, see [EVALUATION.md](EVALUATION.md)):
 
 | correct | coarser | finer | label noise | wrong | unlinked |
 |---|---|---|---|---|---|
-| 2,773 (38%) | 1,741 (24%) | 11 | 255 | 94 (1.3%) | 2,376 (33%) |
+| 2,892 (41%) | 1,788 (25%) | 11 | 54 | 54 (0.8%) | 2,298 (32%) |
 
 Most of the wrong ones follow one of the three conventions, or are cases where the writer's text
 and link disagree (a typo'd verse, a commentary named but the verse linked). A few are open

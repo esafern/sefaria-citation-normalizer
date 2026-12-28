@@ -26,7 +26,7 @@
   `--cache-info` names older caches to delete. API: in an outage a batch's other new lookups are
   `unavailable` after the first failure, and none starts after 20 s (`deferred`).
 - `release_check.py`: a clean citation turned WRONG fails the check too; `docs/known_wrong.json`
-  lists the 15 reviewed. `canary.py`: a title-list change alone is printed, not exit 4.
+  lists those reviewed. `canary.py`: a title-list change alone is printed, not exit 4.
 - Demo and API: a HEAD request gets GET's headers and no body.
 - Resolver (2026-12-27): a closed "(M)" after a final number is read as N:M, as an unclosed one
   was (`Menachos 10 (5)` -> Mishnah Menachot 10:5, was a Talmud daf); a daf in parentheses is
@@ -45,6 +45,10 @@
   unlinked and `--explain` names the budget. The most any held citation needs is 279,000, so no
   answer changes. `test_rules_offline.py` checks it (audit 2026-12-27; kept private until the
   demo archive 8cdf70e0 was live, 2026-12-28).
+- Evaluation data (2026-12-28): the web sample (`data/web_pairs.json`), the development set and
+  the held-out web set rebuilt, the same rows: closing brackets the miners had cut put back, and
+  labels taken from the commentary a link opens when the citation names it. Sample: 10 rows now
+  resolve as written; mangled WRONG stays 6. Numbers in docs/EVALUATION.md.
 - Demo page: lines it doesn't look up are counted, not dropped silently: past the first 20 ("5
   more lines were not checked: the page checks the first 20 lines at a time"), or after the
   server's "please wait" ("... the server asked to wait. Try them again in a minute.").
