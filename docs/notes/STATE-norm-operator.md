@@ -5,8 +5,7 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 ## Main and pushes
 
 - Merged through ee6d5d0 (#65: Rokeach out of the absent trap; 70 works, 462 citations).
-- Then d3dddc9 (#68; the word 2026-12-21): the fixes for Girsa's audit N1 of 2026-12-20
-  (origin branch audit/round-2026-12-20-N1, not merged); code 43a09ee71e.
+- Then d3dddc9 (#68; 2026-12-21): Girsa's audit N1 (its origin branch not merged); code 43a09ee71e.
 - Then 8245416 (#71, 2026-12-21): release 0.4.0; 2d19ff4 (#75): 81465dd, the demo archive's commit.
 - Then 67e5edd (#81, 2026-12-22): known-good is a branch (`release_check.py --move`).
 - Then, each on the word of 2026-12-24, suites PASS: b0ba61f (#94) and 5a7b95c (#97), docs;
@@ -18,6 +17,7 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 - Then 59dac80 (the pin move) and d7037db (#115), docs; the word 2026-12-25, suites PASS.
   Then f624725 and 0eeb619 (#120, #121), docs, and 8731e5d (#126: clean_anchor keeps a paired
   bracket), 0e977a4 (#129), docs, and bea4941 (#136: re-mining tool and report, label fix); the word 2026-12-27, suites PASS.
+- Then a9c10f1 (#159; the word 2026-12-28): the resolver fixes, code af901bd8d9; suites PASS.
   Later commits: `git ls-remote origin main`.
 - The weekly canary (`com.norm.canary`): first run 2026-12-27 09:00, exit 0 (0 WRONG, 0 trap
   links; nothing to compare with yet).
@@ -26,7 +26,7 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 
 v0.1.0 (dce6ee7), v0.2.0 (aa7f552), v0.3.0 (a43c716; GitHub release "citenorm 0.3.0"),
 v0.4.0 (8245416, 2026-12-21; GitHub release "citenorm 0.4.0", notes the CHANGELOG entry),
-demo-2026-12-19 (636f114), demo-2026-12-21 (81465dd), demo-2026-12-24 (67e0757), dataset-v1 (9b9bde6), dataset-v2 (a513266),
+demo-2026-12-19 (636f114), demo-2026-12-21 (81465dd), demo-2026-12-24 (67e0757), demo-2026-12-28 (8cdf70e), dataset-v1 (9b9bde6), dataset-v2 (a513266),
 dataset-v3 (9e31f6b; Hugging Face revision b62e5a76, equal to the build); pushed. No
 `beta-rc*`, `stage` or `prod` tag: each waits on the reviewer's word and what it marks (a tag
 that must move can't be pushed since the pin move: make it a branch).
@@ -38,9 +38,10 @@ ruleset 30230859 on the branch: no deletion, no force push, no bypass (#83).
 
 ## Mishmeret pin
 
-At 1a3fa371 (9fa8581; 2026-12-27, the reviewer's word), from f645bd89. Done: `ref_hook.py
---install`, `link_skills.py`, `role_guard.py --tools`; then the shim as shipped at b4b663fa.
-norm-builder restarted under it. Mishmeret is in `projects`, no role accepted.
+At 3a127965 (ec5e369; 2026-12-28, the reviewer's word), from 1a3fa371. Done: `ref_hook.py
+--install`, `link_skills.py`, `role_guard.py --tools`; the shim is b4b663fa's. To do:
+norm-builder's start line and restart (#160). Mishmeret is in `projects`, no role accepted.
+Main's next push waits for Mishmeret's own.
 
 - New: `board.py send --self` at a long job's end rings its own role; `uv run X` is judged as X; a
   message word for word an earlier one is refused.
@@ -78,8 +79,8 @@ hook: use `bash agents.sh norm-builder` (the reviewer).
 
 `guard.handover` stays out (the reviewer, 2026-12-16).
 
-- The demo: 67e0757 (0.4.0, cache demo.0ebc33734d) live at girsa.net/cite/ since 2026-12-24.
-  Rollback: 81465ddd. Next archive: 8cdf70e0, checked, in `dist/`; the deploy waits.
+- The demo: 8cdf70e (0.4.0, cache demo.af901bd8d9) seen live at girsa.net/cite/ 2026-12-28.
+  Rollback: 67e07578.
 - The REST API at api.girsa.net: asked 2026-12-16; no DNS record yet; no deploy steps yet
   (API.md "Deploying (open)"). Who deploys, the owner's. Tags `api-v1`, `prod-YYYY-MM-DD`.
 - Claude Code's memory: off (`.claude/settings.json`; the reviewer, 2026-12-27).
@@ -89,5 +90,5 @@ hook: use `bash agents.sh norm-builder` (the reviewer).
 
 ## Resume
 
-Waiting: the reviewer on the demo's deploy (#157), then the merge and push of norm-builder's branch.
+Waiting: norm-builder on the data sets (#160).
 Next start: `bash agents.sh`. Read the brief and the inbox; act on each open message.
