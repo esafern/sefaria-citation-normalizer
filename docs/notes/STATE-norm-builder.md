@@ -15,8 +15,15 @@ web sample, the whole development set (copies of data/web_pairs.json and
 pipeline/web_pairs_raw/web_pairs_full.json). Then: the changed rows against af901bd8d9
 (private/measure-af901bd8d9/sample_fixed_scored.json, dev_fixed_scored.json), every new WRONG
 named, EVALUATION/CHANGELOG/DEPLOY's next-archive section, data/web_pairs_scored.json if the
-sample moved, a merge request with the commit and counts. Leave alone: dataset v4, known-good,
-next-work. Waiting on the reviewer: the
+sample moved, a merge request with the commit and counts. Leave alone: known-good, next-work.
+
+#165 (the reviewer's choice 1 for dataset v4): built in 736c2a8's tree, dist/hf-dataset-v4/
+(export_dataset.py --src-he/--out; the card in docs/DATASET.md; the decision in DATASET-V4.md).
+Row by row against v3 (dist/hf-dataset/): English 758 texts, 416 labels + their categories,
+153 false -> true; Hebrew 12 texts, 30 labels + categories; templates byte-equal; nothing else.
+The one merge request, after #164's measurement, carries both (the branch holds 272a5ba, so a
+request before the measurement would carry an unmeasured resolver change): the build commit
+736c2a8, the dist path, the counts, the upload steps (DATASET.md "v4"). Not uploaded. Waiting on the reviewer: the
 merge, deleting the pre-remine copies of the sets, a dataset v4 (note: docs/notes/DATASET-V4.md),
 81465ddd's archive.
 
