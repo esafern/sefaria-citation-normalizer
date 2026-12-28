@@ -77,6 +77,13 @@ def build(n_sefaria=1000):
 
 
 def verify():
+    # web.json was rebuilt on 2026-12-28 (pipeline/remine.py holdout): labels from the commentary
+    # a link opens (label_from). Verifying again from web_raw.json would put the old labels back.
+    old = os.path.join(OUT, "web.json")
+    if os.path.exists(old) and "--force" not in sys.argv and any(
+            "label_from" in r for r in json.load(open(old, encoding="utf-8"))):
+        sys.exit("holdout/web.json holds labels from remine.py holdout, which verify would undo; "
+                 "--force to verify anyway")
     sys.path[:0] = [HERE]
     from web_pairs import _name
     from jsonio import dump_atomic

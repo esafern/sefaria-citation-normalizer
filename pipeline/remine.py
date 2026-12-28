@@ -26,6 +26,8 @@ verify() reads every *_pairs.jsonl there); all goes to web_pairs_raw/remine_<dat
   python3 pipeline/remine.py sample     # offline: the web sample's rows in the new set
   python3 pipeline/remine.py bracket_only  # offline: the old sets with the bracket fix alone
   python3 pipeline/remine.py relabel    # networked (/api/name): labels from p2= and with= (audit item 2)
+  python3 pipeline/remine.py holdout    # networked (/api/name): the held-out web set, both fixes,
+                                        # texts and labels only (nothing scored)
   python3 pipeline/remine.py setdiff    # offline: old and new sets, before scoring
   python3 pipeline/remine.py diffsets   # offline: old and new sets, scored, side by side
 
@@ -504,6 +506,55 @@ def relabel():
     print("\n".join(l for l in out_lines if not l.startswith("   ")))
 
 
+def holdout():
+    """The held-out web set with the bracket and label fixes together, the same rows (#136, #160):
+    each row's text from its re-mined row when the two differ by a bracket (rows the pages changed
+    keep the old text), then its label from the commentary the link opens (web_pairs.named_layer).
+    Texts and labels only: nothing is resolved or scored, and only counts are printed, so its
+    failures stay unseen. /api/name answers (the clean flag of a changed text, a new label) go to
+    a copy of the held-out set's own name cache. -> sets/holdout_web_raw.json, holdout_web.json."""
+    S = os.path.join(W, "sets")
+    H = os.path.join(HERE, "holdout")
+    new = []
+    for f in sorted(glob.glob(os.path.join(W, "new", "*_pairs.jsonl"))):
+        new += rows(f)
+    nc = os.path.join(W, "holdout_name_cache.json")
+    if not os.path.exists(nc):
+        shutil.copyfile(os.path.join(H, "name_cache.json"), nc)
+    cache = json.load(open(nc, encoding="utf-8"))
+    for name in ("web_raw", "web"):
+        old = json.load(open(os.path.join(H, f"{name}.json"), encoding="utf-8"))
+        pairs, left, rest = match(old, new, lambda r: (r["where"], r["href"], _nobr(r["raw"])))
+        more, left, _ = match(left, rest, lambda r: (r["href"], _nobr(r["raw"])))
+        new_of = {id(a): b for a, b in pairs + more}
+        tally, out = collections.Counter(), []
+        for r in old:
+            b = new_of.get(id(r))
+            if b is None:
+                tally["not found in the re-mine (pages), kept"] += 1
+                tally["of which end in an unclosed bracket"] += r["raw"].count("(") > r["raw"].count(")")
+            elif b["raw"] != r["raw"]:
+                tally["text given its bracket back"] += 1
+                r = dict(r, raw=b["raw"])
+                if "clean" in r:
+                    clean = bool(web_pairs._name(r["raw"], cache, nc))
+                    tally[f"of which clean {r['clean']} -> {clean}"] += 1
+                    r["clean"] = clean
+            if "sefaria_ref" in r:
+                t, how = web_pairs.named_layer(r["raw"], r["href"])
+                gold = web_pairs._name(t, cache, nc) if t else None
+                if t and not gold:
+                    tally[how + ": Sefaria has no such ref"] += 1
+                elif gold and gold != r["sefaria_ref"]:
+                    tally[how + ": relabeled"] += 1
+                    r = dict(r, sefaria_ref=gold, label_from=how, old_sefaria_ref=r["sefaria_ref"])
+            out.append(r)
+        dump_atomic(out, os.path.join(S, f"holdout_{name}.json"), indent=1)
+        print(f"holdout {name}: {len(out)} rows (was {len(old)}); "
+              + ", ".join(f"{k} {v}" for k, v in sorted(tally.items())))
+    dump_atomic(cache, nc)
+
+
 # ------------------------------------------------------------------ old vs new, scored
 
 def diffsets(old_scored, new_scored):
@@ -576,6 +627,8 @@ if __name__ == "__main__":
         bracket_only()
     elif cmd == "relabel":
         relabel()
+    elif cmd == "holdout":
+        holdout()
     elif cmd == "setdiff":
         setdiff()
     elif cmd == "diffsets":
