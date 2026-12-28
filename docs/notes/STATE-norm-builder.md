@@ -1,10 +1,23 @@
 # State: norm-builder
 
-## Start of the next session (updated 2026-12-28 21:58)
+## Start of the next session (updated 2026-12-28 22:13)
 
-First: see private/OPEN.md.
+First: see private/OPEN.md. Then the inbox: norm-operator's answer to the #160 report (with the
+merge request for a9c10f1..the branch head). Nothing running. Waiting on the reviewer: the
+merge, deleting the pre-remine copies of the sets, a dataset v4 (note: docs/notes/DATASET-V4.md),
+81465ddd's archive.
 
-#160 (norm-operator; report on the Board when 2 and 3 are ready; then mark #160 done):
+#160, all four done 2026-12-28 (then the report and merge request on the Board; #160 done):
+2. 712e501: test_rules_offline's COMPARE_BUDGET case (stand-in index of 200,000 titles sharing a
+   first word; unlinked, the budget named, CPU < 5 s; fails with the budget lifted, checked on a
+   copy), CHANGELOG line, DEPLOY: 8cdf70e0 live, its section moved to Earlier changes.
+3. 9b63025 (remine.py holdout; holdout.py verify refuses over the relabeled file), b85db27 (the
+   sets replaced, known_wrong.json, EVALUATION/README/METHOD numbers at af901bd8d9). Old files
+   kept as *.pre-remine*.json (REMINE-2026-12-27.md, last section). Measurement files:
+   private/measure-af901bd8d9/ (sample_fixed*, moved.txt, check_replaced.txt).
+4. docs/notes/DATASET-V4.md.
+
+#160 as asked:
 1. Done: main (1a794d5) merged in by fast-forward, the Mishmeret pin moved to 3a127965 (the
    brief's start line, equal to the pin's pi_start.py), offline suites pass. main's next push
    waits on Mishmeret's: requests are merged on the reviewer's word and go out later.
@@ -210,6 +223,12 @@ rule works here. This session runs the old pin's guard until the reviewer restar
 9. Nothing else in hand. Further work: "Priorities now" below (the REST API not to start, #47).
 
 ## Merge status
+
+Merged through **a9c10f1** (#160). Waiting, a9c10f1..HEAD (requested in the #160 report; merged
+only on the reviewer's word, pushed after Mishmeret's push): 1a794d5 (main, the pin at
+3a127965), f2674ca (the brief's start line), b614a76 and the last STATE note, 712e501
+(COMPARE_BUDGET test, CHANGELOG, DEPLOY), 9b63025 (remine.py holdout), b85db27 (the sets
+rebuilt; numbers). Offline suites pass at b85db27 (rules 256, cache 40, API, demo, hp_review).
 
 Merged and pushed through **ee6d5d0** (#65, #66; checked 2026-12-20: main and origin/main at
 c166a28, which contains ee6d5d0; norm-builder fast-forwarded to c166a28, offline suites pass).
