@@ -1,4 +1,4 @@
-# Dataset v4: what it would hold (a note for the decision; not built, not published)
+# Dataset v4: what it holds (decided and built 2026-12-29; not yet published)
 
 **Decided** (the reviewer, 2026-12-29, in norm-operator's pane; #165): choice 1, the fixes
 alone on v3's rows, no added fields (no `label_from`, no old label); `hebrew_templates`
@@ -6,7 +6,7 @@ unchanged. Built 2026-12-29 in `dist/hf-dataset-v4/` (docs/DATASET.md, "v4"); th
 below, checked row by row against v3's build. Not published: the upload is the reviewer's, the
 tag `dataset-v4` norm-operator's.
 
-Written 2026-12-28 (#160). The reviewer has not decided on a v4. Counts are from the re-mine of
+Written 2026-12-28 (#160), before the decision; the sections below are as written then. Counts are from the re-mine of
 2026-12-27 (docs/notes/REMINE-2026-12-27.md); its files are in
 `pipeline/web_pairs_raw/remine_2026-12-27/sets/` (gitignored).
 
