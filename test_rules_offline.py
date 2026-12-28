@@ -392,6 +392,53 @@ SCORE = [
 ]
 
 
+# A clean "<work> (<daf><side>)" read by Sefaria as the whole daf or a range: narrowed to the side
+# named, only when the answer contains it (#164). (citation, Sefaria's answer, expected or None)
+NAMED_SIDE = [
+    ("Shabbat (23a)", "https://www.sefaria.org/Shabbat.23", ("Shabbat 23a", "https://www.sefaria.org/Shabbat.23a")),
+    ("Berachos (44b)", "https://www.sefaria.org/Berakhot.44", ("Berachos 44b", "https://www.sefaria.org/Berakhot.44b")),
+    ("Sanhedrin (59b)", "https://www.sefaria.org/Sanhedrin.59b-60a",
+     ("Sanhedrin 59b", "https://www.sefaria.org/Sanhedrin.59b")),
+    ("Rashi on Gittin (67b)", "https://www.sefaria.org/Rashi_on_Gittin.67b-68a",
+     ("Rashi on Gittin 67b", "https://www.sefaria.org/Rashi_on_Gittin.67b")),
+    # already the side named; another daf; a range without the side; deeper than a daf
+    ("Yoma (88a)", "https://www.sefaria.org/Yoma.88a", None),
+    ("Shabbat (23a)", "https://www.sefaria.org/Shabbat.24", None),
+    ("Sanhedrin (59a)", "https://www.sefaria.org/Sanhedrin.59b-60a", None),
+    ("Sanhedrin (60b)", "https://www.sefaria.org/Sanhedrin.59b-60a", None),
+    ("Shabbat (23a)", "https://www.sefaria.org/Shabbat.23a.5-23b.2", None),
+    # not a daf alone in the parentheses
+    ("Talmud (Sanhedrin 91b)", "https://www.sefaria.org/Sanhedrin.91", None),
+    ("Shabbat 23a", "https://www.sefaria.org/Shabbat.23", None),
+    ("Genesis (23)", "https://www.sefaria.org/Genesis.23", None),
+]
+
+
+def _named_side_search():
+    """_search takes the side only when Sefaria gives that side of the same work (stand-in
+    answers), and keeps its first answer otherwise."""
+    import urllib.parse
+    answers = {"Shabbat (23a)": "Shabbat.23", "Shabbat 23a": "Shabbat.23a",
+               "Sanhedrin (59b)": "Sanhedrin.59b-60a", "Sanhedrin 59b": "Bogus_Sanhedrin.59b",
+               "Yoma (21a)": "Yoma.21"}
+
+    def get(path, timeout=15):
+        q = urllib.parse.unquote(path.split("/api/name/", 1)[-1])
+        return {"is_ref": True, "url": answers[q]} if q in answers else {"is_ref": False, "completions": []}
+    saved = _R._get_json, _R._structure_reason
+    _R._get_json, _R._structure_reason = get, (lambda *a, **k: None)
+    fails = []
+    try:
+        for cit, want in [("Shabbat (23a)", "Shabbat.23a"), ("Sanhedrin (59b)", "Sanhedrin.59b-60a"),
+                          ("Yoma (21a)", "Yoma.21")]:
+            got = _R.resolve(cit, polite=0)
+            if got != f"{_R.BASE}/{want}":
+                fails.append(f"NAMED_SIDE search {cit!r}: {got}, expected {want}")
+    finally:
+        _R._get_json, _R._structure_reason = saved
+    return fails
+
+
 def _compare_budget_case():
     """The title-list pass's word matches per citation are bounded by COMPARE_BUDGET (audit
     2026-12-27, item 1; kept private until the demo archive 8cdf70e0 was live): a citation whose
@@ -479,9 +526,13 @@ def main():
             fails.append(f"BOUNDS {raw[:40]!r}: {n} candidates in {time.time() - t:.1f}s")
     signal.signal(signal.SIGALRM, old_handler)
     fails += _compare_budget_case()
+    for cit, url, want in NAMED_SIDE:
+        if _R._named_side(cit, url) != want:
+            fails.append(f"NAMED_SIDE {cit!r} -> {url}: expected {want}, got {_R._named_side(cit, url)}")
+    fails += _named_side_search()
     if _book_group("bereishis") != "genesis" or _book_group("shoftim") is not None:
         fails.append("BOOKS: bereishis->genesis, shoftim excluded")
-    total = len(GUARD) + len(MUST) + len(MUST_NOT) + len(ORDER) + len(BOUNDS) + len(GUESSED) + len(CONVENTION) + len(REASONS) + len(SCORE) + len(LAYER) + len(ALIAS_PART) + 1 + len(NO_TEXT) + len(PART) + len(CHAPTER_DAF) + 1
+    total = len(GUARD) + len(MUST) + len(MUST_NOT) + len(ORDER) + len(BOUNDS) + len(GUESSED) + len(CONVENTION) + len(REASONS) + len(SCORE) + len(LAYER) + len(ALIAS_PART) + 1 + len(NO_TEXT) + len(PART) + len(CHAPTER_DAF) + 1 + len(NAMED_SIDE) + 1
     for f in fails:
         print("FAIL", f)
     print(f"{total - len(fails)}/{total} passed")

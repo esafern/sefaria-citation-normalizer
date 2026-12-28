@@ -1193,6 +1193,43 @@ def _url_title_sections(url):
     return title, [s for s in secs if s]
 
 
+_PAREN_DAF = re.compile(r"^(?P<pre>[A-Za-z][A-Za-z'.,\s]*?)\s*\(\s*(?P<daf>\d+)(?P<side>[ab])\s*\)\s*$")
+
+
+def _named_side(citation, url):
+    """A clean "<work> (<daf><side>)" that Sefaria read, as written, as the whole daf or a range
+    ("Shabbat (23a)" -> Shabbat.23, "Sanhedrin (59b)" -> Sanhedrin.59b-60a; 2026-12-28, #162-#164):
+    (the spelling to ask, the URL it must give) for the side the citation names, only when
+    Sefaria's answer contains that side; else None. Never the range's other end: the answer is
+    narrowed to the side named, and only if Sefaria then gives that side of the same work."""
+    m = _PAREN_DAF.match(citation.strip())
+    if not m:
+        return None
+    path = urllib.parse.unquote(url.split("sefaria.org/", 1)[-1]).split("?", 1)[0]
+    parts = re.split(r"\.(?=\d)", path, maxsplit=1)
+    if len(parts) != 2:
+        return None
+    title, secs = parts
+    daf, side = int(m.group("daf")), m.group("side")
+    named = 2 * daf + (side == "b")
+
+    def amud(s):                                 # "23a" -> 46, "23b" -> 47; anything else None
+        a = re.fullmatch(r"(\d+)([ab])", s)
+        return 2 * int(a.group(1)) + (a.group(2) == "b") if a else None
+    if re.fullmatch(r"\d+", secs):              # the whole daf: both sides
+        lo = hi = None
+        if int(secs) == daf:
+            lo, hi = named - (side == "b"), named + (side == "a")
+    elif "-" in secs:                            # a range of amudim, no deeper level
+        a, b = secs.split("-", 1)
+        lo, hi = amud(a), amud(b)
+    else:                                        # already one side, or deeper than a daf
+        return None
+    if lo is None or hi is None or not lo <= named <= hi:
+        return None
+    return f"{m.group('pre').strip(' ,.')} {daf}{side}", f"{BASE}/{title}.{daf}{side}"
+
+
 def _no_text_reason(url, shape, talmud=False):
     """Why `url` points where `shape` (one entry of /api/shape) has no text, or None.
     talmud: the first number is a daf (shape counts amudim: 1a, 1b, 2a, ...)."""
@@ -1552,6 +1589,17 @@ def _search(citation, polite):
                   candidate=cand)
             break
         _note("tried", f"{cand!r}: not a reference", candidate=cand)
+    if url and cand == cands[0]:
+        side = _named_side(citation, url)
+        if side:
+            try:
+                narrow = _name(side[0])
+            except Exception as e:
+                raise ResolverUnavailable(str(e)) from e
+            if narrow and urllib.parse.unquote(narrow) == side[1]:
+                _note("narrowed", f"{_short(url)} holds the side the citation names: {_short(narrow)}",
+                      candidate=side[0])
+                url = narrow
     if not url:
         url = _resolve_via_canonicalization(cands, polite)
     if not url:
