@@ -1,11 +1,26 @@
 # State: norm-builder
 
-## Start of the next session (updated 2026-12-28 21:42)
+## Start of the next session (updated 2026-12-28 21:58)
 
 First: see private/OPEN.md.
 
+#160 (norm-operator; report on the Board when 2 and 3 are ready; then mark #160 done):
+1. Done: main (1a794d5) merged in by fast-forward, the Mishmeret pin moved to 3a127965 (the
+   brief's start line, equal to the pin's pi_start.py), offline suites pass. main's next push
+   waits on Mishmeret's: requests are merged on the reviewer's word and go out later.
+2. The bounded case's test into test_rules_offline.py and its CHANGELOG line (the archive is
+   live). Say what was bounded; no recipe for the slow citation beyond what the test needs.
+3. The data sets, rebuilt once with the bracket and label fixes together, the same rows (no page
+   drift), as #136 proposed: data/web_pairs.json with its scores, the development set, and the
+   held-out web set (texts and labels only: its failures not looked at, not scored). Then
+   EVALUATION.md's numbers at af901bd8d9, saying what moved from mangled to clean. Keep the old
+   files until the new ones are checked. (REMINE-2026-12-27.md and pipeline/remine.py hold the
+   re-mine; its output is in pipeline/web_pairs_raw/remine_2026-12-27/.)
+4. Dataset v4: not built, not published (the reviewer has not decided). Write a short note of
+   what it would hold and change against v3.
+
 #158 (norm-operator): the demo at girsa.net/cite is 8cdf70e0 (its check; girsa-demo-operator's
-word not yet in). main (ea160f8: Mishmeret named in the config's projects) merged in, offline
+word not yet in). Tag demo-2026-12-28 on 8cdf70e (#160, checked on origin). main (ea160f8: Mishmeret named in the config's projects) merged in, offline
 suites pass (rules 255, cache 40, API, demo); merge request for the whole branch sent; the
 next request carries what private/OPEN.md holds back. A Mishmeret pin move waits behind this merge:
 don't edit the pin's lines until it lands on main. Option 10 done: 636f114b's archive deleted.
@@ -299,8 +314,10 @@ Then through **0e977a4** (#129; checked 2026-12-27 10:07 by #130: main and origi
 operator's state) taken by fast-forward; offline suites pass.
 Then through **bea4941** (#147; checked 2026-12-27 22:50: main at 8c480e6 and origin/main at
 bea4941, both containing it): the re-mine (#130), the labels run (#139), #35's rule over.
-Waiting, merge request sent (#158 asked for it; the archive is live): bea4941..head, after
-main ea160f8 merged in (e503f42): 8612608 (resolver and linker fixes), 905be88, 2b80ff1 (rate-limit tests hold
+Then through **a9c10f1** (#159; merged #160; checked 2026-12-28 21:58: origin/main at a9c10f1).
+main (1a794d5: the pin at 3a127965, the operator's state) taken by fast-forward; f2674ca the
+brief's start line. Waiting: f2674ca and this STATE note (no request yet; rides with 2-3).
+What a9c10f1 held: bea4941..a9c10f1, after main ea160f8 merged in (e503f42): 8612608 (resolver and linker fixes), 905be88, 2b80ff1 (rate-limit tests hold
 the clock), 04e6050 (COMPARE_BUDGET 450,000), 9eef69b (web sample meta at af901bd8d9), 042b89e
 (main's pin 1a3fa371 merged in), efa0903 (the brief on the new pin), 8cdf70e (DEPLOY and
 CHANGELOG for the archive), this STATE note. The archive: citenorm-demo-8cdf70e0.tar.gz.
