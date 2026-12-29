@@ -1,6 +1,6 @@
 # State: norm-builder
 
-## Start of the next session (updated 2026-12-29 15:27)
+## Start of the next session (updated 2026-12-29 15:35)
 
 First: see private/OPEN.md. Then the inbox.
 
@@ -261,7 +261,9 @@ rule works here. This session runs the old pin's guard until the reviewer restar
 ## Merge status
 
 Merged and pushed through **4418bdd** (#180; checked 2026-12-29 15:31: main and origin/main at
-4418bdd, after a fetch; main has nothing of its own past it). Waiting: this STATE note only.
+4418bdd, after a fetch). main then got f110ecb (the operator's state), merged in 2026-12-29
+15:35; offline suites pass (rules 269, cache 40, API, demo). Waiting: be2cee0 and this merge
+(STATE only; no request: rides with the next milestone).
 
 Earlier: merged through **d91c8f4** (#170). Then d91c8f4..4418bdd (requested #179): the #4186 correction in
 docs/upstream/issue-alt-struct-500.md (#170, docs only); #171 (docs only): LESSONS 23, the
