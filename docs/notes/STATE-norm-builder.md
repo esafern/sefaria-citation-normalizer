@@ -12,8 +12,9 @@ tags dataset-v4 on 736c2a8.
 #1016 has two wrong claims ("one-word titles work in any case"; the linker's failure blamed on
 `Ref()`, which the linker uses only as a fallback; find-refs resolves `Bava metzia 58b` live
 now) and an untested fix not labeled so; #4150 nothing wrong, its fixes untested. Reported to
-norm-operator. Not rechecked: issue-find-refs-unclosed-paren-500.md's cause (Sefaria's own fix
-f0fd17dd6 and the 2026-12-27 recheck corroborate it, but no trace of ours was written down).
+norm-operator. #176 (the reviewer): the brief's no-PR line stays; the #1016 comment stays as
+posted, no correction; the find-refs unclosed-paren draft needs no trace (fixed by Sefaria, DO
+NOT FILE). norm-operator read 49911d3: nothing to change.
 
 #164 (norm-operator, 2026-12-29: 38698ba merged; the reviewer's yes to the narrowing): main
 (664873c) merged in, offline suites pass. 272a5ba: a clean "<work> (<daf><side>)" that Sefaria
