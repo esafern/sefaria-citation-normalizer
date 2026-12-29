@@ -120,6 +120,18 @@ repos are read-only references; check which one is current before copying from i
   not on the Board, a decision), whether or not the reply was about it: the owner shouldn't have
   to ask what's pending. One line each.
 
+## Reports to other projects
+
+A draft for another project (`docs/upstream/`, an issue, a comment) follows LESSONS 24: symptom,
+cause and fix are three claims, each with its own evidence. The symptom is reproduced live (date,
+exact input, output); the cause follows one failing input through every step, each value written
+down, to exactly the output seen, or it says "likely cause, not traced"; the fix is run on every
+case and on a few that must keep working, or says "untested" beside it; someone other than the
+author checks cause and fix against the source before filing; a recheck says which of the three
+it checked. A report needs only the symptom: leave out what can't be supported. Posting is the
+owner's. Sefaria's README ("A Note on Contributions") says it rarely prioritizes public code
+contributions: a draft offers no PR there without the owner's word.
+
 ## Messages to other roles, and what the owner must do
 
 - **The Board** (`.claude/board/board.py`; the record is outside every repository) carries

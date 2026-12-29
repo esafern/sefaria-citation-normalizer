@@ -1,5 +1,17 @@
 **Recheck, 2026-12-29 (#171): each claim below, traced in Sefaria's source at the commit it
-cites (c18cf5a) or run, and whether it holds.** #4150 is closed; nothing is to be posted.
+cites (c18cf5a) or run, and whether it holds.** #4150 is closed; nothing is to be posted. By
+LESSONS 24: the symptom rechecked live (2026-12-29), the cause traced, the fixes not run
+(untested).
+
+One failing input, step by step (c18cf5a; title list of 2026-11-24 for which strings are
+titles): `/api/name/Pirke de-Rabbi Eliezer 24` -> `get_name_completions` -> `Ref(...)` ->
+`__clean_tref`: unchanged -> `__init_tref`: `parts` = `["Pirke de", "Rabbi Eliezer 24"]`
+(two parts, so no "too many -'s"), `base` = `"Pirke de"` -> title dict: no key `"Pirke de"`;
+term dict: no match (assumed from the live answer) -> the scan tries `"Pirke de"`, `"Pirke"`,
+neither a title -> `InputError("Could not find title in reference: ...")` -> `except
+InputError` in `get_name_completions`, `ref` None -> `is_ref: false`, completions from the
+autocompleter. Live 2026-12-29: `is_ref` false, completions `Eliezer`,
+`Pirke de-Rabbi Eliezer`. Matches.
 
 - The cause: `Ref.__init_tref` splits the whole tref on `[-\u2010-\u2015]` before any title
   lookup (L2573-2578): traced, right. `Ref.__init__` does only `__clean_tref` before it, which

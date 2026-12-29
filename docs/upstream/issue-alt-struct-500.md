@@ -16,8 +16,26 @@ The symptoms below still reproduce (`Chizkuni, Noach 6:9`: 500; `Genesis, Noach 
   the last aliyah; live 2026-12-29).
 
 A fix would have to sit where the numbers are parsed (`__get_sections`, `address_regex`, and the
-alt-structure branch of `Ref.__init_tref`), not in `get_ref_from_sections`. The text as filed
-follows, unchanged except for one marker line before its proposed fix.
+alt-structure branch of `Ref.__init_tref`), not in `get_ref_from_sections` (untested: read from
+the code, no fix written or run).
+
+The filed text contradicted itself: if `6:9` reached the mapper as `[6, 9]` and the 9 indexed
+into the aliyah's ref string, the answer would be one character (`"Genesis 9:18-10:32"[8]` is
+`"9"`), not the aliyah the site returned (LESSONS 23).
+
+By LESSONS 24: symptoms rechecked live 2026-12-29; cause traced at 8eceb2ed (not run: no
+Sefaria install), step by step for the depth-1 case: `Ref("Genesis, Noach 6:9")` ->
+`__init_tref`: no dash; the scan's longest title is `Genesis` (`Genesis, Noach` is an
+alt-structure title, not in the title dict) -> the Genesis node's terminated regex doesn't
+match `, Noach 6:9`, so no sections -> the alt-titles regex matches `Genesis, Noach`, a depth-1
+`ArrayMapNode` -> its non-terminated `after_title_regex` matches ` 6` (the lookahead `(?=\W|$)`
+lets `:9` follow) -> `__get_sections` reads one group, `[6]` -> `get_ref_from_sections([6])` ->
+`refs[5]` = `"Genesis 9:18-10:32"` -> `__reinit_tref`. Live: Genesis 9:18-10:32. Matches. With
+`0`: `[0]` -> `refs[-1]`, the last aliyah, Genesis 11:1-32; live the same. Depth 0
+(`Chizkuni, Noach 6:9`): the same path to the alt-titles match, then `after_title_regex` ->
+`address_regex` -> `self._addressTypes[0]` on `[]` -> IndexError, not caught -> HTTP 500; live,
+500. Second reader (24.4): norm-operator read the same cause in the source (#170). The text as filed follows,
+unchanged except for one marker line before its proposed fix.
 
 <!-- FILED as https://github.com/Sefaria/Sefaria-Project/issues/4186 on 2026-11-29 (esafern).
      Permalinks pinned to master @ 45445db (2026-11-29). Repro checked live 2026-11-29.

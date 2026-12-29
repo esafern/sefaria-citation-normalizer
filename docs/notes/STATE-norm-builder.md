@@ -260,7 +260,9 @@ at d91c8f4, after a fetch; main has nothing of its own past it). Waiting, d91c8f
 request yet; rides with the next milestone): the #4186 correction in
 docs/upstream/issue-alt-struct-500.md (#170, docs only); #171 (docs only): LESSONS 23, the
 recheck notes atop issue-1016-comment.md and issue-hyphenated-titles.md, the PR notes in the
-two SEFARIA-CASE-SENSITIVITY drafts; these STATE notes.
+two SEFARIA-CASE-SENSITIVITY drafts; #172 (docs only): LESSONS 23's missed clue, LESSONS 24
+(the rule for reports to other projects), the brief's "Reports to other projects", step-by-step
+traces in the three rechecked drafts; these STATE notes.
 
 Earlier: merged through **664873c** (#164: 38698ba merged; main pushed through 664873c, #165).
 Waiting then, 664873c..d91c8f4 (requested #167, #169): 75160b5 (main merged in), 272a5ba

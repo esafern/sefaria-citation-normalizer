@@ -1,6 +1,17 @@
 **Recheck, 2026-12-29 (#171): each claim below, traced in Sefaria's source at the commit it
 cites (c18cf5a) or run, and whether it holds.** #1016 is closed; nothing is to be posted. The
-wrong items were sent to norm-operator for the reviewer.
+wrong items were sent to norm-operator for the reviewer. By LESSONS 24: the symptom rechecked
+live (2026-12-29, below), the cause traced, the fix not run (untested).
+
+One failing input, step by step (c18cf5a; title list of 2026-11-24 for which strings are
+titles): `/api/name/Bava metzia 58b` -> `get_name_completions` -> `Ref("Bava metzia 58b")` ->
+`__clean_tref`: `"Bava metzia 58b"` (first letter already upper; no `_` or `:`) ->
+`__init_tref`: no dash, `parts` = `["Bava metzia 58b"]`, `base` the same -> title dict: no key
+`"Bava metzia 58b"`; term dict: no match (assumed from the live answer: a term match would
+reinit to a ref) -> the scan tries `"Bava metzia 58b"`, `"Bava metzia"`, `"Bava"`, none a
+title -> `InputError("Could not find title in reference: Bava metzia 58b")` -> caught in
+`get_name_completions`, `ref` None -> `is_ref: false`, completions from the autocompleter.
+Live 2026-12-29: `is_ref` false, completions `Bava Metzia`, `Mishna Bava Metzia`. Matches.
 
 - `__clean_tref` capitalizes only the first character (L2553-2557): traced, right.
 - `__init_tref` looks title prefixes up in `library.get_title_node_dict()`, an exact-match dict

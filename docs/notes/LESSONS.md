@@ -141,10 +141,33 @@ alongside `HANDOFF.md` ("Current status"). Each lesson names the incident that t
     live, then quoted the caller and `ArrayMapNode.get_ref_from_sections` and assumed "6:9"
     reached the mapper as two numbers. `Ref.__get_sections`, between them, passes on only one;
     for depth 0 the error comes earlier still, in `address_regex`. The code was the same at the
-    commit we cited. The proposed guard was never run and not labeled untested. A commenter
-    found it a month later; our recheck of 2026-12-27 looked at the symptoms only. Rechecking
+    commit we cited. The proposed guard was never run and not labeled untested. The report
+    contradicted itself: if "6:9" reached the mapper as two numbers and the second indexed into
+    the aliyah's ref string, the answer would be one character (`"Genesis 9:18-10:32"[8]` is
+    `"9"`), not the whole aliyah the live site returned. Working the one example by hand would
+    have shown the cause was wrong. A commenter found it a month later; our recheck of 2026-12-27 looked at the symptoms only. Rechecking
     the older drafts the same way found two more (#1016: the linker blamed on `Ref()`, which it
     uses only as a fallback; a fix offered untested). *Now:* before a cause is filed, one
     failing input is traced through every step, with a traceback or a run where possible; a
     proposed fix is run on the failing cases, or labeled "untested"; a recheck rechecks the
-    cause, not only the symptoms.
+    cause, not only the symptoms. The rule is 24.
+
+24. **Reports to other projects: symptom, cause and fix are three claims, each with its own
+    evidence** (the reviewer, 2026-12-29, #172; proposed to Mishmeret too).
+    1. Symptom: reproduce it on the live system. Give the date, the exact input and the output.
+    2. Cause: follow one failing input through every step, from entry to the wrong result,
+       writing down the value each step passes on. The end must match the output seen,
+       exactly. Use a traceback or a run where you can. If any step was assumed, write
+       "likely cause, not traced".
+    3. Fix: run it on every case in the report, and on a few that work today and must keep
+       working. If you can't, write "untested" beside the fix itself.
+    4. Second reader: before filing, someone other than the author checks the cause and the
+       fix against the source, not against the report.
+    5. Recheck: say which of the three was checked again. "Still broken" says nothing about
+       the cause.
+
+    A good bug report needs only the symptom. Leave out a cause or fix you can't support.
+    *Why:* we filed #4186 with real symptoms but a wrong cause and a fix that didn't work, both
+    stated as fact. We had read the function we suspected, but not the step before it, and the
+    report's own explanation gave a different output from the one we saw (23). An outside
+    reader found the mistake a month later.
