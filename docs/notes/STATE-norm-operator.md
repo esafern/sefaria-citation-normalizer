@@ -13,11 +13,11 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
   measurement, code unchanged.
 - Then ca6bb65 (#108; the word 2026-12-25): the opt-in linker fallback (0.99, off by default),
   code b944fa2646; suites PASS, a wheel built from it carries linker_model.json.
-- Then 59dac80 (the pin move) and d7037db (#115), docs; the word 2026-12-25, suites PASS.
-  Then f624725 and 0eeb619 (#120, #121), docs, and 8731e5d (#126: clean_anchor keeps a paired
-  bracket), 0e977a4 (#129), docs, and bea4941 (#136: re-mining tool and report, label fix); the word 2026-12-27, suites PASS.
+- Then 8731e5d (#126: clean_anchor keeps a paired bracket) and bea4941 (#136: re-mining tool and
+  report, label fix); the word 2026-12-27, suites PASS.
 - Then a9c10f1 (#159; the word 2026-12-28): the resolver fixes, code af901bd8d9; suites PASS.
-  Then 38698ba (#163; the word 2026-12-29): three data sets rebuilt, code unchanged; suites PASS.
+  Then 38698ba (#163), three data sets rebuilt, and d91c8f4 (#169), "Shabbat (23a)" read as the
+  side it names, code 4c55d9376e, and the v4 build; the word 2026-12-29, suites PASS.
   Later commits: `git ls-remote origin main`.
 - The weekly canary (`com.norm.canary`): first run 2026-12-27 09:00, exit 0 (0 WRONG, 0 trap
   links; nothing to compare with yet).
@@ -27,7 +27,8 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 v0.1.0 (dce6ee7), v0.2.0 (aa7f552), v0.3.0 (a43c716; GitHub release "citenorm 0.3.0"),
 v0.4.0 (8245416, 2026-12-21; GitHub release "citenorm 0.4.0", notes the CHANGELOG entry),
 demo-2026-12-19 (636f114), demo-2026-12-21 (81465dd), demo-2026-12-24 (67e0757), demo-2026-12-28 (8cdf70e), dataset-v1 (9b9bde6), dataset-v2 (a513266),
-dataset-v3 (9e31f6b; Hugging Face revision b62e5a76, equal to the build); pushed. No
+dataset-v3 (9e31f6b; Hugging Face revision b62e5a76), dataset-v4 (736c2a8, 2026-12-29; Hugging
+Face revision e4fe334b, equal to the build); pushed. No
 `beta-rc*`, `stage` or `prod` tag: each waits on the reviewer's word and what it marks (a tag
 that must move can't be pushed since the pin move: make it a branch).
 
@@ -83,11 +84,10 @@ hook: use `bash agents.sh norm-builder` (the reviewer).
 - The REST API at api.girsa.net: asked 2026-12-16; no DNS record yet; no deploy steps yet
   (API.md "Deploying (open)"). Who deploys, the owner's. Tags `api-v1`, `prod-YYYY-MM-DD`.
 - Claude Code's memory: off (`.claude/settings.json`; the reviewer, 2026-12-27).
-- Dataset v4: the fixes only (the word 2026-12-29); the upload is the owner's, then my tag.
 - More, kept private: the main clone's `private/OPEN-owner.md`; read it at each start.
 - Closing Girsa's #490 on its Board (settled by 60bfaf5; Girsa's operator told 2026-12-21).
 
 ## Resume
 
-With norm-builder: "Shabbat (23a)" read as the side it names (#164), then dataset v4 (#165).
+With norm-builder: the v4 revision in the docs (#178), with the docs commits through 49911d3.
 Next start: `bash agents.sh`. Read the brief and the inbox; act on each open message.
