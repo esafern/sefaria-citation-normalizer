@@ -35,9 +35,10 @@ request (with v4) sent on the Board. Leave alone: known-good, next-work.
 Row by row against v3 (dist/hf-dataset/): English 758 texts, 416 labels + their categories,
 153 false -> true; Hebrew 12 texts, 30 labels + categories; templates byte-equal; nothing else.
 Sent in one merge request with #164's work. Not uploaded (the reviewer's login); then
-norm-operator tags dataset-v4 on 736c2a8. Waiting on the reviewer: the
-merge, deleting the pre-remine copies of the sets, a dataset v4 (note: docs/notes/DATASET-V4.md),
-81465ddd's archive.
+norm-operator tags dataset-v4 on 736c2a8. Waiting on the reviewer: the v4 upload. The merge
+is done (#170). Deleted 2026-12-29 on the reviewer's word ("del both"): the pre-remine copies of
+the sets (7 in pipeline/, 3 in private/measure-af901bd8d9/) and dist/citenorm-demo-81465ddd.tar.gz;
+remine_2026-12-27/old/ (the re-mine's inputs) kept.
 
 #160, all four done 2026-12-28 (then the report and merge request on the Board; #160 done):
 2. 712e501: test_rules_offline's COMPARE_BUDGET case (stand-in index of 200,000 titles sharing a
@@ -69,7 +70,7 @@ word not yet in). Tag demo-2026-12-28 on 8cdf70e (#160, checked on origin). main
 suites pass (rules 255, cache 40, API, demo); merge request for the whole branch sent; the
 next request carries what private/OPEN.md holds back. A Mishmeret pin move waits behind this merge:
 don't edit the pin's lines until it lands on main. Option 10 done: 636f114b's archive deleted.
-Keep 8cdf70e0 (live) and 67e07578 (its rollback); 81465ddd's deletion not yet decided.
+Keep 8cdf70e0 (live) and 67e07578 (its rollback); 81465ddd's archive deleted 2026-12-29.
 
 The demo archive (#134, #147) is built and checked: dist/citenorm-demo-8cdf70e0.tar.gz, from
 8cdf70e (code af901bd8d9; DEPLOY's next-archive section and CHANGELOG brought up to date for
