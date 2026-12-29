@@ -4,7 +4,7 @@ About 19,000 real citations of Jewish texts, as people wrote them, each paired w
 Sefaria reference they linked it to. Built for evaluating citation normalizers and linkers.
 
 **Published:** https://huggingface.co/datasets/esafern/torah-citations-to-sefaria
-- v4: built 2026-12-29 in `dist/hf-dataset-v4/`, not yet published (the reviewer's upload).
+- v4, 2026-12-29, revision `e4fe334b`, built at commit 736c2a8 (git tag `dataset-v4`).
 - v3, 2026-12-25, revision `b62e5a76`, built at commit 9e31f6b (git tag `dataset-v3`).
 - v2, 2026-12-02, revision `67d6031e`, built at commit a513266 (git tag `dataset-v2`).
 - v1, 2026-11-25, revision `12906d3e` (git tag `dataset-v1`).
@@ -44,7 +44,9 @@ Published with the owner's Hugging Face login, from the builder worktree, where 
 is: `hf auth login`, then `hf upload esafern/torah-citations-to-sefaria dist/hf-dataset .
 --repo-type dataset`; norm-operator tags `dataset-v3` on the build commit (docs/RELEASING.md).
 
-**v4 (built 2026-12-29; the reviewer's choice 1 of docs/notes/DATASET-V4.md, #165):** v3's rows
+**v4 (published 2026-12-29, revision e4fe334bf8f4a93e21991ce99c4672fe1f97baee; the four files
+checked against the build by their git blob hashes; the reviewer's choice 1 of
+docs/notes/DATASET-V4.md, #165):** v3's rows
 and fields, the two faults of v3 fixed in its texts and labels; no new mining, no page drift.
 The sets are v3's English and Hebrew rows after `pipeline/remine.py`'s bracket fix and relabel
 (docs/notes/REMINE-2026-12-27.md; in `pipeline/web_pairs_raw/remine_2026-12-27/sets/`,
@@ -58,9 +60,9 @@ S=pipeline/web_pairs_raw/remine_2026-12-27/sets
 python3 pipeline/export_dataset.py --src $S/v2_relabeled.json --src-he $S/he_relabeled.json --out dist/hf-dataset-v4
 ```
 
-To publish (the reviewer's login), from the builder worktree: `hf auth login`, then
-`hf upload esafern/torah-citations-to-sefaria dist/hf-dataset-v4 . --repo-type dataset`;
-norm-operator tags `dataset-v4` on the build commit.
+Published with the reviewer's Hugging Face login, from the builder worktree: `hf auth login`,
+then `hf upload esafern/torah-citations-to-sefaria dist/hf-dataset-v4 . --repo-type dataset`;
+norm-operator tagged `dataset-v4` on the build commit, 736c2a8.
 
 <!-- HF-CARD-START -->
 ---

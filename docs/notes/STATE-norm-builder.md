@@ -1,13 +1,15 @@
 # State: norm-builder
 
-## Start of the next session (updated 2026-12-29 08:06)
+## Start of the next session (updated 2026-12-29 15:27)
 
 First: see private/OPEN.md. Then the inbox.
 
 #170: d91c8f4 merged and pushed. The #4186 draft's cause and fix corrected (a dated note at its
-top; checked in Sefaria's source at 8eceb2ed and live). Waiting on the reviewer: the v4 upload,
-then check the four files by blob hash (#167), add the revision to DATASET.md, and norm-operator
-tags dataset-v4 on 736c2a8.
+top; checked in Sefaria's source at 8eceb2ed and live).
+#178: dataset v4 published, revision e4fe334bf8f4a93e21991ce99c4672fe1f97baee; checked here too:
+the four files equal to dist/hf-dataset-v4 by blob hash, no other files but .gitattributes; tag
+dataset-v4 on origin at 736c2a8. DATASET.md (list, v4 section, publish line; the card section
+unchanged, equal to the Hub's README) and DATASET-V4.md updated. Merge request sent.
 #171: LESSONS 23; #1016's and #4150's drafts rechecked at c18cf5a (dated notes at their tops):
 #1016 has two wrong claims ("one-word titles work in any case"; the linker's failure blamed on
 `Ref()`, which the linker uses only as a fallback; find-refs resolves `Bava metzia 58b` live
@@ -264,7 +266,9 @@ docs/upstream/issue-alt-struct-500.md (#170, docs only); #171 (docs only): LESSO
 recheck notes atop issue-1016-comment.md and issue-hyphenated-titles.md, the PR notes in the
 two SEFARIA-CASE-SENSITIVITY drafts; #172 (docs only): LESSONS 23's missed clue, LESSONS 24
 (the rule for reports to other projects), the brief's "Reports to other projects", step-by-step
-traces in the three rechecked drafts; these STATE notes.
+traces in the three rechecked drafts; e44e208 (the pre-remine copies and 81465ddd deleted);
+#178: dataset v4's revision and tag in DATASET.md and DATASET-V4.md; these STATE notes.
+Requested on the Board 2026-12-29 (after #178).
 
 Earlier: merged through **664873c** (#164: 38698ba merged; main pushed through 664873c, #165).
 Waiting then, 664873c..d91c8f4 (requested #167, #169): 75160b5 (main merged in), 272a5ba

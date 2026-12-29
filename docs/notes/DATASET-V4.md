@@ -1,10 +1,11 @@
-# Dataset v4: what it holds (decided and built 2026-12-29; not yet published)
+# Dataset v4: what it holds (decided, built and published 2026-12-29)
 
 **Decided** (the reviewer, 2026-12-29, in norm-operator's pane; #165): choice 1, the fixes
 alone on v3's rows, no added fields (no `label_from`, no old label); `hebrew_templates`
 unchanged. Built 2026-12-29 in `dist/hf-dataset-v4/` (docs/DATASET.md, "v4"); the counts as
-below, checked row by row against v3's build. Not published: the upload is the reviewer's, the
-tag `dataset-v4` norm-operator's.
+below, checked row by row against v3's build. Published 2026-12-29 (the reviewer's upload):
+Hugging Face revision e4fe334bf8f4a93e21991ce99c4672fe1f97baee, its four files equal to the
+build by git blob hash; tag `dataset-v4` on 736c2a8 (norm-operator).
 
 Written 2026-12-28 (#160), before the decision; the sections below are as written then. Counts are from the re-mine of
 2026-12-27 (docs/notes/REMINE-2026-12-27.md); its files are in
