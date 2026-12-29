@@ -89,5 +89,5 @@ hook: use `bash agents.sh norm-builder` (the reviewer).
 
 ## Resume
 
-With norm-builder: the v4 revision in the docs (#178), with the docs commits through 49911d3.
+4418bdd (#179, docs) merged and pushed 2026-12-29, suites PASS. Nothing is with norm-builder.
 Next start: `bash agents.sh`. Read the brief and the inbox; act on each open message.
