@@ -1,8 +1,13 @@
 # State: norm-builder
 
-## Start of the next session (updated 2026-12-28 22:18)
+## Start of the next session (updated 2026-12-29 08:06)
 
 First: see private/OPEN.md. Then the inbox.
+
+#170: d91c8f4 merged and pushed. The #4186 draft's cause and fix corrected (a dated note at its
+top; checked in Sefaria's source at 8eceb2ed and live). Waiting on the reviewer: the v4 upload,
+then check the four files by blob hash (#167), add the revision to DATASET.md, and norm-operator
+tags dataset-v4 on 736c2a8.
 
 #164 (norm-operator, 2026-12-29: 38698ba merged; the reviewer's yes to the narrowing): main
 (664873c) merged in, offline suites pass. 272a5ba: a clean "<work> (<daf><side>)" that Sefaria
@@ -244,8 +249,13 @@ rule works here. This session runs the old pin's guard until the reviewer restar
 
 ## Merge status
 
-Merged and pushed through **664873c** (#164: 38698ba merged; main pushed through 664873c, #165).
-Waiting, 664873c..HEAD (requested on the Board 2026-12-29): 75160b5 (main merged in), 272a5ba
+Merged and pushed through **d91c8f4** (#170; checked 2026-12-29 08:05: main and origin/main
+at d91c8f4, after a fetch; main has nothing of its own past it). Waiting, d91c8f4..HEAD (no
+request yet; rides with the next milestone): the #4186 correction in
+docs/upstream/issue-alt-struct-500.md (#170, docs only), this STATE note.
+
+Earlier: merged through **664873c** (#164: 38698ba merged; main pushed through 664873c, #165).
+Waiting then, 664873c..d91c8f4 (requested #167, #169): 75160b5 (main merged in), 272a5ba
 (the named-side narrowing), 736c2a8 (dataset v4: export options, card, decision), b191a96 (the
 measurement's docs and sample scores), STATE notes. Offline suites pass at b191a96 (rules 269,
 cache 40, API, demo).
@@ -693,7 +703,9 @@ Wikisource (mining, low yield); then verify_he and rebuild dataset v2's Hebrew p
    for an outage, so 10 pairs can never resolve. Fix: before raising `ResolverUnavailable`, probe a
    known-good name; if that works, treat the candidate as not a reference. Upstream issue drafted:
    `docs/upstream/issue-alt-struct-500.md` (cause: a parasha alt-struct node of depth 0 has no
-   `refs`, so `get_ref_from_sections` raises AttributeError; the reader page 500s too). Widened
+   `refs`, so `get_ref_from_sections` raises AttributeError; the reader page 500s too; WRONG,
+   corrected 2026-12-29 (#170) at the top of that file: the IndexError is in `address_regex`, and
+   depth 1 loses the extra number in `__get_sections`). Widened
    2026-11-29: 1,107 indexes have such nodes (Psalms' books, Shulchan Arukh topics, Chizkuni, ...),
    and on depth-1 nodes extra numbers are dropped silently: `Genesis, Noach 6:9` -> Genesis 9:18-10:32.
    **Filed as #4186** (2026-11-29, by the owner). #1016 and #4150 closed by Sefaria 2026-11-30

@@ -1,3 +1,24 @@
+**Correction, 2026-12-29: the cause and the proposed fix below are wrong; the fix is insufficient.**
+A comment on #4186 (2026-12-28) showed it; checked in Sefaria's source at
+8eceb2ed6f0cc197287d642f1eb0e7e543501eea (sefaria/model/text.py, schema.py) and live on 2026-12-29.
+The symptoms below still reproduce (`Chizkuni, Noach 6:9`: 500; `Genesis, Noach 6:9`: Genesis 9:18-10:32).
+
+- Depth 1 (a Torah parasha): `Ref.__get_sections` reads only `use_node.depth` numbers (its loop is
+  `for i in range(use_node.depth)`), so `Genesis, Noach 6:9` reaches
+  `ArrayMapNode.get_ref_from_sections` as `[6]`. The `:9` is lost before the mapper, so the proposed
+  `len(sections) > depth` guard never fires; nothing indexes into an aliyah's ref string.
+- Depth 0 (Chizkuni's parashot, Shulchan Arukh topics, Psalms' books): the 500 comes earlier.
+  `after_title_regex` calls `address_regex`, which reads `self._addressTypes[0]`; a depth-0 node has
+  no addressTypes, so `_addressTypes` is `[]` and this raises IndexError. The `except AttributeError`
+  around `after_title_regex` doesn't catch it. `get_ref_from_sections` is never reached, so the
+  proposed fix there changes nothing.
+- Not in the issue as filed: `Genesis, Noach 0` gives Genesis 11:1-32 (the section becomes index -1,
+  the last aliyah; live 2026-12-29).
+
+A fix would have to sit where the numbers are parsed (`__get_sections`, `address_regex`, and the
+alt-structure branch of `Ref.__init_tref`), not in `get_ref_from_sections`. The text as filed
+follows, unchanged except for one marker line before its proposed fix.
+
 <!-- FILED as https://github.com/Sefaria/Sefaria-Project/issues/4186 on 2026-11-29 (esafern).
      Permalinks pinned to master @ 45445db (2026-11-29). Repro checked live 2026-11-29.
      Scope from Sefaria's developer database dump of 2026-11-29 (index collection): 1,107 indexes
@@ -75,6 +96,8 @@ def get_ref_from_sections(self, sections):
 - **Depth 1** (a parasha of the Torah: `refs` is the list of its 7 aliyot): the first number picks an
   aliyah; the second indexes into that aliyah's ref *string*, and the result is not checked, so the
   extra number is lost and the aliyah comes back.
+
+> [2026-12-29: insufficient; see the correction at the top.]
 
 **Proposed fix:** refuse more numbers than the node has levels, with the exception the caller already
 handles:
