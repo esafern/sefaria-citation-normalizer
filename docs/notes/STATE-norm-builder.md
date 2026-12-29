@@ -8,6 +8,12 @@ First: see private/OPEN.md. Then the inbox.
 top; checked in Sefaria's source at 8eceb2ed and live). Waiting on the reviewer: the v4 upload,
 then check the four files by blob hash (#167), add the revision to DATASET.md, and norm-operator
 tags dataset-v4 on 736c2a8.
+#171: LESSONS 23; #1016's and #4150's drafts rechecked at c18cf5a (dated notes at their tops):
+#1016 has two wrong claims ("one-word titles work in any case"; the linker's failure blamed on
+`Ref()`, which the linker uses only as a fallback; find-refs resolves `Bava metzia 58b` live
+now) and an untested fix not labeled so; #4150 nothing wrong, its fixes untested. Reported to
+norm-operator. Not rechecked: issue-find-refs-unclosed-paren-500.md's cause (Sefaria's own fix
+f0fd17dd6 and the 2026-12-27 recheck corroborate it, but no trace of ours was written down).
 
 #164 (norm-operator, 2026-12-29: 38698ba merged; the reviewer's yes to the narrowing): main
 (664873c) merged in, offline suites pass. 272a5ba: a clean "<work> (<daf><side>)" that Sefaria
@@ -252,7 +258,9 @@ rule works here. This session runs the old pin's guard until the reviewer restar
 Merged and pushed through **d91c8f4** (#170; checked 2026-12-29 08:05: main and origin/main
 at d91c8f4, after a fetch; main has nothing of its own past it). Waiting, d91c8f4..HEAD (no
 request yet; rides with the next milestone): the #4186 correction in
-docs/upstream/issue-alt-struct-500.md (#170, docs only), this STATE note.
+docs/upstream/issue-alt-struct-500.md (#170, docs only); #171 (docs only): LESSONS 23, the
+recheck notes atop issue-1016-comment.md and issue-hyphenated-titles.md, the PR notes in the
+two SEFARIA-CASE-SENSITIVITY drafts; these STATE notes.
 
 Earlier: merged through **664873c** (#164: 38698ba merged; main pushed through 664873c, #165).
 Waiting then, 664873c..d91c8f4 (requested #167, #169): 75160b5 (main merged in), 272a5ba

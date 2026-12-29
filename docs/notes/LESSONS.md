@@ -135,3 +135,16 @@ alongside `HANDOFF.md` ("Current status"). Each lesson names the incident that t
     tested causes (#123). *Now:* a claim about where data came from is checked against the page;
     a run's method is read from its code or log; a cause is a label until removing it changes
     the answer.
+
+23. **A cause filed with another project is traced, not assembled; a fix is run or marked
+    untested.** Sefaria #4186 gave a cause and a fix as facts. We had reproduced the symptoms
+    live, then quoted the caller and `ArrayMapNode.get_ref_from_sections` and assumed "6:9"
+    reached the mapper as two numbers. `Ref.__get_sections`, between them, passes on only one;
+    for depth 0 the error comes earlier still, in `address_regex`. The code was the same at the
+    commit we cited. The proposed guard was never run and not labeled untested. A commenter
+    found it a month later; our recheck of 2026-12-27 looked at the symptoms only. Rechecking
+    the older drafts the same way found two more (#1016: the linker blamed on `Ref()`, which it
+    uses only as a fallback; a fix offered untested). *Now:* before a cause is filed, one
+    failing input is traced through every step, with a traceback or a run where possible; a
+    proposed fix is run on the failing cases, or labeled "untested"; a recheck rechecks the
+    cause, not only the symptoms.

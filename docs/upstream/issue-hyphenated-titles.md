@@ -1,3 +1,28 @@
+**Recheck, 2026-12-29 (#171): each claim below, traced in Sefaria's source at the commit it
+cites (c18cf5a) or run, and whether it holds.** #4150 is closed; nothing is to be posted.
+
+- The cause: `Ref.__init_tref` splits the whole tref on `[-\u2010-\u2015]` before any title
+  lookup (L2573-2578): traced, right. `Ref.__init__` does only `__clean_tref` before it, which
+  leaves hyphens alone. `Pirke de-Rabbi Eliezer 24` becomes `base` = `Pirke de`; neither the
+  title dict, the term dict nor the word-boundary scan (`Pirke`) finds a title, so
+  "Could not find title". A title with two hyphens raises "too many -'s" on the same line:
+  traced, right. `/api/name` calls `Ref(name)` (reader/views.py, `get_name_completions`).
+- The repro table: run 2026-11-24, rechecked 2026-11-25. Live 2026-12-29:
+  `Pirke de-Rabbi Eliezer 24` and `Pirke de-Rabbi Eliezer` still `is_ref` false, with
+  `Pirke de-Rabbi Eliezer` among the completions. Right.
+- 110 hyphenated titles, 0 resolve: run live 2026-11-25 (evidence/hyphen_titles_results.json:
+  tested 110, unreachable 110). Right as of then; not rerun.
+- 48 mined citations begin with `Pirke De-Rabbi Eliezer`: a count of our data then; not
+  recounted.
+- Side findings (19 titles with HTML markup; the `Drafting - Summer - Product Announcements`
+  title): run against the title list of 2026-11-25 (the evidence file's html_in_title: 19);
+  not rerun.
+- **Possible fixes 1-3: untested**, and not labeled so. Fix 1 (match the title before splitting
+  the range) is reasoned from the code only; how it treats ranges whose end repeats the title,
+  or the "too many -'s" check, was never run. Fix 3 (drop the 110 titles) changes data only;
+  its effect is as stated by construction.
+- Nothing found wrong. The draft offers no PR; its fixes are suggestions to Sefaria.
+
 <!-- FILED as https://github.com/Sefaria/Sefaria-Project/issues/4150 on 2026-11-24 (esafern).
      Permalinks pinned to master @ c18cf5a (2026-11-23). Repro re-checked live 2026-11-25.
      Evidence: docs/upstream/evidence/hyphen_titles_results.json. Post everything below this comment.

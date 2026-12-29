@@ -3,6 +3,11 @@
 > **Not to be posted** unless the reviewer says otherwise (2026-12-27). It was written as a
 > follow-up to #1016 while that issue was open; Sefaria closed #1016 on 2026-11-30 (the linker,
 > not `Ref()`, is to be the front door for normalizing citations). Kept as the record of the work.
+>
+> 2026-12-29: Sefaria's README ("A Note on Contributions") says it rarely prioritizes public
+> code contributions and points people to a Powered by Sefaria project rather than a PR. The
+> claim below that the linker's `refs: null` comes from `Ref()` is wrong: the linker has its own
+> title trie and uses `Ref()` only as a fallback (issue-1016-comment.md's recheck).
 
 _Draft for `Sefaria/Sefaria-Project`, base `master`. Written against `master` @
 `c18cf5a217` (2026-11-23). **Not posted, and the code is untested against a real

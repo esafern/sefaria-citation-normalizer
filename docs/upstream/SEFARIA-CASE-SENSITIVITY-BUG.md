@@ -4,6 +4,11 @@
 > follow-up to #1016 while that issue was open; Sefaria closed #1016 on 2026-11-30 (the linker,
 > not `Ref()`, is to be the front door for normalizing citations). Kept as the record of the
 > research. The "still open" below is as of 2026-11-23.
+>
+> 2026-12-29: "Optionally offer a PR" (below): Sefaria's README ("A Note on Contributions")
+> says it rarely prioritizes public code contributions and points people to a Powered by
+> Sefaria project rather than a PR. The find-refs row's cause (`Ref()`) is wrong: the linker
+> has its own title trie and uses `Ref()` only as a fallback (issue-1016-comment.md's recheck).
 
 > ## Research notes (2026-11-23) — read before filing
 >

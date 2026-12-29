@@ -1,3 +1,46 @@
+**Recheck, 2026-12-29 (#171): each claim below, traced in Sefaria's source at the commit it
+cites (c18cf5a) or run, and whether it holds.** #1016 is closed; nothing is to be posted. The
+wrong items were sent to norm-operator for the reviewer.
+
+- `__clean_tref` capitalizes only the first character (L2553-2557): traced, right.
+- `__init_tref` looks title prefixes up in `library.get_title_node_dict()`, an exact-match dict
+  (L2593-2598): traced, right. `get_title_node_dict` returns `_title_node_maps[lang]`, a plain
+  dict; the term dict before it is exact too. `/api/name` calls `Ref(name)` in
+  `get_name_completions` (reader/views.py), so its `is_ref: false` is this path: traced, right.
+- "One-word titles work in any case": **wrong as stated.** Only the first character is
+  uppercased, so `berakhot 2a` resolves but `BERAKHOT 2a` and `bERAKHOT 2a` don't (traced; live
+  2026-12-29: `is_ref` false for both). Right for lowercase input only, which is what the
+  original report showed.
+- "It's in `Ref()`'s title lookup, so every endpoint that builds a `Ref` is affected, including
+  the linker": **wrong for the linker; not traced when posted.** The linker matches titles in
+  its own trie (sefaria/model/linker/match_template.py, keys are term titles as stored) and
+  calls `Ref()` only as a fallback (`resolve_raw_ref_using_ref_instantiation` in
+  ref_resolver.py). The find-refs row was a run of 2026-11-24; its cause was assumed. Live
+  2026-12-29, find-refs resolves `Bava metzia 58b` and `BERAKHOT 2a` (to Bava Metzia 58b,
+  Berakhot 2a), while `/api/name/Bava metzia 58b` is still `is_ref` false.
+- The other endpoints (`/api/v3/texts`, `/api/links`, `/api/related`): run 2026-11-24; the v3
+  404 text, "Could not find title in reference", is `__init_tref`'s InputError (traced). Not
+  rerun.
+- The autocompleter lowercases its input (`autospell.normalizer`, L96): traced, right.
+- 1,097 case-variant groups; "no group maps to two different refs"; 1,093 of 1,093 synthetic
+  miscasings fail: run live 2026-11-23/24 (evidence/casefold_groups_check.py, _results.json:
+  1,067 groups consistent, 30 with a member that didn't resolve, 0 divergent). Right as counted;
+  "I resolved every title" means every title was sent, not that every one resolved. Not rerun.
+- 104 of ~8,800 Halachipedia citations resolve when only the title's casing is fixed: run
+  (evidence/case_fallback_harness.py: an offline stand-in for the lookup recased each citation,
+  and the recased text was sent to `/api/name` live; 104 resolved, 64 still not). Not rerun.
+- 18 alt titles starting with a lowercase letter can never match: traced, right
+  (`__clean_tref` uppercases the input's first character before the exact lookup).
+- **The proposed fix: untested, and the comment didn't say so.** Only the lookup step was
+  simulated offline (the harness above, which assumes all casings of a title are one node and
+  doesn't model the ambiguity rule); the change to `text.py` was never run in Sefaria's code.
+  Its claims ("refs that parse today never reach the new code", "Hebrew is untouched") are
+  read from the design, not tested. Through `Ref()` it would reach the linker only by that
+  fallback.
+- The closing question offers a PR. Sefaria's README ("A Note on Contributions", read
+  2026-12-29) says it rarely prioritizes public code contributions and points people to a
+  Powered by Sefaria project instead.
+
 <!-- Comment on https://github.com/Sefaria/Sefaria-Project/issues/1016
      POSTED 2026-11-24 (esafern). Permalinks pinned to master @ c18cf5a (2026-11-23).
      CLOSED by Sefaria 2026-11-30: the linker, not Ref(), is to be the front door for normalizing
