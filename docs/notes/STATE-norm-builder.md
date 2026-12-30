@@ -1,6 +1,12 @@
 # State: norm-builder
 
-## Start of the next session (updated 2026-12-29 15:35)
+## Start of the next session (updated 2026-12-30 08:01)
+
+**Code freeze (#182, the reviewer via norm-operator, 2026-12-30):** a full audit of Girsa,
+Mishmeret and Norm starts today. Until the reviewer has its list of what blocks 1.0: land no
+code (citenorm/, pipeline/, demo/, tests, data) and send no merge request carrying code. The one
+exception: a fault a user reports (tell norm-operator what it is and who reported it, by role).
+Notes may land. Answered #182: nothing half-done.
 
 First: see private/OPEN.md. Then the inbox.
 
