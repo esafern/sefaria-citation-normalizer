@@ -19,6 +19,14 @@ not judged offline, 585 of them with a changed word (listed). Benchmark 0 WRONG,
 unchanged. Report and files: private/bookgroup-2026-12-31/REPORT.md, CHANGED.txt. Waiting: the
 reviewer's check (norm-operator asked who does it) and the word to merge. Everything else stays
 frozen (#182).
+#187: a fresh agent's check (Board item 2): READY WITH NOTES, no new wrong answer (copy:
+private/bookgroup-2026-12-31/verify-report.md). Done as asked, citenorm/ unchanged: CHANGELOG
+narrowed (both counts; six changed answers with the audit's stored answers, Sefer Yeraim 274 a
+right one lost; Milah 1:1 and Noda 3:2 still wrong); GUARD Shmita/Shemot (fails with the vowel
+half of _book_ending out, checked on a copy); main (8550de2) merged in. Not to mend (the
+reviewer is asked): Milah, Noda, the lost -yo spellings (Yirmiyo, Yeshayo, Zecharyo, Ovadyo,
+Tzefanyo), Hoshaya, Hosheya. For a live look some day: Sefer Yeraim 98 and 235, Sefer Yiraim
+124, Shev Shmaytata 6:1, 6:3, 6:15, Shev Shamaytata 6:15 (lost their only right title match).
 
 2026-12-31 15:44: inbox empty; main (1a43c1c, the operator's code-hold note) merged in, offline
 suites pass (rules 269, cache 40, API, demo). Waiting: these notes only (no merge request; they
