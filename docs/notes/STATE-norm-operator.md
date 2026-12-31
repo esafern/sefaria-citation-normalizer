@@ -5,12 +5,8 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 ## Main and pushes
 
 - Merged through ee6d5d0 (#65: Rokeach out of the absent trap; 70 works, 462 citations).
-- Then d3dddc9 (#68; 2026-12-21): Girsa's audit N1 (its origin branch not merged); code 43a09ee71e.
-- Then 8245416 (#71, 2026-12-21): release 0.4.0.
-- Then, each on the word of 2026-12-24, suites PASS: b0ba61f (#94) and 5a7b95c (#97), docs;
-  ffb77bb (#100), a slow pattern in candidates(), code 0ebc33734d; ecb0fb7 (#102), audit findings
-  2-12, code 0a07d7a112; 5386636 (#105, #106), HEAD without a body (demo, API) and the linker
-  measurement, code unchanged.
+- Then, by 2026-12-24, through 5386636 (#105, #106): #68, release 0.4.0 (8245416), #94, #97, #100,
+  #102; suites PASS.
 - Then ca6bb65 (#108; the word 2026-12-25): the opt-in linker fallback (0.99, off by default),
   code b944fa2646; suites PASS, a wheel built from it carries linker_model.json.
 - Then 8731e5d (#126: clean_anchor keeps a paired bracket) and bea4941 (#136: re-mining tool and
@@ -64,7 +60,7 @@ At 3a127965 (ec5e369; 2026-12-28, the reviewer's word), from 1a3fa371. Done: `re
 ## Board
 
 Since a8a9da6: `~/work/norm-board`, port 8452; `.claude/board/board.py` and `board_server.py`.
-No page started: the data-call fix (#123) not confirmed.
+The page runs (seen 2026-12-31, http://127.0.0.1:8452).
 
 The roles' sessions: the config's sessions part (282da8a; tmux session `norm`, launchd prefix
 `com.norm`), `agents.sh` and `agents-morning.sh` (d36058c), `.night/` ignored. The watch
@@ -90,5 +86,7 @@ hook: use `bash agents.sh norm-builder` (the reviewer).
 ## Resume
 
 **CODE HOLD (the reviewer, 2026-12-30):** no code lands until they have the audit's list of 1.0
-blockers, except a fault a user reports. Notes may.
+blockers, except a fault a user reports. Notes may. One exception (Board item #1, answered A on the
+page, 2026-12-31): the fix for citations linked to the wrong book (Yereim, Yehashaya, Maharam Shik).
+norm-builder has it; merge and push each wait on the reviewer's word. Who verifies it: asked.
 4418bdd (#179) merged, pushed 2026-12-29. Next start: `bash agents.sh`; brief, then inbox.

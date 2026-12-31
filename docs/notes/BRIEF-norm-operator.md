@@ -129,8 +129,8 @@ A session writes only as its own role:
   watch rings and when the reviewer says "inbox"; mark each handled one `board.py done N --role
   norm-operator`.
 - Wait for an answer: `python3 .claude/board/board.py wait N`.
-- No page yet: `board_server.py` is not started; the config now has the sessions part its data
-  call reads, untried.
+- The page (`board_server.py`): http://127.0.0.1:8452, seen running 2026-12-31. The reviewer
+  answers a role's items there.
 
 ## State, and how a session ends
 
