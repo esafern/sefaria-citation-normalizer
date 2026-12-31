@@ -89,5 +89,6 @@ hook: use `bash agents.sh norm-builder` (the reviewer).
 
 ## Resume
 
-4418bdd (#179, docs) merged and pushed 2026-12-29, suites PASS. Nothing is with norm-builder.
-Next start: `bash agents.sh`. Read the brief and the inbox; act on each open message.
+**CODE HOLD (the reviewer, 2026-12-30):** no code lands until they have the audit's list of 1.0
+blockers, except a fault a user reports. Notes may.
+4418bdd (#179) merged, pushed 2026-12-29. Next start: `bash agents.sh`; brief, then inbox.
