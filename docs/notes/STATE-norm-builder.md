@@ -10,6 +10,10 @@ Notes may land. Answered #182: nothing half-done.
 
 First: see private/OPEN.md. Then the inbox.
 
+2026-12-31 15:44: inbox empty; main (1a43c1c, the operator's code-hold note) merged in, offline
+suites pass (rules 269, cache 40, API, demo). Waiting: these notes only (no merge request; they
+ride with the next one). The freeze holds; nothing in hand.
+
 #170: d91c8f4 merged and pushed. The #4186 draft's cause and fix corrected (a dated note at its
 top; checked in Sefaria's source at 8eceb2ed and live).
 #178: dataset v4 published, revision e4fe334bf8f4a93e21991ce99c4672fe1f97baee; checked here too:
