@@ -69,6 +69,7 @@ GUARD = [
     ("Yechezkayl", "Ezekiel", True, "a respelled Yechezkel"),
     ("Yereim", "Jeremiah", False, "Yirmiyahu's skeleton, not its ending (Sefer Yereim)"),
     ("Yehashaya", "Yehoshua", False, "Yehoshua's skeleton, not its ending"),
+    ("Shmita", "Shemot", False, "Shemot's skeleton, but a final vowel (Shemitah is not Exodus)"),
     ("Maharam Shik", "Maharam on Sukkah", False, "Sukkah's loose shape, not its final vowel"),
     ("Ezer", "Ezra", False, "under 6 letters: Even HaEzer is not Ezra"),
     ("Yad Malachi", "Malachi", False, "Malachi is left out (Yad Malachi)"),
