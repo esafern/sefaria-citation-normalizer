@@ -10,6 +10,16 @@ Notes may land. Answered #182: nothing half-done.
 
 First: see private/OPEN.md. Then the inbox.
 
+**#184, Board item 1 (the one exception to the freeze, answered A 2026-12-31 15:43): done in
+f13ed13, merge request sent.** A loose book or tractate name must end as the real one does
+(_book_ending in _book_group; _same_shape in _tractate_word). Yereim (26), Yereyim 45, Yehashaya
+23:10, Maharam Shik 44 and 51 now unlinked; held by test_rules_offline LOOSE_BOOK and three GUARD
+cases. All stored strings before/after: 1 of 36,909 judged answers changed (Yehashaya); 26,093
+not judged offline, 585 of them with a changed word (listed). Benchmark 0 WRONG, 139 answers
+unchanged. Report and files: private/bookgroup-2026-12-31/REPORT.md, CHANGED.txt. Waiting: the
+reviewer's check (norm-operator asked who does it) and the word to merge. Everything else stays
+frozen (#182).
+
 2026-12-31 15:44: inbox empty; main (1a43c1c, the operator's code-hold note) merged in, offline
 suites pass (rules 269, cache 40, API, demo). Waiting: these notes only (no merge request; they
 ride with the next one). The freeze holds; nothing in hand.
