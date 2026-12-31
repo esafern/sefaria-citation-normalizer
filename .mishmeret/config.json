@@ -3,6 +3,7 @@
   "mishmeret_commit": "3a127965f95bdeebcc8dc8234f77696b0f1ed362",
   "project": "sefaria-citation-normalizer",
   "nickname": "Norm",
+  "favicon": ".mishmeret/favicon.png",
   "board_dir": "~/work/norm-board",
   "board_port": 8452,
   "page_order": [
