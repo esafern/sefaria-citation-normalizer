@@ -1,0 +1,1620 @@
+{
+ "note": "The July 2026 list, checked against other digital libraries on 2026-12-31. first_seen is the latest possible date a text was added.",
+ "total_absent_citations": 6771,
+ "not_read": [
+  "HebrewBooks: the site refused access. It is mainly scanned pages.",
+  "Otzar HaChochma: not checked.",
+  "Bar-Ilan Responsa: only its book list was read, not its texts.",
+  "Otzaria: file list read; texts not checked for accuracy.",
+  "Dates before Oct 22 2025 cannot be seen for Otzaria, and Al HaTorah shows none."
+ ],
+ "absent_ranked": [
+  {
+   "work": "Yalkut Yosef",
+   "citations": 945,
+   "author": "Yitzchak Yosef",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Otzaria",
+     "text": "digital text, accuracy not checked",
+     "lic": "personal use only",
+     "title": "קיצור שו\"ע ילקוט יוסף",
+     "have": "abridgement only",
+     "first_seen": "2025-10-22",
+     "date_basis": "first commit in Otzaria's public files, which begin Oct 22 2025 (latest possible date)",
+     "before_list": "before"
+    },
+    {
+     "lib": "Torat Emet",
+     "title": "קיצור שולחן ערוך ילקוט יוסף",
+     "have": "abridgement only",
+     "text": "digital text",
+     "lic": "CC BY 2.5 per the site"
+    },
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "ילקוט יוסף",
+     "have": "abridgement, and some volumes with notes",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    }
+   ],
+   "open_text_found": true,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Chazon Ovadyah",
+   "citations": 573,
+   "author": "Ovadia Yosef (d.2013)",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [],
+   "open_text_found": false,
+   "paid_text_listed": false,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Igrot Moshe",
+   "citations": 485,
+   "author": "Moshe Feinstein (d.1986)",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Otzaria",
+     "text": "digital text, accuracy not checked",
+     "lic": "personal use only",
+     "title": "אגרות משה אורח חיים א-ה",
+     "have": "partial: 5 Orach Chaim files",
+     "first_seen": "2025-10-22",
+     "date_basis": "first commit in Otzaria's public files, which begin Oct 22 2025 (latest possible date)",
+     "before_list": "before"
+    },
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "אגרות משה (א-ט)",
+     "have": "9 volumes",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    },
+    {
+     "lib": "Sefaria",
+     "title": "Teshuvot Refuiyot",
+     "have": "2 responsa only",
+     "text": "digital text",
+     "lic": "not checked"
+    }
+   ],
+   "open_text_found": true,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Shemirat Shabbat KeHilchata",
+   "citations": 409,
+   "author": "Y.Y. Neuwirth (d.2013)",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Otzaria",
+     "text": "digital text, accuracy not checked",
+     "lic": "personal use only",
+     "title": "שמירת שבת כהלכתה - א",
+     "have": "partial: part 1 and indexes",
+     "first_seen": "2026-09-10",
+     "date_basis": "first commit in Otzaria's public files, which begin Oct 22 2025 (latest possible date)",
+     "before_list": "after"
+    },
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "שמירת שבת כהלכתה",
+     "have": "listed",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    }
+   ],
+   "open_text_found": true,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Yabia Omer",
+   "citations": 320,
+   "author": "Ovadia Yosef (d.2013)",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "יביע אומר (א-י)",
+     "have": "10 volumes",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    }
+   ],
+   "open_text_found": false,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Yad Malachi",
+   "citations": 243,
+   "author": "Malachi HaKohen (d.1772)",
+   "tier": "PD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Dicta",
+     "text": "machine-read, not hand-corrected",
+     "lic": "CC BY-SA 4.0",
+     "title": "יד מלאכי - חלק א, ב, ג",
+     "have": "whole (3 parts, Przemysl 1877)",
+     "first_seen": "2026-10-06",
+     "date_basis": "first version of Dicta's public book list that has it (latest possible date); absent from the Mar 16 2026 version",
+     "before_list": "unknown"
+    },
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "יד מלאכי",
+     "have": "listed",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    }
+   ],
+   "open_text_found": true,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31",
+   "note": "Dicta posted it some time between Mar 16 and Oct 6 2026, so it may or may not have been there when this list was built in July."
+  },
+  {
+   "work": "Halacha Brurah",
+   "citations": 240,
+   "author": "David Yosef",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "הלכה ברורה",
+     "have": "title listed; the list names no author, so David Yosef is not confirmed",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    }
+   ],
+   "open_text_found": false,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Or Letzion",
+   "citations": 209,
+   "author": "Ben Zion Abba Shaul (d.1998)",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "אור לציון (א-ה)",
+     "have": "5 volumes",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    }
+   ],
+   "open_text_found": false,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Piskei Teshuvot",
+   "citations": 189,
+   "author": "Simcha Rabinowitz, modern",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "פסקי תשובות",
+     "have": "listed",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    }
+   ],
+   "open_text_found": false,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Badei Hashulchan",
+   "citations": 186,
+   "author": "modern, on Yoreh De'ah",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [],
+   "open_text_found": false,
+   "paid_text_listed": false,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Yechave Daat",
+   "citations": 170,
+   "author": "Ovadia Yosef (d.2013)",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "יחוה דעת (א-ו)",
+     "have": "6 volumes",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    }
+   ],
+   "open_text_found": false,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Shevet Halevi",
+   "citations": 166,
+   "author": "S.H. Wosner (d.2015)",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Otzaria",
+     "text": "digital text, accuracy not checked",
+     "lic": "personal use only",
+     "title": "שו\"ת שבט הלוי א-יא",
+     "have": "11 volumes",
+     "first_seen": "2026-11-11",
+     "date_basis": "first commit in Otzaria's public files, which begin Oct 22 2025 (latest possible date)",
+     "before_list": "after"
+    },
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "שבט הלוי (א-יא)",
+     "have": "11 volumes",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    }
+   ],
+   "open_text_found": true,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Chazon Ish",
+   "citations": 160,
+   "author": "A.Y. Karelitz (d.1953)",
+   "tier": "PD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Otzaria",
+     "text": "digital text, accuracy not checked",
+     "lic": "personal use only",
+     "title": "חזון איש",
+     "have": "most or all sections (OC, YD, EH, CM, Nezikin, Zeraim, Kodashim, Taharot)",
+     "first_seen": "2025-10-22 to 2026-12-30",
+     "date_basis": "first commit in Otzaria's public files, which begin Oct 22 2025 (latest possible date)",
+     "before_list": "partly before"
+    },
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "חזון איש",
+     "have": "listed as search only",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    },
+    {
+     "lib": "Hebrew Wikisource",
+     "text": "digital text",
+     "lic": "CC BY-SA for the whole site, not checked per page",
+     "title": "חזון איש",
+     "have": "a few short pages",
+     "first_seen": null,
+     "date_basis": null,
+     "before_list": null
+    }
+   ],
+   "open_text_found": true,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Tzitz Eliezer",
+   "citations": 141,
+   "author": "E. Waldenberg (d.2006)",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "ציץ אליעזר (א-כב)",
+     "have": "22 volumes",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    }
+   ],
+   "open_text_found": false,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Birkei Yosef",
+   "citations": 129,
+   "author": "Chida (d.1806)",
+   "tier": "PD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Pninim",
+     "text": "proofread by hand",
+     "lic": "GFDL 1.3",
+     "title": "ברכי יוסף",
+     "have": "partial: Orach Chaim, and Yoreh Deah to about siman 200, still growing",
+     "first_seen": "2026-06-04 to 2026-12-28",
+     "date_basis": "first commit in Pninim's public files",
+     "before_list": "partly before"
+    },
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "ברכי יוסף (או\"ח)",
+     "have": "Orach Chaim only",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    },
+    {
+     "lib": "Hebrew Wikisource",
+     "text": "digital text",
+     "lic": "CC BY-SA for the whole site, not checked per page",
+     "title": "ברכי יוסף",
+     "have": "about 20 simanim",
+     "first_seen": null,
+     "date_basis": null,
+     "before_list": null
+    }
+   ],
+   "open_text_found": true,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Nitei Gavriel",
+   "citations": 117,
+   "author": "Gavriel Zinner, modern",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [],
+   "open_text_found": false,
+   "paid_text_listed": false,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Pri Chadash",
+   "citations": 114,
+   "author": "H. da Silva (d.1698)",
+   "tier": "PD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Otzaria",
+     "text": "digital text, accuracy not checked",
+     "lic": "personal use only",
+     "title": "פרי חדש על שולחן ערוך",
+     "have": "Orach Chaim, Yoreh Deah, Even HaEzer",
+     "first_seen": "2026-12-24 to 2026-12-25",
+     "date_basis": "first commit in Otzaria's public files, which begin Oct 22 2025 (latest possible date)",
+     "before_list": "after"
+    },
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "פרי חדש",
+     "have": "listed",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    },
+    {
+     "lib": "Hebrew Wikisource",
+     "text": "digital text",
+     "lic": "CC BY-SA for the whole site, not checked per page",
+     "title": "פרי חדש",
+     "have": "about 15 sections",
+     "first_seen": null,
+     "date_basis": null,
+     "before_list": null
+    },
+    {
+     "lib": "Sefaria",
+     "title": "Peri Chadash on Mishneh Torah",
+     "have": "4 sections on the Rambam only, not the Shulchan Aruch commentary",
+     "text": "digital text",
+     "lic": "not checked"
+    }
+   ],
+   "open_text_found": true,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Chelkat Binyamin",
+   "citations": 109,
+   "author": "on Hilchot Basar b'Chalav, modern",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [],
+   "open_text_found": false,
+   "paid_text_listed": false,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Taharat Habayit",
+   "citations": 108,
+   "author": "Ovadia Yosef (d.2013)",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [],
+   "open_text_found": false,
+   "paid_text_listed": false,
+   "date_checked": "2026-12-31",
+   "note": "Otzaria has an unsigned 'Hilchot Taharat HaBayit' in 17 chapters; its author was not identified, so it is not counted."
+  },
+  {
+   "work": "Halichot Shlomo",
+   "citations": 102,
+   "author": "S.Z. Auerbach (d.1995)",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [],
+   "open_text_found": false,
+   "paid_text_listed": false,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Minchat Yitzchak",
+   "citations": 98,
+   "author": "Y.Y. Weiss (d.1989)",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "מנחת יצחק (א-י)",
+     "have": "10 volumes",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    }
+   ],
+   "open_text_found": false,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Rivevot Efraim",
+   "citations": 88,
+   "author": "Efraim Greenblatt (d.2014)",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [],
+   "open_text_found": false,
+   "paid_text_listed": false,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Teshuvot VeHanhagot",
+   "citations": 68,
+   "author": "Moshe Sternbuch, modern",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Otzaria",
+     "text": "digital text, accuracy not checked",
+     "lic": "personal use only",
+     "title": "תשובות והנהגות ג, ד, ה, ז, ח",
+     "have": "partial: volumes 3, 4, 5, 7 and 8",
+     "first_seen": "2026-12-29",
+     "date_basis": "first commit in Otzaria's public files, which begin Oct 22 2025 (latest possible date)",
+     "before_list": "after"
+    },
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "תשובות והנהגות (א-ז)",
+     "have": "7 volumes",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    }
+   ],
+   "open_text_found": true,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Tiltulei Shabbat",
+   "citations": 64,
+   "author": "modern",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [],
+   "open_text_found": false,
+   "paid_text_listed": false,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Minchat Shlomo",
+   "citations": 60,
+   "author": "S.Z. Auerbach (d.1995)",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "מנחת שלמה (א-ג)",
+     "have": "3 volumes",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    }
+   ],
+   "open_text_found": false,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Menuchat Ahava",
+   "citations": 56,
+   "author": "modern",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [],
+   "open_text_found": false,
+   "paid_text_listed": false,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Chavot Daat",
+   "citations": 54,
+   "author": "Y. Lorberbaum (d.1832)",
+   "tier": "PD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Otzaria",
+     "text": "digital text, accuracy not checked",
+     "lic": "personal use only",
+     "title": "חוות דעת ביאורים; חוות דעת חדושים",
+     "have": "both parts",
+     "first_seen": "2026-01-26",
+     "date_basis": "first commit in Otzaria's public files, which begin Oct 22 2025 (latest possible date)",
+     "before_list": "before"
+    },
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "חוות דעת",
+     "have": "listed",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    }
+   ],
+   "open_text_found": true,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Orchot Shabbat",
+   "citations": 52,
+   "author": "modern",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [],
+   "open_text_found": false,
+   "paid_text_listed": false,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Torat HaMoadim",
+   "citations": 45,
+   "author": "modern",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [],
+   "open_text_found": false,
+   "paid_text_listed": false,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Halichot Olam",
+   "citations": 43,
+   "author": "Yitzchak Yosef, modern",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [],
+   "open_text_found": false,
+   "paid_text_listed": false,
+   "date_checked": "2026-12-31",
+   "note": "The texts of this name in Otzaria and Wikisource are older works on Talmudic rules or the Rambam, not R. Yitzchak Yosef's. Bar-Ilan's list also has the title, but gives another author."
+  },
+  {
+   "work": "Ginzei Hakodesh",
+   "citations": 42,
+   "author": "modern",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [],
+   "open_text_found": false,
+   "paid_text_listed": false,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Shalmei Yehuda",
+   "citations": 41,
+   "author": "modern (R. Elyashiv)",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [],
+   "open_text_found": false,
+   "paid_text_listed": false,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Mishpitei Aretz",
+   "citations": 36,
+   "author": "modern (Torah VeHaaretz)",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [],
+   "open_text_found": false,
+   "paid_text_listed": false,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Beer Moshe",
+   "citations": 35,
+   "author": "Moshe Stern (d.1997)",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "באר משה (שטרן) (א-ח)",
+     "have": "8 volumes",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    }
+   ],
+   "open_text_found": false,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31",
+   "note": "Dicta's books of this name are by other authors."
+  },
+  {
+   "work": "Mishneh Halachot",
+   "citations": 33,
+   "author": "Menashe Klein (d.2011)",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Otzaria",
+     "text": "digital text, accuracy not checked",
+     "lic": "personal use only",
+     "title": "שו\"ת משנה הלכות",
+     "have": "about 17 volumes",
+     "first_seen": "2026-09-23",
+     "date_basis": "first commit in Otzaria's public files, which begin Oct 22 2025 (latest possible date)",
+     "before_list": "after"
+    },
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "משנה הלכות (א-יט)",
+     "have": "19 volumes",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    }
+   ],
+   "open_text_found": true,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Ishei Yisrael",
+   "citations": 32,
+   "author": "A.Y. Pfoifer, modern",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [],
+   "open_text_found": false,
+   "paid_text_listed": false,
+   "date_checked": "2026-12-31",
+   "note": "Dicta's book of this name is a commentary on Shabbat by R. Yisrael Isser Isserlin, a different book."
+  },
+  {
+   "work": "Avnei Nezer",
+   "citations": 32,
+   "author": "Avraham Bornsztain (d.1910)",
+   "tier": "PD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Dicta",
+     "text": "machine-read, not hand-corrected",
+     "lic": "CC BY-SA 4.0",
+     "title": "אבני נזר",
+     "have": "whole (OC, YD, EH, CM)",
+     "first_seen": "2022-08-30 to 2025-01-19",
+     "date_basis": "first version of Dicta's public book list that has it (latest possible date)",
+     "before_list": "before"
+    },
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "אבני נזר (א-ד)",
+     "have": "listed",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    },
+    {
+     "lib": "Hebrew Wikisource",
+     "text": "digital text",
+     "lic": "CC BY-SA for the whole site, not checked per page",
+     "title": "אבני נזר",
+     "have": "about 6 responsa",
+     "first_seen": null,
+     "date_basis": null,
+     "before_list": null
+    }
+   ],
+   "open_text_found": true,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Sdei Chemed",
+   "citations": 32,
+   "author": "C.C. Medini (d.1904)",
+   "tier": "PD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Dicta",
+     "text": "machine-read, not hand-corrected",
+     "lic": "CC BY-SA 4.0",
+     "title": "שדי חמד",
+     "have": "36 files covering most of the work; completeness not confirmed",
+     "first_seen": "2022-12-07 to 2026-10-06 (most by Nov 2023)",
+     "date_basis": "first version of Dicta's public book list that has it (latest possible date)",
+     "before_list": "mostly before"
+    },
+    {
+     "lib": "Otzaria",
+     "text": "digital text, accuracy not checked",
+     "lic": "personal use only",
+     "title": "שדי חמד כללים; באר בשדי",
+     "have": "2 sections",
+     "first_seen": null,
+     "date_basis": null,
+     "before_list": null
+    },
+    {
+     "lib": "Hebrew Wikisource",
+     "text": "digital text",
+     "lic": "CC BY-SA for the whole site, not checked per page",
+     "title": "שדי חמד",
+     "have": "3 letters",
+     "first_seen": null,
+     "date_basis": null,
+     "before_list": null
+    }
+   ],
+   "open_text_found": true,
+   "paid_text_listed": false,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Darkei Teshuva",
+   "citations": 31,
+   "author": "Tzvi Hirsch Shapira (d.1913)",
+   "tier": "PD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Dicta",
+     "text": "machine-read, not hand-corrected",
+     "lic": "CC BY-SA 4.0",
+     "title": "דרכי תשובה א-ד",
+     "have": "partial: 4 parts of a longer work",
+     "first_seen": "2026-03-16",
+     "date_basis": "first version of Dicta's public book list that has it (latest possible date)",
+     "before_list": "before"
+    },
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "דרכי תשובה",
+     "have": "listed",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    }
+   ],
+   "open_text_found": true,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Sidrei Tahara",
+   "citations": 30,
+   "author": "Elchanan Ashkenazi (d.1780)",
+   "tier": "PD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Dicta",
+     "text": "machine-read, not hand-corrected",
+     "lic": "CC BY-SA 4.0",
+     "title": "סדרי טהרה",
+     "have": "one volume; completeness not confirmed",
+     "first_seen": "2023-03-01",
+     "date_basis": "first version of Dicta's public book list that has it (latest possible date)",
+     "before_list": "before"
+    },
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "סדרי טהרה ושיורי טהרה",
+     "have": "listed",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    }
+   ],
+   "open_text_found": true,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Hagahot Maimoniyot",
+   "citations": 29,
+   "author": "Meir HaKohen (13c)",
+   "tier": "PD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Al HaTorah",
+     "text": "digital text, not opened",
+     "lic": "personal and educational use only",
+     "title": "הגהות מיימוניות",
+     "have": "listed on Mishneh Torah; sections not counted",
+     "first_seen": null,
+     "date_basis": "site shows no date",
+     "before_list": "unknown"
+    },
+    {
+     "lib": "Otzaria",
+     "text": "digital text, accuracy not checked",
+     "lic": "personal use only",
+     "title": "הגהות מיימוניות",
+     "have": "partial: 5 sections of Sefer HaMadda",
+     "first_seen": "2026-11-17",
+     "date_basis": "first commit in Otzaria's public files, which begin Oct 22 2025 (latest possible date)",
+     "before_list": "after"
+    },
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "הגהות מיימוניות",
+     "have": "listed",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    },
+    {
+     "lib": "Hebrew Wikisource",
+     "text": "digital text",
+     "lic": "CC BY-SA for the whole site, not checked per page",
+     "title": "הגהות מיימוניות",
+     "have": "7 sections",
+     "first_seen": null,
+     "date_basis": null,
+     "before_list": null
+    }
+   ],
+   "open_text_found": true,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Agur Bohalecha",
+   "citations": 29,
+   "author": "modern",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [],
+   "open_text_found": false,
+   "paid_text_listed": false,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Brit Yehuda",
+   "citations": 28,
+   "author": "Y. Blau (d.2013)",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [],
+   "open_text_found": false,
+   "paid_text_listed": false,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Chut Shani",
+   "citations": 28,
+   "author": "Nissim Karelitz (d.2019)",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [],
+   "open_text_found": false,
+   "paid_text_listed": false,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Rabbenu Yerucham",
+   "citations": 28,
+   "author": "Yerucham b. Meshullam (14c)",
+   "tier": "PD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "רבינו ירוחם - תולדות אדם וחוה; מישרים",
+     "have": "both works",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    },
+    {
+     "lib": "other works only",
+     "title": "איסור והיתר",
+     "have": "Issur veHeter only, on Wikisource, Al HaTorah and in part on Sefaria",
+     "text": "digital text",
+     "lic": "varies"
+    }
+   ],
+   "open_text_found": false,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Pitchei Choshen",
+   "citations": 28,
+   "author": "Yaakov Blau (d.2013)",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "פתחי חושן",
+     "have": "14 topics listed",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    }
+   ],
+   "open_text_found": false,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Yismach Lev",
+   "citations": 27,
+   "author": "modern",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [],
+   "open_text_found": false,
+   "paid_text_listed": false,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Torat Ribbit",
+   "citations": 25,
+   "author": "modern",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [],
+   "open_text_found": false,
+   "paid_text_listed": false,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Knesset Hagedola",
+   "citations": 25,
+   "author": "Chaim Benveniste (d.1673)",
+   "tier": "PD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "כנסת הגדולה; שייר כנסת הגדולה",
+     "have": "listed",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    }
+   ],
+   "open_text_found": false,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Maamar Mordechai",
+   "citations": 24,
+   "author": "Mordechai Carmi (d.1825)",
+   "tier": "PD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "מאמר מרדכי",
+     "have": "listed with the Shulchan Aruch commentaries; the list names no author, so Carmi is inferred",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    }
+   ],
+   "open_text_found": false,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31",
+   "note": "The National Library text of this name (in Otzaria) is R. Mordechai b. Menachem on the Rambam, a different book."
+  },
+  {
+   "work": "Otzar Haposkim",
+   "citations": 24,
+   "author": "modern rabbinical institute",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Al HaTorah",
+     "text": "digital text, not opened",
+     "lic": "personal and educational use only",
+     "title": "אוצר הפוסקים",
+     "have": "listed, on Even HaEzer",
+     "first_seen": null,
+     "date_basis": "site shows no date",
+     "before_list": "unknown"
+    }
+   ],
+   "open_text_found": true,
+   "paid_text_listed": false,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Chelkat Yakov",
+   "citations": 23,
+   "author": "Mordechai Y. Breisch (d.1976)",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "חלקת יעקב (ג' חלקים)",
+     "have": "3 volumes",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    }
+   ],
+   "open_text_found": false,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Mekor Chaim",
+   "citations": 22,
+   "author": "Chavot Yair / Yair Bacharach (d.1702)",
+   "tier": "PD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "מקור חיים (בכרך)",
+     "have": "listed",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    }
+   ],
+   "open_text_found": false,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31",
+   "note": "Dicta's Mekor Chaim is by R. Chaim HaKohen of Aleppo, a different book."
+  },
+  {
+   "work": "Ashrei Ha'ish",
+   "citations": 22,
+   "author": "rulings of R. Elyashiv, modern",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [],
+   "open_text_found": false,
+   "paid_text_listed": false,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Horah Brurah",
+   "citations": 22,
+   "author": "modern",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [],
+   "open_text_found": false,
+   "paid_text_listed": false,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Minchat Asher",
+   "citations": 21,
+   "author": "Asher Weiss, modern",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [],
+   "open_text_found": false,
+   "paid_text_listed": false,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Har Tzvi",
+   "citations": 21,
+   "author": "Tzvi Pesach Frank (d.1960)",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "הר צבי (ז' חלקים)",
+     "have": "7 volumes",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    }
+   ],
+   "open_text_found": false,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Gesher Hachaim",
+   "citations": 21,
+   "author": "Y.M. Tucazinsky (d.1955)",
+   "tier": "PD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [],
+   "open_text_found": false,
+   "paid_text_listed": false,
+   "date_checked": "2026-12-31",
+   "note": "Author died in 1955, so out of copyright by the 70-year rule since Jan 1 2026."
+  },
+  {
+   "work": "Shulchan Shlomo",
+   "citations": 20,
+   "author": "S.Z. Auerbach (d.1995)",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [],
+   "open_text_found": false,
+   "paid_text_listed": false,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Amot Shel Halacha",
+   "citations": 20,
+   "author": "modern",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [],
+   "open_text_found": false,
+   "paid_text_listed": false,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Maharam Shik",
+   "citations": 19,
+   "author": "Moshe Schick (d.1879)",
+   "tier": "PD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Dicta",
+     "text": "machine-read, not hand-corrected",
+     "lic": "CC BY-SA 4.0",
+     "title": "שו\"ת מהר\"ם שיק; תרי\"ג מצות; על התורה",
+     "have": "responsa whole (OC, YD, EH, CM), plus 3 other volumes",
+     "first_seen": "2022-12-07 to 2026-03-16",
+     "date_basis": "first version of Dicta's public book list that has it (latest possible date)",
+     "before_list": "before"
+    },
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "מהר\"ם שיק",
+     "have": "listed",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    }
+   ],
+   "open_text_found": true,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Matnat Yado",
+   "citations": 19,
+   "author": "modern",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [],
+   "open_text_found": false,
+   "paid_text_listed": false,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Daat Torah",
+   "citations": 18,
+   "author": "Maharsham / S. Schwadron (d.1911)",
+   "tier": "PD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Dicta",
+     "text": "machine-read, not hand-corrected",
+     "lic": "CC BY-SA 4.0",
+     "title": "דעת תורה יו\"ד חלק א",
+     "have": "partial: Yoreh Deah part 1",
+     "first_seen": "2023-11-07",
+     "date_basis": "first version of Dicta's public book list that has it (latest possible date)",
+     "before_list": "before"
+    },
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "דעת תורה (או\"ח)",
+     "have": "Orach Chaim",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    }
+   ],
+   "open_text_found": true,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Nishmat Avraham",
+   "citations": 18,
+   "author": "A.S. Abraham (d.2010)",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [],
+   "open_text_found": false,
+   "paid_text_listed": false,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Yafeh Lelev",
+   "citations": 18,
+   "author": "Yitzchak Palache (d.1907)",
+   "tier": "PD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "יפה ללב; שיירי יפה ללב",
+     "have": "named in the list of titles and authors, but not in the subject lists, so not certain",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    }
+   ],
+   "open_text_found": false,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Maharam Chalavah Pesachim",
+   "citations": 18,
+   "author": "Maharam Chalava (14c)",
+   "tier": "PD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Dicta",
+     "text": "machine-read, not hand-corrected",
+     "lic": "CC BY-SA 4.0",
+     "title": "חידושי מהר\"ם חלאווה (פסחים)",
+     "have": "whole (one volume)",
+     "first_seen": "2023-03-01",
+     "date_basis": "first version of Dicta's public book list that has it (latest possible date)",
+     "before_list": "before"
+    },
+    {
+     "lib": "Al HaTorah",
+     "text": "digital text, not opened",
+     "lic": "personal and educational use only",
+     "title": "ר' משה חלאווה",
+     "have": "listed",
+     "first_seen": null,
+     "date_basis": null,
+     "before_list": null
+    },
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "מהר\"ם חלאווה",
+     "have": "listed",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    }
+   ],
+   "open_text_found": true,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Nefesh Harav",
+   "citations": 18,
+   "author": "H. Schachter on R. Soloveitchik, modern",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [],
+   "open_text_found": false,
+   "paid_text_listed": false,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Rokeach",
+   "citations": 18,
+   "author": "Eleazar of Worms (d.1238)",
+   "tier": "PD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Dicta",
+     "text": "machine-read, not hand-corrected",
+     "lic": "CC BY-SA 4.0",
+     "title": "הרוקח",
+     "have": "whole (one volume)",
+     "first_seen": "2023-06-12",
+     "date_basis": "first version of Dicta's public book list that has it (latest possible date)",
+     "before_list": "before"
+    },
+    {
+     "lib": "Al HaTorah",
+     "text": "digital text, not opened",
+     "lic": "personal and educational use only",
+     "title": "ספר הרוקח",
+     "have": "listed",
+     "first_seen": null,
+     "date_basis": "site shows no date",
+     "before_list": "unknown"
+    },
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "הרוקח [הגדול]",
+     "have": "listed",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    }
+   ],
+   "open_text_found": true,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Ravyah",
+   "citations": 17,
+   "author": "Eliezer b. Yoel HaLevi (d.1225)",
+   "tier": "PD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Al HaTorah",
+     "text": "edited digital text with notes, one section opened",
+     "lic": "personal and educational use only",
+     "title": "ראבי\"ה",
+     "have": "about 31 sections, looks whole",
+     "first_seen": null,
+     "date_basis": "site shows no date",
+     "before_list": "unknown"
+    },
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "ראבי\"ה",
+     "have": "listed",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    }
+   ],
+   "open_text_found": true,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Yaskil Avdi",
+   "citations": 17,
+   "author": "Ovadia Hedaya (d.1969)",
+   "tier": "MOD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "ישכיל עבדי (א-ח)",
+     "have": "8 volumes",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    }
+   ],
+   "open_text_found": false,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31"
+  },
+  {
+   "work": "Machzik Bracha",
+   "citations": 17,
+   "author": "Chida (d.1806)",
+   "tier": "PD",
+   "on_sefaria_2026_12_31": false,
+   "found_in": [
+    {
+     "lib": "Bar-Ilan Responsa",
+     "text": "searchable text, not opened",
+     "lic": "paid database",
+     "basis": "book list",
+     "title": "מחזיק ברכה",
+     "have": "listed",
+     "first_seen": "by May 2026",
+     "date_basis": "May 2026 book list (month taken from the file's address)",
+     "before_list": "before"
+    }
+   ],
+   "open_text_found": false,
+   "paid_text_listed": true,
+   "date_checked": "2026-12-31"
+  }
+ ]
+}
