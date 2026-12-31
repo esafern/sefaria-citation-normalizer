@@ -484,8 +484,8 @@ def _distinctive(words):
 
 
 # The Tanakh's Hebrew book names, for a looser spelling match than the general one
-# (Yirmiya = Yirmiyahu, Yechezkayl = Yechezkel). Safe because the targets are a short,
-# fixed list of names unlike each other (LESSONS 7). Left out: names that are also
+# (Yirmiya = Yirmiyahu, Yechezkayl = Yechezkel), over a short, fixed list of names unlike each
+# other (LESSONS 7); other words share their skeletons, so the ending must agree too (LESSONS 25). Left out: names that are also
 # something else (Shoftim, Shmuel, Melachim, Malachi; LESSONS 7) and names under 6
 # letters, which collide (Ezra and Ezer, Yoel and Yael).
 _HEBREW_BOOKS = {
@@ -501,6 +501,15 @@ def _book_skel(k):
     # -yahu and -yah are one name (Yirmiyahu, Yirmiya); a final h is silent
     k = re.sub(r"(?:hu|h)$", "", re.sub(r"[^a-z]", "", k.lower()))
     return _skeleton(k) if k else k
+
+
+def _book_ending(k):
+    """How a book name closes, which the skeleton can't see: in -ya/-i or not, in a vowel or not
+    (-yahu and a final h dropped first, as in _book_skel). Yereim and Yirmiyahu share a skeleton
+    but not an ending, nor do Yehashaya and Yehoshua (audit 2026-12-30: Yereim was answered as
+    Jeremiah, Yehashaya, the writer's Isaiah, as Joshua)."""
+    k = re.sub(r"h$", "", re.sub(r"hu$", "", re.sub(r"[^a-z]", "", k.lower())))
+    return bool(re.search(r"[yi]a?$", k)), k[-1:] in "aeiouy"
 
 
 _BOOK_SKELS = None
@@ -522,8 +531,10 @@ def _book_group(k):
             for heb, eng in _HEBREW_BOOKS.items():
                 _BOOK_SKELS.setdefault(_book_skel(heb), set()).add(eng)
         hit = _BOOK_SKELS.get(_book_skel(k), set())
-        if len(hit) == 1 and k[:1] == next(h for h, e in _HEBREW_BOOKS.items() if e in hit)[:1]:
-            return next(iter(hit))
+        if len(hit) == 1:
+            heb = next(h for h, e in _HEBREW_BOOKS.items() if e in hit)
+            if k[:1] == heb[:1] and _book_ending(k) == _book_ending(heb):
+                return next(iter(hit))
     return None
 
 
@@ -559,7 +570,12 @@ def _tractate_word(k):
                 _TRACTATE_SKELS.setdefault(_tractate_skel(w), set()).add(w)
     sk = _tractate_skel(k)
     hit = _TRACTATE_SKELS.get(sk, set()) if len(sk) >= 2 else set()
-    return next(iter(hit)) if len(hit) == 1 and k[:1] == next(iter(hit))[:1] else None
+    if len(hit) != 1:
+        return None
+    w = next(iter(hit))
+    # the first letter and the vowels at either end must agree (_same_shape): Shik is not
+    # Sukkah (audit 2026-12-30: Maharam Shik, a responsa, was answered as Maharam on Sukkah)
+    return w if k[:1] == w[:1] and _same_shape(k, w) else None
 
 
 def _matches_any(k, keys, keys_are_title=True):

@@ -171,3 +171,12 @@ alongside `HANDOFF.md` ("Current status"). Each lesson names the incident that t
     stated as fact. We had read the function we suspected, but not the step before it, and the
     report's own explanation gave a different output from the one we saw (23). An outside
     reader found the mistake a month later.
+
+25. **A loose match over a fixed list is safe only against the words it meets, not the list.**
+    The Bible-name and tractate matches were called safe because their targets (20 names, 63
+    tractates) are unlike each other. Nobody counted the words outside the lists that fall
+    into the same shapes: Yereim (Sefer Yereim) became Jeremiah, Yehashaya Joshua, Shik (Maharam
+    Shik) Sukkah, and Shach, Shmita and Zachor joined tractates and books too (audit
+    2026-12-30). *Now:* a loose match also checks what its shape drops (the ending, the vowels
+    at either end), and a change to one is measured over every stored citation string, word by
+    word as well as answer by answer.

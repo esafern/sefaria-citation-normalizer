@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Resolver: the loose matches of a Bible book's Hebrew name and of a tractate name no longer
+  reach another book. `Yereim (26)` and `Yereyim 45` (Sefer Yereim) were answered as Jeremiah,
+  `Yehashaya 23:10` (its writer's Isaiah) as Joshua, and `Maharam Shik 44` and `51` (a responsa)
+  as Maharam on Sukkah; all are now unlinked. A loose book name must also end as the Hebrew name
+  does, and a loose tractate word must begin and end with a vowel where the tractate's does.
+  Over the 63,002 stored citation strings resolved from stored answers, one answer changed
+  (`Yehashaya 23:10`); `Sefer Yeraim 274` no longer reaches Sefer Yereim (audit 2026-12-30).
 - Opt-in linker fallback, off by default: `resolve(..., linker_fallback=True)` (or a cutoff such
   as 0.99), `citenorm --linker-fallback [--linker-cutoff P]`. For a citation citenorm leaves
   unlinked, it asks Sefaria's linker (find-refs) about the citation alone and takes the answer

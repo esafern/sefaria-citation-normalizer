@@ -17,6 +17,7 @@ GUESSED cases reached _has_responsa, which downloaded Sefaria's title list when 
 import atexit
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -66,6 +67,9 @@ GUARD = [
     # 2026-11-29: book names matched loosely, but only against the Tanakh's Hebrew names
     ("Yirmiya", "Jeremiah", True, "Yirmiya = Yirmiyahu"),
     ("Yechezkayl", "Ezekiel", True, "a respelled Yechezkel"),
+    ("Yereim", "Jeremiah", False, "Yirmiyahu's skeleton, not its ending (Sefer Yereim)"),
+    ("Yehashaya", "Yehoshua", False, "Yehoshua's skeleton, not its ending"),
+    ("Maharam Shik", "Maharam on Sukkah", False, "Sukkah's loose shape, not its final vowel"),
     ("Ezer", "Ezra", False, "under 6 letters: Even HaEzer is not Ezra"),
     ("Yad Malachi", "Malachi", False, "Malachi is left out (Yad Malachi)"),
     # a section the writer named implies the Shulchan Arukh; repeated words keep their order
@@ -461,6 +465,58 @@ def _compare_budget_case():
     return []
 
 
+# The loose matches of a book or tractate name must not reach another book (audit 2026-12-30, 5-H1
+# and the Maharam Shik case; Board item 1): resolve() over a stand-in title list and stand-in
+# answers, from Sefaria's of 2026-12-30. (citation, expected answer's path or None)
+LOOSE_BOOK = [
+    ("Yereim (26)", None),            # Sefer Yereim, not Jeremiah 26
+    ("Yereyim 45", None),             # Sefer Yereim, not Jeremiah 45
+    ("Yehashaya 23:10", None),        # the writer linked Isaiah 23:10; was Joshua 23:10
+    ("Maharam Shik 44", None),        # a responsa, not Maharam on Sukkah
+    ("Maharam Shik 51", None),
+    # the loose matches still link what they are for
+    ("Yirmiya 50:4", "Jeremiah.50.4"),
+    ("Yechezkayl 40:6", "Ezekiel.40.6"),
+    ("Yishaya 49:14", "Isaiah.49.14"),
+    ("Yuma 87a", "Yoma.87a"),
+    ("Kiddusin 30a", "Kiddushin.30a"),
+]
+
+
+def _loose_book_cases():
+    import urllib.parse
+    titles = ["Jeremiah", "Joshua", "Yehoshua", "Isaiah", "Ezekiel", "Yoma", "Kiddushin",
+              "Sefer Yereim", "Maharam", "Maharam on Sukkah", "Maharam on Beitzah", "Teshuvot Maharam"]
+    is_ref = re.compile(r"^(Jeremiah|Joshua|Yehoshua|Isaiah|Ezekiel|Yoma|Kiddushin|Maharam on Sukkah) (\d+[ab]?)(?::(\d+))?$")
+    books = {"Yehoshua": "Joshua"}
+    # Sefaria's suggestions for the names (a part of them)
+    suggest = {"Yereim": ["Sefer Yereim"], "Yereyim": ["Sefer Yereim"], "Kiddusin": ["Kiddushin"],
+               "Maharam Shik": ["Teshuvot Maharam", "Maharam on Beitzah", "Maharam"]}
+
+    def get(path, timeout=15):
+        q = urllib.parse.unquote(path.split("/api/name/", 1)[-1])
+        m = is_ref.match(q)
+        if not m:
+            s = suggest.get(q, [])
+            return {"is_ref": False, "completions": s,
+                    "completion_objects": [{"title": t, "key": t, "type": "ref", "is_primary": True} for t in s]}
+        book = books.get(m.group(1), m.group(1))
+        url = book.replace(" ", "_") + "." + m.group(2) + ("." + m.group(3) if m.group(3) else "")
+        return {"is_ref": True, "url": url, "book": book}
+    saved = _R._get_json, _R._structure_reason, _R._load_titles, _R._TITLE_INDEX
+    _R._get_json, _R._structure_reason, _R._load_titles, _R._TITLE_INDEX = (
+        get, (lambda *a, **k: None), (lambda: titles), None)
+    fails = []
+    try:
+        for cit, want in LOOSE_BOOK:
+            got = _R.resolve(cit, polite=0)
+            if got != (want and f"{_R.BASE}/{want}"):
+                fails.append(f"LOOSE_BOOK {cit!r}: {got}, expected {want}")
+    finally:
+        _R._get_json, _R._structure_reason, _R._load_titles, _R._TITLE_INDEX = saved
+    return fails
+
+
 def main():
     fails = []
     for src, canon, want, why in GUARD:
@@ -530,9 +586,10 @@ def main():
         if _R._named_side(cit, url) != want:
             fails.append(f"NAMED_SIDE {cit!r} -> {url}: expected {want}, got {_R._named_side(cit, url)}")
     fails += _named_side_search()
+    fails += _loose_book_cases()
     if _book_group("bereishis") != "genesis" or _book_group("shoftim") is not None:
         fails.append("BOOKS: bereishis->genesis, shoftim excluded")
-    total = len(GUARD) + len(MUST) + len(MUST_NOT) + len(ORDER) + len(BOUNDS) + len(GUESSED) + len(CONVENTION) + len(REASONS) + len(SCORE) + len(LAYER) + len(ALIAS_PART) + 1 + len(NO_TEXT) + len(PART) + len(CHAPTER_DAF) + 1 + len(NAMED_SIDE) + 1
+    total = len(GUARD) + len(MUST) + len(MUST_NOT) + len(ORDER) + len(BOUNDS) + len(GUESSED) + len(CONVENTION) + len(REASONS) + len(SCORE) + len(LAYER) + len(ALIAS_PART) + 1 + len(NO_TEXT) + len(PART) + len(CHAPTER_DAF) + 1 + len(NAMED_SIDE) + 1 + len(LOOSE_BOOK)
     for f in fails:
         print("FAIL", f)
     print(f"{total - len(fails)}/{total} passed")
