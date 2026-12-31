@@ -87,8 +87,7 @@ hook: use `bash agents.sh norm-builder` (the reviewer).
 
 **CODE HOLD (the reviewer, 2026-12-30):** no code lands until they have the audit's list of 1.0
 blockers, except a fault a user reports. Notes may. One exception (Board item #1, answered A on the
-page, 2026-12-31): the fix for citations linked to the wrong book (Yereim, Yehashaya, Maharam Shik).
-norm-builder has it; merge and push each wait on their word. Before the merge, a fresh agent
-started by this role checks it on a copy, given the commit and the audit's findings, not
-norm-builder's reasoning (item #2, answered A).
-4418bdd (#179) merged, pushed 2026-12-29. Next start: `bash agents.sh`; brief, then inbox.
+page, 2026-12-31): the wrong-book fix f13ed13 (Yereim, Yehashaya, Maharam Shik), checked by a fresh
+agent (item #2), merged through 9242040 (item #3, A), suites PASS; the push waits on their word.
+Milah -> Meilah and Noda -> Niddah remain, for the blocker list.
+Pushed through 4418bdd (#179), 2026-12-29. Next start: `bash agents.sh`; brief, then inbox.
