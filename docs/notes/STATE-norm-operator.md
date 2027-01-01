@@ -8,9 +8,9 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
 - Then, by 2026-12-24, through 5386636 (#105, #106): #68, release 0.4.0 (8245416), #94, #97, #100,
   #102; suites PASS.
 - Then ca6bb65 (#108; the word 2026-12-25): the opt-in linker fallback (0.99, off by default),
-  code b944fa2646; suites PASS, a wheel built from it carries linker_model.json.
+  code b944fa2646.
 - Then 8731e5d (#126) and bea4941 (#136); 2026-12-27.
-- Then a9c10f1 (#159; the word 2026-12-28): the resolver fixes, code af901bd8d9; suites PASS.
+- Then a9c10f1 (#159, 2026-12-28): resolver fixes, code af901bd8d9.
   Then 38698ba (#163), three data sets rebuilt, and d91c8f4 (#169), "Shabbat (23a)" read as the
   side it names, code 4c55d9376e, and the v4 build; the word 2026-12-29, suites PASS.
   Later commits: `git ls-remote origin main`.
