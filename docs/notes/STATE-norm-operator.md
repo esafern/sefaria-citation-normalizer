@@ -9,8 +9,7 @@ _Rewritten in place; 6,000 bytes at most. Brief: `docs/notes/BRIEF-norm-operator
   #102; suites PASS.
 - Then ca6bb65 (#108; the word 2026-12-25): the opt-in linker fallback (0.99, off by default),
   code b944fa2646; suites PASS, a wheel built from it carries linker_model.json.
-- Then 8731e5d (#126: clean_anchor keeps a paired bracket) and bea4941 (#136: re-mining tool and
-  report, label fix); the word 2026-12-27, suites PASS.
+- Then 8731e5d (#126) and bea4941 (#136); 2026-12-27.
 - Then a9c10f1 (#159; the word 2026-12-28): the resolver fixes, code af901bd8d9; suites PASS.
   Then 38698ba (#163), three data sets rebuilt, and d91c8f4 (#169), "Shabbat (23a)" read as the
   side it names, code 4c55d9376e, and the v4 build; the word 2026-12-29, suites PASS.
@@ -85,9 +84,11 @@ hook: use `bash agents.sh norm-builder` (the reviewer).
 
 ## Resume
 
-**CODE HOLD (the reviewer, 2026-12-30):** no code lands until they have the audit's list of 1.0
-blockers, except a fault a user reports. Notes may. One exception (Board item #1, answered A on the
-page, 2026-12-31): the wrong-book fix f13ed13 (Yereim, Yehashaya, Maharam Shik), checked by a fresh
-agent (item #2), merged through 9242040 (item #3, A), suites PASS. The live demo lacks it: a new
-archive waits on their word. Milah -> Meilah and Noda -> Niddah remain, for the blocker list.
+**NEXT, the 1.0 list (Board item #4, answered A 2027-01-01; rows in the audit's TRIAGE.md):** the
+offline test file (7n-1..3), the README's API label and 1.0's public names, Malveh veLoveh (5-M1),
+the install lines (8c-1), V6n-1. NOT SENT to norm-builder: it starts after Mishmeret's 1.0 work
+(its Board #244) and the pin's move. All else is on CODE HOLD (the reviewer, 2026-12-30), except
+a fault a user reports; notes may land. Before 1.0: the release check, a closing read since 4418bdd.
+The wrong-book fix f13ed13 (items #1-#3) is merged. The live demo lacks it: a new archive waits
+on their word. Milah -> Meilah and Noda -> Niddah remain (known limits, the audit's view).
 Pushed through 3ed241c, 2026-12-31. Next start: `bash agents.sh`; brief, then inbox.
