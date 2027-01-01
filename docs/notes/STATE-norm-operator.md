@@ -89,6 +89,6 @@ offline test file (7n-1..3), the README's API label and 1.0's public names, Malv
 the install lines (8c-1), V6n-1. NOT SENT to norm-builder: it starts after Mishmeret's 1.0 work
 (its Board #244) and the pin's move. All else is on CODE HOLD (the reviewer, 2026-12-30), except
 a fault a user reports; notes may land. Before 1.0: the release check, a closing read since 4418bdd.
-The wrong-book fix f13ed13 (items #1-#3) is merged. The live demo lacks it: a new archive waits
-on their word. Milah -> Meilah and Noda -> Niddah remain (known limits, the audit's view).
+The wrong-book fix f13ed13 (items #1-#3) is merged. The live demo lacks it: its new archive is
+built with the 1.0 work (the reviewer, 2027-01-01). Milah -> Meilah and Noda -> Niddah remain (known limits, the audit's view).
 Pushed through 3ed241c, 2026-12-31. Next start: `bash agents.sh`; brief, then inbox.
